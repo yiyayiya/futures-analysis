@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全市场商品期货 ±10% 触及概率 · 2026-12-19</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+:root{--bg:#f7f8fa;--card:#ffffff;--ink:#1a1d24;--sub:#5b6472;--line:#e3e7ee;--up:#c62828;--dn:#2e7d32;--accent:#1f4e79;--gold:#b8860b;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px;}
+header{border-bottom:3px solid var(--accent);padding-bottom:16px;margin-bottom:24px;}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:.5px;}
+.meta{color:var(--sub);font-size:13px;}
+.meta b{color:var(--accent);}
+.section{margin:32px 0;}
+h2{font-size:19px;margin:0 0 14px;padding-left:10px;border-left:4px solid var(--accent);}
+h3{font-size:15px;margin:18px 0 10px;color:var(--accent);}
+.tldr{background:linear-gradient(135deg,#eef3f9,#f7f8fa);border:1px solid #d5e0ec;border-radius:10px;padding:18px 22px;margin-bottom:8px;}
+.tldr .lead{font-size:16px;font-weight:600;margin-bottom:8px;}
+.tldr p{margin:6px 0;color:#333;font-size:14px;}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px;}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:16px;box-shadow:0 2px 8px rgba(20,40,70,.05);}
+.card.rank-1{border-top-color:var(--gold);}
+.card-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.badge{background:var(--accent);color:#fff;font-size:11px;padding:2px 7px;border-radius:4px;}
+.rank-1 .badge{background:var(--gold);}
+.card-name{font-size:18px;font-weight:700;}
+.card-sym{font-size:11px;color:var(--sub);}
+.card-main{font-size:42px;font-weight:800;color:var(--accent);line-height:1.15;margin:8px 0 0;}
+.rank-1 .card-main{color:var(--gold);}
+.pct{font-size:20px;margin-left:2px;}
+.card-sub{font-size:12px;color:var(--sub);margin-bottom:12px;}
+.card-split{display:flex;gap:8px;border-top:1px dashed var(--line);padding-top:10px;}
+.card-split>div{flex:1;}
+.split-up b{color:var(--up);} .split-dn b{color:var(--dn);}
+.card-split .lbl{display:block;font-size:11px;color:var(--sub);}
+.card-split b{display:block;font-size:18px;}
+.card-split small{display:block;font-size:10px;color:#999;}
+.card-foot{font-size:11px;color:var(--sub);margin-top:10px;border-top:1px solid var(--line);padding-top:8px;}
+.warn{background:#fff8e6;border:1px solid #f0d99a;border-left:4px solid var(--gold);border-radius:8px;padding:14px 18px;margin-top:16px;font-size:14px;}
+.warn b{color:#8a6500;}
+.chart{width:100%;height:440px;background:var(--card);border:1px solid var(--line);border-radius:10px;}
+.chart-sm{height:340px;}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:13px;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);}
+th{background:#eef2f7;color:var(--accent);font-weight:600;position:sticky;top:0;}
+tr:hover td{background:#fafbfd;}
+td.num{text-align:right;font-variant-numeric:tabular-nums;}
+td.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--sub);}
+.up{color:var(--up);font-weight:600;} .dn{color:var(--dn);font-weight:600;}
+td.strong{font-weight:700;color:var(--accent);}
+.tblwrap{max-height:560px;overflow:auto;border-radius:8px;}
+.note{font-size:12.5px;color:var(--sub);margin-top:8px;}
+.note b{color:var(--ink);}
+ul.notes{font-size:13px;color:#444;padding-left:20px;}
+ul.notes li{margin:6px 0;}
+.method{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;font-size:13.5px;}
+.method code{background:#eef2f7;padding:1px 5px;border-radius:3px;font-size:12px;}
+.disclaimer{background:#f0f2f5;border:1px solid var(--line);border-radius:8px;padding:14px 18px;font-size:12px;color:#555;margin-top:28px;}
+.disclaimer b{color:#333;}
+.src{font-size:12px;color:var(--sub);}
+.src a{color:var(--accent);}
+@media(max-width:760px){.cards{grid-template-columns:1fr;}h1{font-size:21px;}.chart{height:380px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>全市场商品期货 · 一个月内 ±10% 触及概率排名</h1>
+  <div class="meta">数据截至 <b>2026-12-18 收盘</b> · 分析日 2026-12-19 · 窗口 <b>2026-12-19 → 2027-01-15</b>（27 自然日 / 19 交易日 / T=0.074 年）</div>
+</header>
+
+<div class="tldr">
+  <div class="lead">结论：波动率最高的三个品种，是「一个月内出现 ±10% 行情」概率最高的三个</div>
+  <p>在 <b>漂移 μ=0（无方向观点）</b> 假设下，用 GBM 首次触及概率模型计算，触及 +10% <i>或</i> −10% 概率最高的三个期货为：<b>燃油 FU（98.8%）、集运欧线 EC（98.4%）、沥青 BU（91.1%）</b>。</p>
+  <p>三者 60 日已实现波动率分别为 72.0% / 69.5% / 54.2%，显著高于全市场。概率几乎由波动率单一决定——<b>这不等同于方向判断</b>：三者的上涨与下跌概率接近五五开（见下方提醒）。</p>
+</div>
+
+<div class="cards">
+    <div class="card rank-1">
+      <div class="card-head"><span class="badge">NO.1</span><span class="card-name">燃油</span><span class="card-sym">FU · FU2703.SHF</span></div>
+      <div class="card-main">98.8<span class="pct">%</span></div>
+      <div class="card-sub">窗口内触及 +10% 或 −10% 的概率</div>
+      <div class="card-split">
+        <div class="split-up"><span class="lbl">触及 +10%</span><b>59.7%</b><small>目标 ¥4,036</small></div>
+        <div class="split-dn"><span class="lbl">触及 −10%</span><b>62.1%</b><small>目标 ¥3,302</small></div>
+      </div>
+      <div class="card-foot">60日已实现波动率 <b>72.0%</b> · 12-18收盘 ¥3,669</div>
+    </div>
+    <div class="card rank-2">
+      <div class="card-head"><span class="badge">NO.2</span><span class="card-name">集运欧线</span><span class="card-sym">EC · EC2701.INE</span></div>
+      <div class="card-main">98.4<span class="pct">%</span></div>
+      <div class="card-sub">窗口内触及 +10% 或 −10% 的概率</div>
+      <div class="card-split">
+        <div class="split-up"><span class="lbl">触及 +10%</span><b>58.5%</b><small>目标 ¥4,224</small></div>
+        <div class="split-dn"><span class="lbl">触及 −10%</span><b>60.8%</b><small>目标 ¥3,456</small></div>
+      </div>
+      <div class="card-foot">60日已实现波动率 <b>69.5%</b> · 12-18收盘 ¥3,840</div>
+    </div>
+    <div class="card rank-3">
+      <div class="card-head"><span class="badge">NO.3</span><span class="card-name">沥青</span><span class="card-sym">BU · BU2702.SHF</span></div>
+      <div class="card-main">91.1<span class="pct">%</span></div>
+      <div class="card-sub">窗口内触及 +10% 或 −10% 的概率</div>
+      <div class="card-split">
+        <div class="split-up"><span class="lbl">触及 +10%</span><b>49.3%</b><small>目标 ¥4,604</small></div>
+        <div class="split-dn"><span class="lbl">触及 −10%</span><b>50.0%</b><small>目标 ¥3,766</small></div>
+      </div>
+      <div class="card-foot">60日已实现波动率 <b>54.2%</b> · 12-18收盘 ¥4,185</div>
+    </div></div>
+
+<div class="warn">
+  <b>关键提醒 · 别把「高概率」误读成「看涨或看跌」：</b>「触及 +10% 或 −10%」是<b>并集概率</b>——只要价格在某天碰到任一边界就算。它高，只说明这个品种<b>波动大、容易走出 10% 级别行情</b>；至于往哪边走，燃油 +10%/−10% 为 59.7%/62.1%，集运欧线 58.5%/60.8%，沥青 49.3%/50.0%，<b>基本对称</b>。若要赌方向，请结合基本面另做判断，本模型不提供方向优势。
+</div>
+
+<div class="section">
+  <h2>一、TOP20 触及概率对比</h2>
+  <div id="chart1" class="chart"></div>
+  <div class="note">红=触及 +10%，绿=触及 −10%（中国习惯）；浅灰=任一方向 ±10%。数据：波动率来自智期数据（2026-12-19，60 日已实现波动率），概率由本模型计算。柱按「任一方向」概率降序。</div>
+</div>
+
+<div class="section">
+  <h2>二、核心逻辑：概率几乎由波动率单一驱动</h2>
+  <div id="chart2" class="chart chart-sm"></div>
+  <div class="note">横轴=60 日已实现波动率，纵轴=任一方向 ±10% 触及概率，共 44 个品种。两者高度单调正相关——在 1 个月窗口内，<b>波动率就是答案</b>；漂移 μ 的影响相对次要（μ=0 时涨跌概率近乎对称）。</div>
+</div>
+
+<div class="section">
+  <h2>三、稳健性：波动率缩放敏感性</h2>
+  <div id="chart3" class="chart chart-sm"></div>
+  <div class="note">若未来实际波动率低于/高于当前 60 日 RV，TOP3 的「任一方向」概率如何变化。即使波动率下调 30%（×0.7），燃油 87.3%、集运欧线 84.9%、沥青 65.6%——<b>TOP3 排序不变</b>。</div>
+</div>
+
+<div class="section">
+  <h2>四、完整排名（44 个品种）</h2>
+  <div class="tblwrap">
+  <table>
+    <thead><tr><th>#</th><th>品种</th><th>代码</th><th>主力合约</th><th class="num">12-18收盘</th><th class="num">60日RV</th><th class="num">触及+10%</th><th class="num">触及−10%</th><th class="num">任一±10%</th></tr></thead>
+    <tbody><tr><td>1</td><td>燃油</td><td class='mono'>FU</td><td class='mono'>FU2703.SHF</td><td class='num'>3,669.0</td><td class='num'>72.0%</td><td class='num up'>59.7%</td><td class='num dn'>62.1%</td><td class='num strong'>98.8%</td></tr><tr><td>2</td><td>集运欧线</td><td class='mono'>EC</td><td class='mono'>EC2701.INE</td><td class='num'>3,840.0</td><td class='num'>69.5%</td><td class='num up'>58.5%</td><td class='num dn'>60.8%</td><td class='num strong'>98.4%</td></tr><tr><td>3</td><td>沥青</td><td class='mono'>BU</td><td class='mono'>BU2702.SHF</td><td class='num'>4,185.0</td><td class='num'>54.2%</td><td class='num up'>49.3%</td><td class='num dn'>50.0%</td><td class='num strong'>91.1%</td></tr><tr><td>4</td><td>低硫燃料油</td><td class='mono'>LU</td><td class='mono'>LU2702.INE</td><td class='num'>4,651.0</td><td class='num'>54.0%</td><td class='num up'>49.1%</td><td class='num dn'>49.7%</td><td class='num strong'>90.9%</td></tr><tr><td>5</td><td>碳酸锂</td><td class='mono'>LC</td><td class='mono'>LC2705.GFE</td><td class='num'>91,500.0</td><td class='num'>52.0%</td><td class='num up'>47.8%</td><td class='num dn'>47.9%</td><td class='num strong'>89.1%</td></tr><tr><td>6</td><td>苹果</td><td class='mono'>AP</td><td class='mono'>AP705.ZCE</td><td class='num'>4,920.0</td><td class='num'>50.8%</td><td class='num up'>46.7%</td><td class='num dn'>46.9%</td><td class='num strong'>87.7%</td></tr><tr><td>7</td><td>沪银</td><td class='mono'>AG</td><td class='mono'>AG2702.SHF</td><td class='num'>10,216.0</td><td class='num'>49.4%</td><td class='num up'>45.6%</td><td class='num dn'>45.6%</td><td class='num strong'>86.1%</td></tr><tr><td>8</td><td>原油</td><td class='mono'>SC</td><td class='mono'>SC2702.INE</td><td class='num'>582.4</td><td class='num'>48.2%</td><td class='num up'>44.7%</td><td class='num dn'>44.4%</td><td class='num strong'>84.6%</td></tr><tr><td>9</td><td>钯</td><td class='mono'>PD</td><td class='mono'>PD2702.GFE</td><td class='num'>221.8</td><td class='num'>48.2%</td><td class='num up'>44.5%</td><td class='num dn'>44.2%</td><td class='num strong'>84.4%</td></tr><tr><td>10</td><td>乙二醇</td><td class='mono'>EG</td><td class='mono'>EG2701.DCE</td><td class='num'>5,054.0</td><td class='num'>46.9%</td><td class='num up'>43.4%</td><td class='num dn'>42.9%</td><td class='num strong'>82.5%</td></tr><tr><td>11</td><td>LPG</td><td class='mono'>PG</td><td class='mono'>PG2702.DCE</td><td class='num'>5,916.0</td><td class='num'>46.3%</td><td class='num up'>42.7%</td><td class='num dn'>42.3%</td><td class='num strong'>81.6%</td></tr><tr><td>12</td><td>甲醇</td><td class='mono'>MA</td><td class='mono'>MA703.ZCE</td><td class='num'>3,226.0</td><td class='num'>45.0%</td><td class='num up'>41.5%</td><td class='num dn'>41.0%</td><td class='num strong'>79.7%</td></tr><tr><td>13</td><td>聚丙烯</td><td class='mono'>PP</td><td class='mono'>PP2701.DCE</td><td class='num'>9,456.0</td><td class='num'>44.6%</td><td class='num up'>41.2%</td><td class='num dn'>40.3%</td><td class='num strong'>78.9%</td></tr><tr><td>14</td><td>纯苯</td><td class='mono'>BZ</td><td class='mono'>BZ2701.DCE</td><td class='num'>7,759.0</td><td class='num'>43.5%</td><td class='num up'>40.2%</td><td class='num dn'>39.2%</td><td class='num strong'>77.2%</td></tr><tr><td>15</td><td>丙烯</td><td class='mono'>PL</td><td class='mono'>PL702.ZCE</td><td class='num'>8,761.0</td><td class='num'>42.2%</td><td class='num up'>38.9%</td><td class='num dn'>37.6%</td><td class='num strong'>74.8%</td></tr><tr><td>16</td><td>苯乙烯</td><td class='mono'>EB</td><td class='mono'>EB2701.DCE</td><td class='num'>8,993.0</td><td class='num'>41.8%</td><td class='num up'>38.2%</td><td class='num dn'>37.1%</td><td class='num strong'>73.7%</td></tr><tr><td>17</td><td>沪锡</td><td class='mono'>SN</td><td class='mono'>SN2701.SHF</td><td class='num'>322,300.0</td><td class='num'>41.0%</td><td class='num up'>37.5%</td><td class='num dn'>36.3%</td><td class='num strong'>72.3%</td></tr><tr><td>18</td><td>焦煤</td><td class='mono'>JM</td><td class='mono'>JM2705.DCE</td><td class='num'>1,362.0</td><td class='num'>39.5%</td><td class='num up'>35.8%</td><td class='num dn'>34.4%</td><td class='num strong'>69.1%</td></tr><tr><td>19</td><td>聚乙烯</td><td class='mono'>L</td><td class='mono'>L2701.DCE</td><td class='num'>8,922.0</td><td class='num'>39.2%</td><td class='num up'>35.6%</td><td class='num dn'>34.1%</td><td class='num strong'>68.7%</td></tr><tr><td>20</td><td>瓶片</td><td class='mono'>PR</td><td class='mono'>PR2702.ZCE</td><td class='num'>7,816.0</td><td class='num'>37.8%</td><td class='num up'>33.8%</td><td class='num dn'>32.1%</td><td class='num strong'>65.2%</td></tr><tr><td>21</td><td>对二甲苯</td><td class='mono'>PX</td><td class='mono'>PX2703.ZCE</td><td class='num'>8,282.0</td><td class='num'>36.1%</td><td class='num up'>31.7%</td><td class='num dn'>29.6%</td><td class='num strong'>60.9%</td></tr><tr><td>22</td><td>丁二烯橡胶</td><td class='mono'>BR</td><td class='mono'>BR2702.SHF</td><td class='num'>16,740.0</td><td class='num'>34.6%</td><td class='num up'>29.6%</td><td class='num dn'>27.5%</td><td class='num strong'>56.8%</td></tr><tr><td>23</td><td>鸡蛋</td><td class='mono'>JD</td><td class='mono'>JD2702.DCE</td><td class='num'>2,799.0</td><td class='num'>33.9%</td><td class='num up'>28.7%</td><td class='num dn'>26.5%</td><td class='num strong'>54.9%</td></tr><tr><td>24</td><td>PTA</td><td class='mono'>TA</td><td class='mono'>TA2703.ZCE</td><td class='num'>6,008.0</td><td class='num'>33.2%</td><td class='num up'>27.9%</td><td class='num dn'>25.5%</td><td class='num strong'>53.2%</td></tr><tr><td>25</td><td>短纤</td><td class='mono'>PF</td><td class='mono'>PF2702.ZCE</td><td class='num'>7,786.0</td><td class='num'>33.1%</td><td class='num up'>27.6%</td><td class='num dn'>25.3%</td><td class='num strong'>52.8%</td></tr><tr><td>26</td><td>多晶硅</td><td class='mono'>PS</td><td class='mono'>PS2704.GFE</td><td class='num'>35,400.0</td><td class='num'>32.1%</td><td class='num up'>26.2%</td><td class='num dn'>23.9%</td><td class='num strong'>50.0%</td></tr><tr><td>27</td><td>生猪</td><td class='mono'>LH</td><td class='mono'>LH2703.DCE</td><td class='num'>8,655.0</td><td class='num'>32.0%</td><td class='num up'>26.0%</td><td class='num dn'>23.6%</td><td class='num strong'>49.4%</td></tr><tr><td>28</td><td>红枣</td><td class='mono'>CJ</td><td class='mono'>CJ2705.ZCE</td><td class='num'>5,155.0</td><td class='num'>29.6%</td><td class='num up'>22.7%</td><td class='num dn'>20.0%</td><td class='num strong'>42.7%</td></tr><tr><td>29</td><td>烧碱</td><td class='mono'>SH</td><td class='mono'>SH2703.ZCE</td><td class='num'>1,514.0</td><td class='num'>27.9%</td><td class='num up'>20.0%</td><td class='num dn'>17.2%</td><td class='num strong'>37.3%</td></tr><tr><td>30</td><td>棕榈油</td><td class='mono'>P</td><td class='mono'>P2705.DCE</td><td class='num'>9,150.0</td><td class='num'>27.2%</td><td class='num up'>18.7%</td><td class='num dn'>16.0%</td><td class='num strong'>34.7%</td></tr><tr><td>31</td><td>焦炭</td><td class='mono'>J</td><td class='mono'>J2701.DCE</td><td class='num'>2,116.0</td><td class='num'>26.7%</td><td class='num up'>18.2%</td><td class='num dn'>15.6%</td><td class='num strong'>33.7%</td></tr><tr><td>32</td><td>20号胶</td><td class='mono'>NR</td><td class='mono'>NR2702.INE</td><td class='num'>17,400.0</td><td class='num'>26.4%</td><td class='num up'>17.7%</td><td class='num dn'>15.0%</td><td class='num strong'>32.6%</td></tr><tr><td>33</td><td>天然橡胶</td><td class='mono'>RU</td><td class='mono'>RU2705.SHF</td><td class='num'>20,245.0</td><td class='num'>24.1%</td><td class='num up'>14.0%</td><td class='num dn'>11.3%</td><td class='num strong'>25.3%</td></tr><tr><td>34</td><td>沪铜</td><td class='mono'>CU</td><td class='mono'>CU2701.SHF</td><td class='num'>92,900.0</td><td class='num'>23.9%</td><td class='num up'>13.6%</td><td class='num dn'>11.1%</td><td class='num strong'>24.7%</td></tr><tr><td>35</td><td>黄金</td><td class='mono'>AU</td><td class='mono'>AU2702.SHF</td><td class='num'>794.08</td><td class='num'>23.8%</td><td class='num up'>13.4%</td><td class='num dn'>10.8%</td><td class='num strong'>24.2%</td></tr><tr><td>36</td><td>纯碱</td><td class='mono'>SA</td><td class='mono'>SA705.ZCE</td><td class='num'>1,009.0</td><td class='num'>22.5%</td><td class='num up'>11.4%</td><td class='num dn'>8.9%</td><td class='num strong'>20.2%</td></tr><tr><td>37</td><td>PVC</td><td class='mono'>V</td><td class='mono'>V2701.DCE</td><td class='num'>4,949.0</td><td class='num'>21.6%</td><td class='num up'>10.0%</td><td class='num dn'>7.8%</td><td class='num strong'>17.8%</td></tr><tr><td>38</td><td>镍</td><td class='mono'>NI</td><td class='mono'>NI2701.SHF</td><td class='num'>114,680.0</td><td class='num'>21.1%</td><td class='num up'>9.3%</td><td class='num dn'>7.0%</td><td class='num strong'>16.3%</td></tr><tr><td>39</td><td>玻璃</td><td class='mono'>FG</td><td class='mono'>FG703.ZCE</td><td class='num'>879.0</td><td class='num'>20.4%</td><td class='num up'>8.2%</td><td class='num dn'>6.0%</td><td class='num strong'>14.1%</td></tr><tr><td>40</td><td>铝</td><td class='mono'>AL</td><td class='mono'>AL2702.SHF</td><td class='num'>19,025.0</td><td class='num'>19.5%</td><td class='num up'>6.9%</td><td class='num dn'>4.9%</td><td class='num strong'>11.8%</td></tr><tr><td>41</td><td>菜籽油</td><td class='mono'>OI</td><td class='mono'>OI2705.ZCE</td><td class='num'>9,195.0</td><td class='num'>19.0%</td><td class='num up'>6.2%</td><td class='num dn'>4.2%</td><td class='num strong'>10.4%</td></tr><tr><td>42</td><td>锌</td><td class='mono'>ZN</td><td class='mono'>ZN2702.SHF</td><td class='num'>23,650.0</td><td class='num'>16.5%</td><td class='num up'>3.3%</td><td class='num dn'>2.0%</td><td class='num strong'>5.3%</td></tr><tr><td>43</td><td>铁矿石</td><td class='mono'>I</td><td class='mono'>I2705.DCE</td><td class='num'>624.0</td><td class='num'>15.8%</td><td class='num up'>2.5%</td><td class='num dn'>1.5%</td><td class='num strong'>4.0%</td></tr><tr><td>44</td><td>螺纹钢</td><td class='mono'>RB</td><td class='mono'>RB2705.SHF</td><td class='num'>2,947.0</td><td class='num'>9.1%</td><td class='num up'>0.0%</td><td class='num dn'>0.0%</td><td class='num strong'>0.0%</td></tr></tbody>
+  </table>
+  </div>
+  <div class="note">收盘价：交易所日历史行情（2026-12-18），经生意社主力合约表交叉核对；波动率：智期数据 60 日已实现波动率（2026-12-19）。螺纹钢 RV 仅 9.1%，1 个月内触及 ±10% 概率≈0。</div>
+</div>
+
+<div class="section">
+  <h2>五、方法论与数据说明</h2>
+  <div class="method">
+    <p><b>概率模型</b>：几何布朗运动 <code>dS = μS dt + σS dW</code>，取 μ=0（无方向观点）。对上边界 <code>B+=1.1·S0</code>、下边界 <code>B−=0.9·S0</code>，用<b>首次触及概率解析解</b>分别计算 P(up)、P(dn)；「任一方向」用 <b>20 万条蒙特卡洛路径</b>（含布朗桥步内穿越修正）求 up∪down。解析解与 MC 交叉验证最大误差 <b>0.28 个百分点</b>（见 results.json）。</p>
+    <p><b>关键性质</b>：±10% 触及概率在数学上只依赖 σ、T、μ，<b>与 S0 绝对值无关</b>——所以 S0 仅用于展示目标价，不影响排序。窗口 T=0.074 年很短，概率对 σ 高度敏感、对 μ 相对不敏感。</p>
+    <p><b>波动率口径</b>：采用 60 日已实现波动率（历史波动率），非期权隐含波动率。多个商品期权 IV 数据未覆盖全部品种，故统一用同一口径 RV 保证可比性。波动率有聚集性，部分品种近 20 日 RV 高于 60 日（如焦炭 20 日 40% vs 60 日 26.7%），可能低估短期波动。</p>
+    <p><b>已纳入 44 个品种</b>：覆盖有色、贵金属、黑色、能化、农产品、新能源。未纳入：中证 500/1000 股指期货、国债期货、铂（缺同源价格或口径不一致）。</p>
+  </div>
+  <h3>来源与时间戳</h3>
+  <div class="src">
+    <ul class="notes">
+      <li>价格：<b>交易所日历史行情</b>（经 agentic_search / neodata 取数），交易日 2026-12-18；<a href="https://futures.100ppi.com/qhb/domestic/" target="_blank">生意社 12-18 主力合约价格表</a>交叉核对。</li>
+      <li>波动率：<a href="https://zhiqishuju.com/vol/index.html" target="_blank">智期数据 · 全部期货品种波动率统计</a>，数据日期 2026-12-19，60 日已实现波动率，基于交易所日线计算。</li>
+      <li>波动分位参考：<a href="https://stock.finance.sina.com.cn/stock/go.php/vReport_Show/kind/11/rptid/850967035384/index.phtml" target="_blank">信达期货《商品期货波动跟踪》</a>，2026-12-18（第三方研报，需核实原文）。</li>
+      <li>焦炭波动率补充：<a href="https://zhiqishuju.com/symbols/j0001.html" target="_blank">直球数据 · 焦炭</a>，2026-12-18。</li>
+      <li>计算脚本：<code>scripts/cross_sectional.py</code>；输入 <code>data/clean/market_snapshot.json</code>；输出 <code>data/clean/cross_results.json</code>。全程可复现。</li>
+    </ul>
+  </div>
+  <h3>反向声音 / 已知局限</h3>
+  <ul class="notes">
+    <li><b>集运欧线 EC</b> 是航运指数期货，受地缘与运价事件驱动，波动/流动性特征与商品不同；EC2701 于 2027 年 1 月临近交割，若持有至 1 月中旬需注意流动性——它的高概率含「事件驱动」成分，稳定性弱于商品。</li>
+    <li><b>燃油 FU</b> 72% 的 RV 部分来自 12 月原油系剧烈波动（12-17 原油单日涨超 8%）。若地缘溢价消退，波动率可能快速回落；敏感性分析已覆盖此情形（×0.7 时仍 87.3%）。</li>
+    <li><b>历史 ≠ 未来</b>：60 日 RV 是回看指标，无法预知突发事件。触及概率是「在给定波动率假设下的条件概率」，不是对未来行情的无条件预测。</li>
+    <li><b>触及 ≠ 到期站上</b>：本模型算「摸到一次即算」（路径依赖），天然高于「到期时涨跌 10%」的概率。若你关心的是 1 月 15 日当天收在 ±10% 之外，那是另一套（到期分布）算法。</li>
+    <li>聚乙烯、聚丙烯、沪铜等品种，neodata 主力连续与生意社主力表的合约月份不同，本报告统一取 neodata 结构化日行情；S0 差异不影响概率排序。</li>
+  </ul>
+</div>
+
+<div class="disclaimer">
+  <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</div>
+
+</div>
+<script>
+var D = {"cat": ["燃油", "集运欧线", "沥青", "低硫燃料油", "碳酸锂", "苹果", "沪银", "原油", "钯", "乙二醇", "LPG", "甲醇", "聚丙烯", "纯苯", "丙烯", "苯乙烯", "沪锡", "焦煤", "聚乙烯", "瓶片"], "up": [59.7, 58.5, 49.3, 49.1, 47.8, 46.7, 45.6, 44.7, 44.5, 43.4, 42.7, 41.5, 41.2, 40.2, 38.9, 38.2, 37.5, 35.8, 35.6, 33.8], "dn": [62.1, 60.8, 50.0, 49.7, 47.9, 46.9, 45.6, 44.4, 44.2, 42.9, 42.3, 41.0, 40.3, 39.2, 37.6, 37.1, 36.3, 34.4, 34.1, 32.1], "either": [98.8, 98.4, 91.1, 90.9, 89.1, 87.7, 86.1, 84.6, 84.4, 82.5, 81.6, 79.7, 78.9, 77.2, 74.8, 73.7, 72.3, 69.1, 68.7, 65.2], "sigma": [72.0, 69.5, 54.2, 54.0, 52.0, 50.8, 49.4, 48.2, 48.2, 46.9, 46.3, 45.0, 44.6, 43.5, 42.2, 41.8, 41.0, 39.5, 39.2, 37.8], "scatter": [[72.0, 98.8, "燃油"], [69.5, 98.4, "集运欧线"], [54.2, 91.1, "沥青"], [54.0, 90.9, "低硫燃料油"], [52.0, 89.1, "碳酸锂"], [50.8, 87.7, "苹果"], [49.4, 86.1, "沪银"], [48.2, 84.6, "原油"], [48.2, 84.4, "钯"], [46.9, 82.5, "乙二醇"], [46.3, 81.6, "LPG"], [45.0, 79.7, "甲醇"], [44.6, 78.9, "聚丙烯"], [43.5, 77.2, "纯苯"], [42.2, 74.8, "丙烯"], [41.8, 73.7, "苯乙烯"], [41.0, 72.3, "沪锡"], [39.5, 69.1, "焦煤"], [39.2, 68.7, "聚乙烯"], [37.8, 65.2, "瓶片"], [36.1, 60.9, "对二甲苯"], [34.6, 56.8, "丁二烯橡胶"], [33.9, 54.9, "鸡蛋"], [33.2, 53.2, "PTA"], [33.1, 52.8, "短纤"], [32.1, 50.0, "多晶硅"], [32.0, 49.4, "生猪"], [29.6, 42.7, "红枣"], [27.9, 37.3, "烧碱"], [27.2, 34.7, "棕榈油"], [26.7, 33.7, "焦炭"], [26.4, 32.6, "20号胶"], [24.1, 25.3, "天然橡胶"], [23.9, 24.7, "沪铜"], [23.8, 24.2, "黄金"], [22.5, 20.2, "纯碱"], [21.6, 17.8, "PVC"], [21.1, 16.3, "镍"], [20.4, 14.1, "玻璃"], [19.5, 11.8, "铝"], [19.0, 10.4, "菜籽油"], [16.5, 5.3, "锌"], [15.8, 4.0, "铁矿石"], [9.1, 0.0, "螺纹钢"]], "sensLabels": ["×0.7", "×0.85", "×1.0(基准)", "×1.15"], "sensSeries": [{"name": "燃油", "data": [87.3, 95.7, 98.9, 99.8]}, {"name": "集运欧线", "data": [84.9, 94.7, 98.4, 99.6]}, {"name": "沥青", "data": [65.6, 81.0, 91.4, 96.3]}]};
+echarts.init(document.getElementById('chart1')).setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  legend: { data: ['触及+10%', '触及-10%', '任一方向±10%'], top: 4 },
+  grid: { left: 50, right: 20, top: 44, bottom: 70 },
+  xAxis: { type: 'category', data: D.cat, axisLabel: { rotate: 45, fontSize: 11 } },
+  yAxis: { type: 'value', name: '概率(%)', max: 100, axisLabel: { formatter: '{value}%' } },
+  series: [
+    { name: '触及+10%', type: 'bar', data: D.up, itemStyle: { color: '#c62828' } },
+    { name: '触及-10%', type: 'bar', data: D.dn, itemStyle: { color: '#2e7d32' } },
+    { name: '任一方向±10%', type: 'line', data: D.either, smooth: true, symbol: 'circle', symbolSize: 5, lineStyle: { color: '#1f4e79', width: 2 }, itemStyle: { color: '#1f4e79' } }
+  ]
+});
+echarts.init(document.getElementById('chart2')).setOption({
+  tooltip: { trigger: 'item', formatter: function(p){ return p.data[2] + '<br/>60日RV: ' + p.data[0] + '%<br/>任一±10%: ' + p.data[1] + '%'; } },
+  grid: { left: 55, right: 25, top: 20, bottom: 50 },
+  xAxis: { type: 'value', name: '60日已实现波动率(%)', axisLabel: { formatter: '{value}%' } },
+  yAxis: { type: 'value', name: '任一±10%概率(%)', axisLabel: { formatter: '{value}%' } },
+  series: [{ type: 'scatter', data: D.scatter, symbolSize: 9, itemStyle: { color: '#1f4e79', opacity: 0.75 } }]
+});
+echarts.init(document.getElementById('chart3')).setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { data: D.sensSeries.map(function(s){ return s.name; }), top: 4 },
+  grid: { left: 50, right: 20, top: 44, bottom: 40 },
+  xAxis: { type: 'category', data: D.sensLabels },
+  yAxis: { type: 'value', name: '任一±10%概率(%)', min: 50, max: 100, axisLabel: { formatter: '{value}%' } },
+  series: D.sensSeries.map(function(s, i){ return { name: s.name, type: 'line', data: s.data, smooth: true, symbol: 'circle', symbolSize: 7, lineStyle: { width: 2 } }; })
+});
+</script>
+</body>
+</html>
