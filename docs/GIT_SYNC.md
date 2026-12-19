@@ -68,6 +68,11 @@ bash scripts/git_autosync.sh
 4. **敏感信息不要落地**：`.env`、`*.pem` 已被忽略；不要把密钥、token 写进会被 `git add -A` 收集的文件。
 5. **自动同步只处理 main 分支**：在其他分支工作时脚本会跳过，不会误提交/误推送。
 6. **冲突要人工处理**：自动脚本不会强行覆盖任何一方的改动（见下节）。
+7. **统一提交身份**：每台电脑配置相同的提交身份，否则历史里会出现 `MacBook-Air.local` 之类的自动推断地址：
+   ```bash
+   git config user.name  "你的名字"
+   git config user.email "你的邮箱"
+   ```
 
 ## 冲突处理
 
