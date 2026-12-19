@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# 数据与临时文件
+*.tmp
+*.log
+.cache/
+.DS_Store
+
+# 大体积原始数据（按需用 Git LFS 或单独存放）
+data/raw/*.csv
+data/raw/*.xlsx
+
+# 敏感信息
+.env
+*.pem
