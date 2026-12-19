@@ -102,6 +102,7 @@ git push origin main
 | 有未完成的 rebase/merge | 其他工具中途退出 | 先人工 `git rebase --abort` 或完成合并 |
 | push 被拒绝 | 竞争窗口内远端有新提交 | 脚本自动 rebase 后重试一次；仍失败看日志 |
 | 服务没运行 | 未安装 / plist 失效 | 重跑 `bash scripts/install_autosync.sh` |
+| install 提示“当前执行环境无法注册” | AI 工具/非交互 shell 无权向 launchd 注册 | plist 已写入，下次登录自动生效；如需立即生效，在自己的终端执行 `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.futures-analysis.gitsync.plist` |
 
 ## 安全说明
 
