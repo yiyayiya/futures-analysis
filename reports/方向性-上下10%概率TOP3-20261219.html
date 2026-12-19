@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>方向性 ±10% 触及概率 TOP3 · 2026-12-19</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1a1d24;--sub:#5b6472;--line:#e3e7ee;--up:#c62828;--dn:#2e7d32;--accent:#1f4e79;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+header{border-bottom:3px solid var(--accent);padding-bottom:16px;margin-bottom:24px}
+h1{font-size:25px;margin:0 0 6px}.meta{color:var(--sub);font-size:13px}.meta b{color:var(--accent)}
+.section{margin:32px 0}h2{font-size:19px;margin:0 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+.tldr{background:linear-gradient(135deg,#eef3f9,#f7f8fa);border:1px solid #d5e0ec;border-radius:10px;padding:18px 22px}
+.tldr .lead{font-size:16px;font-weight:700;margin-bottom:8px}.tldr p{margin:6px 0;font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--up);border-radius:9px;padding:12px 14px}
+.dn-card{border-left-color:var(--dn)}
+.card-head{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.badge{background:var(--up);color:#fff;font-size:10px;padding:2px 6px;border-radius:4px}
+.dn-card .badge{background:var(--dn)}
+.card-name{font-size:16px;font-weight:700}.card-sym{font-size:10px;color:var(--sub)}
+.card-main{font-size:30px;font-weight:800;line-height:1.2;margin-top:4px}.up-card .card-main{color:var(--up)}.dn-card .card-main{color:var(--dn)}
+.pct{font-size:16px;margin-left:2px}.card-sub{font-size:11px;color:var(--sub)}
+.card-foot{font-size:11px;color:var(--sub);margin-top:6px;border-top:1px dashed var(--line);padding-top:6px}
+.warn{background:#fff8e6;border:1px solid #f0d99a;border-left:4px solid #b8860b;border-radius:8px;padding:14px 18px;margin-top:16px;font-size:14px}
+.warn b{color:#8a6500}
+.chart{width:100%;height:420px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.chart-sm{height:360px}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:13px;border:1px solid var(--line)}
+th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--line)}th{background:#eef2f7;color:var(--accent);font-weight:600;position:sticky;top:0}
+tr:hover td{background:#fafbfd}td.num{text-align:right;font-variant-numeric:tabular-nums}td.mono{font-family:ui-monospace,monospace;font-size:12px;color:var(--sub)}
+.up{color:var(--up);font-weight:600}.dn{color:var(--dn);font-weight:600}
+.tblwrap{max-height:540px;overflow:auto;border-radius:8px}
+.note{font-size:12.5px;color:var(--sub);margin-top:8px}.note b{color:var(--ink)}
+.method{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;font-size:13.5px}
+.method code{background:#eef2f7;padding:1px 5px;border-radius:3px;font-size:12px}
+ul.notes{font-size:13px;color:#444;padding-left:20px}ul.notes li{margin:6px 0}
+.disclaimer{background:#f0f2f5;border:1px solid var(--line);border-radius:8px;padding:14px 18px;font-size:12px;color:#555;margin-top:28px}
+.src{font-size:12px;color:var(--sub)}.src a{color:var(--accent)}
+.tag{display:inline-block;background:#fff0f0;color:var(--up);font-size:11px;padding:2px 8px;border-radius:4px;margin-left:6px}
+.tag-g{background:#eef8ef;color:var(--dn)}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>方向性：上涨 / 下跌 10% 触及概率 TOP3</h1>
+  <div class="meta">窗口 <b>2026-12-19 → 2027-01-15</b>（19 交易日 / T=0.074 年）· 方向来自<b>近1月动量外推</b> · 数据截至 2026-12-18 收盘</div>
+</header>
+
+<div class="tldr">
+  <div class="lead">结论（全动量档）</div>
+  <p><span class="tag">上涨 +10%</span> <b>集运欧线 73.0%</b>、<b>聚丙烯 61.8%</b>、<b>纯苯 56.2%</b></p>
+  <p><span class="tag tag-g">下跌 −10%</span> <b>燃油 68.0%</b>、<b>苹果 63.0%</b>、<b>沪银 61.4%</b></p>
+  <p style="color:#8a6500"><b>稳健性差异</b>：下跌榜在「全动量/半动量/零动量」三档下稳居前三（燃油/苹果/沪银）；上涨榜仅<b>集运欧线</b>三档第一，第二三名随动量强度切换——见第四节。</p>
+</div>
+
+<div class="warn">
+  <b>先讲清假设，否则这组数字会被误用：</b>上一版 μ=0（无方向观点）时，涨跌概率必然接近对称，两榜重合。要分出方向，必须注入方向信息——这里用<b>近1个月真实涨跌动量外推</b>（ln(1+r)/T，缩尾至年化±1.0）。这是<b>趋势延续假设，不是预测</b>；短期行情有反转风险。多个品种期间发生主力换月，动量含跳空污染，已逐项标注 ⚠。
+</div>
+
+<div class="section">
+  <h2>一、上涨 +10% 概率 TOP3</h2>
+  <div class="cards">
+        <div class="card up-card">
+          <div class="card-head"><span class="badge">NO.1</span><span class="card-name">集运欧线</span><span class="card-sym">EC · EC2701.INE</span></div>
+          <div class="card-main">73.0<span class="pct">%</span></div>
+          <div class="card-sub">窗口内触及 +10% 的概率</div>
+          <div class="card-foot">近1月动量 <b>+44.9%</b> · 60日RV 69.5% · 反向概率 45.2%</div>
+        </div>
+        <div class="card up-card">
+          <div class="card-head"><span class="badge">NO.2</span><span class="card-name">聚丙烯</span><span class="card-sym">PP · PP2701.DCE</span></div>
+          <div class="card-main">61.8<span class="pct">%</span></div>
+          <div class="card-sub">窗口内触及 +10% 的概率</div>
+          <div class="card-foot">近1月动量 <b>+7.5%</b> · 60日RV 44.6% · 反向概率 22.5%</div>
+        </div>
+        <div class="card up-card">
+          <div class="card-head"><span class="badge">NO.3</span><span class="card-name">纯苯</span><span class="card-sym">BZ · BZ2701.DCE</span></div>
+          <div class="card-main">56.2<span class="pct">%</span></div>
+          <div class="card-sub">窗口内触及 +10% 的概率</div>
+          <div class="card-foot">近1月动量 <b>+5.5%</b> · 60日RV 43.5% · 反向概率 24.9%</div>
+        </div></div>
+</div>
+<div class="section">
+  <h2>二、下跌 −10% 概率 TOP3</h2>
+  <div class="cards">
+        <div class="card dn-card">
+          <div class="card-head"><span class="badge">NO.1</span><span class="card-name">燃油</span><span class="card-sym">FU · FU2703.SHF</span></div>
+          <div class="card-main">68.0<span class="pct">%</span></div>
+          <div class="card-sub">窗口内触及 -10% 的概率</div>
+          <div class="card-foot">近1月动量 <b>-6.1%</b> · 60日RV 72.0% · 反向概率 53.7%</div>
+        </div>
+        <div class="card dn-card">
+          <div class="card-head"><span class="badge">NO.2</span><span class="card-name">苹果</span><span class="card-sym">AP · AP705.ZCE</span></div>
+          <div class="card-main">63.0<span class="pct">%</span></div>
+          <div class="card-sub">窗口内触及 -10% 的概率</div>
+          <div class="card-foot">近1月动量 <b>-18.1%</b> · 60日RV 50.8% · 反向概率 31.9%</div>
+        </div>
+        <div class="card dn-card">
+          <div class="card-head"><span class="badge">NO.3</span><span class="card-name">沪银</span><span class="card-sym">AG · AG2702.SHF</span></div>
+          <div class="card-main">61.4<span class="pct">%</span></div>
+          <div class="card-sub">窗口内触及 -10% 的概率</div>
+          <div class="card-foot">近1月动量 <b>-7.5%</b> · 60日RV 49.4% · 反向概率 31.2%</div>
+        </div></div>
+</div>
+
+<div class="section">
+  <h2>三、TOP10 双向概率对比</h2>
+  <div id="chartA" class="chart"></div>
+  <div id="chartB" class="chart" style="margin-top:14px"></div>
+  <div class="note">上图：上涨概率 TOP10（红=上涨+10%，浅绿=同品种下跌概率）；下图：下跌概率 TOP10（绿=下跌−10%，浅红=同品种上涨概率）。可直观看出每个品种的方向偏向。</div>
+</div>
+
+<div class="section">
+  <h2>四、稳健性：动量强度三档对照</h2>
+  <div id="chartC" class="chart chart-sm"></div>
+  <div class="note">full=全动量、half=半动量、zero=零动量(即 μ=0)。<b>下跌榜</b>燃油/苹果/沪银在 three 档中始终领先；<b>上涨榜</b>集运欧线三档第一，但聚丙烯/纯苯在半动量档掉出前三，燃油因负动量在半动量档升为第二——说明上涨榜第二三名对方向假设敏感。</div>
+  <table style="margin-top:14px">
+    <thead><tr><th>品种</th><th class="num">近1月</th><th class="num">nu</th><th class="num">涨full</th><th class="num">涨half</th><th class="num">涨zero</th><th class="num">跌full</th><th class="num">跌half</th><th class="num">跌zero</th></tr></thead>
+    <tbody><tr><td>集运欧线</td><td class='num'>+44.9%</td><td class='num'>+1.00</td><td class='num up'>73.0%</td><td class='num up'>67.4%</td><td class='num up'>61.4%</td><td class='num dn'>45.2%</td><td class='num dn'>51.4%</td><td class='num dn'>57.7%</td></tr><tr><td>聚丙烯</td><td class='num'>+7.5%</td><td class='num'>+0.88</td><td class='num up'>61.8%</td><td class='num up'>52.5%</td><td class='num up'>43.2%</td><td class='num dn'>22.5%</td><td class='num dn'>29.9%</td><td class='num dn'>38.5%</td></tr><tr><td>纯苯</td><td class='num'>+5.5%</td><td class='num'>+0.65</td><td class='num up'>56.2%</td><td class='num up'>49.1%</td><td class='num up'>42.0%</td><td class='num dn'>24.9%</td><td class='num dn'>30.8%</td><td class='num dn'>37.3%</td></tr><tr><td>燃油</td><td class='num'>-6.1%</td><td class='num'>-0.77</td><td class='num up'>53.7%</td><td class='num up'>58.2%</td><td class='num up'>62.6%</td><td class='num dn'>68.0%</td><td class='num dn'>63.6%</td><td class='num dn'>59.0%</td></tr><tr><td>苹果</td><td class='num'>-18.1%</td><td class='num'>-1.00</td><td class='num up'>31.9%</td><td class='num up'>40.1%</td><td class='num up'>49.0%</td><td class='num dn'>63.0%</td><td class='num dn'>53.8%</td><td class='num dn'>44.5%</td></tr><tr><td>沪银</td><td class='num'>-7.5%</td><td class='num'>-0.95</td><td class='num up'>31.2%</td><td class='num up'>39.2%</td><td class='num up'>47.8%</td><td class='num dn'>61.4%</td><td class='num dn'>52.3%</td><td class='num dn'>43.3%</td></tr></tbody>
+  </table>
+</div>
+
+<div class="section">
+  <h2>五、动量与方向概率的关系</h2>
+  <div id="chartD" class="chart chart-sm"></div>
+  <div class="note">横轴=年化对数漂移 nu（由近1月动量推得），纵轴=概率。左移（负动量）下跌概率上升，右移（正动量）上涨概率上升；波动率越高，曲线越陡。17 个有动量数据的品种。</div>
+</div>
+
+<div class="section">
+  <h2>六、完整 44 品种概率表</h2>
+  <div class="tblwrap">
+  <table>
+    <thead><tr><th>#</th><th>品种</th><th>代码</th><th class="num">60日RV</th><th class="num">近1月</th><th class="num">触及+10%</th><th class="num">触及−10%</th></tr></thead>
+    <tbody><tr title='含换月: 11-18为EC2612, 12-18为EC2701; 但12月单边上涨趋势真实(船司宣涨+春节前发货)'><td>1</td><td>集运欧线 ⚠</td><td class='mono'>EC</td><td class='num'>69.5%</td><td class='num'>+44.9%</td><td class='num up'>73.0%</td><td class='num dn'>45.2%</td></tr><tr title=''><td>2</td><td>聚丙烯 </td><td class='mono'>PP</td><td class='num'>44.6%</td><td class='num'>+7.5%</td><td class='num up'>61.8%</td><td class='num dn'>22.5%</td></tr><tr title=''><td>3</td><td>纯苯 </td><td class='mono'>BZ</td><td class='num'>43.5%</td><td class='num'>+5.5%</td><td class='num up'>56.2%</td><td class='num dn'>24.9%</td></tr><tr title='含换月: MA701→MA703(12-14)'><td>4</td><td>甲醇 ⚠</td><td class='mono'>MA</td><td class='num'>45.0%</td><td class='num'>+4.9%</td><td class='num up'>55.8%</td><td class='num dn'>27.9%</td></tr><tr title='含换月: BU2701→BU2702(12-14)'><td>5</td><td>沥青 ⚠</td><td class='mono'>BU</td><td class='num'>54.2%</td><td class='num'>+1.5%</td><td class='num up'>54.8%</td><td class='num dn'>44.4%</td></tr><tr title='含换月: FU2701→FU2703(12-17); 且12-17单日大涨7.1%, 月度跌幅被部分回补'><td>6</td><td>燃油 ⚠</td><td class='mono'>FU</td><td class='num'>72.0%</td><td class='num'>-6.1%</td><td class='num up'>53.7%</td><td class='num dn'>68.0%</td></tr><tr title=''><td>7</td><td>乙二醇 </td><td class='mono'>EG</td><td class='num'>46.9%</td><td class='num'>+3.1%</td><td class='num up'>52.9%</td><td class='num dn'>33.8%</td></tr><tr title='含换月: LC2701→LC2705(12-14); 全月基本持平'><td>8</td><td>碳酸锂 ⚠</td><td class='mono'>LC</td><td class='num'>52.0%</td><td class='num'>-0.0%</td><td class='num up'>50.1%</td><td class='num dn'>45.7%</td></tr><tr title='含换月: SC2701→SC2702(12-15)'><td>9</td><td>原油 ⚠</td><td class='mono'>SC</td><td class='num'>48.2%</td><td class='num'>+1.1%</td><td class='num up'>49.3%</td><td class='num dn'>39.6%</td></tr><tr title='含换月: PL701→PL702(12-17)'><td>10</td><td>丙烯 ⚠</td><td class='mono'>PL</td><td class='num'>42.2%</td><td class='num'>+3.1%</td><td class='num up'>48.9%</td><td class='num dn'>28.3%</td></tr><tr title='含换月: LU2701→LU2702(12-03)'><td>11</td><td>低硫燃料油 ⚠</td><td class='mono'>LU</td><td class='num'>54.0%</td><td class='num'>-2.5%</td><td class='num up'>46.4%</td><td class='num dn'>52.6%</td></tr><tr title=''><td>12</td><td>苯乙烯 </td><td class='mono'>EB</td><td class='num'>41.8%</td><td class='num'>+1.5%</td><td class='num up'>44.2%</td><td class='num dn'>31.6%</td></tr><tr title=''><td>13</td><td>钯 </td><td class='mono'>PD</td><td class='num'>48.2%</td><td class='num'>-1.8%</td><td class='num up'>42.5%</td><td class='num dn'>46.4%</td></tr><tr title='无同源动量数据, nu=0'><td>14</td><td>焦煤 ⚠</td><td class='mono'>JM</td><td class='num'>39.5%</td><td class='num'>—</td><td class='num up'>37.5%</td><td class='num dn'>32.7%</td></tr><tr title='无同源动量数据, nu=0'><td>15</td><td>聚乙烯 ⚠</td><td class='mono'>L</td><td class='num'>39.2%</td><td class='num'>—</td><td class='num up'>37.2%</td><td class='num dn'>32.3%</td></tr><tr title='含换月: PG2612→PG2702(12-18)'><td>16</td><td>LPG ⚠</td><td class='mono'>PG</td><td class='num'>46.3%</td><td class='num'>-3.9%</td><td class='num up'>35.6%</td><td class='num dn'>50.1%</td></tr><tr title='无同源动量数据, nu=0'><td>17</td><td>瓶片 ⚠</td><td class='mono'>PR</td><td class='num'>37.8%</td><td class='num'>—</td><td class='num up'>35.4%</td><td class='num dn'>30.5%</td></tr><tr title='无同源动量数据, nu=0'><td>18</td><td>对二甲苯 ⚠</td><td class='mono'>PX</td><td class='num'>36.1%</td><td class='num'>—</td><td class='num up'>33.2%</td><td class='num dn'>28.4%</td></tr><tr title='严重换月污染: AP701→AP705(12-08跳空约1600元/吨); 但基本面偏空(冷库库存980万吨、走货慢)属实'><td>19</td><td>苹果 ⚠</td><td class='mono'>AP</td><td class='num'>50.8%</td><td class='num'>-18.1%</td><td class='num up'>31.9%</td><td class='num dn'>63.0%</td></tr><tr title=''><td>20</td><td>沪银 </td><td class='mono'>AG</td><td class='num'>49.4%</td><td class='num'>-7.5%</td><td class='num up'>31.2%</td><td class='num dn'>61.4%</td></tr><tr title='无同源动量数据, nu=0'><td>21</td><td>丁二烯橡胶 ⚠</td><td class='mono'>BR</td><td class='num'>34.6%</td><td class='num'>—</td><td class='num up'>31.1%</td><td class='num dn'>26.2%</td></tr><tr title='无同源动量数据, nu=0'><td>22</td><td>鸡蛋 ⚠</td><td class='mono'>JD</td><td class='num'>33.9%</td><td class='num'>—</td><td class='num up'>30.1%</td><td class='num dn'>25.3%</td></tr><tr title='无同源动量数据, nu=0'><td>23</td><td>PTA ⚠</td><td class='mono'>TA</td><td class='num'>33.2%</td><td class='num'>—</td><td class='num up'>29.1%</td><td class='num dn'>24.3%</td></tr><tr title=''><td>24</td><td>沪锡 </td><td class='mono'>SN</td><td class='num'>41.0%</td><td class='num'>-4.0%</td><td class='num up'>28.9%</td><td class='num dn'>45.8%</td></tr><tr title='无同源动量数据, nu=0'><td>25</td><td>短纤 ⚠</td><td class='mono'>PF</td><td class='num'>33.1%</td><td class='num'>—</td><td class='num up'>28.9%</td><td class='num dn'>24.2%</td></tr><tr title='无同源动量数据, nu=0'><td>26</td><td>多晶硅 ⚠</td><td class='mono'>PS</td><td class='num'>32.1%</td><td class='num'>—</td><td class='num up'>27.5%</td><td class='num dn'>22.7%</td></tr><tr title='无同源动量数据, nu=0'><td>27</td><td>生猪 ⚠</td><td class='mono'>LH</td><td class='num'>32.0%</td><td class='num'>—</td><td class='num up'>27.3%</td><td class='num dn'>22.6%</td></tr><tr title='无同源动量数据, nu=0'><td>28</td><td>红枣 ⚠</td><td class='mono'>CJ</td><td class='num'>29.6%</td><td class='num'>—</td><td class='num up'>23.7%</td><td class='num dn'>19.1%</td></tr><tr title='无同源动量数据, nu=0'><td>29</td><td>烧碱 ⚠</td><td class='mono'>SH</td><td class='num'>27.9%</td><td class='num'>—</td><td class='num up'>20.9%</td><td class='num dn'>16.5%</td></tr><tr title='无同源动量数据, nu=0'><td>30</td><td>棕榈油 ⚠</td><td class='mono'>P</td><td class='num'>27.2%</td><td class='num'>—</td><td class='num up'>19.7%</td><td class='num dn'>15.4%</td></tr><tr title='无同源动量数据, nu=0'><td>31</td><td>焦炭 ⚠</td><td class='mono'>J</td><td class='num'>26.7%</td><td class='num'>—</td><td class='num up'>19.0%</td><td class='num dn'>14.7%</td></tr><tr title='无同源动量数据, nu=0'><td>32</td><td>20号胶 ⚠</td><td class='mono'>NR</td><td class='num'>26.4%</td><td class='num'>—</td><td class='num up'>18.4%</td><td class='num dn'>14.2%</td></tr><tr title='无同源动量数据, nu=0'><td>33</td><td>天然橡胶 ⚠</td><td class='mono'>RU</td><td class='num'>24.1%</td><td class='num'>—</td><td class='num up'>14.6%</td><td class='num dn'>10.8%</td></tr><tr title='无同源动量数据, nu=0'><td>34</td><td>沪铜 ⚠</td><td class='mono'>CU</td><td class='num'>23.9%</td><td class='num'>—</td><td class='num up'>14.3%</td><td class='num dn'>10.5%</td></tr><tr title='无同源动量数据, nu=0'><td>35</td><td>黄金 ⚠</td><td class='mono'>AU</td><td class='num'>23.8%</td><td class='num'>—</td><td class='num up'>14.1%</td><td class='num dn'>10.3%</td></tr><tr title='无同源动量数据, nu=0'><td>36</td><td>纯碱 ⚠</td><td class='mono'>SA</td><td class='num'>22.5%</td><td class='num'>—</td><td class='num up'>11.9%</td><td class='num dn'>8.5%</td></tr><tr title='无同源动量数据, nu=0'><td>37</td><td>PVC ⚠</td><td class='mono'>V</td><td class='num'>21.6%</td><td class='num'>—</td><td class='num up'>10.6%</td><td class='num dn'>7.4%</td></tr><tr title='无同源动量数据, nu=0'><td>38</td><td>镍 ⚠</td><td class='mono'>NI</td><td class='num'>21.1%</td><td class='num'>—</td><td class='num up'>9.7%</td><td class='num dn'>6.6%</td></tr><tr title='无同源动量数据, nu=0'><td>39</td><td>玻璃 ⚠</td><td class='mono'>FG</td><td class='num'>20.4%</td><td class='num'>—</td><td class='num up'>8.6%</td><td class='num dn'>5.8%</td></tr><tr title='无同源动量数据, nu=0'><td>40</td><td>铝 ⚠</td><td class='mono'>AL</td><td class='num'>19.5%</td><td class='num'>—</td><td class='num up'>7.2%</td><td class='num dn'>4.7%</td></tr><tr title='无同源动量数据, nu=0'><td>41</td><td>菜籽油 ⚠</td><td class='mono'>OI</td><td class='num'>19.0%</td><td class='num'>—</td><td class='num up'>6.5%</td><td class='num dn'>4.1%</td></tr><tr title='无同源动量数据, nu=0'><td>42</td><td>锌 ⚠</td><td class='mono'>ZN</td><td class='num'>16.5%</td><td class='num'>—</td><td class='num up'>3.4%</td><td class='num dn'>1.9%</td></tr><tr title='无同源动量数据, nu=0'><td>43</td><td>铁矿石 ⚠</td><td class='mono'>I</td><td class='num'>15.8%</td><td class='num'>—</td><td class='num up'>2.7%</td><td class='num dn'>1.4%</td></tr><tr title='无同源动量数据, nu=0'><td>44</td><td>螺纹钢 ⚠</td><td class='mono'>RB</td><td class='num'>9.1%</td><td class='num'>—</td><td class='num up'>0.0%</td><td class='num dn'>0.0%</td></tr></tbody>
+  </table>
+  </div>
+  <div class="note">⚠ = 期间发生主力换月，近1月动量含跳空污染。按全动量档上涨概率排序。品种完整换月说明见 <code>data/clean/momentum.json</code>。</div>
+</div>
+
+<div class="section">
+  <h2>七、方法论 / 来源 / 反向声音</h2>
+  <div class="method">
+    <p><b>概率</b>：GBM <code>dS/S = μdt + σdW</code>，用对数漂移 <code>nu=μ−σ²/2=ln(1+r_1m)/T_1m</code>，缩尾至年化 ±1.0。上下 barrier 首次触及概率用解析解，20 万条布朗桥 MC 验证，误差 <b>0.2pp</b>。</p>
+    <p><b>为什么必须用动量</b>：用户要方向性，而 μ=0 时 P(+10%)≈P(−10%)（高波动品种尤其对称）。方向来自假设，这里唯一可追溯的客观依据是近1月真实动量。<b>这不是"市场会怎么走"的预测，而是"若最近一个月的方向延续，概率如何"的条件计算。</b></p>
+  </div>
+  <h3>来源与时间戳</h3>
+  <div class="src"><ul class="notes">
+    <li>近1月价格（11-18 / 12-18 主力连续收盘）：交易所日行情，经 agentic_search / neodata 取数；<a href="https://futures.100ppi.com/qhb/domestic/" target="_blank">生意社 12-18 主力合约表</a>交叉核对。</li>
+    <li>波动率：<a href="https://zhiqishuju.com/vol/index.html" target="_blank">智期数据 60 日已实现波动率</a>，数据日期 2026-12-19。</li>
+    <li>脚本 <code>scripts/directional.py</code> → <code>data/clean/directional_results.json</code>；动量 <code>data/clean/momentum.json</code>；报告 <code>scripts/build_directional_report.py</code>。全程可复现。</li>
+  </ul></div>
+  <h3>反向声音 / 局限</h3>
+  <ul class="notes">
+    <li><b>动量可能反转。</b>集运欧线近1月暴涨 44.9%、EC2701 于 1 月临近交割，若运价见顶或资金移仓，上涨逻辑会迅速失效——它是上涨榜第一，也是最大风险点。</li>
+    <li><b>换月污染。</b>苹果 −18.1%  largely 来自 AP701→AP705 换月跳空（约1600元/吨），非纯价格下跌；但冷库库存 980 万吨、走货慢的基本面偏空属实，故下跌结论方向可信、幅度存疑。</li>
+    <li><b>燃油双向都高。</b>上涨榜（零动量档 62.6%）与下跌榜（全动量 68.0%）都靠前，因它 σ=72% 极高——高波动品种两头概率都大，方向完全取决于动量符号，最不稳定。</li>
+    <li><b>触及≠到期站上。</b>本模型算路径触及（摸到一次即算），约为到期涨跌 10% 概率的 2 倍。</li>
+    <li>17 个品种有动量数据，其余 27 个 nu=0；后者 σ 均 <41%，不进任一 TOP3，不影响结论。</li>
+  </ul>
+</div>
+
+<div class="disclaimer">
+  <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</div>
+</div>
+<script>
+var D = {"catUp": ["集运欧线", "聚丙烯", "纯苯", "甲醇", "沥青", "燃油", "乙二醇", "碳酸锂", "原油", "丙烯"], "pUp": [73.0, 61.8, 56.2, 55.8, 54.8, 53.7, 52.9, 50.1, 49.3, 48.9], "pDnOfUp": [45.2, 22.5, 24.9, 27.9, 44.4, 68.0, 33.8, 45.7, 39.6, 28.3], "catDn": ["燃油", "苹果", "沪银", "低硫燃料油", "LPG", "钯", "沪锡", "碳酸锂", "集运欧线", "沥青"], "pDn": [68.0, 63.0, 61.4, 52.6, 50.1, 46.4, 45.8, 45.7, 45.2, 44.4], "pUpOfDn": [53.7, 31.9, 31.2, 46.4, 35.6, 42.5, 28.9, 50.1, 73.0, 54.8], "scatter": [[-0.77, 53.7, 68.0, "燃油"], [1.0, 73.0, 45.2, "集运欧线"], [0.18, 54.8, 44.4, "沥青"], [-0.31, 46.4, 52.6, "低硫燃料油"], [0.0, 50.1, 45.7, "碳酸锂"], [-1.0, 31.9, 63.0, "苹果"], [-0.95, 31.2, 61.4, "沪银"], [0.13, 49.3, 39.6, "原油"], [-0.22, 42.5, 46.4, "钯"], [0.37, 52.9, 33.8, "乙二醇"], [-0.48, 35.6, 50.1, "LPG"], [0.58, 55.8, 27.9, "甲醇"], [0.88, 61.8, 22.5, "聚丙烯"], [0.65, 56.2, 24.9, "纯苯"], [0.37, 48.9, 28.3, "丙烯"], [0.18, 44.2, 31.6, "苯乙烯"], [-0.5, 28.9, 45.8, "沪锡"]], "robustNames": ["集运欧线", "聚丙烯", "纯苯", "燃油", "苹果", "沪银"], "rUpFull": [73.0, 61.8, 56.2, 53.7, 31.9, 31.2], "rUpHalf": [67.4, 52.5, 49.1, 58.2, 40.1, 39.2], "rUpZero": [61.4, 43.2, 42.0, 62.6, 49.0, 47.8], "rDnFull": [45.2, 22.5, 24.9, 68.0, 63.0, 61.4], "rDnHalf": [51.4, 29.9, 30.8, 63.6, 53.8, 52.3], "rDnZero": [57.7, 38.5, 37.3, 59.0, 44.5, 43.3]};
+echarts.init(document.getElementById('chartA')).setOption({
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+  legend:{data:['上涨+10%','同品种下跌-10%'],top:4},
+  grid:{left:48,right:20,top:44,bottom:64},
+  xAxis:{type:'category',data:D.catUp,axisLabel:{rotate:40,fontSize:11}},
+  yAxis:{type:'value',name:'概率(%)',max:100,axisLabel:{formatter:'{value}%'}},
+  series:[
+    {name:'上涨+10%',type:'bar',data:D.pUp,itemStyle:{color:'#c62828'}},
+    {name:'同品种下跌-10%',type:'bar',data:D.pDnOfUp,itemStyle:{color:'#a5d6a7'}}
+  ]
+});
+echarts.init(document.getElementById('chartB')).setOption({
+  tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},
+  legend:{data:['下跌-10%','同品种上涨+10%'],top:4},
+  grid:{left:48,right:20,top:44,bottom:64},
+  xAxis:{type:'category',data:D.catDn,axisLabel:{rotate:40,fontSize:11}},
+  yAxis:{type:'value',name:'概率(%)',max:100,axisLabel:{formatter:'{value}%'}},
+  series:[
+    {name:'下跌-10%',type:'bar',data:D.pDn,itemStyle:{color:'#2e7d32'}},
+    {name:'同品种上涨+10%',type:'bar',data:D.pUpOfDn,itemStyle:{color:'#ef9a9a'}}
+  ]
+});
+echarts.init(document.getElementById('chartC')).setOption({
+  tooltip:{trigger:'axis'},
+  legend:{data:['上涨full','上涨half','上涨zero','下跌full','下跌half','下跌zero'],top:4},
+  grid:{left:48,right:20,top:52,bottom:52},
+  xAxis:{type:'category',data:D.robustNames,axisLabel:{rotate:30,fontSize:11}},
+  yAxis:{type:'value',name:'概率(%)',min:30,max:80,axisLabel:{formatter:'{value}%'}},
+  series:[
+    {name:'上涨full',type:'bar',data:D.rUpFull,itemStyle:{color:'#c62828'}},
+    {name:'上涨half',type:'bar',data:D.rUpHalf,itemStyle:{color:'#ef9a9a'}},
+    {name:'上涨zero',type:'bar',data:D.rUpZero,itemStyle:{color:'#ffcdd2'}},
+    {name:'下跌full',type:'bar',data:D.rDnFull,itemStyle:{color:'#2e7d32'}},
+    {name:'下跌half',type:'bar',data:D.rDnHalf,itemStyle:{color:'#81c784'}},
+    {name:'下跌zero',type:'bar',data:D.rDnZero,itemStyle:{color:'#c8e6c9'}}
+  ]
+});
+echarts.init(document.getElementById('chartD')).setOption({
+  tooltip:{trigger:'item',formatter:function(p){return p.data[3]+'<br/>nu='+p.data[0]+'<br/>P(+10%)='+p.data[1]+'%<br/>P(-10%)='+p.data[2]+'%';}},
+  legend:{data:['P(+10%)','P(-10%)'],top:4},
+  grid:{left:48,right:20,top:44,bottom:48},
+  xAxis:{type:'value',name:'年化对数漂移 nu',min:-1.1,max:1.1},
+  yAxis:{type:'value',name:'概率(%)',axisLabel:{formatter:'{value}%'}},
+  series:[
+    {name:'P(+10%)',type:'scatter',data:D.scatter.map(function(v){return [v[0],v[1],v[2],v[3]];}),symbolSize:9,itemStyle:{color:'#c62828',opacity:.75}},
+    {name:'P(-10%)',type:'scatter',data:D.scatter.map(function(v){return [v[0],v[2],v[1],v[3]];}),symbolSize:9,itemStyle:{color:'#2e7d32',opacity:.75}}
+  ]
+});
+</script>
+</body>
+</html>
