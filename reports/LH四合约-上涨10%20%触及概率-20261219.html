@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LH2703/2705/2707/2709 上涨10%/20%触及概率 · 2026-12-19</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{--bg:#f5f6f8;--card:#fff;--ink:#1f2733;--sub:#5b6675;--line:#e3e7ed;--up:#c0392b;--down:#1e8449;--accent:#1f4e79;--chip:#eef2f7;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;font-size:15px;}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 60px;}
+  h1{font-size:25px;margin:0 0 6px;}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:22px;}
+  .tag{display:inline-block;background:var(--accent);color:#fff;font-size:12px;padding:2px 9px;border-radius:4px;margin-right:8px;vertical-align:middle;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-bottom:18px;box-shadow:0 1px 3px rgba(20,30,50,.04);}
+  h2{font-size:19px;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--accent);}
+  h3{font-size:15px;margin:18px 0 8px;color:var(--accent);}
+  p{margin:8px 0;}
+  .tldr{background:linear-gradient(135deg,#f0f5fb,#fbfcfe);border:1px solid #d3e0ef;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0;}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:center;}
+  th{background:var(--chip);color:var(--accent);font-weight:600;}
+  td.l,th.l{text-align:left;}
+  .up{color:var(--up);font-weight:600;}
+  .dn{color:var(--down);font-weight:600;}
+  .src{color:var(--sub);font-size:11.5px;margin:6px 0 0;}
+  .note{background:#fff8e6;border:1px solid #f0dfa8;border-radius:7px;padding:11px 14px;font-size:13px;color:#6b5410;}
+  .warn{background:#e8f6ee;border:1px solid #bfe0cc;border-radius:7px;padding:11px 14px;font-size:13px;color:#145a32;}
+  .concl{background:#eef4fb;border:1px solid #cddff0;border-radius:8px;padding:12px 16px;}
+  ul{margin:8px 0;padding-left:22px;} li{margin:5px 0;}
+  .chart{width:100%;height:360px;}
+  .big{font-size:17px;font-weight:700;}
+  .hl{background:var(--up-bg,#fdecea);padding:1px 5px;border-radius:3px;}
+  footer{color:var(--sub);font-size:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:24px;}
+  @media(max-width:760px){.chart{height:300px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1><span class="tag">DCE · 生猪</span>四合约上涨 10% / 20% 触及概率</h1>
+  <div class="meta">LH2703 · LH2705 · LH2707 · LH2709 ｜ 现价截至 2026-12-18 收盘 · 报告日 2026-12-19 · 窗口：现在 → 各合约交割月前 · 方法与上一份 LH2705 报告一致（GBM 首次触及概率 + 蒙特卡洛验证）</div>
+</header>
+
+<div class="card tldr">
+  <h2>核心结论</h2>
+  <p>以各合约 12-18 收盘价为起点，计算"从现在到交割月前，价格<b>任一时点摸到 +10% / +20%</b>（触及即算，非到期站上）"的概率。基准情景（各合约现货中枢映射漂移 + 28% 波动率）：</p>
+  <table>
+    <tr><th class="l">合约</th><th>现价</th><th>交割月前</th><th>窗口(年)</th><th>+10% 目标价</th><th>+10% 概率</th><th>+20% 目标价</th><th>+20% 概率</th></tr>
+    <tr><td class="l"><b>LH2703</b></td><td>8,655</td><td>2027-02-28</td><td>0.19</td><td>9,520</td><td class="up">40.2%</td><td>10,386</td><td class="up">11.8%</td></tr>
+    <tr><td class="l"><b>LH2705</b></td><td>9,555</td><td>2027-04-30</td><td>0.36</td><td>10,510</td><td class="up">66.8%</td><td>11,466</td><td class="up">37.8%</td></tr>
+    <tr><td class="l"><b>LH2707</b></td><td>10,870</td><td>2027-06-30</td><td>0.53</td><td>11,957</td><td class="up">66.6%</td><td>13,044</td><td class="up">40.0%</td></tr>
+    <tr><td class="l"><b>LH2709</b></td><td>11,960</td><td>2027-08-31</td><td>0.70</td><td>13,156</td><td class="up">68.5%</td><td>14,352</td><td class="up">43.7%</td></tr>
+  </table>
+  <div class="note" style="margin-top:14px;">
+    <b>一句话解读：</b>概率由<b>时间窗口</b>主导——2703 只剩约 2.3 个月，+10% 需涨到 9,520（接近其上市高位区），概率仅 4 成、+20% 不足 1.2 成；2705/2707/2709 窗口 4–8 个月，+10% 概率集中在 <b>67%–69%</b> 的窄带，+20% 随窗口拉长从 38% 升到 44%。远月概率高，既因时间长、也因远月现货中枢上移给正漂移，但<b>盘面已含升水</b>，涨幅目标更高，两者部分抵消——这是四条 +10% 概率几乎持平的原因。
+  </div>
+</div>
+
+<div class="card">
+  <h2>一、方法与参数</h2>
+  <ul>
+    <li><b>模型：</b>几何布朗运动首次触及概率 P(max S_t ≥ B) = Φ((νT−b)/σ√T) + exp(2νb/σ²)·Φ((−b−νT)/σ√T)，ν=μ−σ²/2，b=ln(B/S₀)。解析解与 20 万条蒙特卡洛路径（Brownian bridge 修正）交叉验证，误差均 &lt;0.2 个百分点。</li>
+    <li><b>目标价：</b>B = 现价 × (1 + 10%) 或 (1 + 20%)，为相对涨幅，不同于上一份的绝对价位。</li>
+    <li><b>窗口：</b>从 2026-12-19 到各合约交割月前一自然月末，2703/2705/2707/2709 分别 71/132/193/255 天。</li>
+    <li><b>波动率：</b>基准年化 28%（主力 2026 年化 22.8%、近 60 日已实现 32%、期权隐波 37.5% 之间）；敏感性 22%/35%。</li>
+    <li><b>漂移：</b>各合约不同，按其交割月现货中枢反推 μ=ln(现货中枢×1000/现价)/T，悲观/乐观在基准上 ±0.15 年化。</li>
+  </ul>
+  <div id="chartw" class="chart" style="height:320px;"></div>
+  <p class="src">来源：现价为生意社/证券之星 2026-12-18 收盘；窗口按自然日计算。注：2703 窗口显著短于其余合约，是概率差异的首要来源。</p>
+</div>
+
+<div class="card">
+  <h2>二、逐合约理由</h2>
+  <table>
+    <tr><th class="l">合约</th><th class="l">现货中枢锚</th><th class="l">基准漂移理由</th></tr>
+    <tr><td class="l"><b>2703</b></td><td class="l">8.6 元/kg（微低于盘面）</td><td class="l">3 月为春节后淡季，前期高仔猪基数对应出栏仍高，国盛预测 Q1 现货 8.4。盘面 8.66 已略高于现货预期 → <b>漂移微负 −0.033</b>，上涨缺乏基本面推力，叠加窗口最短，概率最低。</td></tr>
+    <tr><td class="l"><b>2705</b></td><td class="l">10.2 元/kg</td><td class="l">4–5 月弱修复，沿用上一份报告基准。能繁 6–7 月去化开始传导，但绝对供给仍高、消费淡季 → <b>漂移 +0.181</b>（四合约最高），窗口 0.36 年，+10% 概率 66.8%。</td></tr>
+    <tr><td class="l"><b>2707</b></td><td class="l">11.3 元/kg</td><td class="l">7 月对应 2026Q2 母猪去化向出栏传导，供给收缩初现，但夏季高温抑制鲜肉消费对冲；国盛 Q3 现货 11.3。盘面已部分定价 → <b>漂移 +0.073</b>，窗口更长使 +20% 概率升至 40%。</td></tr>
+    <tr><td class="l"><b>2709</b></td><td class="l">12.3 元/kg</td><td class="l">9 月双节旺季 + 去化集中兑现，中信 09 合约区间 11,500–13,500，取中上沿。盘面 11.96 升水已较充分 → <b>漂移 +0.040</b>，但窗口最长（0.70 年），+20% 概率 43.7% 为四者最高。</td></tr>
+  </table>
+  <p class="src">现货中枢为机构预测推算值（国盛季度 8.4/9.2/11.3/18.1；卓创全年 12–12.5；中金 13；中信 09 区间 11,500–13,500；高盛 15.3），非实际成交价，来源：中国金融信息网 2026-12-11 及各机构 2027 年度策略。</p>
+</div>
+
+<div class="card">
+  <h2>三、概率可视化与情景敏感性</h2>
+  <div id="chartp" class="chart"></div>
+  <p class="src">基准情景（各合约映射漂移 + 28% 波动率）。"摸到即算"的触及概率天然高于"到期站上"，四档需在同一口径下横向比较。</p>
+
+  <h3>四漂移情景 × 基准波动率（+10% / +20%，单位 %）</h3>
+  <table>
+    <tr><th class="l">合约</th><th>悲观</th><th>中性(μ=0)</th><th>基准</th><th>乐观</th></tr>
+    <tr><td class="l">2703</td><td>32.7 / 8.0</td><td>41.9 / 12.7</td><td class="up">40.2 / 11.8</td><td>48.2 / 16.7</td></tr>
+    <tr><td class="l">2705</td><td>56.5 / 27.3</td><td>54.4 / 25.4</td><td class="up">66.8 / 37.8</td><td>76.1 / 49.4</td></tr>
+    <tr><td class="l">2707</td><td>54.8 / 27.7</td><td>60.9 / 33.7</td><td class="up">66.6 / 40.0</td><td>77.3 / 53.8</td></tr>
+    <tr><td class="l">2709</td><td>55.5 / 29.5</td><td>65.1 / 39.7</td><td class="up">68.5 / 43.7</td><td>79.9 / 59.2</td></tr>
+  </table>
+  <p class="src">悲观/乐观为基准漂移 ±0.15 年化，代表"去化不及预期+MSY对冲"与"周期反转超预期"。注意 2703 基准漂移为负，故其"基准"概率低于"中性"，这是盘面高于现货预期所致，非计算错误。</p>
+</div>
+
+<div class="card">
+  <h2>四、为什么这个结果结构合理</h2>
+  <div class="concl">
+    <p><b>1）时间窗口是主导变量。</b>触及概率随 √T 增长，远月合约窗口是近月的 3–4 倍，即便漂移更低，累积波动也足以把 +20% 概率从 12% 推到 44%。这是期限结构而非基本面差异。</p>
+    <p><b>2）+10% 概率"远月齐平"是升水与时间的抵消。</b>远月时间更长（利多概率），但现价已含升水、+10% 目标价更高、现货中枢映射的漂移更小（利空概率），两者相抵，使 2705/2707/2709 的 +10% 都落在 67%–69%。</p>
+    <p><b>3）2703 是"近端现实"，其余是"远期预期"。</b>2703 对应春节后高供给淡季，机构普遍建议"近月逢高空"；其 +10% 需突破 9,520，缺乏基本面支撑，概率最低。</p>
+    <p><b>4）乐观情景下 +20% 概率跳升到 50%–59%，</b>对应"周期反转提前 + 现货中枢上修 1.5 元"的强牛假设，需能繁加速去化、疫病或政策超预期配合。</p>
+  </div>
+  <div class="warn" style="margin-top:12px;">
+    <b>反向声音 / 风险：</b>① 本轮为"弱周期、矮峰长坡"，MSY 提升与猪肉消费占比下滑（约 57%）压制上方空间，+20% 在远月也仅 4 成；② 远月合约流动性低、限仓 1,000 手/日，实际触及可能伴随大幅滑点；③ 模型未纳入涨跌停板、临近交割流动性衰减与期现收敛；④ 概率对漂移假设敏感，应作情景参照而非点预测。
+  </div>
+</div>
+
+<footer>
+  <p><b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</p>
+  <p>数据与脚本：data/clean/inputs.json、data/clean/results_upside.json、scripts/model_upside.py · 生成时间 2026-12-19</p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var cw = echarts.init(document.getElementById('chartw'));
+  cw.setOption({
+    title: { text: '到交割月前的时间窗口（年）', left: 'center', textStyle: { fontSize: 14, color: '#1f4e79' } },
+    tooltip: { trigger: 'axis' },
+    grid: { left: 50, right: 20, top: 40, bottom: 30 },
+    xAxis: { type: 'category', data: ['LH2703', 'LH2705', 'LH2707', 'LH2709'] },
+    yAxis: { type: 'value', name: '年' },
+    series: [{
+      type: 'bar', barWidth: '45%',
+      data: [
+        { value: 0.1945, itemStyle: { color: '#8fa8c8' } },
+        { value: 0.3616, itemStyle: { color: '#5b8db8' } },
+        { value: 0.5288, itemStyle: { color: '#2e6da4' } },
+        { value: 0.6986, itemStyle: { color: '#1f4e79' } }
+      ],
+      label: { show: true, position: 'top', formatter: '{c}' }
+    }]
+  });
+
+  var cp = echarts.init(document.getElementById('chartp'));
+  cp.setOption({
+    title: { text: '上涨触及概率：+10% vs +20%（基准情景）', left: 'center', textStyle: { fontSize: 14, color: '#1f4e79' } },
+    tooltip: { trigger: 'axis' },
+    legend: { data: ['+10%', '+20%'], bottom: 0 },
+    grid: { left: 50, right: 20, top: 40, bottom: 48 },
+    xAxis: { type: 'category', data: ['LH2703', 'LH2705', 'LH2707', 'LH2709'] },
+    yAxis: { type: 'value', name: '触及概率%', min: 0, max: 100 },
+    series: [
+      { name: '+10%', type: 'bar', data: [40.2, 66.8, 66.6, 68.5], itemStyle: { color: '#1f4e79' }, label: { show: true, position: 'top', formatter: '{c}' } },
+      { name: '+20%', type: 'bar', data: [11.8, 37.8, 40.0, 43.7], itemStyle: { color: '#c0392b' }, label: { show: true, position: 'top', formatter: '{c}' } }
+    ]
+  });
+
+  window.addEventListener('resize', function () { cw.resize(); cp.resize(); });
+})();
+</script>
+</body>
+</html>
