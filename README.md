@@ -37,4 +37,17 @@ git pull                    # 开工
 git add . && git commit -m "说明" && git push   # 收工
 ```
 
+### 自动同步（开机启动 + 每 6 小时）
+
+每台电脑安装一次，之后无人值守地把本地改动提交并推送到远端：
+
+```bash
+bash scripts/install_autosync.sh          # 安装
+bash scripts/install_autosync.sh status   # 查看状态
+bash scripts/install_autosync.sh uninstall# 卸载
+```
+
+同步顺序为「提交本地改动 → pull --rebase → push」，带并发锁、网络等待和冲突保护。
+日志在 `.git/autosync-logs/`，冲突需人工处理。详细规范见 `docs/GIT_SYNC.md`。
+
 详见 `AGENTS.md`。
