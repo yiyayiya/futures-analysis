@@ -1,4 +1,4 @@
-"""获取生猪远月期货及期权一档快照，复算保护性多头、领口和看涨价差。"""
+"""获取生猪远月期货及期权一档快照，复算保护性多头、领口和看涨期权。"""
 
 import argparse
 import json
@@ -21,6 +21,12 @@ REFERENCE_TRADES = {
     "2707": ("P10000", "P10400", "P10800", "P11200", "P12000", "P10800/C12400", "P11200/C12800", "C11200/C12800", "C12000/C13600"),
     "2709": ("P11200", "P11600", "P12000", "P12800", "P12000/C13200", "P12000/C14000", "C12000/C13200", "C12000/C14000"),
     "2711": ("P11600", "P12000", "P12400", "P12000/C14400", "C12400/C14400", "C12800/C14400", "C13200/C14400"),
+}
+OUTRIGHT_CALLS = {
+    "2705": (9600, 10000, 10200, 10400, 10600),
+    "2707": (10800, 11200, 11600, 12000, 12400, 12800),
+    "2709": (11600, 12000, 12400, 12800, 13200, 13600, 14000),
+    "2711": (12000, 12400, 12800, 13200, 13600, 14000, 14400),
 }
 
 
@@ -61,7 +67,7 @@ def evaluate(quotes, month, trade, futures_ask):
     )
 
 
-def analyze(snapshot):
+def analyze(snapshot, include_calls=False):
     print(f"到期情景 {SCENARIOS} 元/吨，盈亏按元/组，未计交易费用")
     for month in MONTHS:
         source = snapshot[month]
@@ -73,7 +79,10 @@ def analyze(snapshot):
             f"最新 {future[8]} 涨跌 {change:+.2%} 买一 {future[6]}×{future[11]} "
             f"卖一 {future[7]}×{future[12]} 成交/持仓 {future[14]}/{future[13]}"
         )
-        for trade in REFERENCE_TRADES[month]:
+        trades = REFERENCE_TRADES[month]
+        if include_calls:
+            trades += tuple(f"C{strike}" for strike in OUTRIGHT_CALLS[month])
+        for trade in trades:
             try:
                 evaluate(quotes, month, trade, float(future[7]))
             except ValueError as error:
@@ -85,6 +94,7 @@ def main():
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--save", type=Path)
     modes.add_argument("--replay", type=Path)
+    parser.add_argument("--calls", action="store_true", help="加算单买看涨期权")
     args = parser.parse_args()
     if args.save:
         with ThreadPoolExecutor() as executor:
@@ -94,7 +104,7 @@ def main():
             output.write("\n")
     else:
         snapshot = json.loads(args.replay.read_text(encoding="utf-8"))
-    analyze(snapshot)
+    analyze(snapshot, include_calls=args.calls)
 
 
 if __name__ == "__main__":
