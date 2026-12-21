@@ -17,9 +17,10 @@ OPTIONS = [
 ]
 
 
-def fetch():
-    symbols = [f"nf_{code}" for code in FUTURES]
-    symbols.extend(f"P_OP_{code}" for code in OPTIONS)
+def fetch(symbols=None):
+    if symbols is None:
+        symbols = [f"nf_{code}" for code in FUTURES]
+        symbols.extend(f"P_OP_{code}" for code in OPTIONS)
     request = Request(
         "https://hq.sinajs.cn/list=" + ",".join(symbols),
         headers={"Referer": "https://finance.sina.com.cn/"},
@@ -28,11 +29,15 @@ def fetch():
         return response.read().decode("gb18030")
 
 
-def analyze(raw):
-    quotes = {
+def parse_quotes(raw):
+    return {
         code: payload.split(",")
         for code, payload in re.findall(r'var hq_str_(\w+)="([^"]+)";', raw)
     }
+
+
+def analyze(raw):
+    quotes = parse_quotes(raw)
     for code in FUTURES:
         quote = quotes[f"nf_{code}"]
         time = quote[1]
