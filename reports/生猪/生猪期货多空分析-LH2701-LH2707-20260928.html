@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生猪期货 LH2701/2703/2705/2707 多空力量与走势分析（2026-09-28）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root { --ink:#1a2332; --sub:#5a6b82; --line:#e3e8f0; --bg:#f7f9fc; --card:#ffffff;
+          --red:#d43e3e; --green:#1e9e5a; --blue:#2563eb; --amber:#b45309; }
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body { font-family:"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; padding:24px 16px; }
+  .wrap { max-width:1080px; margin:0 auto; }
+  h1 { font-size:24px; margin-bottom:6px; }
+  .meta { color:var(--sub); font-size:13px; margin-bottom:20px; }
+  h2 { font-size:18px; margin:32px 0 12px; padding-left:10px; border-left:4px solid var(--blue); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; margin-bottom:16px; }
+  .tldr { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-bottom:8px; }
+  .tldr .card { margin-bottom:0; }
+  .tldr b { display:block; font-size:13px; color:var(--sub); margin-bottom:6px; }
+  .tldr .big { font-size:20px; font-weight:700; }
+  .up { color:var(--red); } .down { color:var(--green); } .blue { color:var(--blue); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th,td { border-bottom:1px solid var(--line); padding:8px 10px; text-align:right; white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  th { background:#eef2f8; font-weight:600; }
+  .note { font-size:12.5px; color:var(--sub); margin-top:8px; }
+  .chart { width:100%; height:360px; }
+  .switch { font-size:13px; margin-bottom:8px; }
+  .switch button { border:1px solid var(--line); background:#fff; padding:3px 12px; border-radius:6px; cursor:pointer; font-size:13px; margin-right:6px; }
+  .switch button.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+  ul { padding-left:20px; }
+  li { margin-bottom:6px; }
+  .tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:10px; margin-left:6px; vertical-align:2px; }
+  .tag-bear { background:#e7f5ec; color:var(--green); }
+  .tag-bull { background:#fbeaea; color:var(--red); }
+  .tag-neutral { background:#eef2f8; color:var(--sub); }
+  .disclaimer { margin-top:28px; background:#fff8ec; border:1px solid #f0dcb8; border-radius:10px; padding:14px 18px; font-size:13px; color:#6b5320; }
+  .src { font-size:12px; color:var(--sub); margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>生猪期货 LH2701 / LH2703 / LH2705 / LH2707 多空力量与未来走势分析</h1>
+<div class="meta">数据时点：行情与持仓 2026-09-24 收盘（9/25–9/27 中秋休市，9/28 恢复交易）｜现货 2026-09-25｜大连商品交易所｜生成日期 2026-09-28</div>
+
+<!-- ================= TL;DR ================= -->
+<div class="tldr">
+  <div class="card"><b>整体格局</b><span class="big down">空方主导</span><br>前20席位多空比 0.82，净空 6.44 万手</div>
+  <div class="card"><b>期限结构</b><span class="big blue">近弱远强</span><br>Contango：2707(13270) &gt; 2705 &gt; 2701 &gt; 2703</div>
+  <div class="card"><b>资金动向</b><span class="big blue">移仓 2701</span><br>2611 单日减仓 1.61 万手，2701 增仓 6938 手</div>
+  <div class="card"><b>远月逻辑</b><span class="big up">反转预期</span><br>能繁 8 月去化 2.94%，新生仔猪连续 4 月回落</div>
+</div>
+
+<div class="card">
+  <b>一句话结论：</b>短期（2611→2701）高供给 + 弱需求 + 冻品高库存压制，期货对现货仍有约 1200 元/吨升水待挤，近月偏弱磨底；但空方力量已到"深水区"——近月若转入贴水现货将成反向信号。远月（2705/2707）定价 2027 年产能去化兑现后的周期反转，跌得少、抗跌强，资金正在远月逢低吸筹。<b>节奏上"近月防跌、远月等右侧"</b>。
+</div>
+
+<!-- ================= 一、行情 ================= -->
+<h2>一、四合约行情全景（2026-09-24 收盘）</h2>
+<div class="card">
+  <div class="switch">
+    <button class="on" onclick="showTab('t1',this)">图表</button>
+    <button onclick="showTab('b1',this)">数据表</button>
+  </div>
+  <div id="t1">
+    <div id="chart1" class="chart"></div>
+  </div>
+  <div id="b1" style="display:none">
+    <table>
+      <thead><tr><th>合约</th><th>收盘(元/吨)</th><th>涨跌</th><th>涨跌幅</th><th>成交量(手)</th><th>持仓量(手)</th><th>持仓变化(手)</th></tr></thead>
+      <tbody>
+        <tr><td>LH2611（当前主力）</td><td>10,655</td><td>-230</td><td class="down">-2.11%</td><td>142,750</td><td>203,765</td><td>-16,148</td></tr>
+        <tr><td>LH2701</td><td>11,600</td><td>-250</td><td class="down">-2.11%</td><td>51,715</td><td>136,823</td><td>+6,938</td></tr>
+        <tr><td>LH2703</td><td>11,495</td><td>-200</td><td class="down">-1.71%</td><td>21,144</td><td>119,148</td><td>+3,668</td></tr>
+        <tr><td>LH2705</td><td>12,525</td><td>-185</td><td class="down">-1.46%</td><td>9,759</td><td>47,456</td><td>+19</td></tr>
+        <tr><td>LH2707</td><td>13,270</td><td>-100</td><td class="down">-0.75%</td><td>5,719</td><td>32,874</td><td>+958</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="src">来源：大商所行情（经生意社、东方财富、九期网转引），2026-09-24 收盘</div>
+</div>
+
+<div class="card">
+  <div id="chart2" class="chart" style="height:320px"></div>
+  <div class="src">近三个交易日收盘价走势（2026-09-22 ~ 09-24）。来源：生意社/大商所</div>
+</div>
+
+<ul class="card">
+  <li><b>结构解读：</b>四合约呈典型 Contango，且"越远越抗跌"梯度排列（9/24 跌幅：2701 -2.11% &gt; 2703 -1.71% &gt; 2705 -1.46% &gt; 2707 -0.75%）——市场杀的是近月交割逻辑，不是猪周期反转预期。</li>
+  <li><b>2703 反而低于 2701（倒挂）：</b>2703 对应 2027 年 3 月春节后消费淡季，历史上节后猪价最弱，倒挂是理性定价。</li>
+  <li><b>移仓换月进行中：</b>主力 2611 单日减仓 1.61 万手，2701/2703 分别增仓 6,938 / 3,668 手，行情主线正切换至 LH2701（新主力候选）。</li>
+</ul>
+
+<!-- ================= 二、多空力量 ================= -->
+<h2>二、多空力量对比（前 20 名会员席位，2026-09-24）</h2>
+
+<div class="card">
+  <div id="chart3" class="chart" style="height:300px"></div>
+  <div class="src">前 20 名期货公司全月份合约加总。来源：同花顺持仓分析（转引自大商所排名），2026-09-24</div>
+  <ul style="margin-top:10px">
+    <li>多头 29.92 万手 vs 空头 36.35 万手，<b>多空比 0.82，净空 6.44 万手</b>，且较上日净空再增 3,796 手——空方仍占优。</li>
+    <li>近两年"生猪指数价格 vs 净持仓"相关系数 0.73（中度正相关）：净空扩大往往伴随价格走弱，当前持仓结构与弱势盘面自洽。</li>
+    <li>近一年主力合约盈亏印证：<b>净空阵营是赢家</b>——东证期货盈利约 4.20 亿元、国泰君安约 3.74 亿元；净多头首位的东方财富期货亏损约 7.52 亿元。</li>
+  </ul>
+</div>
+
+<h3 style="font-size:16px; margin:16px 0 8px">分合约席位要点</h3>
+<div class="card">
+  <table>
+    <thead><tr><th>合约</th><th>多空状态</th><th>关键席位信号</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>LH2701</td><td><span class="tag tag-bear">净空为主</span><span class="tag tag-bull">多头积极增仓</span></td>
+        <td style="white-space:normal">最大多头中信 9,977 手(+735)；最大空头国泰君安 15,402 手，净空约 8,374 手。多空前 20 多数同步加仓（东证空+1,337、银河空+1,111、中信空+978 vs 国泰多+674、东证多+663）——多空分歧明显加大。</td>
+      </tr>
+      <tr>
+        <td>LH2703</td><td><span class="tag tag-bear">净空为主</span></td>
+        <td style="white-space:normal">国泰君安多 11,763 / 空 14,109 双边第一，净空约 2,346 手；中信建投多头减仓 -226。</td>
+      </tr>
+      <tr>
+        <td>LH2705 / LH2707</td><td><span class="tag tag-neutral">席位数据缺口</span></td>
+        <td style="white-space:normal">两合约未进入交易所前 20 持仓排名公布范围（持仓 4.75 万 / 3.29 万手，规模较小），<b>分席位多空明细当前数据源未覆盖</b>；仅知 2707 空单占比约 52.8%（曲合网口径，需核实原文），且 9/22–9/23 连续两日反弹、9/24 增仓抗跌，远月吸筹迹象明显。</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="src">净多前三（全月份）：东方财富 6,000、平安期货 4,033、中信建投 3,885；净空前三：国泰君安 9,963、东证期货 5,903、国投期货 4,973（来源：同花顺，2026-09-24）</div>
+</div>
+
+<!-- ================= 三、基本面 ================= -->
+<h2>三、基本面：空方弹药与反转种子</h2>
+<div class="card">
+  <table>
+    <thead><tr><th>维度</th><th>关键数据</th><th>方向</th></tr></thead>
+    <tbody>
+      <tr><td>现货价格</td><td style="white-space:normal">全国外三元均价 10.34 元/公斤（2026-09-25），同比 -18.5%</td><td class="down">利空</td></tr>
+      <tr><td>养殖利润</td><td style="white-space:normal">猪粮比约 4.5~4.8，低于 5:1 一级预警线；自繁自养亏约 100~200 元/头；行业自 2025 年 9 月起连续亏损约一年</td><td class="down">利空</td></tr>
+      <tr><td>供给</td><td style="white-space:normal">9 月样本企业出栏计划环比 +3.05%；出栏均重 123~124.5 公斤创新高；压栏与二育大猪集中释放</td><td class="down">利空</td></tr>
+      <tr><td>需求</td><td style="white-space:normal">中秋"旺季不旺"；屠宰开工率约 33%；冻品库容率约 32% 处历史同期高位</td><td class="down">利空</td></tr>
+      <tr><td>产能去化</td><td style="white-space:normal">能繁母猪 3,780 万头，8 月去化 2.94% 提速，距 3,750 万头调控红线仅差 30 万头；农业农村部要求三季度末完成调减，头部企业主动超淘</td><td class="up">利多（远期）</td></tr>
+      <tr><td>前瞻指标</td><td style="white-space:normal">样本企业新生仔猪数量 5 月起连续 4 个月环比回落，8 月再降 0.74% → 预示 2027 年上半年（尤其春节后）商品猪出栏边际收缩</td><td class="up">利多（远期）</td></tr>
+      <tr><td>政策</td><td style="white-space:normal">《生猪产能综合调控实施方案(2026 年修订)》能繁正常保有量下调至 3,750 万头，收储机制常态化托底</td><td class="up">利多（远期）</td></tr>
+    </tbody>
+  </table>
+  <div class="src">来源：搜猪网/华龙期货每日策略（2026-09-23/24）、生猪行情日报（2026-09-25，今日头条，非一手来源需核实）、安粮期货周报（20260921-0925，需核实原文）</div>
+</div>
+
+<!-- ================= 四、走势推演 ================= -->
+<h2>四、未来走势推演：分合约观点</h2>
+<div class="card">
+  <table>
+    <thead><tr><th>合约</th><th>时间属性</th><th>多空天平</th><th>走势推演</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>LH2701</td><td>春节前旺季（2027-01 交割）</td>
+        <td><span class="tag tag-bear">短空</span><span class="tag tag-neutral">中期看现货</span></td>
+        <td style="white-space:normal">升水现货约 1,260~1,300 元/吨，挤升水逻辑已近完成（本轮自 950 点升水砸至约 1,000 点内）。短期跟随现货磨底，10,800~11,200 一带为首战支撑；若四季度腌腊 + 春节备货兑现（机构预期四季度均价 11~12 元/公斤），有修复空间。<b>核心变量：旺季需求兑现度。</b></td>
+      </tr>
+      <tr>
+        <td>LH2703</td><td>春节后淡季</td>
+        <td><span class="tag tag-bear">最弱</span></td>
+        <td style="white-space:normal">四合约中基本面最差定价（低于 2701），但绝对价格已低、且去化传导尚未兑现，预计跟随 2701 弱势震荡，反弹弹性最小，<b>不作为多头配置首选</b>。</td>
+      </tr>
+      <tr>
+        <td>LH2705</td><td>2027 春季</td>
+        <td><span class="tag tag-bull">偏多预期</span></td>
+        <td style="white-space:normal">对应新生仔猪回落后（2026 年 5 月起）出栏收缩的兑现窗口起点，跌势已明显收窄。若产能去化持续，回调即吸纳方向，但短期仍会跟随近月阴跌挤水分。</td>
+      </tr>
+      <tr>
+        <td>LH2707</td><td>2027 年中（周期反转定价）</td>
+        <td><span class="tag tag-bull">最强</span></td>
+        <td style="white-space:normal">最抗跌合约：9/22–9/23 连续反弹领涨全场，9/24 跌幅最小且增仓，60 分钟处于上升通道（曲合网，需核实）。13,000 一线若守住，是四合约中率先走稳的品种——市场对 2027 年二季度前后周期反转的定价锚。</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <b>节奏判断（推演，非操作指令）：</b>
+  <ul style="margin-top:8px">
+    <li><b>10 月（国庆前后）：</b>节前备货尾声猪价仍偏弱（机构预期 10.7~11.5 元/公斤区间），近月 2611 交割收尾、2701 继续承压挤升水，四合约大概率低位震荡、重心缓慢下移。</li>
+    <li><b>11–12 月：</b>观察两个右侧信号——① 现货能否企稳回升（腌腊 + 春节备货）；② 能繁是否跌破 3,750 万头红线。若二者兑现，2701 修复、2705/2707 领涨的"远月行情"将展开。</li>
+    <li><b>2027 年上半年：</b>新生仔猪连续回落 → 出栏边际收缩的兑现期，机构普遍预期真正的周期反转在明年二季度前后（该观点为媒体/机构预判，需持续跟踪验证）。</li>
+    <li><b>反向声音（必须警惕）：</b>当前"远月升水 + 去化叙事"的一致预期本身有风险——若猪粮比长期低于一级预警引发的是<b>高效产能（成本 13 元/kg 以下的头部集团）逆势扩张</b>而非散户退出，去化可能不及预期，远月升水会被反向挤掉。跟踪指标：能繁环比、仔猪价格（现已较年初高点跌超六成，补栏停滞——目前偏向去化兑现，但每月需复核）。</li>
+  </ul>
+</div>
+
+<!-- ================= 五、数据缺口 ================= -->
+<h2>五、数据缺口与口径说明</h2>
+<div class="card">
+  <ul>
+    <li>今日（2026-09-28）为节后首个交易日，本报告发布时当日行情数据尚未覆盖，全文以 9/24 收盘 + 9/25 现货为最新时点。</li>
+    <li>LH2705 / LH2707 分席位前 20 多空明细：数据源未返回（合约持仓规模未达排名公布标准），仅提供全月份汇总口径。</li>
+    <li>LH2707 空单占比 52.83%（曲合网）为第三方口径，需核实原文；2707 日内最低价 13,235 vs 13,270 各源存在小差异，以交易所结算口径为准。</li>
+    <li>现货养殖亏损额不同来源有分歧（100~165 元/头 vs 约 200 元/头），已并列展示。</li>
+  </ul>
+</div>
+
+<div class="disclaimer">
+  <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</div>
+
+</div>
+
+<script>
+// ---------- chart1: 收盘价 + 涨跌幅 双轴 ----------
+echarts.init(document.getElementById('chart1')).setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['收盘价(元/吨)', '涨跌幅(%)'] },
+  grid: { left: 70, right: 60, bottom: 40 },
+  xAxis: { type: 'category', data: ['LH2611', 'LH2701', 'LH2703', 'LH2705', 'LH2707'] },
+  yAxis: [
+    { type: 'value', name: '元/吨', min: 10000, max: 14000 },
+    { type: 'value', name: '%', min: -3, max: 1 }
+  ],
+  series: [
+    { name: '收盘价(元/吨)', type: 'bar', data: [10655, 11600, 11495, 12525, 13270],
+      itemStyle: { color: '#2563eb' }, label: { show: true, position: 'top', fontSize: 11 } },
+    { name: '涨跌幅(%)', type: 'line', yAxisIndex: 1, data: [-2.11, -2.11, -1.71, -1.46, -0.75],
+      itemStyle: { color: '#d43e3e' }, label: { show: true, position: 'top', fontSize: 11, formatter: '{c}%' } }
+  ]
+});
+
+// ---------- chart2: 近三日走势 ----------
+echarts.init(document.getElementById('chart2')).setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['LH2611', 'LH2701', 'LH2703', 'LH2705', 'LH2707'] },
+  grid: { left: 70, right: 30, bottom: 40 },
+  xAxis: { type: 'category', data: ['09-22', '09-23', '09-24'] },
+  yAxis: { type: 'value', name: '元/吨', min: 10000, max: 14000 },
+  series: [
+    { name: 'LH2611', type: 'line', data: [10935, 10820, 10655] },
+    { name: 'LH2701', type: 'line', data: [11885, 11825, 11600] },
+    { name: 'LH2703', type: 'line', data: [11730, 11685, 11495] },
+    { name: 'LH2705', type: 'line', data: [12715, 12705, 12525] },
+    { name: 'LH2707', type: 'line', data: [13370, 13395, 13270] }
+  ]
+});
+
+// ---------- chart3: 前20席位多空 ----------
+echarts.init(document.getElementById('chart3')).setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['前20多头持仓(万手)', '前20空头持仓(万手)', '净持仓(万手)'] },
+  grid: { left: 70, right: 30, bottom: 40 },
+  xAxis: { type: 'category', data: ['多头', '空头', '净持仓'] },
+  yAxis: { type: 'value', name: '万手' },
+  series: [
+    { name: '前20多头持仓(万手)', type: 'bar', data: [29.92, null, null],
+      itemStyle: { color: '#d43e3e' }, label: { show: true, position: 'top' } },
+    { name: '前20空头持仓(万手)', type: 'bar', data: [null, 36.35, null],
+      itemStyle: { color: '#1e9e5a' }, label: { show: true, position: 'top' } },
+    { name: '净持仓(万手)', type: 'bar', data: [null, null, -6.44],
+      itemStyle: { color: '#5a6b82' }, label: { show: true, position: 'bottom' } }
+  ]
+});
+
+// ---------- 图/表切换 ----------
+function showTab(id, btn) {
+  var tabs = btn.parentNode.parentNode.querySelectorAll('[id^="t"], [id^="b"]');
+  for (var i = 0; i < tabs.length; i++) { tabs[i].style.display = 'none'; }
+  document.getElementById(id).style.display = 'block';
+  var btns = btn.parentNode.querySelectorAll('button');
+  for (var j = 0; j < btns.length; j++) { btns[j].classList.remove('on'); }
+  btn.classList.add('on');
+}
+</script>
+</body>
+</html>

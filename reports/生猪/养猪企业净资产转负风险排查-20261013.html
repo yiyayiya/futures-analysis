@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>还有哪些养猪企业可能净资产为负——A股猪企净资产转负风险排查</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f4f5f7; --card:#ffffff; --line:#e3e6ea; --txt:#1b1f24; --sub:#5b6672;
+    --red:#c62828; --green:#0f8a4d; --blue:#2f6fed; --orange:#e65100; --dgreen:#2e7d32;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.72;font-size:15px;}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px;}
+  header{background:linear-gradient(135deg,#1f2a37,#2f3d52);color:#fff;border-radius:14px;padding:26px 28px;}
+  header h1{margin:0 0 6px;font-size:23px;letter-spacing:.3px;}
+  header .meta{font-size:13px;color:#c9d3e0;}
+  header .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;}
+  header .tags span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);
+    border-radius:999px;padding:3px 11px;font-size:12px;color:#e6ecf5;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:18px;}
+  .card h2{margin:0 0 14px;font-size:19px;padding-left:11px;border-left:4px solid var(--blue);line-height:1.25;}
+  .card h3{margin:22px 0 10px;font-size:15.5px;color:#26313d;}
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px;}
+  .kpi .box{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px;position:relative;overflow:hidden;}
+  .kpi .box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue);}
+  .kpi .box.neg::before{background:var(--green);}
+  .kpi .box.warn::before{background:var(--orange);}
+  .kpi .box.crit::before{background:var(--red);}
+  .kpi .lb{font-size:12.5px;color:var(--sub);}
+  .kpi .vl{font-size:22px;font-weight:700;margin:6px 0 4px;}
+  .kpi .vl.neg{color:var(--green);}
+  .kpi .vl.warn{color:var(--orange);}
+  .kpi .vl.crit{color:var(--red);}
+  .kpi .nt{font-size:12px;color:var(--sub);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 4px;}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;}
+  th{background:#f7f8fa;font-weight:600;color:#2b3644;text-align:center;}
+  td:first-child,th:first-child{text-align:left;}
+  tbody tr:nth-child(even){background:#fbfcfd;}
+  .neg{color:var(--green);font-weight:600;}
+  .pos{color:var(--red);font-weight:600;}
+  .hl{background:#fff7e6 !important;}
+  .hl2{background:#f0f7ff !important;}
+  .src{font-size:12px;color:var(--sub);margin:6px 0 0;}
+  .note{background:#f0f5ff;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:12px 15px;font-size:13.5px;margin:14px 0;color:#26313d;}
+  .warnbox{background:#fff6f6;border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:12px 15px;font-size:13.5px;margin:14px 0;color:#43231f;}
+  .okbox{background:#f2fbf5;border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:12px 15px;font-size:13.5px;margin:14px 0;color:#1e3a2a;}
+  .chartbox{width:100%;height:400px;}
+  .btn{display:inline-block;background:#eef2f8;border:1px solid #d5dfec;color:#2f6fed;border-radius:8px;
+    padding:5px 13px;font-size:12.5px;cursor:pointer;user-select:none;}
+  .btn:hover{background:#e3ebf8;}
+  .flexhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  ul,ol{margin:8px 0 8px 20px;padding:0;}
+  li{margin:5px 0;}
+  .pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;margin-right:6px;vertical-align:1px;white-space:nowrap;}
+  .p-crit{background:#fdeaea;color:#c62828;border:1px solid #f3c9c9;}
+  .p-high{background:#fff4e5;color:#e65100;border:1px solid #fbdcb5;}
+  .p-warn{background:#fffbe6;color:#8a6d00;border:1px solid #f0e3a8;}
+  .p-ok{background:#eaf7ee;color:#0f8a4d;border:1px solid #c7e8d3;}
+  .p-info{background:#ecf1fb;color:#2f6fed;border:1px solid #cddcf6;}
+  .disc{background:#eef1f5;border:1px solid #d9dee5;border-radius:12px;padding:18px 20px;margin-top:18px;font-size:13px;color:#3b4653;line-height:1.85;}
+  .disc b{color:#1b1f24;}
+  a{color:var(--blue);text-decoration:none;word-break:break-all;}
+  a:hover{text-decoration:underline;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media (max-width:820px){
+    .kpi{grid-template-columns:repeat(2,1fr);}
+    .grid2{grid-template-columns:1fr;}
+    header h1{font-size:19px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>还有哪些养猪企业可能净资产为负</h1>
+  <div class="meta">A 股上市猪企净资产转负风险排查 ｜ 数据基准：2026 年半年报（截至 2026-06-30）｜ 编制日期 2026-10-13</div>
+  <div class="tags">
+    <span>超长猪周期磨底 42 个月</span><span>22 家猪企 21 家亏损</span><span>5 家负债率破 80%</span><span>退市新规"应退尽退"</span>
+  </div>
+</header>
+
+<!-- ===== 首屏结论 ===== -->
+<div class="kpi">
+  <div class="box crit">
+    <div class="lb">已 · 被实施风险警示 + 预重整（已勘误）</div>
+    <div class="vl crit">ST 龙大</div>
+    <div class="nt">002726 ｜ 净资产仍为正 6.91 亿，风险在流动性与预重整</div>
+  </div>
+  <div class="box neg">
+    <div class="lb">2026 年报即可能转负</div>
+    <div class="vl neg">天邦食品</div>
+    <div class="nt">002124 ｜ 净资产仅够覆盖 0.53 个半年度</div>
+  </div>
+  <div class="box warn">
+    <div class="lb">2027 年报高危</div>
+    <div class="vl warn">新五丰 · 金新农 · 天域生物</div>
+    <div class="nt">净资产覆盖倍数 1.9 / 2.2 / 6.2</div>
+  </div>
+  <div class="box">
+    <div class="lb">需持续跟踪、非净资产风险</div>
+    <div class="vl">巨星农牧 · 唐人神 · 正虹科技</div>
+    <div class="nt">风险在质押爆仓与实控权，不在净资产</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>30 秒结论</h2>
+  <ol>
+    <li><b>真正"下一个天邦"只有两家：新五丰、金新农。</b>用同一把尺子量——<b>归母净资产 ÷ 2026 上半年归母净亏损 = 还能亏几个半年度</b>——天邦食品只有 0.53（净资产 8.23 亿 vs 半年亏 15.43 亿），新五丰 1.94（14.27 亿 vs 7.36 亿）、金新农 2.18（8.47 亿 vs 3.88 亿）。三家都在 2 倍以内，即<b>按上半年亏损速度，2027 年报前就会见底</b>。</li>
+    <li><b>天域生物是最"薄"的一家，但亏得也少。</b>归母净资产仅 3.39 亿元（2025 年末 4.12 亿，半年再缩 17.84%），是这份名单里最经不起一次大额计提的。但 2026H1 只亏 0.54 亿，覆盖倍数 6.2，短期转负概率低于前两家；真正的危险在于<b>它的净资产基数太小——一次 2 亿元级的猪场或生物资产减值就能直接打穿</b>。</li>
+    <li><b>巨星农牧与唐人神的问题不是净资产，而是质押。</b>巨星农牧归母净资产 27.13 亿元、负债率 69.4%，唐人神 37.33 亿元、负债率 71.1%，按当前亏损速度 2027 年内都不会转负。但巨星农牧两大股东质押比例约 62% / 69%、股价距平仓线仅一个跌停；唐人神股价较质押平仓线低近 30%、大股东持股已降至约 11%——<b>这两家更可能先出"实控权变更"而不是"净资产为负"</b>。</li>
+    <li><b>一个被普遍误判的对象：正虹科技。</b>市场把它归为"连亏五年、短期债务占比 93.38%"的高危股，但它<b>恰恰是这份名单里净资产转负风险最低的</b>——归母净资产约 3.4 亿元，而 2026H1 只亏 0.21 亿元，覆盖倍数约 16 倍。它的风险是主业空心化与偿债结构，不是净资产。</li>
+    <li><b>华统股份应从"养猪企业"名单里剔除。</b>2026H1 屠宰及肉类加工占营收 <b>89.12%</b>，生猪养殖仅 4.87%，本质是屠宰食品企业。它的风险是短期债务 36 亿元 vs 货币资金 17 亿元、缺口约 20 亿元。</li>
+  </ol>
+  <div class="warnbox"><b>勘误（2026-10-13 修订）：</b>本报告此前将 <b>ST 龙大（002726）列为"净资产已为负、已被 *ST"，该表述有误</b>。经调取该公司 2026 年半年度报告原文确认：其 <b>2026-06-30 归母净资产为 +6.91 亿元</b>（2025 年末 +6.03 亿元，H1 还增长了 14.53%），并被实施的是<b>其他风险警示（ST）</b>而非退市风险警示（*ST）。其真实风险是<b>流动性紧张 + 预重整</b>，详见第五节①。<b>相应地，目前 A 股上市猪企中尚无一家已确认净资产为负。</b></div>
+  <div class="warnbox"><b>一句话：</b>名单很短——最紧迫的是 <b>2026 年报的<b>天邦食品</b></b>（净资产仅够覆盖 0.53 个半年度），其次是 <b>2027 年报的<b>新五丰与金新农</b></b>，再加一个"基数极薄"的<b>天域生物</b>。其余所谓"高危猪企"的问题在质押、短债与实控权，不是净资产。</div>
+</div>
+
+<!-- ===== 一、判定规则 ===== -->
+<div class="card">
+  <h2>一、先把尺子说清楚</h2>
+  <p><b>触发条件（现行《股票上市规则》，2025 年 1 月起全面实施）</b>：最近一个会计年度<b>经审计</b>的期末净资产为负值 → 交易所实施<b>退市风险警示（*ST）</b>；被 *ST 后<b>次一年度</b>经审计净资产仍为负值 → <b>终止上市</b>。</p>
+  <div class="note">
+    <b>三个必须同时记住的口径要点：</b>
+    <br>① <b>只认年度审计数</b>——半年报、三季报的净资产仅供前瞻，不能作为判定依据。所以"净资产为负"的时点永远落在<b>年报</b>上。
+    <br>② <b>净资产为负不是唯一路径</b>。同期还有：审计意见为保留/无法表示/否定意见 → *ST；主板"扣非前后净利润孰低为负且扣除后营收低于 3 亿元" → *ST；对外担保、资金占用等规范类问题也可触发。猪企营收规模大，组合指标基本不适用，实际风险集中在<b>净资产</b>与<b>审计意见</b>两条。
+    <br>③ <b>进入破产重整程序本身可能构成独立的 *ST 事由</b>（媒体报道引述天邦食品公告风险提示"若法院正式受理重整，股票将被实施 *ST"，该条款适用口径需核实公告原文）。这意味着<b>重整并不是"免死金牌"，而是另一条戴帽路径</b>。
+  </div>
+  <div class="okbox"><b>本报告的量化尺子：净资产覆盖倍数 = 归母净资产（2026-06-30）÷ |2026 上半年归母净亏损|</b>。倍数 &lt;1 → 2026 年报即可能转负；1~2 → 2027 年报风险区；2~4 → 需跟踪；&gt;4 → 短期无虞。<br><b>重要修正</b>：用 H1 亏损做分母会<b>系统性高估</b>风险——H1 集中计提了存货跌价与坏账，且 Q3 全国猪价环比 +13.31%（10.73 元/公斤）。下半年单季亏损预计较 H1 收窄 30%~40%，因此上表倍数是"压力测试口径"的下限值，不是中枢预期。</div>
+</div>
+
+<!-- ===== 二、覆盖倍数 ===== -->
+<div class="card">
+  <h2>二、净资产还能亏几个半年度</h2>
+  <div id="c1" class="chartbox"></div>
+  <p class="src">口径：归母净资产取 2026-06-30 值，分母取 2026 上半年归母净亏损绝对值。数据来源：各公司 2026 年半年度报告（2026-08-26 至 08-31 披露）。正虹科技归母净资产为按 2025 年末每股净资产 1.00 元 × 约 3.57 亿股推算并扣减 H1 亏损，属测算值。</p>
+
+  <table>
+    <thead>
+      <tr><th>公司（代码）</th><th>2026-06-30 归母净资产</th><th>2026H1 归母净利</th><th>覆盖倍数</th><th>资产负债率</th><th>风险定性</th></tr>
+    </thead>
+    <tbody>
+      <tr class="hl"><td><b>天邦食品（002124）</b></td><td>8.23 亿</td><td class="neg">-15.43 亿</td><td class="neg"><b>0.53</b></td><td class="neg">91.22%</td><td><span class="pill p-crit">2026 年报转负</span></td></tr>
+      <tr class="hl"><td><b>新五丰（600975）</b></td><td>14.27 亿</td><td class="neg">-7.36 亿</td><td class="neg"><b>1.94</b></td><td class="neg">84.17%</td><td><span class="pill p-high">2027 年报高危</span></td></tr>
+      <tr class="hl"><td><b>金新农（002548）</b></td><td>8.47 亿</td><td class="neg">-3.88 亿</td><td class="neg"><b>2.18</b></td><td class="neg">81.50%</td><td><span class="pill p-high">2027 年报高危</span></td></tr>
+      <tr><td>巨星农牧（603477）</td><td>27.13 亿</td><td class="neg">-8.38 亿</td><td>3.24</td><td>69.42%</td><td><span class="pill p-warn">跟踪（质押风险更急）</span></td></tr>
+      <tr><td>唐人神（002567）</td><td>37.33 亿</td><td class="neg">-10.46 亿</td><td>3.57</td><td>71.10%</td><td><span class="pill p-warn">跟踪（质押风险更急）</span></td></tr>
+      <tr><td>天域生物（603717）</td><td class="neg">3.39 亿</td><td class="neg">-0.54 亿</td><td>6.23</td><td>约 81%</td><td><span class="pill p-warn">基数极薄 · 抗减值最弱</span></td></tr>
+      <tr><td>正虹科技（000702）</td><td>约 3.4 亿<sup>*</sup></td><td class="neg">-0.21 亿</td><td class="pos">16.1</td><td>54.21%</td><td><span class="pill p-ok">净资产风险最低</span></td></tr>
+    </tbody>
+  </table>
+  <p class="src">数据来源：天邦食品 2026 半年报（2026-08-25）；新五丰 2026 半年报摘要（2026-08-31，SSE）；金新农 2026 半年报（2026-08-27）；巨星农牧 2026 半年报摘要（2026-08-28，SSE）；唐人神 2026 半年报（2026-08-29）；天域生物 2026 半年报（2026-08-29，SSE）；正虹科技 2026 中报（2026-08-26）与 2025 年报。<sup>*</sup>正虹科技为测算值。</p>
+</div>
+
+<!-- ===== 三、负债率 ===== -->
+<div class="card">
+  <h2>三、谁站在 80% 资产负债率红线上</h2>
+  <div id="c2" class="chartbox"></div>
+  <p class="src">行业公认 80% 为资产负债率风险警戒线。2026 年中报，22 家上市猪企中 5 家突破 80%，行业平均负债率升至 63.1%（较一季度末 +2.5pct）。来源：各公司 2026 年半年报；行业均值与"5 家破 80%"口径来自媒体汇总（肉类食品网、腾讯财经，非一手来源，需核实原文）。</p>
+  <div class="note">
+    <b>债务的期限结构比负债率更致命。</b>25 家上市猪企中 21 家短期债务占比超 60%，19 家短期债务规模是账面货币资金的 4 倍以上。天邦食品短债 77.67 亿元 vs 货币资金 1.55 亿元（50.1 倍）；ST 龙大 23.2 倍、立华股份 17.4 倍、金新农 13.2 倍、温氏股份 10.7 倍。其中<b>正虹科技短期债务占比 93.38%，为全行业最高</b>——这也是它真正的风险点，而非净资产。
+  </div>
+</div>
+
+<!-- ===== 四、风险地图 ===== -->
+<div class="card">
+  <h2>四、风险地图：负债率 × 净资产厚度</h2>
+  <div id="c3" class="chartbox"></div>
+  <p class="src">横轴为 2026-06-30 资产负债率，纵轴为净资产覆盖倍数（越低越危险），气泡大小代表归母净资产规模。虚线为 80% 负债率红线与 2 倍覆盖安全线。数据来源同第二节。</p>
+  <ul>
+    <li><b>左下角（双高）</b>：天邦食品——负债率最高、覆盖倍数最低，唯一落在两条红线之外的公司。</li>
+    <li><b>左上角（净资产薄但负债可控）</b>：天域生物、正虹科技——净资产绝对值都在 3~3.4 亿元量级，但正虹亏损小、天域负债率高，二者走向完全相反。</li>
+    <li><b>右下角（高杠杆但家底厚）</b>：新五丰、金新农、唐人神、巨星农牧——负债率不低，但净资产仍在 8~37 亿元，只要 2027 年猪价如期修复就不至于转负。</li>
+  </ul>
+</div>
+
+<!-- ===== 五、逐个说清 ===== -->
+<div class="card">
+  <h2>五、逐个说清</h2>
+
+  <h3>① ST 龙大（002726）— 净资产仍为正（6.91 亿），风险在流动性与预重整 <span style="font-size:12px;color:#2f6bab">【已勘误】</span></h3>
+  <div style="background:#eef4fb;border-left:4px solid #2f6bab;padding:12px 16px;border-radius:6px;font-size:13px;margin:10px 0">
+    <b>更正说明：</b>本节此前称其"2025 年末经审计净资产为负值"，与半年报原文不符。据 <b>ST 龙大 2026 年半年度报告（2026-08-29 披露）</b>：归属于上市公司股东的净资产为 <b>+690,657,870.35 元（6.91 亿元）</b>，较 2025 年末的 6.03 亿元<b>增长 14.53%</b>（可转债转股改善了资本结构）；2026H1 归母净利润 −0.97 亿元，同比<b>减亏 63.16%</b>；经营活动现金流 <b>+0.61 亿元</b>。其股票简称自 <b>2026-04-30</b> 起变更为"ST 龙大"，系被实施<b>其他风险警示</b>，<b>不是因净资产为负触发的退市风险警示</b>。
+  </div>
+  <ul>
+    <li><b>真实风险一：流动性。</b>资产负债率仍高达 <b>81.99%</b>，短期借款 13.24 亿元 + 一年内到期的非流动负债 10.31 亿元，流动比率仅 <b>0.44</b>；更关键的是<b>受限资产账面价值 13.57 亿元，占总资产 31.5%</b>（含受限货币资金 5,355 万元、受限固定资产 8.89 亿元），可动用融资空间被自身资产锁死。</li>
+    <li><b>真实风险二：程序。</b>2026-07-09，债权人以公司"不能清偿到期债务且明显缺乏清偿能力但具备重整价值"为由向烟台中院申请重整并申请启动预重整，法院已决定启动预重整。<b>预重整若失败或重整计划未获批准，可能面临破产清算。</b></li>
+    <li>2025 年度归母净利润 <span class="neg">-7.36 亿元</span>；"龙大转债"（9.5 亿元）于 2026-07-12 到期无法兑付，成为今年第二只违约可转债，后经地方国资背景方介入完成兑付并摘牌；2026 年 5 月实控人戴学斌因涉嫌刑事犯罪被刑事拘留。</li>
+    <li><b>可动用资产提示：</b>受限资产占比 31.5% 已大幅压缩融资空间，这是它比同等负债率公司更脆弱的原因。</li>
+    <li>业务性质提示：龙大美食主营食品加工 + 屠宰 + 养殖，并非纯养猪企业。其核心资产（年屠宰 1,250 万头产能、33 万吨食品加工产能、"龙大"品牌）具备重整价值，这决定了它对债权人的吸引力。</li>
+  </ul>
+
+  <h3>② 天邦食品（002124）— 名单里最紧迫的一家</h3>
+  <p>归母净资产 8.23 亿元，2026H1 亏 15.43 亿元，覆盖倍数 0.53；资产负债率 91.22%，为 22 家上市猪企最高，已超其 2023 年被 ST 时的 86.73%。预重整期限延至 2026-11-09，产业投资人建发物产已退出。测算 2026 年末归母净资产约 <span class="neg">-3.3 亿元</span>，<b>2026 年报转负概率偏大</b>。详见另附报告。</p>
+
+  <h3>③ 新五丰（600975）— 名单里最被低估的一家</h3>
+  <ul>
+    <li>2026H1 营收 28.33 亿元（同比 <span class="neg">-23.18%</span>）、归母净利 <span class="neg">-7.36 亿元</span>（同比 -1,727.34%）、扣非 -7.43 亿元；经营活动现金流净额 <span class="neg">-3.46 亿元</span>（上年同期 +6.06 亿元）。</li>
+    <li>归母净资产从 2025 年末 21.63 亿元降至 2026-06-30 的 <b>14.27 亿元</b>，半年缩水 <span class="neg">-34.02%</span>；加权 ROE <span class="neg">-41.00%</span>；资产负债率 84.17%。</li>
+    <li>2026Q2 单季归母净利 -3.59 亿元，Q1 为 -3.77 亿元，单季亏损虽未扩大但也没有收窄。</li>
+    <li><b>双向变量</b>：控股股东为湖南省现代农业产业控股集团（持股 18.69%，国资），第二大股东湖南省粮油食品进出口集团持股 16.52% 且质押 9,500 万股。<b>国资背景既是"可能注资"的支撑，也意味着是否出手取决于国资审批意愿</b>——这与天邦身上建发物产未获国资核准而退出的情形是同一条逻辑。</li>
+  </ul>
+
+  <h3>④ 金新农（002548）— 净资产最小、未分配利润最深</h3>
+  <ul>
+    <li>2026H1 营收 23.20 亿元、归母净利 <span class="neg">-3.88 亿元</span>（同比 -1,552.40%）；归母净资产 <b>8.47 亿元</b>，<b>未分配利润 -20.59 亿元</b>（已是净资产绝对值的 2.4 倍，说明历史亏损吃掉的不只是留存收益，还消耗了资本公积与股本）。</li>
+    <li>资产负债率 81.50%，有息负债 28.92 亿元（有息负债率 73.62%），货币资金 2.36 亿元，短期借款 18.25 亿元——短债/现金约 13.2 倍，行业第五高。</li>
+    <li>覆盖倍数 2.18 倍，若下半年亏损收窄至 2.5~3 亿元，2026 年末净资产约 5.5~6 亿元，2027 年报将进入"逼近零"区间。<b>2026 年 7 月已有诉讼仲裁风险提示</b>。</li>
+  </ul>
+
+  <h3>⑤ 天域生物（603717）— 基数最薄，一次计提就能打穿</h3>
+  <ul>
+    <li>2026H1 营收 3.51 亿元（同比 -14.95%）、归母净利 <span class="neg">-0.54 亿元</span>（同比 -602.65%）、扣非 -0.64 亿元；经营活动现金流净额 <span class="neg">-0.05 亿元</span>（上年同期 +0.90 亿元）。</li>
+    <li>归母净资产仅 <b>3.39 亿元</b>（2025 年末 4.12 亿元，<span class="neg">-17.84%</span>），总资产 28.56 亿元，资产负债率约 81%（媒体口径 80.99%）。</li>
+    <li>历史亏损：2023 年 -4.62 亿元、2024 年 -1.07 亿元、2025 年 -1.07 亿元、2026H1 -0.54 亿元。2025 年资产负债率已达 79.48%。</li>
+    <li>股权层面：截至 2026-06-30，第一大股东罗卫国持股 12.84%（质押 2,200 万股、冻结 1,525 万股），第二大股东史东伟持股 11.15%（质押 2,900 万股、冻结 318 万股，<b>质押率约 90%</b>），两人已于 2025-08-25 解除一致行动关系。</li>
+    <li>公司主营业务为生态修复 + 生猪养殖（原天域生态），半年报明确说明利润下滑"主要系本报告期生猪市场价格下行所致"。</li>
+  </ul>
+
+  <h3>⑥ 巨星农牧（603477）与唐人神（002567）— 问题不在净资产</h3>
+  <div class="grid2">
+    <div>
+      <p><b>巨星农牧（603477）</b></p>
+      <ul>
+        <li>2026H1 营收 35.57 亿元、归母净利 <span class="neg">-8.38 亿元</span>（上年同期 +1.81 亿元）；归母净资产 27.13 亿元，负债率 69.42%。</li>
+        <li>Q1 亏 3.56 亿 → Q2 亏 4.82 亿，<b>单季亏损在扩大</b>。</li>
+        <li>商誉 <b>5.80 亿元</b>（2026-06-30），若并购标的持续亏损将形成新的减值来源。</li>
+        <li>更紧迫的是质押：四川巨星企业集团质押 9,420 万股（持股 1.53 亿股，约 62%），和邦集团质押 4,150 万股（持股 6,000 万股，约 69%）。媒体报道股价距平仓线仅一个跌停空间。</li>
+      </ul>
+    </div>
+    <div>
+      <p><b>唐人神（002567）</b></p>
+      <ul>
+        <li>2026H1 营收 108.83 亿元、归母净利 <span class="neg">-10.46 亿元</span>（同比 -1,646.11%）；归母净资产 37.33 亿元，负债率 71.10%。</li>
+        <li><b>未分配利润 -32.47 亿元</b>；有息负债 61.18 亿元；经营现金流净额 -0.66 亿元。</li>
+        <li>净资产绝对额较大，覆盖倍数 3.57，<b>2027 年内直接转负概率不高</b>。</li>
+        <li>核心风险：股价较股权质押平仓线低近 30%，大股东持股比例已降至约 11% → <b>强制平仓触发实控人变更</b>。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>⑦ 需要从名单里剔除的两家</h3>
+  <ul>
+    <li><b>华统股份（002840）</b>：2026H1 主营业务构成为屠宰及肉类加工 31.56 亿元（89.12%）、畜禽养殖 1.72 亿元（4.87%）、饲料 0.65 亿元（1.83%）。<b>本质是屠宰与食品企业，不是养猪企业</b>。其风险是短期债务 36 亿元 vs 货币资金 17 亿元、缺口约 20 亿元，加上未解押质押盘约 2 亿股。2025 年归母净利 -1.36 亿元。</li>
+    <li><b>正虹科技（000702）</b>：市场标签是"连亏五年 + 短期债务占比 93.38%"，但 2026H1 营收 5.69 亿元（<span class="pos">+14.19%</span>）、归母净利仅 <span class="neg">-0.21 亿元</span>，资产负债率 54.21%，归母净资产约 3.4 亿元 → <b>覆盖倍数约 16 倍，是名单里净资产最安全的</b>。营收规模也远高于 3 亿元的组合指标门槛。它的风险是主业空心化、持续经营与偿债结构，不是净资产转负。<br><span class="src">注：其主营收入构成为饲料 89.84%、饲养 8.80%，养猪占比也不高，严格来说属于饲料企业。</span></li>
+  </ul>
+
+  <h3>⑧ 已出清的参照样本</h3>
+  <ul>
+    <li><b>正邦科技（002157）</b>：2023 年 12 月经司法重整（双胞胎集团入主），以资本公积转增 + 债转股一次性化解超 200 亿元债务，净资产由负转正，2024 年 6 月摘帽。2026H1 资产负债率降至 53.46%，归母净资产 101.47 亿元。<b>负债率峰值曾达约 160%</b>——这是"净资产为负之后可以修复"的完整样本。</li>
+    <li><b>傲农生物（603363）</b>：2023 年末经审计归母净资产为负 → 2024 年 4 月被 *ST → 同年重整 → 2025 年 5 月摘帽。但 2026 年 4 月因涉嫌信息披露违法违规被证监会立案、罚款合计 565 万元。<b>说明"修复后仍可能反复"</b>。<span class="src">（其 2026H1 归母净利数据来自媒体汇总，非一手来源，需核实原文）</span></li>
+    <li><b>非上市案例</b>：曾经的头部种猪企业天兆猪业及其法定代表人被法院列入预拘留名单，涉案标的 795 万元——行业风险已从企业负债传导到经营者个人。</li>
+    <li><b>港股</b>：中粮家佳康（01610.HK）短期债务规模为账面货币资金的 11.53 倍，属高短债结构；港股不适用 A 股退市规则，但偿债压力同源。</li>
+  </ul>
+</div>
+
+<!-- ===== 六、条件化框架 ===== -->
+<div class="card">
+  <h2>六、这份名单会不会变短，取决于三个条件</h2>
+  <ol>
+    <li><b>猪价路径（决定性变量）。</b>2026Q3 全国生猪均价 10.73 元/公斤（环比 +13.31%、同比 -22.08%）；机构对 Q4 的判断是"供需好转、先抑后扬，但反弹空间有限"，10.6 元附近被视为底部区域，Q4 有望向 12~13.5 元修复。<b>若 2027 年行业均价能站上 12.5~13 元、并在 2027Q2 实现盈利拐点，第三档的三家公司（新五丰、金新农、天域生物）大概率不转负</b>；若 2027 年只是一次"磨底期反弹"（有机构给出的 2027 年均价仅 12.5~13 元、行业仅微利），则名单可能从 4 家扩到 6 家。</li>
+    <li><b>减值计提的时点分布。</b>本报告用 H1 亏损做分母，而 H1 是集中计提期（天邦一家就计提存货跌价 10.89 亿元）。若年末猪价走弱，<b>2026 年报会出现第二轮集中计提</b>，这会同时压低 2026 年末净资产，一次把若干"覆盖倍数 2~3 倍"的公司推到零附近。<b>对净资产在 10 亿元以下的公司（天邦、新五丰、金新农、天域生物），一次 3 亿元级的计提就足以改变结论。</b></li>
+    <li><b>股东是否会注资。</b>新五丰（湖南省国资控股）、正虹科技等有国资或产业股东背景，理论上存在注资/资产注入的保壳路径；天邦食品的遭遇（建发物产因未获国资核准而退出）说明<b>这条路径不能按"国资一定会救"来定价</b>。</li>
+  </ol>
+  <div class="note">
+    <b>反向声音（必须说清）：</b>把"上半年亏损×2"直接外推成年末净资产，会得到一份被夸大的危险名单。事实是 <b>Q3 猪价环比已回升 13%、Q4 有旺季支撑、2027Q2 存在明确的盈利拐点预期</b>——周期股在底部区间外推亏损，历史上多数会高估。真正区分"天邦 / 新五丰 / 金新农"与"巨星 / 唐人神"的，不是覆盖倍数本身，而是<b>还剩多少可变现资产、以及股东愿不愿意在净资产归零前出手</b>。
+  </div>
+</div>
+
+<!-- ===== 来源 ===== -->
+<div class="card">
+  <h2>数据来源</h2>
+  <ol style="font-size:13.5px;line-height:1.9;">
+    <li>新五丰《2026 年半年度报告》及摘要（2026-08-31）— <a href="https://static.cninfo.com.cn/finalpage/2026-08-31/1225534594.PDF" target="_blank">巨潮资讯网 PDF</a>（一手来源）</li>
+    <li>巨星农牧《2026 年半年度报告》及摘要（2026-08-28）— <a href="https://static.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-08-28/603477_20260828_6CZO.pdf" target="_blank">上交所 PDF</a>（一手来源）</li>
+    <li>天域生物《2026 年半年度报告》及摘要（2026-08-29）— <a href="https://static.cninfo.com.cn/finalpage/2026-08-29/1225529796.PDF" target="_blank">巨潮资讯网 PDF</a>（一手来源）</li>
+    <li>正虹科技 2026 年中报（2026-08-26）— <a href="https://finance.eastmoney.com/a/202608263854229282.html" target="_blank">东方财富</a>；2025 年年报财务指标（一手来源 + 二手引用）</li>
+    <li>天邦食品 2026 年半年报（2026-08-25）、《关于与产业投资人解除重整投资协议暨预重整进展的公告》（2026-09-22）（一手来源）</li>
+    <li>金新农 2026 年半年报（2026-08-27）、唐人神 2026 年半年报（2026-08-29）综合财务与资产负债数据（一手来源，经金融数据接口汇总）</li>
+    <li>华统股份／巨星农牧／正虹科技 2026 中报主营构成，腾讯自选股财务数据页（非一手来源，需核实原文）</li>
+    <li>《"养猪大王"8.61 亿债券将违约，公司已启动庭外重组》同花顺财经（2026-07-08）：ST 龙大被实施退市风险警示原因、龙大转债违约与实控人被刑拘（非一手来源，需核实原文）</li>
+    <li>《4228 亿负债压顶，生猪行业进入结构化出清周期》肉类食品网：5 家猪企负债率超 80%、短债/现金倍数排序（非一手来源，需核实原文）</li>
+    <li>《四家上市猪企同步触质押红线，行业高杠杆周期迎来出清拐点》现代畜牧网：巨星农牧、唐人神、华统股份质押情况（非一手来源，需核实原文）</li>
+    <li>《22 家上市猪企 21 家亏损，三大头部猪企半年亏掉 121 亿、负债超 2300 亿》凤凰网／时代周报：行业负债总额 3580.78 亿元、行业平均资产负债率 63.1%（非一手来源，需核实原文）</li>
+    <li>中国养殖网《2026 年三季度生猪市场回顾与四季度展望》：Q3 全国生猪均价 10.73 元/公斤、自繁自养月均亏损 159.85 元/头（非一手来源，需核实原文）</li>
+    <li>《财务类强制退市》规则梳理（百度百科）与《市场出清提速 今年以来 20 家 A 股公司退市或锁定退市》中国经济网：退市判定规则与 2026 年执行情况（规则类参考，需以交易所现行规则原文为准）</li>
+  </ol>
+</div>
+
+<div class="disc">
+  <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</div>
+
+</div>
+
+<script>
+var names = ['正虹科技', '天域生物', '唐人神', '巨星农牧', '金新农', '新五丰', '天邦食品'];
+var cover = [16.10, 6.23, 3.57, 3.24, 2.18, 1.94, 0.53];
+var colors = ['#2e7d32', '#e6a700', '#5b8ff9', '#5b8ff9', '#e65100', '#e65100', '#c62828'];
+
+var barData = [];
+for (var i = 0; i < names.length; i++) {
+  barData.push({ value: cover[i], itemStyle: { color: colors[i] } });
+}
+
+var chart1 = echarts.init(document.getElementById('c1'));
+chart1.setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' },
+    formatter: '{b}：可覆盖 {c} 个半年度' },
+  grid: { left: 96, right: 120, top: 34, bottom: 40 },
+  xAxis: { type: 'value', name: '净资产覆盖倍数（个半年度）', max: 18 },
+  yAxis: { type: 'category', data: names },
+  series: [
+    { type: 'bar', data: barData, barWidth: '56%',
+      label: { show: true, position: 'right', formatter: '{c}×' },
+      markLine: { silent: true, symbol: 'none',
+        label: { formatter: '1× — 2026 年报转负线', position: 'insideEndTop', color: '#c62828' },
+        lineStyle: { color: '#c62828', type: 'dashed', width: 1.5 },
+        data: [{ xAxis: 1 }] },
+      markPoint: { silent: true, symbol: 'none', data: [] } }
+  ]
+});
+
+var ratioNames = ['正虹科技', '巨星农牧', '唐人神', '天域生物', '金新农', '新五丰', '天邦食品'];
+var ratios = [54.21, 69.42, 71.10, 80.99, 81.50, 84.17, 91.22];
+var ratioColors = ['#5b8ff9', '#5b8ff9', '#5b8ff9', '#e65100', '#e65100', '#e65100', '#c62828'];
+var ratioData = [];
+for (var j = 0; j < ratioNames.length; j++) {
+  ratioData.push({ value: ratios[j], itemStyle: { color: ratioColors[j] } });
+}
+
+var chart2 = echarts.init(document.getElementById('c2'));
+chart2.setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' },
+    formatter: '{b}：资产负债率 {c}%' },
+  grid: { left: 96, right: 130, top: 34, bottom: 40 },
+  xAxis: { type: 'value', name: '资产负债率（%）', max: 100 },
+  yAxis: { type: 'category', data: ratioNames },
+  series: [
+    { type: 'bar', data: ratioData, barWidth: '56%',
+      label: { show: true, position: 'right', formatter: '{c}%' },
+      markLine: { silent: true, symbol: 'none',
+        label: { formatter: '80% 风险警戒线', position: 'insideEndTop', color: '#c62828' },
+        lineStyle: { color: '#c62828', type: 'dashed', width: 1.5 },
+        data: [{ xAxis: 80 }] } }
+  ]
+});
+
+var chart3 = echarts.init(document.getElementById('c3'));
+chart3.setOption({
+  tooltip: { formatter: function (p) {
+    return p.name + '<br/>资产负债率：' + p.value[0] + '%<br/>净资产覆盖倍数：' + p.value[1] + '×';
+  } },
+  grid: { left: 80, right: 60, top: 40, bottom: 56 },
+  xAxis: { type: 'value', name: '资产负债率（%）', min: 45, max: 100 },
+  yAxis: { type: 'value', name: '净资产覆盖倍数（×）', min: 0, max: 18 },
+  series: [
+    { type: 'scatter',
+      label: { show: true, position: 'right', formatter: '{b}', fontSize: 12 },
+      data: [
+        { name: '天邦食品', value: [91.22, 0.53], symbolSize: 16 },
+        { name: '新五丰', value: [84.17, 1.94], symbolSize: 20 },
+        { name: '金新农', value: [81.50, 2.18], symbolSize: 16 },
+        { name: '天域生物', value: [80.99, 6.23], symbolSize: 12 },
+        { name: '唐人神', value: [71.10, 3.57], symbolSize: 34 },
+        { name: '巨星农牧', value: [69.42, 3.24], symbolSize: 28 },
+        { name: '正虹科技', value: [54.21, 16.10], symbolSize: 12 }
+      ],
+      itemStyle: { color: '#2f6fed', opacity: 0.72 },
+      markLine: { silent: true, symbol: 'none',
+        lineStyle: { color: '#c62828', type: 'dashed', width: 1.5 },
+        label: { color: '#c62828', formatter: '红线' },
+        data: [{ xAxis: 80 }, { yAxis: 2 }] }
+    }
+  ]
+});
+
+window.addEventListener('resize', function () {
+  chart1.resize();
+  chart2.resize();
+  chart3.resize();
+});
+</script>
+</body>
+</html>

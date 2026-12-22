@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>LH2701 + LH2703 生猪期货持仓诊断与风控建议 (2026-09-04)</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{--bg:#f7f6f2;--panel:#ffffff;--ink:#1f2328;--ink2:#4b5563;--ink3:#8a8f99;--line:#e5e7eb;--up:#d63b3b;--down:#1f9d55;--accent:#b8860b;--tag:#eef2f7;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;}
+  .wrap{max-width:1100px;margin:0 auto;padding:32px 28px 80px;}
+  h1{font-size:24px;margin:0 0 6px;}
+  h3{font-size:16px;margin:0 0 10px;color:var(--ink);}
+  .meta{color:var(--ink3);font-size:13px;margin-bottom:24px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 22px;margin-bottom:18px;}
+  .card h3{margin-bottom:12px;}
+  .pill{display:inline-block;padding:2px 10px;border-radius:12px;background:var(--tag);color:var(--ink2);font-size:12px;margin-right:6px;}
+  .pill.up{background:#fde4e4;color:var(--up);}
+  .pill.dn{background:#e1f4e8;color:var(--down);}
+  .pill.warn{background:#fff4d6;color:#a06400;}
+  .pill.neu{background:#eef2f7;color:var(--ink2);}
+  .tldr{font-size:15px;color:var(--ink);background:linear-gradient(180deg,#fdf6e3 0%,#fff 100%);border-left:4px solid var(--accent);padding:14px 18px;border-radius:4px;}
+  .tldr b{color:var(--accent);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);}
+  th{background:#fafafa;color:var(--ink2);font-weight:600;font-size:12.5px;}
+  td.num{font-family:"SF Mono",Consolas,monospace;text-align:right;}
+  td.up{color:var(--up);}
+  td.dn{color:var(--down);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr;}}
+  .chart{width:100%;height:340px;}
+  .metric{display:inline-block;margin:0 24px 8px 0;}
+  .metric b{display:block;font-size:20px;font-weight:600;}
+  .metric span{font-size:12px;color:var(--ink3);}
+  .riskbar{height:12px;background:#e1f4e8;border-radius:6px;overflow:hidden;margin:6px 0;}
+  .riskbar div{height:100%;background:linear-gradient(90deg,#1f9d55 0%,#f59e0b 70%,#d63b3b 100%);}
+  .plan-row{display:flex;align-items:flex-start;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);}
+  .plan-row:last-child{border-bottom:0;}
+  .plan-level{min-width:140px;font-family:"SF Mono",Consolas,monospace;font-weight:600;color:var(--accent);}
+  .plan-text{flex:1;}
+  .risklist{margin:0;padding-left:20px;font-size:13.5px;}
+  .risklist li{margin-bottom:6px;}
+  .disclaimer{font-size:12.5px;color:var(--ink3);line-height:1.7;border-top:1px solid var(--line);padding-top:14px;margin-top:24px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>LH2701 + LH2703 持仓诊断与风控建议</h1>
+<div class="meta">
+  数据来自用户截图（2026-09-04 盘中） · 来源：信达期货早报 / 同花顺月报 / 农业农村部 / 行业研报
+</div>
+
+<!-- TL;DR -->
+<div class="card">
+  <div class="tldr">
+    <b>核心判断：</b>您当前是 <b>高杠杆、同向、同品种</b> 的多头押注（权益 26.6 万，持仓名义本金约 140 万，风险度 62.83%）。
+    浮亏 1.1 万尚在可控范围，但<b>不建议加仓</b>。LH2701 买入价 12,750 偏高，LH2703 买入价 12,432.5 基本在合理区间。
+    建议：① <b>设硬止损</b>；② 风险度若升破 <b>75%</b> 强制减仓；③ 反弹至成本附近先<b>降杠杆</b>而非加仓。
+  </div>
+</div>
+
+<!-- 账户快照 -->
+<div class="card">
+  <h3>① 账户快照</h3>
+  <div>
+    <div class="metric"><b>265,747</b><span>客户权益（元）</span></div>
+    <div class="metric"><b>94,535</b><span>可用资金（元）</span></div>
+    <div class="metric dn"><b>-11,120</b><span>浮动盈亏（元）</span></div>
+    <div class="metric"><b>62.83%</b><span>风险度</span></div>
+  </div>
+  <div style="margin-top:12px;font-size:13px;color:var(--ink2);">
+    占用保证金 ≈ 171,212 元 · 名义持仓 ≈ 140 万元 · 实际杠杆 ≈ <b>5.3 倍</b>
+  </div>
+  <div class="riskbar"><div style="width:62.83%;"></div></div>
+  <p style="font-size:12.5px;color:var(--ink3);margin:4px 0 0;">
+    风险度 = 占用保证金 / 客户权益。62.83% 已属偏高；多数期货公司警戒线约 80–90%，强平线约 100%。
+  </p>
+</div>
+
+<!-- 持仓明细 -->
+<div class="card">
+  <h3>② 持仓明细与风险测算</h3>
+  <table>
+    <tr>
+      <th>合约</th>
+      <th>方向</th>
+      <th>手数</th>
+      <th>开仓均价</th>
+      <th>当前价（估算）</th>
+      <th>吨数</th>
+      <th>名义本金</th>
+      <th>浮动盈亏</th>
+      <th>较成本跌幅</th>
+    </tr>
+    <tr>
+      <td>生猪 2701</td>
+      <td><span class="pill up">多</span></td>
+      <td class="num">3</td>
+      <td class="num">12,750.0</td>
+      <td class="num">12,555</td>
+      <td class="num">48</td>
+      <td class="num">612,000</td>
+      <td class="num dn">-9,360</td>
+      <td class="num dn">-1.53%</td>
+    </tr>
+    <tr>
+      <td>生猪 2703</td>
+      <td><span class="pill up">多</span></td>
+      <td class="num">4</td>
+      <td class="num">12,432.5</td>
+      <td class="num">12,405</td>
+      <td class="num">64</td>
+      <td class="num">795,680</td>
+      <td class="num dn">-1,760</td>
+      <td class="num dn">-0.22%</td>
+    </tr>
+    <tr style="background:#fafafa;font-weight:600;">
+      <td>合计</td>
+      <td>—</td>
+      <td class="num">7</td>
+      <td>—</td>
+      <td>—</td>
+      <td class="num">112</td>
+      <td class="num">1,407,680</td>
+      <td class="num dn">-11,120</td>
+      <td class="num dn">-0.79%</td>
+    </tr>
+  </table>
+  <p style="font-size:12.5px;color:var(--ink3);margin-top:8px;">
+    注：当前价由截图浮亏反推，可能与实时盘口略有差异。
+  </p>
+</div>
+
+<!-- 压力测试 -->
+<div class="card">
+  <h3>③ 压力测试：再跌多少会伤筋动骨？</h3>
+  <p style="font-size:13.5px;color:var(--ink2);margin-top:0;">
+    假设 LH2701 与 LH2703 同向再跌（两者相关系数接近 1）：
+  </p>
+  <table>
+    <tr><th>生猪均价再跌</th><th>新增亏损</th><th>总浮动亏损</th><th>权益侵蚀比例</th><th>风险度变化</th><th>处置建议</th></tr>
+    <tr><td class="num">-1%</td><td class="num dn">-14,077</td><td class="num dn">-25,197</td><td class="num dn">-9.5%</td><td>↑ ~72%</td><td>密切关注</td></tr>
+    <tr><td class="num">-3%</td><td class="num dn">-42,230</td><td class="num dn">-53,350</td><td class="num dn">-20.1%</td><td>↑ ~88%</td><td>触发减仓</td></tr>
+    <tr><td class="num">-5%</td><td class="num dn">-70,384</td><td class="num dn">-81,504</td><td class="num dn">-30.7%</td><td>↑ ~107%</td><td>逼近强平</td></tr>
+  </table>
+  <p style="font-size:13px;color:var(--ink2);margin-top:10px;">
+    <b>结论：</b>您目前对生猪价格波动的弹性极高。<b>再跌 3%</b> 将使浮动亏损扩大至约 5.3 万、权益回撤 20%，风险度升至约 88%。
+    这意味着<b>不能承受连续阴线</b>，必须前置止损。
+  </p>
+</div>
+
+<!-- 持仓结构问题 -->
+<div class="card">
+  <h3>④ 持仓结构问题诊断</h3>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0;"><span class="pill up">风险点</span></h3>
+      <ul class="risklist">
+        <li><b>同品种同向重仓：</b>LH2701 与 LH2703 都是生猪多头，本质是一笔 7 手的方向性押注，没有分散效果。</li>
+        <li><b>杠杆偏高：</b>名义本金 140 万 / 权益 26.6 万 ≈ 5.3 倍，短期波动会被放大。</li>
+        <li><b>LH2701 成本偏高：</b>12,750 已接近同花顺月报给出的套保入场区上沿（12,800–13,200），上方抛压重。</li>
+        <li><b>淡季合约敞口：</b>LH2703 对应 2027 年 3 月（春节后淡季），即使周期反转，上行斜率也会被季节性压制。</li>
+        <li><b>风险度已 62.83%：</b>没有再加仓的安全边际；一旦反向波动，可用资金迅速耗尽。</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0;"><span class="pill dn">有利点</span></h3>
+      <ul class="risklist">
+        <li><b>周期反转逻辑仍在：</b>能繁母猪 3,780 万头，同比 -6.5%，10 个月传导窗口正好覆盖 LH2703 交割期。</li>
+        <li><b>LH2701 是旺季合约：</b>1 月覆盖春节消费高峰，季节性支撑强于 LH2703。</li>
+        <li><b>浮亏尚可控：</b>当前总浮亏 1.1 万，仅占权益 4.2%，未到必须止损的绝境。</li>
+        <li><b>有纠错空间：</b>可用资金 9.4 万，若执行分批止损/减仓，仍有主动权。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 操作建议 -->
+<div class="card">
+  <h3>⑤ 操作建议（按优先级排序）</h3>
+
+  <div class="plan-row">
+    <div class="plan-level">立即执行</div>
+    <div class="plan-text">
+      <b>禁止加仓</b>。当前风险度 62.83%，再加仓会直接拉高杠杆、压缩容错空间。即便看好 2027 周期，也应先处理好现有头寸。
+    </div>
+  </div>
+
+  <div class="plan-row">
+    <div class="plan-level">硬止损设定</div>
+    <div class="plan-text">
+      <b>LH2701：</b>若收盘跌破 <b>12,350</b>，减仓 1–2 手；跌破 <b>12,200</b> 再减 1 手。<br>
+      <b>LH2703：</b>若收盘跌破 <b>12,000</b>，减仓 2 手；跌破 <b>11,800</b> 清仓或仅留 1 手观察。<br>
+      <span style="color:var(--ink3);font-size:12.5px;">触发条件：收盘价跌破，非盘中瞬时插针。</span>
+    </div>
+  </div>
+
+  <div class="plan-row">
+    <div class="plan-level">风险度红线</div>
+    <div class="plan-text">
+      <b>风险度 ≥ 75%</b> 时，无论是否触发价格止损，都先减 2–3 手降杠杆；<br>
+      <b>风险度 ≥ 85%</b> 时，强制减仓至 50% 以下，保留核心逻辑仓位即可。
+    </div>
+  </div>
+
+  <div class="plan-row">
+    <div class="plan-level">反弹降杠杆</div>
+    <div class="plan-text">
+      若 LH2701 反弹至 <b>12,750–12,850</b>、LH2703 反弹至 <b>12,450–12,550</b>，<b>优先减仓而非加仓</b>。
+      建议先平掉 2 手（LH2701 或 LH2703 均可），把风险度压回 50% 以内，留剩余仓位博周期反转。
+    </div>
+  </div>
+
+  <div class="plan-row">
+    <div class="plan-level">时间止损</div>
+    <div class="plan-text">
+      若未来 <b>2–3 周</b> 内价格仍在成本下方横盘、且能繁去化数据没有进一步加速，
+      说明"强预期"已被市场充分定价，应降低仓位或换到更远月合约（LH2705/LH2707）。
+    </div>
+  </div>
+
+  <div class="plan-row">
+    <div class="plan-level">合约选择</div>
+    <div class="plan-text">
+      若只能留一个合约，<b>保留 LH2701 优于 LH2703</b>：1 月是春节旺季，季节性更强；
+      LH2703 对应 3 月淡季，且成本 12,432.5 与现价太近，向上空间不如 LH2701。
+    </div>
+  </div>
+</div>
+
+<!-- 目标价位 -->
+<div class="card">
+  <h3>⑥ 各合约关键价位速查</h3>
+  <table>
+    <tr><th>合约</th><th>成本</th><th>当前（估）</th><th>强支撑</th><th>减仓止损</th><th>第一目标</th><th>第二目标</th></tr>
+    <tr>
+      <td>LH2701</td>
+      <td class="num">12,750.0</td>
+      <td class="num">12,555</td>
+      <td class="num">12,350 / 12,200</td>
+      <td class="num up">12,350 收盘跌破</td>
+      <td class="num dn">12,800–12,900</td>
+      <td class="num dn">13,000–13,200</td>
+    </tr>
+    <tr>
+      <td>LH2703</td>
+      <td class="num">12,432.5</td>
+      <td class="num">12,405</td>
+      <td class="num">12,020 / 11,800</td>
+      <td class="num up">12,000 收盘跌破</td>
+      <td class="num dn">12,500–12,570</td>
+      <td class="num dn">12,800–13,000</td>
+    </tr>
+  </table>
+</div>
+
+<!-- 后续观察 -->
+<div class="card">
+  <h3>⑦ 每周/每月盯盘清单</h3>
+  <ul class="risklist">
+    <li><b>风险度</b>：每日收盘必看，75% 是减仓红线。</li>
+    <li><b>农业农村部能繁母猪存栏</b>：若环比转正或去化放缓，多头逻辑削弱。</li>
+    <li><b>头部猪企月度出栏量与出栏均重</b>：压产是否兑现、二育是否重新入场。</li>
+    <li><b>现货价格</b>：11 元/公斤能否守住，是期货升水能否维持的关键。</li>
+    <li><b>远近月价差</b>：若 LH2701/LH2703 与 LH2705/LH2707 价差收窄，说明远月预期也在降温。</li>
+  </ul>
+</div>
+
+<!-- 免责声明 -->
+<div class="disclaimer">
+  <b>免责声明：</b>以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。
+  任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。
+  期货交易因杠杆机制存在放大亏损的可能，过往表现不预示未来收益。
+</div>
+
+</div>
+</body>
+</html>

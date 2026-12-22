@@ -12,11 +12,25 @@
 ```
 期货分析/
 ├── AGENTS.md      # 通用规则（所有 AI 工具读取）
-├── data/          # 原始数据与清洗数据
-├── reports/       # 分析报告（HTML / Markdown）
-├── scripts/       # 抓取、清洗、计算脚本
-└── docs/          # 项目说明与方法论
+├── automations/   # 3 个收盘日报自动化的配置（提示词）与逐期执行记忆
+├── skills/        # hog-futures-daily-report 技能（SKILL.md / references / scripts / assets）
+├── data/          # 原始与清洗数据、持仓排名、期权链快照、行情快照
+├── reports/       # 分析报告：生猪 / 多晶硅 / 橡胶 / 其他
+├── scripts/       # 抓取、清洗、计算、期权、公众号发布脚本
+├── memory/        # 旧工作目录 /Volumes/KINGSTON/touzi 的日志与自动化记录归档
+├── docs/          # 项目说明、方法论、迁移记录
+└── 提示词/        # 常用提问草稿
 ```
+
+## 日报体系（生猪 / 多晶硅 / 橡胶）
+
+| 日报 | 自动化 | 报告目录 | 技能 |
+| --- | --- | --- | --- |
+| 生猪期货每日收盘分析 | 工作日 20:00 | `reports/生猪/` | `hog-futures-daily-report` |
+| 多晶硅期货每日收盘分析 | 工作日 20:00 | `reports/多晶硅/` | `hog-futures-daily-report`（方法论+脚本复用） |
+| 橡胶期货每日收盘行情与见顶预警 | 工作日 21:00 | `reports/橡胶/` | `workbuddy-finance-skill` + 日报版式 |
+
+三者共用的链路：`fetch_quotes.py` 取数 → 四象限 / 七维打分方法论 → `report-skeleton.html` 成稿 → `validate_report.py` 校验 → `wechat_draft.py` 可选发公众号。详见 `automations/README.md`、`skills/hog-futures-daily-report/SKILL.md`、`docs/迁移整理-20261222.md`。
 
 ## 快速开始
 

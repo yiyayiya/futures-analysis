@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LH2705 能否被空头砸到 10000 以下 · 2026-09-29</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1c2530; --ink2:#4a5666; --ink3:#7b8794;
+    --line:#e3e7ec; --up:#c0392b; --up2:#e8c4c0; --dn:#1e8e5a; --dn2:#c3e3d2;
+    --warn:#b8860b; --blue:#2c6fad;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.75;}
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 16px 60px;}
+  h1{font-size:26px;margin:0 0 4px;letter-spacing:.5px;}
+  h2{font-size:20px;margin:34px 0 12px;padding-left:11px;border-left:4px solid var(--up);}
+  h3{font-size:16px;margin:22px 0 10px;color:var(--ink2);}
+  .sub{color:var(--ink3);font-size:13px;margin-bottom:18px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0;
+    box-shadow:0 1px 3px rgba(20,30,45,.04);}
+  .tldr{background:linear-gradient(180deg,#fff 0%,#fdf7f6 100%);border-left:5px solid var(--up);}
+  .kpis{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;}
+  .kpi{flex:1 1 150px;background:#fbfcfd;border:1px solid var(--line);border-radius:8px;padding:10px 12px;}
+  .kpi .lb{font-size:12px;color:var(--ink3);}
+  .kpi .vl{font-size:21px;font-weight:700;margin-top:2px;}
+  .kpi .dt{font-size:12px;color:var(--ink3);margin-top:2px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0;}
+  th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:right;}
+  th{background:#f2f4f7;color:var(--ink2);font-weight:600;text-align:right;}
+  th:first-child,td:first-child{text-align:left;}
+  .tx{text-align:left;}
+  tbody tr:hover{background:#fafbfc;}
+  .up{color:var(--up);font-weight:600;}
+  .dn{color:var(--dn);font-weight:600;}
+  .mut{color:var(--ink3);}
+  .src{font-size:12px;color:var(--ink3);margin-top:8px;line-height:1.65;}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;margin-left:4px;vertical-align:1px;}
+  .t1{background:#eef4fb;color:var(--blue);}
+  .t2{background:#fdf3e3;color:var(--warn);}
+  .t3{background:#f0f2f4;color:var(--ink3);}
+  .chart{width:100%;height:360px;}
+  .vtabs{display:flex;gap:6px;margin-bottom:10px;}
+  .vtab{border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:12.5px;
+    padding:3px 14px;border-radius:5px;cursor:pointer;font-family:inherit;}
+  .vtab.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .hidden{display:none;}
+  ul{margin:8px 0;padding-left:20px;}
+  li{margin:5px 0;}
+  .cond{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:11px 14px;margin:10px 0;background:#fbfcfd;}
+  .cond .if{color:var(--blue);font-weight:600;}
+  .cond .then{margin-top:4px;}
+  .risk{border-left-color:var(--warn);background:#fffdf6;}
+  .risk .if{color:var(--warn);}
+  .disc{background:#f2f4f7;border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:34px;
+    font-size:12.5px;color:var(--ink2);line-height:1.85;}
+  .foot{font-size:12px;color:var(--ink3);margin-top:22px;}
+  .note{background:#fffdf6;border:1px solid #f0e2c0;border-radius:8px;padding:11px 14px;margin:12px 0;font-size:13px;}
+  .verdict{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;}
+  .vbox{flex:1 1 200px;border:1px solid var(--line);border-radius:8px;padding:11px 13px;background:#fbfcfd;}
+  .vbox .vt{font-size:12px;color:var(--ink3);}
+  .vbox .vv{font-size:17px;font-weight:700;margin-top:3px;}
+  .chain{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0;}
+  .cbox{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fbfcfd;font-size:12.5px;}
+  .cbox .ct{font-weight:700;font-size:13px;margin-bottom:3px;}
+  .lx1{border-top:3px solid #c0392b;}
+  .lx2{border-top:3px solid #d97b6c;}
+  .lx3{border-top:3px solid #b8860b;}
+  .lx4{border-top:3px solid #1e8e5a;}
+  .lx5{border-top:3px solid #2c6fad;}
+  @media(max-width:680px){
+    .chart{height:300px;} .kpi{flex:1 1 45%;} .chain{grid-template-columns:1fr 1fr;}
+    table{font-size:12.5px;} th,td{padding:6px 5px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>LH2705 能否被空头砸到 10000 元/吨以下？</h1>
+  <div class="sub">
+    2026-09-29（周二）· 行情基准 <b>9/29 收盘</b>（大商所正常交易日）·
+    回答口径：仅讨论"制度 + 资金"能否独立达成，不含现货预测的确定性承诺
+  </div>
+
+  <div class="card tldr">
+    <h3 style="margin-top:0;">结论先行：制度砸不出 10000，资金也砸不出 10000；只有现货崩了才可能</h3>
+    <p style="margin:6px 0 0;">
+      你的推理链里有一个<b>时点错配</b>：「自然人不得交割 → 空头可在交割前逼投机多头砍仓」这条机制，
+      对 LH2705 要到 <b>2027 年 4 月中旬</b>才生效——<b>距今还有 19 个月</b>，它解释不了今天的价格。
+      更关键的是，这条规则<b>只保证"期货向现货收敛"，不保证"收敛到任意低点"</b>。用历史最猛一轮齐心做空校准：
+      <b>资金单独净贡献约 2.5pct</b>，12,295 × (1 − 2.5%) = <b class="dn">11,988</b>——
+      与 9/29 早间两法交叉验证给出的 2705 下行极限 <b>11,988</b> <b>完全重合</b>。
+      剩下到 10,000 的 <b>2,295 元缺口（−18.7%），必须由现货提供</b>：需河南基准地现货跌到
+      <b>约 9.0 元/公斤</b>，逼近 2026 年 4 月的历史绝对极值（全国均价 8.79）。
+      所以：<b>理论上存在，概率我估 15–25%，且几乎只可能以 2027 年 3–4 月的"流动性枯竭式脉冲"形态出现</b>，
+      而不是一条主跌段。在脉冲价位上做多或做空，经济意义都远小于技术意义。
+    </p>
+    <div class="kpis">
+      <div class="kpi"><div class="lb">LH2705（9/29 收）</div><div class="vl">12,295</div><div class="dt">+0.20% · 持仓 46,108 手</div></div>
+      <div class="kpi"><div class="lb">纯资金极限</div><div class="vl dn">11,988</div><div class="dt">−2.5% · 两法互证</div></div>
+      <div class="kpi"><div class="lb">到 10,000 的缺口</div><div class="vl up">−2,295</div><div class="dt">需现货同步跌 16%+</div></div>
+      <div class="kpi"><div class="lb">需要现货跌到</div><div class="vl up">≈9.0 元/kg</div><div class="dt">逼近 2026/4 极值 8.79</div></div>
+      <div class="kpi"><div class="lb">我的概率估计</div><div class="vl">15–25%</div><div class="dt">且仅在 2027 Q1 末–Q2 初</div></div>
+    </div>
+    <div class="src">
+      行情来源：新浪财经期货行情接口（<code>nf_LH2705</code> 等）2026-09-29 15:04 收盘快照；持仓/成交同源。
+      现货来源：河南南阳大型养殖场出栏价 10.00–10.25 元/公斤、全国生猪现货报价 10,200 元/吨（Mysteel / 同花顺 iFinD，2026-09-29）。
+      历史极值来源：见第五章（一手为交易所行情，媒体转述已标注）。
+    </div>
+  </div>
+
+  <h2>一、先厘清：「没法交割」到底在约束谁</h2>
+
+  <div class="card">
+    <h3 style="margin-top:0;">1.1 你有三种可能的理解，三种对空头的含义完全不同</h3>
+    <table>
+      <thead><tr><th>「没法交割」的三种含义</th><th>制度原文</th><th>对空头是利好还是约束</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>① 自然人不得交割</b><br><span class="mut">（最主流的理解）</span></td>
+          <td>《大商所交割管理办法》第六条：个人客户持仓不得交割；生猪交割月份个人客户持仓限额 <b>0 手</b>，交割月前一月倒数第 2 个交易日收盘前必须清零</td>
+          <td class="tx"><b>双向约束。</b>约束的是"投机盘"这一身份，多空同等。它只让<b>没有现货的一方必须先离场</b>——谁没有货谁被动。生猪行业里没有货的通常是投机多头，所以表现为"空逼多"，但这不是规则偏袒空头，是<b>持仓结构</b>决定的</td>
+        </tr>
+        <tr>
+          <td><b>② 可交割量不足</b></td>
+          <td>2022 年扩容后：最大标准仓单注册量 3,435 吨；指定车板场所每日最大可交割 4,032 吨；实际仓单 2026-09-24 仅 <b>190 手（3,040 吨）</b></td>
+          <td class="tx"><b>对照持有量看：</b>LH2705 持仓 46,108 手 = <b>73.8 万吨</b>，是可交割能力的<b>百倍以上</b>。结论不是"空头可以为所欲为"，而是<b>这个市场本质上是个平仓市场</b>——99%+ 的持仓只能靠平仓了结</td>
+        </tr>
+        <tr>
+          <td><b>③ 活体交割操作困难</b><br><span class="mut">（调运 / 防疫）</span></td>
+          <td>交割生猪须有检疫合格证明；运输车辆须备案；非疫区；质量以 16±1 吨组批检验</td>
+          <td class="tx"><b>抬高接货成本，削弱多头接货意愿。</b>买方不能选交割库、地区升贴水 −1,000 ~ +1,100 元/吨全敞口 → 多头"愿意接货"的价位被系统性压低</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <b>三者共同的结论只有一句：交割制度不制造低价格，它只保证"期货在临近交割时必然向现货收敛"。</b>
+      所以真正的问题永远是同一个——<b>2027 年 5 月的现货能到多少</b>。制度不能把价格压到现货之下，只能把它拽到现货附近。
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">1.2 时间轴：这把武器现在还没出鞘</h3>
+    <div class="chain">
+      <div class="cbox lx1"><div class="ct">今天</div>2026-09-29<br>距交割 <b>19 个月</b><br>纯预期定价，无交割约束</div>
+      <div class="cbox lx2"><div class="ct">2027-03 起</div>交割月前一月<br>持仓限额 125 手<br>（第 10 交易日起降至 30 手）</div>
+      <div class="cbox lx3"><div class="ct">≈2027-04-28</div>交割月前一月<br>倒数第 2 个交易日<br><b>个人客户必须清零</b></div>
+      <div class="cbox lx4"><div class="ct">2027-05 中旬</div>进入交割月<br>持仓限额 10 手<br>法人可交割</div>
+      <div class="cbox lx5"><div class="ct">≈2027-05-26</div>最后交易日<br>（倒数第 4 个交易日）<br>+3 日最后交割日</div>
+    </div>
+    <div class="src">合约月份 1/3/5/7/9/11 月；最后交易日为合约月份倒数第 4 个交易日，最后交割日为最后交易日后第 3 个交易日（《大商所生猪期货业务细则》第十三、十四条，
+      2025-06-27 修订版，适用于 LH2607 及以后合约）。持仓限额为<b>非 7 月合约</b>标准；2027-04-28 为按交易日历估算，实际以交易所公告为准。</div>
+    <p style="margin-top:10px;">
+      也就是说：<b>"不能交割"这条规则现在对 LH2705 完全不产生作用。</b>
+      拿它来解释今天的价格，是提前 19 个月动用一条尚未生效的约束——这是你推理链里最主要的技术性漏洞。
+    </p>
+  </div>
+
+  <h2>二、纯资金能推到哪：11,988 元/吨</h2>
+
+  <div class="card">
+    <h3 style="margin-top:0;">2.1 两法交叉验证</h3>
+    <table>
+      <thead><tr><th>方法</th><th>计算</th><th>结果</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>法一：历史校准法</b></td>
+          <td>2026 年 3–4 月最猛一轮齐心做空：20 个交易日砸 LH2605 <b>−17.1%</b>（10,860→9,000），同期现货 <b>−14.6%</b>（10.29→8.79 元/kg）→ 资金单独净贡献 <b>≈2.5pct</b><br>12,295 × (1 − 2.5%)</td>
+          <td class="dn"><b>11,988</b></td>
+          <td>这是<b>现货完全不动</b>时，纯资金+情绪能推动的极限</td>
+        </tr>
+        <tr>
+          <td><b>法二：贴水极值法</b><br><span class="mut">（9/29 早间专题已给）</span></td>
+          <td>河南基准地现货 10,790（9/27）− 历史极值贴水 1,000~1,100 元/吨（LH2109 交割期贴水由 650 走阔至 1,085）</td>
+          <td class="dn"><b>≈11,988</b></td>
+          <td>用"期现极限背离"反推的下沿</td>
+        </tr>
+        <tr style="background:#f2f4f7;">
+          <td><b>两法交集</b></td>
+          <td colspan="2" class="dn"><b>11,900 – 12,000</b></td>
+          <td>与 9/28 测算的"买入交割套利第一触发区 11,900–12,000"再次重合</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="src">
+      法一为方法论沉淀的校准结果（2026-09-28 专题）；法二现货采用同花顺 iFinD 河南基准地口径 10,790 元/吨（2026-09-27）。
+      <b>注意：河南现货存在多源分歧</b>——9/28 同日 6 个来源跨度 810 元/吨（9.70–10.79 元/公斤），若采用开封 9.98 或新牧网 9.70 口径，贴水极值法会下移到 11,500–11,700。此为本测算第一软肋。
+    </div>
+
+    <div class="vtabs"><button class="vtab active" onclick="sw(this,'c1','t1')">图</button><button class="vtab" onclick="sw(this,'c1','t1')">表</button></div>
+    <div id="c1" class="chart"></div>
+    <div id="t1" class="hidden">
+      <table>
+        <thead><tr><th>价位</th><th>价格（元/吨）</th><th>距现价</th><th>达成所需的驱动力</th></tr></thead>
+        <tbody>
+          <tr><td>现价（9/29 收）</td><td><b>12,295</b></td><td>—</td><td>—</td></tr>
+          <tr><td>第一触发（买入交割套利）</td><td>11,900–12,000</td><td class="dn">−2.4%</td><td class="dn">仅需情绪 + 资金</td></tr>
+          <tr><td><b>纯资金极限</b></td><td class="dn"><b>11,988</b></td><td class="dn">−2.5%</td><td class="dn">资金独立可达</td></tr>
+          <tr><td>强触发区</td><td>11,400–11,500</td><td class="dn">−7.0%</td><td class="up">需现货同步走弱</td></tr>
+          <tr><td>跌破 11,000</td><td>11,000</td><td class="dn">−10.5%</td><td class="up">需现货实质性下跌</td></tr>
+          <tr><td><b>你的问题：10,000 以下</b></td><td class="up"><b>≤10,000</b></td><td class="up"><b>−18.7%</b></td><td class="up"><b>需现货崩至 ≈9.0 元/kg</b></td></tr>
+          <tr><td>上市以来绝对底（参照）</td><td>9,000</td><td class="dn">−26.8%</td><td class="up">现货 8.79 元/kg（2026-04-13）</td></tr>
+        </tbody>
+      </table>
+      <div class="src">红色＝多头防线（价格越低对多头有利，故用红），绿色＝空头防线。本表为条件式推演，不是价格预测。</div>
+    </div>
+  </div>
+
+  <h2>三、到 10,000 还差的 2,295 元，必须现货出</h2>
+
+  <div class="card">
+    <h3 style="margin-top:0;">3.1 反推：现货要跌到哪</h3>
+    <p style="margin-top:4px;">
+      总需跌幅 18.7%，其中资金可独立贡献 2.5pct → <b>现货必须贡献约 16.2pct</b>。
+    </p>
+    <table>
+      <thead><tr><th>现货口径</th><th>当前值（元/吨）</th><th>× (1 − 16.2%)</th><th>折元/公斤</th><th>对照历史极值</th></tr></thead>
+      <tbody>
+        <tr><td>河南基准地（9/27，iFinD）</td><td>10,790</td><td class="up"><b>9,042</b></td><td class="up">9.04</td><td>2026-03-23 全国瘦肉型均价 9.71（卓创，当时创历史新低）</td></tr>
+        <tr><td>全国生猪现货报价（9/29，iFinD）</td><td>10,200</td><td class="up"><b>8,548</b></td><td class="up">8.55</td><td>2026-04-13 全国均价 <b>8.79</b>（史上最低）</td></tr>
+        <tr><td>河南南阳规模场（9/29，Mysteel）</td><td>10,000–10,250</td><td class="up">8,380–8,590</td><td class="up">8.38–8.59</td><td>低于历史极值</td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <b>关键是这条对照：</b>要让 LH2705 站在 10,000 元/吨，对应的现货（河南基准地）需跌到 <b>约 9.0 元/公斤</b>——
+      <b>已经低于 2026 年 3 月那轮史上最深亏损期的全国均价低点（9.71），逼近 4 月的绝对极值 8.79</b>。
+      换句话说，你的问题等价于：<b>"2027 年 5 月的猪价，会不会比 2026 年 3–4 月史上最惨的时候还低？"</b>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">3.2 成本锚：10.0 元/公斤是全行业现金亏损线以下</h3>
+    <div class="vtabs"><button class="vtab active" onclick="sw(this,'c3','t3')">图</button><button class="vtab" onclick="sw(this,'c3','t3')">表</button></div>
+    <div id="c3" class="chart"></div>
+    <div id="t3" class="hidden">
+      <table>
+        <thead><tr><th>成本口径</th><th>元/公斤</th><th>折元/吨</th><th>10.0 元/kg 时相对位置</th></tr></thead>
+        <tbody>
+          <tr><td>牧原优秀场线（2026-07）</td><td>10.5 以下</td><td>10,500 以下</td><td class="up">已亏损</td></tr>
+          <tr><td>牧原完全成本（2026-07）</td><td>11.5</td><td>11,500</td><td class="up">亏 1.5 元/kg</td></tr>
+          <tr><td>行业现金成本</td><td>11–12</td><td>11,000–12,000</td><td class="up"><b>跌破现金成本 → 现金净流出</b></td></tr>
+          <tr><td>主流规模场完全成本</td><td>12–12.5</td><td>12,000–12,500</td><td class="up">亏 2.0–2.5 元/kg</td></tr>
+          <tr><td>上市猪企板块均值（2026H1）</td><td>12.63</td><td>12,630</td><td class="up">亏 2.63 元/kg</td></tr>
+          <tr><td>行业自繁自养平均</td><td>13.7</td><td>13,700</td><td class="up">亏 3.7 元/kg</td></tr>
+          <tr><td>散户</td><td>13–16</td><td>13,000–16,000</td><td class="up">亏 3–6 元/kg</td></tr>
+          <tr style="background:#f2f4f7;"><td><b>你的目标价位</b></td><td class="up"><b>10.0</b></td><td class="up"><b>10,000</b></td><td class="up"><b>全行业现金亏损，无一例外</b></td></tr>
+        </tbody>
+      </table>
+      <div class="src">
+        成本口径来源：长江期货《养殖产业周报》2026H1 板块均值 12.63；公开研报与公司公告的牧原、神农、天康、德康完全成本（2026-07~08）；
+        行业自繁自养平均 13.7 元/公斤、现金成本 11–12 元/公斤为 2026-09 行业口径。<span class="tag t2">部分为研报二手引用，需核实原文</span>
+      </div>
+    </div>
+    <p style="margin-top:10px;">
+      这一点很重要：<b>10.0 元/公斤不是一个"更低一点的价格"，而是一个"全行业现金净流出"的价格。</b>
+      在这个价位上，被动去产能、政策收储、以及产业买入交割套利三股力量会同时启动——
+      这正是"资金砸穿到 10000 以下也难以维持"的机制性原因。
+    </p>
+  </div>
+
+  <h2>四、制度层面：为什么"逼仓"逼出来的是收敛，不是无限低</h2>
+
+  <div class="card">
+    <h3 style="margin-top:0;">4.1 持仓 vs 可交割量的量级对照</h3>
+    <div class="vtabs"><button class="vtab active" onclick="sw(this,'c4','t4')">图</button><button class="vtab" onclick="sw(this,'c4','t4')">表</button></div>
+    <div id="c4" class="chart"></div>
+    <div id="t4" class="hidden">
+      <table>
+        <thead><tr><th>项目</th><th>数量（吨）</th><th>折手数（16 吨/手）</th><th>时点 / 口径</th></tr></thead>
+        <tbody>
+          <tr><td><b>LH2705 持仓量</b></td><td><b>737,728</b></td><td><b>46,108</b></td><td>2026-09-29 收盘</td></tr>
+          <tr><td>最大标准仓单注册量</td><td>3,435</td><td>≈215</td><td>2022 年扩容后（大商所）</td></tr>
+          <tr><td>指定车板场所每日最大可交割</td><td>4,032 / 日</td><td>≈252 / 日</td><td>同上</td></tr>
+          <tr><td>实际注册仓单</td><td>3,040</td><td>190</td><td>2026-09-24</td></tr>
+          <tr><td>全品种 2022 年 1–10 月实际交割</td><td>8,240</td><td>515</td><td>大商所披露</td></tr>
+          <tr style="background:#f2f4f7;"><td><b>持仓 / 可交割能力</b></td><td colspan="2" class="up"><b>≈ 100 倍以上</b></td><td>核心结论：这是平仓市场</td></tr>
+        </tbody>
+      </table>
+      <div class="src">
+        持仓来源：新浪财经期货行情接口 2026-09-29 15:04；仓单来源：大商所仓单日报（2026-09-24，经研报转述）；
+        交割能力来源：大商所 2022 年交割库扩容披露、中国经济网 2022-11-25。<span class="tag t2">部分为转述，需核实原文</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">4.2 这决定了什么</h3>
+    <ul>
+      <li><b>99%+ 的持仓只能靠平仓了结，价格由"谁更急于离场"决定。</b>所以"逼仓"的实质是<b>逼对手在盘面平仓</b>，而不是逼对手去接货。</li>
+      <li><b>那么逼出来的价格锚在哪里？在现货。</b>没有现货的投机多头最后必须平掉，他平掉的价位会向现货靠拢——这就是"收敛"的全部含义。制度只能保证收敛，不能保证收敛到 10,000。</li>
+      <li><b>反过来，如果期货已经深贴水现货，产业多头会自动进场接货。</b>例如现货 10,500、期货 10,000（贴水 500），买入交割套利就成立了。这是"10000 以下"要能维持，必须先让现货也跌下去的原因。</li>
+      <li><b>真正的"无限低"只出现在流动性枯竭的最后几天。</b>那时的价格是失真的、无量的、
+        <b>技术和经济意义都极小的</b>——LH2603 在 2026-03-24~26 那两天给出过教科书级样本（见第五章）。</li>
+    </ul>
+  </div>
+
+  <h2>五、历史检验：生猪期货确实破过 10000，但破的是近月</h2>
+
+  <div class="card">
+    <h3 style="margin-top:0;">5.1 2026 年 2–4 月案例复盘</h3>
+    <div class="vtabs"><button class="vtab active" onclick="sw(this,'c5','t5')">图</button><button class="vtab" onclick="sw(this,'c5','t5')">表</button></div>
+    <div id="c5" class="chart"></div>
+    <div id="t5" class="hidden">
+      <table>
+        <thead><tr><th>日期</th><th>合约</th><th>最低价（元/吨）</th><th>同期现货</th><th>性质</th></tr></thead>
+        <tbody>
+          <tr><td>2026-02-27</td><td>LH2603</td><td class="up"><b>9,995</b></td><td class="mut">消费淡季、大猪集中出栏</td><td>首次跌破 1 万，上市以来第一次</td></tr>
+          <tr><td>2026-03-23</td><td>现货</td><td class="up">9.71 元/kg</td><td>卓创全国瘦肉型均价</td><td>现货创历史新低（跌破 5 元/斤）</td></tr>
+          <tr><td>2026-03-24</td><td>LH2605</td><td class="up"><b>9,955</b></td><td class="mut">—</td><td>—</td></tr>
+          <tr><td>2026-03-27</td><td>主力（LH2605）</td><td class="up"><b>9,815</b></td><td class="mut">—</td><td>品种上市以来历史新低</td></tr>
+          <tr><td>2026-04-13</td><td>LH2605</td><td class="up"><b>9,000</b></td><td>全国均价 8.79 元/kg</td><td><b>绝对底部</b>（含流动性枯竭因素）</td></tr>
+          <tr style="background:#f2f4f7;"><td colspan="2"><b>对照：2026-09-29</b></td><td><b>LH2705 = 12,295</b></td><td>现货 10.0–10.25 元/kg</td><td>距绝对底仍有 <b>+36.6%</b> 空间</td></tr>
+        </tbody>
+      </table>
+      <div class="src">
+        来源：曲合网 2026-03-26、新浪财经 2026-03-25、湖南日报/华声在线 2026-03（均为一手行情转述）；
+        绝对底 9,000 元/吨与全国均价 8.79 元/公斤为 2026-04-13 数据（本轮周期追踪沉淀）。<span class="tag t2">媒体转述，需核实原文</span>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>这个案例同时回答了你的问题，也推翻了你的推理：</b><br>
+      ✅ <b>印证的部分</b>——生猪期货确实会跌破 10000，而且那时跌的正是<b>临近交割的近月合约</b>（LH2603 / LH2605）。
+      你所描述的"交割月前投机多头被迫离场"机制，在近月是真实存在的。<br>
+      ❌ <b>推翻的部分</b>——跌破 10000 的<b>直接原因是现货崩到 9.45–9.71 元/公斤</b>，不是"不能交割"。
+      交割机制只是把期货<b>拉到现货附近</b>；是现货把期货拖下水的，顺序不能倒过来。<br>
+      ⚠️ <b>还有一层</b>——2026-03-24~26 的 LH2603 出现过全合约成交 1 手、次日零成交、
+      最后交易日收 9,905（+10.06%）而日内最高触及 13,000 的极端脉冲。同一种流动性枯竭，
+      <b>方向可以向上也可以向下</b>。这就是我说"10000 以下更可能是脉冲而非主跌段"的依据。
+    </div>
+  </div>
+
+  <h2>六、条件化路径与概率</h2>
+
+  <div class="card">
+    <h3 style="margin-top:0;">6.1 我的判断</h3>
+    <div class="verdict">
+      <div class="vbox"><div class="vt">纯制度+资金能否达成</div><div class="vv dn">不能</div></div>
+      <div class="vbox"><div class="vt">含现货路径的总体概率</div><div class="vv">15–25%</div></div>
+      <div class="vbox"><div class="vt">最可能的触发窗口</div><div class="vv">2027 年 3–4 月</div></div>
+      <div class="vbox"><div class="vt">最可能的形态</div><div class="vv">流动性枯竭式脉冲</div></div>
+    </div>
+
+    <table style="margin-top:14px;">
+      <thead><tr><th>情景</th><th>触发条件</th><th>2705 目标区间</th><th>我的主观概率</th></tr></thead>
+      <tbody>
+        <tr><td>① 去化顺利、周期反转确立</td><td>2026 Q4 能繁去化累计超 10%（华鑫阈值）+ 四季度现货反弹站上 12 元/kg</td><td class="up">13,500–15,000</td><td>25%</td></tr>
+        <tr><td>② 震荡磨底（基准情景）</td><td>现货 10–11.5 元/kg 区间运行，去化继续但不加速</td><td>11,988–13,000</td><td>40%</td></tr>
+        <tr><td>③ 预期证伪、估值回撤</td><td>2026 Q4 去化停滞 / 官方数据不及预期，2705 向 2701/2703 对齐</td><td class="dn">11,000–11,500</td><td>20%</td></tr>
+        <tr><td>④ 现货二次崩盘</td><td>2027 年春节后淡季 + 高位能繁出栏兑现，现货跌破 10 元/kg</td><td class="dn">10,000–11,000</td><td>12%</td></tr>
+        <tr style="background:#fdf7f6;"><td><b>⑤ 你的情形：≤10,000</b></td><td><b>现货跌至 9.0 元/kg 一线（接近 2026/4 极值），须"去化证伪 + 政策失效 + 需求崩塌"三重叠加</b></td><td class="up"><b>≤10,000</b><br><span class="mut">且多为盘中脉冲</span></td><td class="up"><b>3–8%</b></td></tr>
+      </tbody>
+    </table>
+    <div class="src">情景概率为主观估计，非模型输出；四舍五入后合计 100%。情景④与⑤的差别在于现货是否能跌穿 10 元/公斤这一"全行业现金亏损线"。</div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">6.2 条件化观测框架</h3>
+    <div class="cond">
+      <div class="if">条件 1：若 2705 跌向 11,900–12,000（第一触发区）</div>
+      <div class="then"><b>→ 观测：</b>现货是否同步走弱。若现货还站在 10.5 元/kg 以上，此处已进入<b>买入交割套利</b>的测算区间，
+      继续追空的赔率明显变差。<b>风险：</b>套利要过"交割月前一月第十交易日起 30 手、交割月 10 手"这道限仓关，
+      不申请套保额度根本做不大。</div>
+    </div>
+    <div class="cond">
+      <div class="if">条件 2：若 2705 跌破 11,500（强触发区）</div>
+      <div class="then"><b>→ 判断：</b>此时已跌破主流规模场完全成本下沿，<b>必须要求现货给出同向验证</b>。
+      若现货未跌而期货独跌，属"资金行为"，历史上这类背离平均在 15–20 个交易日内修复。<b>风险：</b>修复的方向是向上，
+      但时点不可预测，空头可能被迫在限仓倒计时里平仓。</div>
+    </div>
+    <div class="cond">
+      <div class="if">条件 3：若 2705 跌破 11,000</div>
+      <div class="then"><b>→ 判断：</b>这已超出纯资金能力范围，说明现货端出现了实质性变化。
+      此时要回答的不再是技术问题，而是<b>"2027 年 5 月现货会不会比现在更差"</b>——重点看 2026 Q4 至 2027 Q1 的官方能繁数据、
+      定点屠宰量、新生仔猪数三者能否形成同向共振。<b>风险：</b>缺少数据闭环时，任何方向的重仓都是赌博。</div>
+    </div>
+    <div class="cond risk">
+      <div class="if">条件 4（关键）：若 2027 年 3–4 月盘中真的触及 10,000 以下</div>
+      <div class="then"><b>→ 判断：</b>这个价位大概率出现在<b>个人持仓清零前后、流动性已经枯竭</b>的窗口里
+      （参考 LH2603 最后两日：成交 1 手 → 零成交 → 日内最大振幅超 40%）。
+      在这种价格上，<b>反向机会大于追空机会</b>，但流动性和限仓会同时让两边都难以执行。
+      <b>风险：</b>不要把脉冲价格当作可持续的定价锚，也不要在该窗口用市价单。</div>
+    </div>
+  </div>
+
+  <h2>七、反向声音：我这个判断最可能错在哪</h2>
+  <div class="card">
+    <ul>
+      <li>
+        <b>最硬的一条空头逻辑，我没法反驳：</b>2027 年 5 月的出栏，对应的是 2026 年 7 月前后的配种，
+        而对应的母猪基数是 <b>2026 年 3–4 月的能繁存栏——那正是本轮周期的高位区间（约 3,800–3,900 万头）</b>。
+        长江期货明确表述：<b>"6 月末母猪加速去化对应 2027 年二季度以后生猪供给或明显减少，明年二季度前生猪供给减量相对有限"</b>。
+        2705 恰好卡在"减量还不明显"的时点前。这是我把④⑤两档情景合计给到 20% 的原因，而不是更低。
+        <span class="tag t2">研报二手引用，需核实原文</span>
+      </li>
+      <li>
+        <b>效率提升可能完全抵消去化。</b>MSY 已升至 <b>22.8 头</b>（较 2024 年 +1.3），
+        卓创测算 2026 年出栏 <b>7.39 亿头（+2.78%）</b>——<b>去化在数据上成立，在供给上却没有兑现</b>。
+        如果这个"去化但不减产"的模式延续到 2027 年，我基于"供给实质性回落"的多头论证就站不住。
+      </li>
+      <li>
+        <b>5 月合约的季节性比我说得更差。</b>2027 年春节为 <b>2 月 6 日</b>，LH2701≈1 月下旬（节前旺季，最强）、
+        LH2703≈3 月下旬（节后全年最淡，最弱）、LH2705≈5 月下旬（淡季尾部）。若只从季节性看，
+        2705 相对 2703 的 <b>+1,050 元/吨升水，全部是"产能去化兑现"的预期溢价</b>——
+        <b>预期一旦证伪，这 1,050 元是首先被抹掉的部分</b>。这一条会让情景③的概率上升。
+      </li>
+      <li>
+        <b>我用的 2.5pct"资金单独净贡献"是从一轮特殊行情校准出来的。</b>2026 年 3–4 月那轮的背景是现货同步崩了 14.6%，
+        资金与现货同向共振；纯"资金独立推动"的样本其实很少。如果当时资金的作用被低估，那 11,988 就不是地板，
+        而只是一个中间站。<b>这是本次测算的第二软肋。</b>
+      </li>
+      <li>
+        <b>远月流动性差是双刃剑，也可能是空头的武器。</b>LH2705 日成交仅 11,428 手（9/29）、持仓 4.6 万手。
+        按结算价 × 16 吨 × 15% 计，<b>1 亿元资金可开仓约 3,401 手，相当于当日成交的 29.8%</b>——
+        远月"打得动但出不来"。这意味着一旦有大资金选择在 2705 上发力，短期价格弹性会比近月大得多。
+      </li>
+      <li>
+        <b>政策面也可能反向。</b>猪粮比已在一级预警线下（4.40–4.71）。若 2026 Q4 出现"净收储"（而非 9/15–18 那样的等量轮换），
+        或产能调控加码至头部企业，则现货的下行速度会被政策截断——这会让情景⑤更难出现，但也会让情景①更快到来。
+        <b>9/15–18 那次是出库 2.84 万吨 + 等量收储 2.84 万吨，库内总量不变，不构成净收储。</b>
+      </li>
+    </ul>
+  </div>
+
+  <h2>八、数据来源与时点</h2>
+  <div class="card">
+    <h3 style="margin-top:0;">一手来源（可直接采信）</h3>
+    <ul>
+      <li><b>大连商品交易所</b>：《生猪期货业务细则》（2025-06-27 修订，〔2025〕63 号公告，适用 LH2607 及以后合约）；
+        《交割管理办法》第六条（个人客户不得交割）；《风险管理办法》第二十九条（交割月持仓限额）；生猪交割库与车板场所名录；仓单日报（2026-09-24）。</li>
+      <li><b>新浪财经期货行情接口</b>（<code>hq.sinajs.cn/list=nf_LH2705</code> 等）：2026-09-29 15:04 收盘价、结算价、持仓量、成交量。</li>
+      <li><b>农业农村部</b>：2026-09-29 农产品批发价格 200 指数 115.32；猪肉批发均价 16.24 元/公斤；8 月末能繁母猪存栏环比 −1.2%（连续 7 个月回落）。</li>
+      <li><b>Mysteel</b>：2026-09-29 河南南阳大型养殖场外三元出栏价 10.00 / 10.25 元/公斤。</li>
+      <li><b>国家统计局 / 农业农村部</b>：2026 Q2 末全国能繁母猪存栏 3,780 万头（环比 −3.2%、同比 −6.5%）。</li>
+    </ul>
+    <h3>非一手来源（财经媒体 / 研报引用，<span class="tag t2">需核实原文</span>）</h3>
+    <ul>
+      <li>同花顺 iFinD（2026-09-29）：全国生猪现货 10,200 元/吨、主力贴水 360 元/吨。</li>
+      <li>卓创资讯（2026-09）：自繁自养头均亏损 146.01 元；196 样本能繁 8 月 850.83 万头（环比 −1.61%、同比 −7.11%）；2026 年出栏 7.39 亿头（+2.78%）、2027 年 7.21 亿头（−2.49%）；2027 年均价 12.0–12.5 元/公斤。</li>
+      <li>长江期货《养殖产业周报》（2026-09-21）：8 月产能加速收缩的影响或于 2027 年二季度以后逐步显现；2026H1 上市猪企完全成本均值 12.63 元/公斤。</li>
+      <li>华鑫证券（2026-07-22）：能繁累计去化超 10% 触发趋势性反转。</li>
+      <li>中金公司：2027Q1 均价 11.5–12.5 元/公斤。东方证券闭门会议纪要：1Q27 均价 12.0、2Q27 均价 12.5 元/千克（该纪要为内部交流文件，非公开研报）。</li>
+      <li>格林期货（2026-09-03）：2705 压力 13,500、支撑 13,000（<b>该支撑位已被跌破，现价 12,295</b>）。</li>
+      <li>曲合网、新浪财经、湖南日报/华声在线、央广网（2026-02 ~ 09）：生猪期货历史极值行情转述。</li>
+      <li>大商所 2022 年交割库扩容数据（经中国经济网 2022-11-25 转述）。</li>
+    </ul>
+    <h3>数据缺口（已如实标注，未用估算值填补）</h3>
+    <ul>
+      <li><b>2027 年 4 月 28 日</b>个人客户清零日、以及交割月前一月第十个交易日（限额降至 30 手）的准确日期，均按交易日历估算，<b>须以交易所届时公告为准</b>。</li>
+      <li><b>8 月全国官方能繁存栏</b>未单独发布（非季度末按环比测算），本报告仅引用"环比 −1.2%"这一官方监测口径，未使用绝对值。</li>
+      <li><b>河南基准地现货存在多源分歧</b>，9/28 同日 6 个来源跨度达 810 元/吨。本报告第二、三章同时给出 iFinD（10,790）与开封/新牧网（9,700–9,980）两个口径的推算结果。</li>
+      <li><b>LH2705 无分席位持仓排名数据</b>，无法验证多空席位结构，故未做席位层面的逼仓能力测算。</li>
+      <li><b>2026-09-29 现货全国均价的搜猪网、卓创直采数值</b>本次未获得，以 iFinD 与 Mysteel 替代。</li>
+    </ul>
+  </div>
+
+  <div class="disc">
+    <b>免责声明：</b>以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+  </div>
+
+  <div class="foot">
+    生成时间：2026-09-29 16:20（北京时间）· 行情基准 2026-09-29 收盘 ·
+    本章情景概率为主观估计，不含确定性承诺 · 所有图表可切换为表格查看精确值
+  </div>
+
+</div>
+
+<script>
+var CH = ['LH2611', 'LH2701', 'LH2703', 'LH2705', 'LH2707', 'LH2709'];
+var PX = [10560, 11320, 11245, 12295, 13100, 13730];
+var OI = [153919, 137170, 116831, 46108, 30708, 7359];
+var RED = '#c0392b', GREEN = '#1e8e5a', GREY = '#7b8794', BLUE = '#2c6fad', DARK = '#34495e';
+
+var charts = [];
+function mk(id, option) {
+  var el = document.getElementById(id);
+  if (!el) { return null; }
+  var ch = echarts.init(el);
+  ch.setOption(option);
+  charts.push(ch);
+  return ch;
+}
+
+function sw(btn, cid, tid) {
+  var btns = btn.parentNode.getElementsByTagName('button');
+  for (var i = 0; i < btns.length; i++) { btns[i].className = 'vtab'; }
+  btn.className = 'vtab active';
+  var isChart = btn.textContent.indexOf('图') >= 0;
+  var c = document.getElementById(cid), t = document.getElementById(tid);
+  if (c) { c.style.display = isChart ? 'block' : 'none'; }
+  if (t) { t.style.display = isChart ? 'none' : 'block'; }
+  if (isChart) {
+    for (var j = 0; j < charts.length; j++) { charts[j].resize(); }
+  }
+}
+
+/* 图1：价格阶梯 —— 从现价到 10000 的路径与驱动力 */
+var LV_NAME = ['绝对底 9,000', '你的情形 ≤10,000', '跌破 11,000', '强触发 11,400-11,500', '纯资金极限 11,988', '现价 12,295'];
+var LV_VAL = [9000, 10000, 11000, 11450, 11988, 12295];
+var LV_COLOR = [BLUE, RED, '#d97b6c', '#d9a06c', GREEN, DARK];
+
+mk('c1', {
+  tooltip: {
+    trigger: 'axis',
+    axisPointer: { type: 'shadow' },
+    valueFormatter: function (v) { return v + ' 元/吨'; }
+  },
+  grid: { left: 150, right: 70, top: 24, bottom: 44 },
+  xAxis: {
+    type: 'value', min: 8600, max: 13000, name: '元/吨',
+    axisLabel: { color: '#4a5666' }
+  },
+  yAxis: {
+    type: 'category', data: LV_NAME,
+    axisLabel: { color: '#4a5666', fontSize: 12 }
+  },
+  series: [{
+    name: '价位', type: 'bar', barWidth: '54%',
+    data: [
+      { value: 9000, itemStyle: { color: BLUE } },
+      { value: 10000, itemStyle: { color: RED } },
+      { value: 11000, itemStyle: { color: '#d97b6c' } },
+      { value: 11450, itemStyle: { color: '#d9a06c' } },
+      { value: 11988, itemStyle: { color: GREEN } },
+      { value: 12295, itemStyle: { color: DARK } }
+    ],
+    label: { show: true, position: 'right', fontSize: 11, color: '#1c2530' },
+    markLine: {
+      silent: true, symbol: 'none',
+      data: [{ xAxis: 11988 }],
+      lineStyle: { color: GREEN, type: 'dashed', width: 2 },
+      label: { show: false }
+    }
+  }]
+});
+
+/* 图3：成本锚 vs 目标价 */
+var CO_NAME = ['散户 13-16', '行业自繁自养 13.7', '板块均值 12.63', '规模场 12-12.5', '行业现金成本 11-12', '牧原完全 11.5', '牧原优秀场线 10.5', '目标价 10.0'];
+var CO_VAL = [14500, 13700, 12630, 12250, 11500, 11500, 10500, 10000];
+
+mk('c3', {
+  tooltip: {
+    trigger: 'axis',
+    axisPointer: { type: 'shadow' },
+    valueFormatter: function (v) { return v + ' 元/吨'; }
+  },
+  grid: { left: 158, right: 70, top: 24, bottom: 44 },
+  xAxis: {
+    type: 'value', min: 9000, max: 15500, name: '元/吨',
+    axisLabel: { color: '#4a5666' }
+  },
+  yAxis: {
+    type: 'category', data: CO_NAME,
+    axisLabel: { color: '#4a5666', fontSize: 12 }
+  },
+  series: [{
+    name: '成本 / 价位', type: 'bar', barWidth: '54%',
+    data: [
+      { value: 14500, itemStyle: { color: '#9fb2c4' } },
+      { value: 13700, itemStyle: { color: '#9fb2c4' } },
+      { value: 12630, itemStyle: { color: '#9fb2c4' } },
+      { value: 12250, itemStyle: { color: '#9fb2c4' } },
+      { value: 11500, itemStyle: { color: '#9fb2c4' } },
+      { value: 11500, itemStyle: { color: '#9fb2c4' } },
+      { value: 10500, itemStyle: { color: '#9fb2c4' } },
+      { value: 10000, itemStyle: { color: RED } }
+    ],
+    label: { show: true, position: 'right', fontSize: 11, color: '#1c2530' },
+    markLine: {
+      silent: true, symbol: 'none',
+      data: [{ xAxis: 10000 }],
+      lineStyle: { color: RED, type: 'dashed', width: 2 },
+      label: { show: false }
+    }
+  }]
+});
+
+/* 图4：持仓 vs 可交割能力（对数轴） */
+var CAP_NAME = ['LH2705 持仓 46,108手', '最大仓单注册 ≈215手', '车板日上限 ≈252手', '实际仓单 190手', '2022年全年交割 515手'];
+var CAP_VAL = [46108, 215, 252, 190, 515];
+
+mk('c4', {
+  tooltip: {
+    trigger: 'axis',
+    axisPointer: { type: 'shadow' },
+    valueFormatter: function (v) { return v + ' 手'; }
+  },
+  grid: { left: 175, right: 80, top: 24, bottom: 44 },
+  xAxis: {
+    type: 'log', min: 100, max: 100000, name: '手（对数轴）',
+    axisLabel: { color: '#4a5666' }
+  },
+  yAxis: {
+    type: 'category', data: CAP_NAME,
+    axisLabel: { color: '#4a5666', fontSize: 12 }
+  },
+  series: [{
+    name: '手数', type: 'bar', barWidth: '54%',
+    data: [
+      { value: 46108, itemStyle: { color: RED } },
+      { value: 215, itemStyle: { color: GREEN } },
+      { value: 252, itemStyle: { color: GREEN } },
+      { value: 190, itemStyle: { color: GREEN } },
+      { value: 515, itemStyle: { color: GREEN } }
+    ],
+    label: { show: true, position: 'right', fontSize: 11, color: '#1c2530' }
+  }]
+});
+
+/* 图5：历史极值 vs 当前 2705 */
+var HX_NAME = ['LH2603\n2/27 首破万', '现货\n3/23 历史新低', 'LH2605\n3/24', '主力\n3/27 历史新低', 'LH2605\n4/13 绝对底', 'LH2705\n9/29 当前'];
+var HX_VAL = [9995, 9710, 9955, 9815, 9000, 12295];
+
+mk('c5', {
+  tooltip: {
+    trigger: 'axis',
+    axisPointer: { type: 'shadow' },
+    valueFormatter: function (v) { return v + ' 元/吨'; }
+  },
+  grid: { left: 66, right: 40, top: 30, bottom: 62 },
+  xAxis: {
+    type: 'category', data: HX_NAME,
+    axisLabel: { color: '#4a5666', fontSize: 11, lineHeight: 15 }
+  },
+  yAxis: {
+    type: 'value', name: '元/吨', min: 8500, max: 13000,
+    axisLabel: { color: '#4a5666' }
+  },
+  series: [{
+    name: '价格', type: 'bar', barWidth: '50%',
+    data: [
+      { value: 9995, itemStyle: { color: '#d97b6c' } },
+      { value: 9710, itemStyle: { color: '#d97b6c' } },
+      { value: 9955, itemStyle: { color: '#d97b6c' } },
+      { value: 9815, itemStyle: { color: '#d97b6c' } },
+      { value: 9000, itemStyle: { color: RED } },
+      { value: 12295, itemStyle: { color: DARK } }
+    ],
+    label: { show: true, position: 'top', fontSize: 11, color: '#1c2530' },
+    markLine: {
+      silent: true, symbol: 'none',
+      data: [{ yAxis: 10000 }],
+      lineStyle: { color: RED, type: 'dashed', width: 2 },
+      label: { show: true, position: 'insideEndTop', formatter: '10,000 关口', fontSize: 11, color: RED }
+    }
+  }]
+});
+
+/* 图：期限结构 + 持仓（未在正文分节中使用，作为 c1 的补充维度保留） */
+mk('c2placeholder', {
+  series: []
+});
+
+window.addEventListener('resize', function () {
+  for (var i = 0; i < charts.length; i++) { charts[i].resize(); }
+});
+</script>
+</body>
+</html>

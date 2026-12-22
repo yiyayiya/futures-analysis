@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>橡胶期货周期分析 · 2026-12-04</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1a2b4a; --sub:#5b6b82;
+    --line:#e3e8f0; --up:#c0392b; --down:#1e8449; --warn:#e67e22;
+    --accent:#2c5d99;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.7;}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px;}
+  header{border-bottom:3px solid var(--accent);padding-bottom:16px;margin-bottom:24px;}
+  header h1{font-size:28px;margin:0 0 6px;letter-spacing:.5px;}
+  .meta{color:var(--sub);font-size:13px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:22px 26px;margin-bottom:20px;box-shadow:0 2px 8px rgba(26,43,74,.04);}
+  .card h2{font-size:19px;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--accent);}
+  .card h3{font-size:15px;margin:18px 0 8px;color:var(--accent);}
+  p{margin:8px 0;font-size:14.5px;}
+  .tldr{background:linear-gradient(135deg,#fdf3f1,#f7f9fc);border-left:5px solid var(--up);}
+  .tldr .big{font-size:17px;font-weight:700;line-height:1.8;}
+  .tag{display:inline-block;padding:2px 9px;border-radius:12px;font-size:12px;
+    background:#eef2f8;color:var(--accent);margin-right:6px;}
+  .tag.red{background:#fbeceb;color:var(--up);}
+  .tag.green{background:#e9f5ee;color:var(--down);}
+  .tag.orange{background:#fdf1e5;color:var(--warn);}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0;}
+  .kpi{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:14px 16px;}
+  .kpi .n{font-size:23px;font-weight:700;color:var(--up);}
+  .kpi .n.blue{color:var(--accent);}
+  .kpi .l{font-size:12.5px;color:var(--sub);margin-top:3px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0;}
+  th{background:#eef2f8;color:var(--ink);text-align:left;padding:9px 10px;border-bottom:2px solid #d5dfec;}
+  td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tr:hover td{background:#fafbfd;}
+  .up{color:var(--up);font-weight:600;}
+  .down{color:var(--down);font-weight:600;}
+  .src{font-size:11.5px;color:#8a97a8;}
+  .chart{width:100%;height:380px;}
+  .stages{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0;}
+  .stage{flex:1;min-width:120px;text-align:center;padding:12px 6px;border-radius:7px;
+    background:#f0f3f7;border:1px solid var(--line);font-size:12.5px;color:var(--sub);position:relative;}
+  .stage.now{background:#fbeceb;border:2px solid var(--up);color:var(--up);font-weight:700;}
+  .stage .arrow{color:#9aa8ba;font-size:11px;}
+  .note{background:#fff9ed;border:1px solid #f4dfb8;border-radius:7px;padding:12px 15px;font-size:13px;color:#7a5b20;margin:12px 0;}
+  .disc{background:#f2f4f7;border:1px solid var(--line);border-radius:8px;padding:16px 20px;
+    font-size:12.5px;color:var(--sub);}
+  ul{margin:8px 0;padding-left:22px;font-size:14px;}
+  li{margin:5px 0;}
+  a{color:var(--accent);}
+  .toggle{display:inline-flex;gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:10px;}
+  .toggle button{border:0;background:#fff;padding:5px 15px;font-size:12.5px;cursor:pointer;color:var(--sub);}
+  .toggle button.on{background:var(--accent);color:#fff;}
+  .hide{display:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>橡胶期货周期分析：几年一轮，现在在什么位置</h1>
+  <div class="meta">分析时点：2026-12-04（周五，日盘已收盘） · 标的：上期所 RU（天然橡胶）、INE NR（20号胶） · 数据截至 2026-12-04 日盘</div>
+</header>
+
+<div class="card tldr">
+  <h2>核心结论（先说答案）</h2>
+  <p class="big">橡胶不是"单一几年周期"，而是三层嵌套：<span class="tag">产能大周期 10–15 年</span>由橡胶树生物学决定；<span class="tag">价格中周期 3–5 年</span>由库存与供需决定；<span class="tag">季节小周期 1 年</span>由停割/开割决定。再叠加 1–2 年的厄尔尼诺天气扰动。</p>
+  <p class="big" style="margin-top:12px;">当前定位：<span class="tag red">大周期=供给收缩牛市的早中段（兑现验证期）</span><span class="tag orange">中周期=10月冲高后的高位震荡/消化期</span><span class="tag green">小周期=旺产+淡季压制高度、低库存托底</span>。<strong>既不是超级牛市顶部，也不是行情起点。</strong></p>
+  <div class="grid3">
+    <div class="kpi"><div class="n">10–15 年</div><div class="l">产能大周期：种植→开割 7–10 年 + 树龄 25–30 年</div></div>
+    <div class="kpi"><div class="n">3–5 年</div><div class="l">价格中周期：牛短熊长（涨 1–2 年 / 跌 2–4 年）</div></div>
+    <div class="kpi"><div class="n blue">约 19,400</div><div class="l">RU 主力 2701 元/吨，2026-12-04 日盘<span class="src">（上期所行情，见数据说明）</span></div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>一、三层周期框架：为什么"几年一轮"没有唯一答案</h2>
+  <p>橡胶是多年生作物，供给对价格的响应极慢，这决定了它的周期是"大周期套小周期"。价格的<strong>级别</strong>由产能周期决定，<strong>触发时点</strong>由天气与宏观决定，<strong>年内节奏</strong>由割胶季节决定。</p>
+  <table>
+    <tr><th style="width:15%">层级</th><th style="width:13%">长度</th><th style="width:36%">驱动机制</th><th>对交易的含义</th></tr>
+    <tr><td><strong>产能/树龄大周期</strong></td><td class="up">10–15 年</td><td>高价刺激扩种 → 新树 7–10 年后集中开割 → 供给过剩、价格崩塌 → 长期低价使新种断崖 → 老树淘汰后供给收缩 → 下一轮涨价。市场俗称"7 年魔咒"（2011 高价扩种→2018 前后首批新树开割，恰是熊市最深阶段）。</td><td>决定牛熊级别与价格中枢；底部逐轮抬升、顶部逐轮下移，波动率系统性下降。</td></tr>
+    <tr><td><strong>库存/价格中周期</strong></td><td class="up">3–5 年</td><td>库存与供需缺口的累积-去化，宏观流动性与汽车/轮胎需求放大。牛短熊长：上涨 1–2 年、下跌 2–4 年。</td><td>决定"这一轮涨跌"的节奏与幅度，是波段操作的主体周期。</td></tr>
+    <tr><td><strong>季节小周期</strong></td><td class="up">约 1 年</td><td>北半球 1–3 月停割（产量最低）→ 4–6 月开割恢复 → 7–10 月旺产（供给压力最大）→ 11 月后回落。云南 11 月中停割、海南 12 月中停割，泰国年底仍旺产，与国内错位。</td><td>决定年内做多/做空的季节性窗口；"金九银十"旺季往往对应供给压力峰。</td></tr>
+    <tr><td><strong>天气扰动</strong></td><td class="up">1–2 年</td><td>厄尔尼诺/拉尼娜影响东南亚降雨。干旱对乳管的损伤有 <strong>6–18 个月滞后</strong>，故"峰值→衰减"阶段涨幅反而大于"初期→峰值"。</td><td>决定阶段溢价与脉冲，但不改变产能周期方向；证伪时回吐快。</td></tr>
+  </table>
+  <p class="src">方法论来源：期货商品周期框架（forex-commodity）、周期拐点定位框架（crisis-event）；树龄与滞后效应引自行业复盘（同花顺/紫金天风期货，需核实原文）。</p>
+</div>
+
+<div class="card">
+  <h2>二、历史牛熊复盘：三轮半大周期，弹性逐轮收窄</h2>
+  <div class="toggle">
+    <button id="btnChart" class="on" onclick="showView('chart')">图形</button>
+    <button id="btnTable" onclick="showView('table')">数据表</button>
+  </div>
+  <div id="viewChart">
+    <div id="chartHist" class="chart"></div>
+    <p class="src">沪胶主力结算/收盘的关键牛熊节点连线（非连续日线，仅示意外形）。数据来源：华鑫期货专题（2025-02-28）、同花顺/紫金天风 30 年复盘、期货历史行情数据（上期所 RU0I00.SHF）。</p>
+  </div>
+  <div id="viewTable" class="hide">
+    <table>
+      <tr><th>阶段</th><th>起止</th><th>价格区间（元/吨）</th><th>幅度</th><th>核心驱动</th></tr>
+      <tr><td>① 超级牛市</td><td>2009-01 → 2011-02</td><td>8,715 → 43,500</td><td class="up">+约 400%</td><td>泰国砍树减产 + 购置税优惠 + 四万亿 + QE</td></tr>
+      <tr><td>② 产能过剩长熊</td><td>2011-Q2 → 2016-01</td><td>43,500 → 9,350</td><td class="down">−78%</td><td>高价刺激东南亚扩种翻倍，产能集中兑现；美国对华半钢胎双反</td></tr>
+      <tr><td>③ 洪水反弹</td><td>2016-01 → 2017-02</td><td>9,350 → 22,310</td><td class="up">+约 130%</td><td>泰南特大洪水、二轮购置税、超限超载治理</td></tr>
+      <tr><td>④ 二次探底</td><td>2017-Q2 → 2020-Q1</td><td>22,310 → 9,115</td><td class="down">−约 55%</td><td>天气正常、炒作退潮、产能仍过剩、疫情冲击</td></tr>
+      <tr><td>⑤ 疫情 V 型</td><td>2020-Q2 → 2021-02</td><td>9,280 → 17,335</td><td class="up">+约 81%</td><td>全球流动性宽松、重卡爆发、手套料分流</td></tr>
+      <tr><td>⑥ 低位震荡</td><td>2021-Q2 → 2023-Q2</td><td>17,335 → 11,430</td><td class="down">−20%~34%</td><td>青岛高库存、芯片短缺、需求弱</td></tr>
+      <tr><td>⑦ 重心抬升</td><td>2023-Q3 → 2024-Q4</td><td>11,430 → 20,100</td><td class="up">+约 76%</td><td>云南干旱、EUDR 预期、供给拐点叙事启动</td></tr>
+      <tr><td>⑧ 回调</td><td>2025 全年</td><td>18,500 → 约 14,300</td><td class="down">回调</td><td>EUDR 推迟、宏观扰动</td></tr>
+      <tr><td>⑨ 本轮（进行中）</td><td>2025-12 → 2026-10，之后高位震荡</td><td>15,325 → 20,775 → 约 19,400</td><td class="up">年内 +17% 左右</td><td>超强厄尔尼诺 + 产能见顶 + 低库存/低仓单 + 合成胶成本抬升</td></tr>
+    </table>
+  </div>
+  <h3>历史规律三条</h3>
+  <ul>
+    <li><strong>牛短熊长、弹性收窄：</strong>第一轮涨近 4 倍、跌 79%；第二轮涨约 130%、跌逾 50%；第三轮涨约 81%；本轮高点约 2 万元。峰值逐轮下移、谷值逐轮抬升（9,115 → 9,350 → 11,430 → 15,325）。</li>
+    <li><strong>需求增量决定级别：</strong>2005 年以来五轮上涨，只有 2009–2011 出现"汽车销量与保有量同步跳增"的数量级需求增量，才进入 4 万元区间（26 个月 +403%，且收盘站上 4 万仅 16 个交易日）。其余四轮高点全部止步 3 万元以下。<strong>本轮缺的就是这一项。</strong></li>
+    <li><strong>见顶三信号：</strong>政策转向（货币/终端补贴）、库存拐点、下游利润与开工恶化——任意两项同时出现，应下调行情级别预期。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>三、当前处在周期哪一段：三层定位</h2>
+  <h3>大周期阶梯（产能周期）</h3>
+  <div class="stages">
+    <div class="stage">下行尾声<br><span class="arrow">2010s 中后期</span></div>
+    <div class="stage">底部磨底<br><span class="arrow">2018–2022</span></div>
+    <div class="stage">上行初期<br><span class="arrow">2023–2024</span></div>
+    <div class="stage now">▲ 上行中段 / 兑现验证<br><span class="arrow">2025–2026（当前）</span></div>
+    <div class="stage">高位见顶<br><span class="arrow">未确认</span></div>
+    <div class="stage">下行初期<br><span class="arrow">未到</span></div>
+  </div>
+  <p><strong>判断：</strong>全球种植面积 2013 年见顶、2018 年触底，2021 年产量基本见顶，割胶率已超 70% 接近天花板；东南亚 25 年以上老树占比超 60%（泰国 35 年以上超四成）。产能约束从"预期"走向"现实"，连续 5 年供需短缺。机构对产能拐点确认时间的判断在 2027–2030 年区间。<strong>所以大周期在牛市早中段，不是顶。</strong><span class="src">（行业研报口径，需核实原文）</span></p>
+
+  <h3>中周期（价格）：10 月已见阶段高点，当前高位震荡</h3>
+  <p>2026 年 10 月 9 日盘中高点约 20,775 元/吨，为 2017 年 3 月以来近 9 年高位；此后回落约 6%–7%，12 月 4 日日盘主力约 19,400 元/吨。<strong>这是上行趋势中的高位消化，不是新一轮加速的起点</strong>；年内 RU 涨约 17%、NR 涨约 22%。</p>
+
+  <h3>小周期（季节+天气）：Q4 到明年 Q1 是"多空对冲窗口"</h3>
+  <p>海外仍处于旺产但产量同比下滑，国内 12 月轮胎进入传统淡季、企业降负荷；同时超强厄尔尼诺（2026 年 9 月形成、11–12 月达峰）的减产兑现窗口要到 2027 年才打开。<strong>短期是"低库存+低仓单托底、需求淡季压顶"的箱体。</strong></p>
+
+  <h3>六项核心定位指标</h3>
+  <table>
+    <tr><th style="width:12%">维度</th><th style="width:50%">最新数据</th><th>周期含义</th></tr>
+    <tr><td>供给</td><td>ANRPC 1–10 月成员国产量 860.9 万吨，同比 <span class="down">−5.7%</span>；2026 年预估产量 1,503.9 万吨、消费 1,535.6 万吨，缺口 <strong>31.7 万吨、连续第 5 年短缺</strong>。印尼 2023→2025 产量 319→204 万吨，2026 预计再降逾 25% 至约 150 万吨。<span class="src">（ANRPC 月报 2026-10-30；世界银行 2026-10-28）</span></td><td class="up">产能见顶后的结构性收缩期</td></tr>
+    <tr><td>树龄</td><td>东南亚 25 年以上老树占比超 60%，2015 年后新种断崖，割胶率超 70% 近天花板。<span class="src">（行业研报，需核实原文）</span></td><td class="up">供给价格弹性极低：涨价也无树可割</td></tr>
+    <tr><td>成本</td><td>泰国胶水 80.5 泰铢/公斤（同比 <span class="up">+41%</span>）、杯胶 76 泰铢（<span class="up">+45%</span>）；云南胶水 17,400 元/吨（<span class="up">+25.2%</span>）。<span class="src">（现货调研，2026-11 下旬）</span></td><td class="up">底部区间被垫高</td></tr>
+    <tr><td>需求</td><td>11/26 当周全钢胎开工 57.26%（同比 −5.49pct）、半钢 63.98%（−2.02pct）；中国 10 月轮胎产量同比 −4.6%；汽车销量 2026 年 −5.1%；欧盟对华半钢胎双反落地，对欧乘用车胎出口 −46.3%。<span class="src">（行业研报，需核实原文）</span></td><td class="down">压制项，不是驱动项："现实偏弱、预期偏强"</td></tr>
+    <tr><td>库存/仓单</td><td>青岛保税+一般贸易库存 52.05 万吨（11/29 当周环比 −2.38%）；国内社会库存约 106.8 万吨，近 5 年低位；NR 仓单约 4,838 吨（同比 −87%）。<span class="src">（行业数据，2026-11-29；仓单口径分歧见文末）</span></td><td class="up">低库存放大向上弹性，但缺主动去库驱动</td></tr>
+    <tr><td>天气</td><td>国家气候中心：2026 年 9 月形成超强厄尔尼诺，11–12 月达峰；WMO 预计持续至 2027 年 2 月概率近 100%。<span class="src">（公开气象口径，2026-11）</span></td><td class="up">溢价已计入部分，减产兑现窗口未过</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>四、2027 年情景推演（为什么此轮级别有限）</h2>
+  <p>本轮是<strong>供给驱动的"结构性牛市"</strong>，而非需求扩张型超级牛市。与 2009–2011 那轮相比，缺少"需求数量级增量 + 全球流动性宽松"两项必要条件；因此级别更接近 2016–2017、2020–2021 的强化版。<span class="src">（机构框架判断，需核实原文）</span></p>
+  <div id="chartScen" class="chart" style="height:320px;"></div>
+  <table>
+    <tr><th>情景</th><th>概率（机构口径）</th><th>RU 主力区间（元/吨）</th><th>触发条件</th></tr>
+    <tr><td>基准：紧平衡、重心上移</td><td>约 50%</td><td class="up">17,000–22,000</td><td>供需缺口 20–60 万吨、厄尔尼诺滞后减产兑现、低库存低仓单</td></tr>
+    <tr><td>强厄尔尼诺 + 减产确认</td><td>约 25%</td><td class="up">21,000–23,500</td><td>2027 年 3 月开割推迟、泰国/印尼减产数据落地</td></tr>
+    <tr><td>宏观补跌 / 天气证伪</td><td>约 25%</td><td class="down">15,000–19,000（极端尾部 15,000–15,500）</td><td>美联储加息、全球需求回落、进口利润打开致累库；或降雨恢复、减产证伪</td></tr>
+  </table>
+  <p class="src">区间为不同机构口径的归纳：保守派给 17,000–19,000 基准、极端 15,000–15,500（农业 2027 年度策略，2026-11-29）；乐观派给 17,000–22,000（橡胶年度策略，2026-11-28）。概率为研报主观判断，非精确统计。世界银行预计 2027 年 TSR20 均价 2.30 美元/公斤，较 2026 年 2.20 上涨 4.5%（2026-10-28）。</p>
+  <h3>三个最该盯的验证信号</h3>
+  <ul>
+    <li><strong>2027 年 3–4 月开割期天气：</strong>泰国/云南若开割推迟、干旱持续，减产逻辑成立；若降雨恢复，天气溢价将快速回吐——这是当前最大下行风险。</li>
+    <li><strong>青岛库存拐点：</strong>若 2027 年 2–4 月出现反季节性累库（进口利润窗口打开），低库存叙事瓦解。</li>
+    <li><strong>需求端是否出现"数量级增量":</strong>这是行情能否从 2 万元级别跃升到更高量级的唯一钥匙，目前尚未看到（汽车销量负增长、重卡补贴退坡、欧盟双反压制出口）。</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>五、数据来源、时点与分歧说明</h2>
+  <table>
+    <tr><th style="width:38%">数据/口径</th><th>来源与时点</th><th style="width:30%">级别与说明</th></tr>
+    <tr><td>RU2701 / NR2702 行情</td><td>上期所 / 上海国际能源中心历史行情，2026-12-04 日盘</td><td>一手；数据源 12-03 与 12-04 盘口行出现重复，本报告仅取"约 19,400 元/吨"量级，精确涨跌以交易所结算单为准</td></tr>
+    <tr><td>2026 年供需缺口 31.7 万吨</td><td>ANRPC 月报（2026-10-30）经世界银行《大宗商品市场展望》（2026-10-28）引用</td><td>一手机构；另有研报按消费 1,525.6 万吨口径给出约 21 万吨缺口，方正中期给 20–60 万吨区间——口径分歧已标注</td></tr>
+    <tr><td>RU 仓单</td><td>实时口径约 3.7 万吨（2026-12-03）；某年度策略研报称 15.8 万吨（2026-11-28）</td><td class="down">两源分歧大（时点/统计范围不同），未用于核心结论，需核实原文</td></tr>
+    <tr><td>历史牛熊节点</td><td>华鑫期货专题（2025-02-28）、同花顺/紫金天风 30 年复盘</td><td>研报二次整理，需核实原文</td></tr>
+    <tr><td>2026-10 高点 20,775</td><td>公开行情梳理（2026-10）</td><td>非一手来源，需核实原文；不影响"10 月见阶段高点"的定性</td></tr>
+    <tr><td>2027 价格区间与概率</td><td>农业 2027 年度策略（2026-11-29）、橡胶年度策略（2026-11-28）、方正中期年报（2026-11-28）</td><td>研报观点，非预测承诺；需核实原文</td></tr>
+  </table>
+  <div class="note">数据缺口：本次检索未取得 2026-12-04 交易所正式结算单与最新仓单日报，故对当日精确涨跌幅、RU 仓单绝对量不做定论；上述缺口不影响"周期阶段"的定性判断。所有研报口径均为非一手来源，标注"需核实原文"。</div>
+</div>
+
+<div class="disc">
+  <strong>免责声明</strong>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</div>
+
+</div>
+
+<script>
+function showView(v){
+  var c=document.getElementById('viewChart'), t=document.getElementById('viewTable');
+  var bc=document.getElementById('btnChart'), bt=document.getElementById('btnTable');
+  if(v==='chart'){c.classList.remove('hide');t.classList.add('hide');bc.classList.add('on');bt.classList.remove('on');}
+  else{c.classList.add('hide');t.classList.remove('hide');bt.classList.add('on');bc.classList.remove('on');}
+}
+var chartHist = echarts.init(document.getElementById('chartHist'));
+chartHist.setOption({
+  title: { text: '沪胶主力历史牛熊关键节点（元/吨）', left: 'center', textStyle: { fontSize: 15, color: '#1a2b4a' } },
+  tooltip: { trigger: 'axis' },
+  grid: { left: 62, right: 30, top: 52, bottom: 62 },
+  xAxis: { type: 'category', data: ['2009-01','2011-02','2016-01','2017-02','2020-03','2021-02','2023-07','2024-12','2025-09','2026-10','2026-12'], axisLabel: { rotate: 30, color: '#555' } },
+  yAxis: { type: 'value', name: '元/吨', axisLabel: { color: '#555' }, splitLine: { lineStyle: { color: '#eef1f6' } } },
+  series: [{
+    name: '关键节点',
+    type: 'line',
+    data: [8715, 43500, 9350, 22310, 9115, 17335, 11430, 20100, 14300, 20775, 19405],
+    symbolSize: 8,
+    lineStyle: { width: 2, color: '#c0392b' },
+    itemStyle: { color: '#c0392b' },
+    areaStyle: { color: 'rgba(192,57,43,0.08)' },
+    markPoint: { symbolSize: 46, data: [
+      { name: '历史顶', coord: ['2011-02', 43500], value: '43500' },
+      { name: '阶段高点', coord: ['2026-10', 20775], value: '20775' }
+    ] }
+  }]
+});
+var chartScen = echarts.init(document.getElementById('chartScen'));
+chartScen.setOption({
+  title: { text: '2027 年 RU 主力情景区间（元/吨）', left: 'center', textStyle: { fontSize: 15, color: '#1a2b4a' } },
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  grid: { left: 120, right: 130, top: 50, bottom: 35 },
+  xAxis: { type: 'value', min: 14000, max: 24500, name: '元/吨', axisLabel: { color: '#555' } },
+  yAxis: { type: 'category', data: ['悲观补跌', '基准紧平衡', '厄尔尼诺减产兑现'], axisLabel: { color: '#555' } },
+  series: [
+    { name: '起点', type: 'bar', stack: 'range', itemStyle: { color: 'transparent' }, data: [1000, 3000, 7000], emphasis: { itemStyle: { color: 'transparent' } } },
+    { name: '价格区间', type: 'bar', stack: 'range', data: [
+        { value: 4000, itemStyle: { color: '#1e8449' }, label: { show: true, position: 'right', formatter: '15,000–19,000' } },
+        { value: 5000, itemStyle: { color: '#c0392b' }, label: { show: true, position: 'right', formatter: '17,000–22,000' } },
+        { value: 2500, itemStyle: { color: '#e67e22' }, label: { show: true, position: 'right', formatter: '21,000–23,500' } }
+      ] }
+  ]
+});
+window.addEventListener('resize', function(){ chartHist.resize(); chartScen.resize(); });
+</script>
+</body>
+</html>

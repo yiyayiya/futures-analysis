@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="L1E08ApFU5yiddpbbkfP0A">
+<head data-page-node-id="TVFPyERRH3C4rGAFyIxOru">
+<meta charset="UTF-8" data-page-node-id="yMp2IziSI9r0BHElCZhuNr">
+<title>LH2703 生猪期货分析 — 12415 价位做多评估 (2026-09-04)</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{--bg:#f7f6f2;--panel:#ffffff;--ink:#1f2328;--ink2:#4b5563;--ink3:#8a8f99;--line:#e5e7eb;--up:#d63b3b;--down:#1f9d55;--accent:#b8860b;--tag:#eef2f7;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;}
+  .wrap{max-width:1100px;margin:0 auto;padding:32px 28px 80px;}
+  h1{font-size:24px;margin:0 0 6px;}
+  h3{font-size:16px;margin:0 0 10px;color:var(--ink);}
+  .meta{color:var(--ink3);font-size:13px;margin-bottom:24px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 22px;margin-bottom:18px;}
+  .card h3{margin-bottom:12px;}
+  .pill{display:inline-block;padding:2px 10px;border-radius:12px;background:var(--tag);color:var(--ink2);font-size:12px;margin-right:6px;}
+  .pill.up{background:#fde4e4;color:var(--up);}
+  .pill.dn{background:#e1f4e8;color:var(--down);}
+  .pill.warn{background:#fff4d6;color:#a06400;}
+  .pill.neu{background:#eef2f7;color:var(--ink2);}
+  .tldr{font-size:15px;color:var(--ink);background:linear-gradient(180deg,#fdf6e3 0%,#fff 100%);border-left:4px solid var(--accent);padding:14px 18px;border-radius:4px;}
+  .tldr b{color:var(--accent);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);}
+  th{background:#fafafa;color:var(--ink2);font-weight:600;font-size:12.5px;}
+  td.num{font-family:"SF Mono",Consolas,monospace;text-align:right;}
+  td.up{color:var(--up);}
+  td.dn{color:var(--down);}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr;}}
+  .chart{width:100%;height:340px;}
+  .plan-row{display:flex;align-items:flex-start;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);}
+  .plan-row:last-child{border-bottom:0;}
+  .plan-level{min-width:120px;font-family:"SF Mono",Consolas,monospace;font-weight:600;color:var(--accent);}
+  .plan-text{flex:1;}
+  .risklist{margin:0;padding-left:20px;font-size:13.5px;}
+  .risklist li{margin-bottom:6px;}
+  .disclaimer{font-size:12.5px;color:var(--ink3);line-height:1.7;border-top:1px solid var(--line);padding-top:14px;margin-top:24px;}
+</style>
+</head>
+<body data-page-node-id="q0gvBOksG0jZkbiRvamyd8">
+<div class="wrap" data-page-node-id="nOakl3MNaS5L6KMw6sVfh3">
+
+<h1 data-page-node-id="YThit7v5FdKJ0ouEznUYpE">LH2703 生猪期货 · 12415 价位做多评估</h1>
+<div class="meta" data-page-node-id="6rAgA7dVvAfIvl7WPsH1gu">
+  合约代码 LH2703.DCE · 交割月 2027-03 · 数据截至 2026-09-03 收盘 ·
+  来源：信达期货早报 / 同花顺月报 / 农业农村部 / 国信 / 申万 / 农业行业研报
+</div>
+
+<!-- TL;DR -->
+<div class="card" data-page-node-id="IPYhMCY8cl9bJ15TUYRY9b">
+  <div class="tldr" data-page-node-id="NyunROY8SJp7ybGslo6DaO">
+    <b data-page-node-id="KMXvMRECeah6vkhamxmZjX">结论先行：</b>12415 元/吨处于 LH2703 近期区间 <b data-page-node-id="05xhA4Rcma6fjAAU2u0cBM">12220–12570</b> 的偏上沿，技术面偏空（MA5/10/20 空头排列），且较现货升水约 <b data-page-node-id="ayBUBVKACoYJSV5hgdL6AO">1200 元/吨</b>。
+    中期（持有至交割）确有 <b data-page-node-id="SPRwhGiJ6QS0DArVzFle6W">2027 产能去化传导</b> 的多头逻辑支撑，但<b data-page-node-id="We4qwSqhWH29rAhBxD7jtR">当前点位并非理想入场点</b>——建议等 12000–12200 支撑区企稳、并伴随出栏/能繁数据确认后再分批介入，<b data-page-node-id="N1pDUqIf3SH3DKTySvRVAq">严控仓位 + 明确止损</b>。
+  </div>
+</div>
+
+<!-- 关键价位 -->
+<div class="card" data-page-node-id="DDUY9hrcKHlBwSwy3kLTMn">
+  <h3 data-page-node-id="ibKkCnyUjj1g3T6pHBmCED">① 当前盘面与关键价位</h3>
+  <table data-page-node-id="F8knc2mpbTSI24w21RbF3a">
+    <tr data-page-node-id="CHKNLDAsCGydlefHbDgzbz"><th data-page-node-id="EVSDiSOh3NLwPPEvyEnyVa">项目</th><th data-page-node-id="DlJ5qoW2Yf7JoBxwFj7c5U">数值（元/吨）</th><th data-page-node-id="rwBxJtQxxKv4LNST86FegM">说明</th></tr>
+    <tr data-page-node-id="5sCEsScKismR3KxoNzO6va"><td data-page-node-id="HL61HevISY7GbSN8vhBXqr">用户询问价位</td><td class="num" data-page-node-id="M8gPLCxJaHFqk1Pr7qQyRa">12,415</td><td data-page-node-id="GUzIiMX4BRL6EzoZiz61g6">略高于 9/3 收盘，落在区间中上部</td></tr>
+    <tr data-page-node-id="xwAb8KZf0rwqZLR0kLeu0D"><td data-page-node-id="KlJdPTeNiV7h8REQ9C5dc3">9/3 收盘价</td><td class="num" data-page-node-id="PRhXbQ8PvgG6bi3fK3CvEn">12,345</td><td data-page-node-id="Cdu7GNPpXXXMVgf9LvHsOW">信达期货早报口径，弱势收涨</td></tr>
+    <tr data-page-node-id="QxQtEGPHILSXQ1Gqw6knWf"><td data-page-node-id="F31yNVZwoo2RimrOI73D50">近期波动区间</td><td class="num" data-page-node-id="TBsWKFFN6qXvQhUsTO4Pvq">12,220 – 12,570</td><td data-page-node-id="AhLDCqRdCxm02sQeptArZl">8月下旬至 9月初</td></tr>
+    <tr data-page-node-id="FQyi4AE4TFiizvKf4yw0Yp"><td data-page-node-id="39vEcu0DDyxR6tt7Qd83dF">下方支撑</td><td class="num" data-page-node-id="mzqhHVCvUip9qCS1vCXDha">12,020</td><td data-page-node-id="UTaZe7fMSuKOWj6EH790Ix">8月下旬低点，破位看 11,800</td></tr>
+    <tr data-page-node-id="kEw7VNGWTXgmT0ZOo9AHa7"><td data-page-node-id="4ut2PHIdDeYPGMn6QZhAZb">上方阻力</td><td class="num" data-page-node-id="A8XskEgy6bBYaeUsqSICbI">12,350 – 12,570</td><td data-page-node-id="1ypQHjIdROjKk1vKeY9bXa">MA20 压制区</td></tr>
+    <tr data-page-node-id="mStWW5ii1KQ3d89XUG2kX6"><td data-page-node-id="TzD1hJGnJ2KNCo2LMsOvex">产业套保入场区</td><td class="num" data-page-node-id="FboEt3BF39piBQQC3PnQNt">12,600 – 13,000</td><td data-page-node-id="cKJT7FRgR4QTKeqpJOn5hn">同花顺月报建议，<b data-page-node-id="nXskJYmmA2gAzON3XC91So">此位上方套保盘压力大</b></td></tr>
+    <tr data-page-node-id="GmDtzASQCiH7eaOuyrWtP1"><td data-page-node-id="62AyhOUSZ3D0rU7Ss0H2rM">前期高点</td><td class="num" data-page-node-id="g5BzmTApDgrkcckQwgpBv4">~13,580</td><td data-page-node-id="cd9D1fzhqEJudYD2gn24eq">7月底前后，构筑头部回落</td></tr>
+    <tr data-page-node-id="bHYNJiTl00Mn9wN8GUhmgk"><td data-page-node-id="qqXYAAiJDOhfO05RDz8qEM">LH2611（近月主力）</td><td class="num" data-page-node-id="vPLVVtKP7vwRcRJ0i96hk8">11,835</td><td data-page-node-id="MC4DzkoWCdBeDEuZm0oTmy">期现结构近弱远强</td></tr>
+    <tr data-page-node-id="w7jFm21HZzP7XJayHg1J0z"><td data-page-node-id="5GfDKrf9EvnbZUHHgOtA5a">LH2701（次远月）</td><td class="num" data-page-node-id="Cnc6Ve9fGjlN61EQilGnWF">12,515</td><td data-page-node-id="feo1qe3fXdHqG9yDmG1bRa">旺季合约</td></tr>
+    <tr data-page-node-id="seweGVwomTSzxc7xVSd5qK"><td data-page-node-id="6PekWQGFd3lGPhABr7mDpv">LH2705（更远月）</td><td class="num" data-page-node-id="JjbuZPqDBb3o3ORBWn6mkC">13,355</td><td data-page-node-id="CDJ7b7uF1xqHVq7yOhcr9Q">远月溢价反映 2027 Q2 反转预期</td></tr>
+    <tr data-page-node-id="Z3Z5CpXiHmjxVeBokNTSzH"><td data-page-node-id="qTozBOPSY7JHeezAAOF0A1">现货均价</td><td class="num" data-page-node-id="1tDpX1FwDIeITFrTsSUbCs">~11,160</td><td data-page-node-id="oB8eL20LhsLEczvBaSFF9q">9/1 外三元约 11.16 元/公斤</td></tr>
+    <tr data-page-node-id="z7NICBwLEBH1tMpStcmKSV"><td data-page-node-id="ukTKgk8J8pZamrJ5vIO2DW">LH2703 升水现货</td><td class="num up" data-page-node-id="vwgSzqhvrrRd2ufnzJXAMi">约 +1,185（+10.6%）</td><td data-page-node-id="o9W0jrfuxrJrgSYiDJWggS">已提前定价 2027 反转</td></tr>
+  </table>
+</div>
+
+<!-- 价格走势 -->
+<div class="card" data-page-node-id="KPxKofdAOgZTrJVQ29enwo">
+  <h3 data-page-node-id="c511AHIYwkUBdWSo0s1pfh">② LH2703 近期价格走势</h3>
+  <div id="priceChart" class="chart" data-page-node-id="ilXclMA8ihXRZFachVrotz"></div>
+  <table style="margin-top:8px;" data-page-node-id="WY9E40B9GbeXECy4CJu2IA">
+    <tr data-page-node-id="Nh7t1vIEmSGJT4FC8werMR"><th data-page-node-id="AThVbrk1tiMC2bvExnh9aG">日期</th><th data-page-node-id="v0zVbvrXMrb20ZySMpBpy9">收盘（元/吨）</th><th data-page-node-id="EOFvbozk5pkl75DkFA6q8F">涨跌</th><th data-page-node-id="SL6nAv3Yd6MEFxCieDnT8A">备注</th></tr>
+    <tr data-page-node-id="hawuRZgx8RLFRbo86Gcwc3"><td data-page-node-id="oeUt91HjvfFtTMmRrxivVf">8/14</td><td class="num" data-page-node-id="DFCbedh6ikSfJYAbqqNFyf">12,480</td><td class="num up" data-page-node-id="2t5XDSN2wVAEBEGTONzZst">+0.60%</td><td data-page-node-id="RowqHZRdlJUdhLM0xEDVZ6">成交 9760 手，持仓 9.4万</td></tr>
+    <tr data-page-node-id="JHyHT02xNpaWKT9E1L3hbb"><td data-page-node-id="piGuFrJEzeA3NXrYPEhYeB">8/26</td><td class="num" data-page-node-id="gz2pClVAnWhlLV4sX5VpLc">12,285</td><td class="num up" data-page-node-id="i5oH5kcgPhOGEUtRh27Ga1">+0.12%</td><td data-page-node-id="Gg8u1YQdsFGaMgGKeqKm63">逆势小幅收涨，最低 12,220</td></tr>
+    <tr data-page-node-id="lFZgz1WKGfi4gRrDFdoadV"><td data-page-node-id="gbQYq6sBQQpfM86nrmKiv2">8/27</td><td class="num" data-page-node-id="CdejGxMbFtptDIGfuauIJJ">12,290</td><td class="num up" data-page-node-id="So5s9azX9RBmwvjKicLv5v">+0.16%</td><td data-page-node-id="dp3Y9D3nkFIz6qU9WmFlv3">—</td></tr>
+    <tr data-page-node-id="b2Mtct0A3cY6hk3flSspzx"><td data-page-node-id="jRXixrstGsIK0NKV2I1SKW">9/1</td><td class="num" data-page-node-id="R2PIdQyAUpdfoHeJzyGbFt">12,290</td><td class="num dn" data-page-node-id="Nr2yM6b8dmvHGqZpkyNie7">-1.48%</td><td data-page-node-id="WZybOV0NKXsNpA5zbTcHYw">随主力全线回调</td></tr>
+    <tr data-page-node-id="RIcttf0WfKOx2YoRBBIKN5"><td data-page-node-id="OT7l5xFNLzPtbWOdyHqyzJ">9/3</td><td class="num" data-page-node-id="v98GspZj8ojQcYEdufom0n">12,345</td><td class="num up" data-page-node-id="OfWnlrTEgigyiCtKx9emtf">+0.81%</td><td data-page-node-id="IVFqleYsNKGdtPKCI4FIz3">弱势反弹</td></tr>
+  </table>
+</div>
+
+<!-- 供需基本面 -->
+<div class="card" data-page-node-id="VYFAX1UbQjI3w0S6hN6AmF">
+  <h3 data-page-node-id="l3v9ENOdqWwunjKvU7Cjc8">③ 供需基本面：产能去化传导窗口 vs 节后淡季</h3>
+  <div class="grid2" data-page-node-id="603CW66WjsgHcfcFJrF6rV">
+    <div data-page-node-id="Mf3k1S9SAk1vEqeyPUS4pN">
+      <table data-page-node-id="ik0QI5Msi9P1lfG7qQhGSm">
+        <tr data-page-node-id="v1ufjmRwDi64fXk6XDvOt3"><th data-page-node-id="3B0tMClOYM92fnLZecIWtK">指标</th><th data-page-node-id="LhZAxcdnn9iROQjeLj2qFb">数值</th><th data-page-node-id="D2sV5EU38Bv593CAzqFeDk">含义</th></tr>
+        <tr data-page-node-id="0xSsLsBMogwTR5nFnaTGMr"><td data-page-node-id="THrb7f76tFRJAQMrK0gxVQ">能繁母猪存栏（26Q2末）</td><td class="num" data-page-node-id="UTcMABbKuSSjHitcTcPiaw">3,780 万头</td><td data-page-node-id="XcDf7NAVs0oZnzVb9Zf8U3">同比 <span class="dn" data-page-node-id="St23pepskgo9toUUhKZEGn">-6.5%</span>，距 3750 万头目标仅差 30 万</td></tr>
+        <tr data-page-node-id="FEBVDPNGJHnPuqzG270eG6"><td data-page-node-id="CCYOJLwP9Us32JxcbjMTpY">调控目标保有量</td><td class="num" data-page-node-id="Rqr9igFdaiEOXq2l1n03Oh">3,750 万头</td><td data-page-node-id="JKmogqgoiddYSxkDSh5n1p">已进入绿色区间</td></tr>
+        <tr data-page-node-id="WzFv0GFPbGz3ukKK5FRgEn"><td data-page-node-id="08qD5neluXTCW5mulnC9w3">7月涌益/钢联/卓创环比</td><td class="num dn" data-page-node-id="QW7DpYeq5PMGtmGr0Dp1VS">-0.01/-0.62/-1.48 %</td><td data-page-node-id="lwrxSY8L8NpaLu1ZqYtPDw">延续去化</td></tr>
+        <tr data-page-node-id="FvtUwqY2IAuum2xR7EamVq"><td data-page-node-id="1f97AuihCWxzIuOLYopVGo">牧原母猪目标（9月底）</td><td class="num" data-page-node-id="Sf22HYHrhrGSnHdoptCZsT">&lt;300 万头</td><td data-page-node-id="MKXVm2H4nI0XJrbHUxoHl9">较去年高点 -60 万头</td></tr>
+        <tr data-page-node-id="fb4zuBDctOLW9wwHxzMsLN"><td data-page-node-id="JC7u66HmOo4mrLKQpdsqrL">行业累积亏损时长</td><td class="num" data-page-node-id="N9Z5L7gOFjEGeRX8c1qaFx">~11 个月</td><td data-page-node-id="tC6HPQF5TyPDSfMhxaOZMx">自繁自养每头仍亏 ~149 元</td></tr>
+        <tr data-page-node-id="vfGPWN74ypR8H24csACajb"><td data-page-node-id="wrF9CXtWX0mxKOwO11KmEx">头部三巨头 26H1 合计亏损</td><td class="num dn" data-page-node-id="u5dpmNtiX8MKMvE0qQ20cR">-121.46 亿元</td><td data-page-node-id="jguqydDyMD60zLGLo6NLpJ">牧原/温氏/新希望</td></tr>
+        <tr data-page-node-id="h8i06WjqFbD6l5Y1D26ct5"><td data-page-node-id="KYUtmElWuevmWTktO4NLGS">仔猪出生量（7月末样本）</td><td class="num dn" data-page-node-id="Jtw9R8KpqnfRrkbu94R0sc">577.02 万头</td><td data-page-node-id="vnHQjmf2GE1ooFWtpHvbRm">连续四个月下降</td></tr>
+        <tr data-page-node-id="UW1LX6J8S7Yt53JiMuKKL3"><td data-page-node-id="oVO7qP3WnFXyK1hQjUQXkc">PSY 行业均值</td><td class="num" data-page-node-id="O2BWiBg2hgwPsUwyih3vfV">23–24</td><td data-page-node-id="ZHxzUSHS8JZ1Der1I6KtOf">头部 &gt;30，效率对冲母猪收缩</td></tr>
+      </table>
+    </div>
+    <div data-page-node-id="BQ8FJ3INEK38XXim2iBnXV">
+      <h3 style="margin-top:0;" data-page-node-id="f6iPUP32UkwxHMnU3AD320">10 个月传导窗口正好落在 LH2703</h3>
+      <p style="font-size:13.5px;color:var(--ink2);margin-top:0;" data-page-node-id="3IvwIG5INgzb1xu1Obm2E8">
+        能繁母猪变动 → <b data-page-node-id="qqyGdYvr6JJ5PF89xIVRZT">10 个月后</b> 传导至商品猪出栏。26Q2 加速去化的母猪对应
+        <b data-page-node-id="7gzjuHNffDt2ahiuC1mZ0o">2027Q1–Q2 出栏收缩</b>，恰好覆盖 LH2703（3 月）的交割窗口。
+        这是该合约被市场视为 <b data-page-node-id="dzhuzJLj5euXlgr31aQqJV">"2027 周期反转最直接受益远月"</b> 的核心原因。
+      </p>
+      <p style="font-size:13.5px;color:var(--ink2);" data-page-node-id="2xEUUy4DRATEJGTMGZquN4">
+        <span class="pill warn" data-page-node-id="LF29RTfF2WFCIkrAKWlusB">淡季逆风</span>
+        但 3 月是 <b data-page-node-id="Me1FVSoqpLQ71rmfrcldC3">春节后消费淡季</b>（年内低点通常 3–4 月），供给收缩与节后需求疲软对冲，
+        这也解释了为何 LH2703 <b data-page-node-id="k8CeNNlARNnEhBAroXZsV2">低于 LH2701（旺季）</b>，却显著高于现货。
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- 多空推演 -->
+<div class="card" data-page-node-id="bhCLaLt2ZEOBKsgAbCcCD2">
+  <h3 data-page-node-id="lNRTyDYuipvkN0durg28Vi">④ 多空推演</h3>
+  <div class="grid2" data-page-node-id="3mnAKOfgkdYpTWS5qkrLuo">
+    <div data-page-node-id="un8XMgWsOxpO0yQHqljZR0">
+      <h3 style="color:var(--down);" data-page-node-id="wv1MbHEEElUWcDk8zrA7FK"><span class="pill dn" data-page-node-id="VGfwBvjwhP6AFT2dqKWvXh">看多逻辑</span></h3>
+      <ul class="risklist" data-page-node-id="kXwEHa6J95CR21OOSv4QTA">
+        <li data-page-node-id="HlpVBBGQq91uhrVOd3J1nd"><b data-page-node-id="ouGTtfhZAUc33uYUWZpXhJ">周期反转最直接受益远月</b>：2027Q1 出栏收缩窗口与交割窗口重叠</li>
+        <li data-page-node-id="SibK3TqMBFGt54yCDQ7Rwg"><b data-page-node-id="A4q6PqWOxxeK0YColCWnwY">政策托底明确</b>：能繁目标 3750 万头，头部企业带头压产</li>
+        <li data-page-node-id="9rKvu1i5emHYJPtABU6CRi"><b data-page-node-id="uCfni96NyYPX4jkVUXAlVv">已从 13,580 高点回落 ~10%</b>，风险部分释放</li>
+        <li data-page-node-id="qypUqx3g20I7lTkW57Irqt">三大头部均看 2027 周期上行（申万/国信/国投）</li>
+        <li data-page-node-id="zZiUIssHPZrYs0iFG74yh2">板块基金重仓占比触底（0.20%，近十年极低位）</li>
+      </ul>
+    </div>
+    <div data-page-node-id="AxHlKMOtIJiGP9y1nRCssl">
+      <h3 style="color:var(--up);" data-page-node-id="r7vonA5SI9u5TveNXGcia1"><span class="pill up" data-page-node-id="NSGg6hR0kR7OX5YNZCRCG4">做多风险</span></h3>
+      <ul class="risklist" data-page-node-id="MX9lZTZbTy3osRNBPG5DX3">
+        <li data-page-node-id="BV7rK1cFis4eG6I91RoCFv"><b data-page-node-id="HYoQ2AGQx1KCtgj8T4fFPE">季节性逆风</b>：3 月为节后消费淡季，天然弱势月份</li>
+        <li data-page-node-id="uPJGZGl7ECE9mFpjjcHCqJ"><b data-page-node-id="Mo8j0LnXrDo4yKYsWVIC1r">升水已偏高</b>：较现货 +1200 元/吨，提前一年定价反转；若兑现不及预期面临基差回归</li>
+        <li data-page-node-id="Gv6Y98nVgs1tes39bBBAmi"><b data-page-node-id="NIinzNttufxYxCzOeWNiHr">技术面偏空</b>：MA5/10/20 空头排列，12290 弱势徘徊，尚未放量企稳</li>
+        <li data-page-node-id="yPjVmNJ0EQVrHIzAjD6eIM"><b data-page-node-id="cnj3GvBRCUmboQnlDzWFzW">"减母不减肉"</b>：PSY 提升对冲母猪收缩，上行斜率或"慢牛"非急涨</li>
+        <li data-page-node-id="Wv7y2uDb8U7ERMECOw6DMA"><b data-page-node-id="zshNL1eDj0uXFQRRwzzR9T">短期现货偏弱</b>：冻品库存高、开学季拉动消退、集团月初放量出栏</li>
+        <li data-page-node-id="4WcXyllT7gzeq9QqnZekYM"><b data-page-node-id="lo3CjysqtN4Yb0VYN5PZBe">套保盘在 12,600 上方压制</b>，突破前上行空间有限</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- 操作计划 -->
+<div class="card" data-page-node-id="rwEuJ7KLMgfO22pTgjbfHt">
+  <h3 data-page-node-id="EHtPVNComKmfzMiDUf3S1C">⑤ 条件化操作建议（仅供参考）</h3>
+  <div class="plan-row" data-page-node-id="wJE2zuKeRD36T0dweG5jwH">
+    <div class="plan-level" data-page-node-id="Ase1GbrXFHc5phPyhuNKmf">12,415 入场</div>
+    <div class="plan-text" data-page-node-id="pJTAayGxUDAQGp0km7Be3R">
+      <span class="pill warn" data-page-node-id="uUmQgDCkYc7bbQsXmjABa8">不推荐立即建仓</span> 处于区间偏高位、技术面偏空、淡季压力未出清；
+      若必须尝试，建议作为<b data-page-node-id="16Ep4yaRC7Sqj1eD1AOe4m">试错仓（≤10%）</b>，并紧贴下方止损。
+    </div>
+  </div>
+  <div class="plan-row" data-page-node-id="Nz89wMZBksopRaE6RN4cFs">
+    <div class="plan-level" data-page-node-id="5OArBARnw1HcshtglDyTYc">12,000–12200 入场</div>
+    <div class="plan-text" data-page-node-id="Is8xoybhSU4uTWeQScrTRL">
+      <span class="pill dn" data-page-node-id="LmCCH2qUlBqeL80QHaKWqv">更优买点</span> 触及 8 月低点支撑 + 12020 关键位，若现货出栏数据同步收紧，
+      可分批建<b data-page-node-id="TmC3P5EBCZ7b2uAPcTUaVt">试探仓（20–30%）</b>，对应 2027Q1 出栏收缩的"提前布局"。
+    </div>
+  </div>
+  <div class="plan-row" data-page-node-id="TjTa1WC8mPMPYXnufdFdy5">
+    <div class="plan-level" data-page-node-id="kAbVjJU4uEn76l3JBstfAx">12,350–12570 加仓</div>
+    <div class="plan-text" data-page-node-id="bOHt2lPZgktSTtPDvMLizr">
+      <span class="pill neu" data-page-node-id="DShY7WJfCgwEVsO6SSxwTF">突破确认后再加</span> 站上 MA20 + 套保区下沿，伴随现货企稳、能繁去化数据确认，
+      可加仓至 50–60%。突破 12,570 后下一阻力看 12,800 / 13,000。
+    </div>
+  </div>
+  <div class="plan-row" data-page-node-id="r4xGwbuTCU3qRRVB7mXr1T">
+    <div class="plan-level" data-page-node-id="ccB6ubzrjLzI2r3S8jpEAP">止损位</div>
+    <div class="plan-text" data-page-node-id="JwURBqeEzCpkhewKTluuUB">
+      <span class="pill up" data-page-node-id="SyDzYmCwj0VzFIXEPHxKg5">硬止损 11,800</span>（8 月前期低点下方 / 跌破上升通道下沿即出）；
+      或 <b data-page-node-id="3I9G4uu3HfJwi8Qoid9u9J">-5% 幅度止损</b> 约 11,794，二选一，取更紧者。止损位一旦设定<b data-page-node-id="OKMT3RUOwhEUpSDt3SxpAO">不事后放宽</b>。
+    </div>
+  </div>
+  <div class="plan-row" data-page-node-id="bPggtaHs58O2utOCtGccwJ">
+    <div class="plan-level" data-page-node-id="jNImtp4Z9QfkxMFjmCx2xO">止盈目标</div>
+    <div class="plan-text" data-page-node-id="LYKgpRzzBMEt6i4Z720CXK">
+      第一目标 <b data-page-node-id="geQT7G4lmRy1HvwMRvbWYk">13,000</b>（套保区中位 + 前高 13,580 之 50% 位置）；
+      第二目标 <b data-page-node-id="hnASn3RDPX3UrJGNcA2G8x">13,580</b>（前高），视现货 12 元/公斤是否能站稳再行动。
+    </div>
+  </div>
+  <div class="plan-row" data-page-node-id="jD6wYjtzdOwvo6WbQuRUMg">
+    <div class="plan-level" data-page-node-id="acpjpN6EzHqAXLD4Jsak7S">失效条件</div>
+    <div class="plan-text" data-page-node-id="TQ5uUv8kFdvzqrMXDyjFDJ">
+      ① 能繁去化阶段性反转（连续 2 月环比正增）<br data-page-node-id="EyS9xMO7Uqi4XSM2yvUrhV">
+      ② 现货 11 元/公斤下破并持续<br data-page-node-id="GTl1Q4XIC3pELdJLA1Fdzs">
+      ③ LH2703 跌破 11,800 关键技术位<br data-page-node-id="nAS9pCRmmlEaA75oF3HGs7">
+      ④ 旺季兑现不及预期（Q4 屠宰开工率不升反降）<br data-page-node-id="DLK7CKJHEE7GT25zx52XQv">
+      任一触发 → <b data-page-node-id="CQmt7A1JJluiGgASjX7l9l">减仓或退出</b>，不死扛。
+    </div>
+  </div>
+  <div class="plan-row" data-page-node-id="Im83oVjZx3i1fZy8nPPk8K">
+    <div class="plan-level" data-page-node-id="7O3OmQXiHBpfX2Hn8TO48H">环境适配</div>
+    <div class="plan-text" data-page-node-id="zN6dQ0fjlLZaEWnEDwx87o">
+      当前处于 <span class="pill neu" data-page-node-id="lLq5vghJ0nWMcxf3LItjlB">震荡偏弱</span> 档（指数跌、广度弱、套保盘压制）。
+      建议 <b data-page-node-id="VJMPjhwEHZk9Zgh1YXkWhF">总仓位 ≤30%</b>，左侧分批优于右侧追涨。
+    </div>
+  </div>
+</div>
+
+<!-- 持续关注 -->
+<div class="card" data-page-node-id="y8Z86FbCgXK82Qt9re2nvL">
+  <h3 data-page-node-id="eCVsLwiGJ9ae6M4LMPqHhI">⑥ 后续观察清单（每周/每月盯）</h3>
+  <ul class="risklist" data-page-node-id="mMSPbxZqJnjBi4TXB6kUGw">
+    <li data-page-node-id="J3kuOliModxRUJBnk3ndqk"><b data-page-node-id="6GLzqwYhEDohPPsW13n5h9">农业农村部能繁母猪月度数据</b>（公布口径：3780 → 下一目标 3750）</li>
+    <li data-page-node-id="RTUQSdgOdIGoROEmSxhsc4"><b data-page-node-id="XbALMFzlgBe7GWUAUtk4S2">牧原/温氏/新希望月度出栏量与体重</b>（头部企业是否真压产）</li>
+    <li data-page-node-id="4PWGKvTHY5rtJArvEP2mXP"><b data-page-node-id="kRF5y0IglANgGJXuYub2nW">二次育肥入场节奏</b>（短期价格波动核心变量）</li>
+    <li data-page-node-id="EJMBwpM3tSN5aUwOXUIOfw"><b data-page-node-id="UWvmvaJGwfaQSEEuXfJK8X">饲料成本（玉米/豆粕）</b>对养殖盈亏平衡线的影响</li>
+    <li data-page-node-id="Z0nzGlkDqVnkzEGrYpZgXo"><b data-page-node-id="Jym1JRQ3XBv0ue86nMr9gW">Q4 消费旺季兑现</b>（屠宰开工率、冻品库存去化）</li>
+    <li data-page-node-id="fvfCBAqWDeedAiF5xXP06t"><b data-page-node-id="wGE0Xnh4OFa5TDX6XtvX5G">LH2611/LH2701 升贴水结构变化</b>（远近月价差是否继续扩大）</li>
+  </ul>
+</div>
+
+<!-- 免责声明 -->
+<div class="disclaimer" data-page-node-id="GWBy98lEiC6huoNdimTbFm">
+  <b data-page-node-id="pp3ak2v4JZGaK07eqRpBN8">免责声明：</b>以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。
+  任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。
+  期货交易因杠杆机制存在放大亏损的可能，过往表现不预示未来收益。
+</div>
+
+</div>
+
+<script>
+const dates = ['8/14','8/21','8/26','8/27','8/28','9/1','9/3','9/4询价'];
+const closes = [12480, null, 12285, 12290, null, 12290, 12345, 12415];
+const highs  = [12530, null, 12325, null, null, null, null, null];
+const lows   = [12420, null, 12220, null, null, null, null, null];
+
+echarts.init(document.getElementById('priceChart')).setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+  legend: { data: ['收盘价', '近期区间'], top: 0 },
+  xAxis: { type: 'category', data: dates },
+  yAxis: { type: 'value', name: '元/吨', scale: true, min: 11900, max: 12700 },
+  series: [
+    {
+      name: '收盘价',
+      type: 'line',
+      data: closes,
+      smooth: true,
+      symbol: 'circle',
+      symbolSize: 7,
+      lineStyle: { color: '#b8860b', width: 2 },
+      itemStyle: { color: '#b8860b' },
+      markPoint: {
+        symbol: 'pin',
+        data: [
+          { name: '前高', coord: ['8/14', 12480], itemStyle:{color:'#d63b3b'}, label:{formatter:'前高区'} },
+          { name: '用户询价', coord: ['9/4询价', 12415], itemStyle:{color:'#1f2328'}, label:{formatter:'询价12415'} }
+        ]
+      },
+      markLine: {
+        symbol: 'none',
+        label: { position: 'end', fontSize: 11 },
+        data: [
+          { yAxis: 12570, lineStyle:{type:'dashed',color:'#d63b3b'}, name:'上阻' },
+          { yAxis: 12020, lineStyle:{type:'dashed',color:'#1f9d55'}, name:'下支' },
+          { yAxis: 12600, lineStyle:{type:'dotted',color:'#a06400'}, name:'套保区' }
+        ]
+      }
+    }
+  ]
+});
+</script>
+</body>
+</html>

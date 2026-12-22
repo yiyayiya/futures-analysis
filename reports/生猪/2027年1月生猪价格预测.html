@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="uhe7ofT2p14n2xBEDWk1gn">
+<head data-page-node-id="sbptF0D05E5nK3GbsKE3sC">
+<meta charset="UTF-8" data-page-node-id="eT9luPLWUW1Egi3B3B8mVz">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="ocr8ju408luNF8DwvkoIYQ">
+<title>2027年1月生猪供需与价格预测 · 对比去年农历腊月</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --line:#e3e8ef;
+    --tx:#1f2937; --tx2:#5b6574; --tx3:#8c97a6;
+    --blue:#1d4ed8; --blue-l:#eef3ff;
+    --up:#c62828; --up-l:#fdecec;
+    --dn:#2e7d32; --dn-l:#eaf5ec;
+    --warn:#e65100; --warn-l:#fff4e8;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--tx);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7;font-size:15px;}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px;}
+  header{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 60%,#2563eb 100%);
+    color:#fff;border-radius:14px;padding:30px 32px;margin-bottom:22px;}
+  header h1{margin:0 0 8px;font-size:27px;letter-spacing:.5px;}
+  header .sub{opacity:.9;font-size:14px;}
+  header .meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;}
+  header .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+    padding:4px 12px;border-radius:20px;font-size:12.5px;}
+  h2{font-size:20px;margin:34px 0 14px;padding-left:12px;border-left:5px solid var(--blue);}
+  h3{font-size:16px;margin:22px 0 10px;color:#111827;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:16px;}
+  .grid{display:grid;gap:14px;}
+  .g2{grid-template-columns:repeat(2,1fr);}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  .g4{grid-template-columns:repeat(4,1fr);}
+  @media(max-width:900px){.g2,.g3,.g4{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr;}}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;}
+  .kpi .lab{font-size:12.5px;color:var(--tx3);margin-bottom:6px;}
+  .kpi .val{font-size:25px;font-weight:700;line-height:1.2;}
+  .kpi .chg{font-size:13px;margin-top:5px;}
+  .up{color:var(--up);} .dn{color:var(--dn);} .flat{color:var(--tx2);}
+  .kpi.red{border-left:4px solid var(--up);} .kpi.green{border-left:4px solid var(--dn);}
+  .kpi.blue{border-left:4px solid var(--blue);} .kpi.orange{border-left:4px solid var(--warn);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 4px;}
+  th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:right;}
+  th{background:#f1f5f9;color:#334155;font-weight:600;text-align:right;white-space:nowrap;}
+  th:first-child,td:first-child{text-align:left;}
+  tbody tr:hover{background:#fafcff;}
+  .src{font-size:11.5px;color:var(--tx3);margin-top:8px;line-height:1.6;}
+  .note{background:var(--blue-l);border-left:4px solid var(--blue);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;}
+  .warn{background:var(--warn-l);border-left:4px solid var(--warn);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;}
+  .tag{display:inline-block;padding:2px 8px;border-radius:5px;font-size:11.5px;font-weight:600;margin-right:4px;}
+  .tag.o{background:#eef2ff;color:#1d4ed8;}
+  .tag.e{background:#fff4e8;color:#e65100;}
+  .tag.g{background:#f1f5f9;color:#475569;}
+  .chart{width:100%;height:340px;}
+  .tabs{display:flex;gap:8px;margin-bottom:10px;}
+  .tabs button{border:1px solid var(--line);background:#fff;color:var(--tx2);
+    padding:5px 14px;border-radius:6px;cursor:pointer;font-size:13px;}
+  .tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+  .hide{display:none;}
+  ul{padding-left:20px;margin:8px 0;} li{margin:5px 0;}
+  .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:14px 0;}
+  .flow .step{flex:1;min-width:150px;background:#f8fafc;border:1px solid var(--line);
+    border-radius:10px;padding:12px 14px;position:relative;margin-right:26px;}
+  .flow .step:last-child{margin-right:0;}
+  .flow .step:after{content:"→";position:absolute;right:-22px;top:50%;transform:translateY(-50%);
+    font-size:20px;color:var(--blue);font-weight:700;}
+  .flow .step:last-child:after{content:"";}
+  .flow .t{font-size:12px;color:var(--tx3);} .flow .v{font-size:14.5px;font-weight:600;margin-top:3px;}
+  footer{margin-top:34px;padding:18px 20px;background:#fffbeb;border:1px solid #fde68a;
+    border-radius:10px;font-size:12.8px;color:#78350f;}
+  .legend{font-size:12px;color:var(--tx3);margin-top:6px;}
+</style>
+</head>
+<body data-page-node-id="T6tUnp5omERbuiK7cfSRKR">
+<div class="wrap" data-page-node-id="3Sj4YoAmEdlK0eggFLDXWn">
+
+<header data-page-node-id="HZdLYTCwvMWCCEPxxo1S6y">
+  <h1 data-page-node-id="pDqDQlILirpDGB0ExuoQ3N">2027 年 1 月生猪供需与价格预测</h1>
+  <div class="sub" data-page-node-id="PNQpNDZ2UwkgAQehbcvDJR">基准对比窗口：去年农历腊月（乙巳年腊月，2026-01-19 ~ 2026-02-16，共 29 天）｜数据截至 2026-09-15</div>
+  <div class="meta" data-page-node-id="3WqVmrAx2r02l1ZL0rfsln">
+    <span data-page-node-id="J9A7RBFA6kf2rs03zkHZKp">成稿日期：2026-09-16</span>
+    <span data-page-node-id="GQgTr52SKB3RFFzdfd3pLS">预测月：2027 年 1 月（农历丙午年冬月廿三 ~ 腊月廿四）</span>
+    <span data-page-node-id="HHNwQ0sDMNAn7oLmJ3VmcE">2027 春节：2 月 6 日</span>
+    <span data-page-node-id="Y9XNJqTxVZt50PWZEtlRg6">方法：产能 10 个月传导 + 季节性 + 期货曲线交叉验证</span>
+  </div>
+</header>
+
+<!-- ============ 核心结论 ============ -->
+<h2 data-page-node-id="sdeL1PpZvGEJ0cj9Y8cf1y">一、核心结论（先看这里）</h2>
+
+<div class="grid g4" data-page-node-id="j4kUJl73iLoHVyOVUX8Hdo">
+  <div class="kpi blue" data-page-node-id="prN70HJ97q70zO8RpVXzC5">
+    <div class="lab" data-page-node-id="TvjImQTqwHqxTpvDwACwqP">2027年1月 生猪均价（基准）</div>
+    <div class="val" data-page-node-id="hGGnjxXv8F0p0PWkiw2Xka">12.9<span style="font-size:14px;font-weight:500;" data-page-node-id="xJ2xBZZCBxgE5gPsTekkZ6"> 元/公斤</span></div>
+    <div class="chg up" data-page-node-id="9EHpRUH118hzMMBNKmMWrQ">同比 +0.9%（vs 去年腊月 12.79）</div>
+  </div>
+  <div class="kpi green" data-page-node-id="KkyloRDZMHMJx724pr5qnk">
+    <div class="lab" data-page-node-id="U4DtRqFiMMQxujuCJ3t8kd">生猪出栏量（日均口径）</div>
+    <div class="val" data-page-node-id="RS2iXrCD0jbt1zQQ8YfC0p">214.5<span style="font-size:14px;font-weight:500;" data-page-node-id="piOIgT1h9FPx2wAdVAJOQc"> 万头/日</span></div>
+    <div class="chg dn" data-page-node-id="dbx1gsUW0UN1eHPhfZ58yw">同比 −3.6%</div>
+  </div>
+  <div class="kpi red" data-page-node-id="jmHM3CUEwe1JF9dmKDApWN">
+    <div class="lab" data-page-node-id="RE9NyaGyHQxAzvtLuOd4rG">表观消费量（日均口径）</div>
+    <div class="val" data-page-node-id="moojgbpaJ1PK0qK8UJxl5G">18.6<span style="font-size:14px;font-weight:500;" data-page-node-id="QacGgXtTHJH2Y0b9JoDC14"> 万吨/日</span></div>
+    <div class="chg dn" data-page-node-id="SF2dq1BcAWth2ECYBGOkol">同比 −1.6%（结构性走弱）</div>
+  </div>
+  <div class="kpi orange" data-page-node-id="lIFxHuHz2K22rFHfAXEwbU">
+    <div class="lab" data-page-node-id="Hbdz52KTDaUyda2THO2DVu">自繁自养头均利润</div>
+    <div class="val" data-page-node-id="7pinGXU7Hb816AByCJe3Fn">+60<span style="font-size:14px;font-weight:500;" data-page-node-id="6O9FIY0F9hSc69x3zUhXfy"> 元/头</span></div>
+    <div class="chg up" data-page-node-id="jS5EeikPS2tMDRiJ5KZPKe">由亏转盈（去年腊月 −50 元/头）</div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:16px;" data-page-node-id="RNebkmmAOkxqriCypBcZoC">
+  <h3 style="margin-top:0;" data-page-node-id="oMKJnuJQqSp3uMHADNrIJB">一句话判断</h3>
+  <p style="margin:6px 0 0;font-size:15px;" data-page-node-id="AzkpHacQTNhBholtihDkSn">
+    <b data-page-node-id="U5F1A1TnbRezHl1ZubjzIY">2027 年 1 月处在本轮产能去化传导的"起点"而非"高潮"</b>——对应的能繁母猪是 2026 年 3 月前后的 3,900 万头（同比仅 −3.3%），
+    收缩幅度明显小于 2027 年全年（机构预计 −3%~−7%）。叠加猪肉人均消费仍以每年 3%~5% 的速度下滑、冻品库容率高达 32% 的隐性供给，
+    <b data-page-node-id="7yaeBJAhNhfZzvVQiWu8R6">2027 年 1 月猪价大概率与去年腊月"持平略偏强"，而非市场热议的"反转大涨"</b>。真正的供需逆转窗口在 2027 年二季度及以后。
+  </p>
+  <div class="warn" style="margin-top:14px;" data-page-node-id="ABr6mlK0TF5P7fquTRYzn1">
+    <b data-page-node-id="bedU7Zib5igkGG6g91d0Oz">⚠ 与市场定价的分歧（必须知道）：</b>生猪期货 LH2701（2027 年 1 月交割）2026-09-15 收于 <b data-page-node-id="u4aV7cCwMFDr7U6KTSnBUH">11,840 元/吨（11.84 元/公斤）</b>，
+    隐含同比 <b data-page-node-id="k5AY5BO2hchSX09wELwVaT">−7.4%</b>；而高盛等卖方给出 2027 年 15.3 元/公斤（隐含同比 +20%）。两者相差 29%。
+    本报告基准 12.9 元/公斤居于两者之间，但更接近盘面——<b data-page-node-id="aCnhLzDmT0idTnL0EuVCfL">原因是高盛 2026 年均价 14.4 元/公斤的假设已被证伪</b>
+    （2026 年 1–7 月实际均价仅 9.97 元/公斤），其 2027 年目标价应同比例下修。
+  </div>
+</div>
+
+<!-- ============ 窗口界定 ============ -->
+<div class="card" style="border-left:4px solid var(--warn);background:var(--warn-l);">
+  <h3 style="margin-top:0;">补充结论 · 关于 LH2701 的套利、底部与极端风险（详见第八~十章）</h3>
+  <table style="margin-top:6px;">
+    <thead><tr><th>问题</th><th>答案</th><th>出处</th></tr></thead>
+    <tbody>
+      <tr><td>跌到多少会触发企业实物交割套利？</td>
+          <td class="dn"><b>≤12.3 元/公斤</b>试探性开启；<b>≤11.9</b> 规模性；<b>≤11.4</b> 铁底（河南现货 12.9 基准）</td><td>第八章</td></tr>
+      <tr><td>LH2701 底部预测？</td>
+          <td>交易底 <b class="dn">11.3</b> 元/公斤；概率加权 <b>11.4</b>；交割月收敛价 <b>12.1</b></td><td>第九章</td></tr>
+      <tr><td>会不会出现"原油宝式"极端低价？</td>
+          <td class="dn"><b>几乎不可能（≈0%）</b>——实物交割 + 个人禁入交割月 + ±4% 涨跌停 + 交割月限仓 10 手 + 持有成本恒为正，五重防火墙</td><td>第十章</td></tr>
+      <tr><td>真正要防的风险是什么？</td>
+          <td class="up"><b>不是暴跌，是高升水挤压</b>——LH2701 现价相对现货升水约 1,060 元/吨（+9.8%），现货不涨则多头受损</td><td>第 10.5 节</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 data-page-node-id="bhsFF6RBSOxZGUcy0LAHH2">二、时间窗口界定（为什么这样比）</h2>
+
+<div class="card" data-page-node-id="7XhHJ2v0I7Ipkmtdvf3tVq">
+  <table data-page-node-id="BXoFWDvFi7Cj3K0i5chfWv">
+    <thead data-page-node-id="NRiZfMFanlJOxgtQ8TCxIf">
+      <tr data-page-node-id="ttDmIRBcpZew3bRFtHCNNI"><th data-page-node-id="xsvEqwWVcc4Ptjlw3Ivo5x">对比项</th><th data-page-node-id="G9qpAItKpqQkp2p5OY8THd">去年农历腊月（基准期）</th><th data-page-node-id="SEV5G45FQH2m17cwyUZSz9">2027 年 1 月（预测期）</th></tr>
+    </thead>
+    <tbody data-page-node-id="SuN7Nx3oJOqRqzXBglP8YB">
+      <tr data-page-node-id="61VlT3wEwJnn2GqtFTYEnd"><td data-page-node-id="jA1RQzwkD9HGsRoE7QJbmS">公历区间</td><td data-page-node-id="b21khqlc62j9onMk6xTF4F">2026-01-19 ~ 2026-02-16</td><td data-page-node-id="BjwSHn0sjnsAcJbdciAw1C">2027-01-01 ~ 2027-01-31</td></tr>
+      <tr data-page-node-id="bNakOUE94JhHbkWOpDXGPO"><td data-page-node-id="MXEmPj4ESdaQSSlZJtfVEs">农历归属</td><td data-page-node-id="VthMccxveGCHcxMkvycdGu">乙巳年腊月初一 ~ 腊月廿九（无年三十）</td><td data-page-node-id="jvO5QgOCNJjpceP6qT0tC0">丙午年冬月廿三 ~ 腊月廿四</td></tr>
+      <tr data-page-node-id="sOALost5IzOiHB0HLXBsol"><td data-page-node-id="HIHQ2H18j7HlJEyoyNPSd7">天数</td><td data-page-node-id="rYsq8B0x0BfeLEJU4Z66Ay">29 天</td><td data-page-node-id="3A9ZP0gEKCiHLum1uP47Fd">31 天</td></tr>
+      <tr data-page-node-id="XSHpKWf2tBQrX8wcz61U9H"><td data-page-node-id="4CBYyDso8dJAsapcPoLq19">对应春节</td><td data-page-node-id="zSBwiyBHOBPDSWBW0PBC2l">2026-02-17（正月初一）</td><td data-page-node-id="6NtpmZomXxmDAeVKSAmC7j">2027-02-06（正月初一）</td></tr>
+      <tr data-page-node-id="ZxJBL5DpPr5oezKNnZh251"><td data-page-node-id="XQBShR7eHpAucPJPMwX24H">窗口性质</td><td data-page-node-id="FlL3ZDEhGTsA0AgnvTMfqW">节前完整 30 天备货期（除夕 2/16）</td><td data-page-node-id="Zdym2Pq5gyAnWFpG0Dg1eB">节前 6~36 天，1/8 入腊月，<b data-page-node-id="RihEcw4CDpuw08RsZE2z2s">节前高峰全部落在 1 月内</b></td></tr>
+      <tr data-page-node-id="GmK33WtvjwVtco8eAiYXJ0"><td data-page-node-id="bIicOY6EKFYKe3k56H4dZe">可比性</td><td colspan="2" data-page-node-id="86eTSIdSNSZZ0W6kNpEwBB">两者均为"春节前集中出栏 + 集中屠宰"的年内需求峰值窗口，季节属性一致，<b data-page-node-id="uMpCJwFtymPwIKH0a2fgAa">可直接做同比</b></td></tr>
+    </tbody>
+  </table>
+  <div class="src" data-page-node-id="7mSReQ328B0rXBvQbxP6ic">
+    农历日期来源：澳门特区政府 2027 年公众假期表（正月初一 2027-02-06）、武汉晚报《解读历法里的时间密码》（乙巳年腊月初一源自 1 月 19 日 4 时日月合朔，腊月共 29 个整天，故无年三十）、2026 年公历农历对照表。
+  </div>
+  <div class="note" data-page-node-id="MTcySVH1AACbx9ozmY8rsK">
+    <b data-page-node-id="oE4xlHsO6dfE4bgjL9NNl8">口径说明（重要）：</b>官方生猪统计为<b data-page-node-id="VLGZyZIwRANYnBpNhGJCd2">自然月发布</b>，腊月跨 1、2 两个月。本报告对"腊月窗口"的量化采用
+    <b data-page-node-id="pV8ntsB6ekBUz1CFNqUhTI">按天数加权 / 日均拆分推算</b>，属<b data-page-node-id="8qEzvTqjAZ7yUHo0Sjn2Hi">非官方直接发布的推算值</b>（表中用 <span class="tag e" data-page-node-id="hk2UyeC6b1M93ZCyBzvEyl">推算</span> 标注）；
+    自然月数据均为<b data-page-node-id="gsSGrhs2uYuZRbBCgSs4gJ">官方一手发布</b>（<span class="tag o" data-page-node-id="hoHeaMGWLUxe5z41Fl0udA">官方</span>）。同比一律采用<b data-page-node-id="9LzdDObkLb0AQqSc6TyQLE">日均口径</b>，消除 29 天 vs 31 天的天数差异。
+  </div>
+</div>
+
+<!-- ============ 去年腊月 ============ -->
+<h2 data-page-node-id="dMhupp77tfR3RI1J14R9r0">三、去年农历腊月（2026-01-19 ~ 02-16）实际数据</h2>
+
+<h3 data-page-node-id="n0bdSjd0MxTLnjxlgYkjwh">3.1 供应端</h3>
+<div class="card" data-page-node-id="s4LR46ILhqMCfdYfh1TX9Z">
+  <div class="tabs" data-page-node-id="WaKfvt1FpSjiHfzvMgMDWd">
+    <button class="on" onclick="tab(this,'s-chart','s-table')" data-page-node-id="jTMrZvpPwFtV1HF1Do2ujl">图</button>
+    <button onclick="tab(this,'s-table','s-chart')" data-page-node-id="yLn0Sx1F8ke9kbLDD14Lfk">表</button>
+  </div>
+  <div id="s-chart" data-page-node-id="dbg32DGaoeejEgVbYmMCd0"><div id="chartSupply" class="chart" data-page-node-id="IzjBfHFGdZc6NFvs9NPsau"></div>
+    <div class="legend" data-page-node-id="djII29XyEgd9umydDydIbJ">左轴：万头/日；右轴：万吨/日。腊月窗口为按月度官方数据日均拆分推算。</div></div>
+  <div id="s-table" class="hide" data-page-node-id="3aKvZwUWG8TedjDfQ6QqtC">
+    <table data-page-node-id="exYkWDmbExGFvBdXTEtOMx">
+      <thead data-page-node-id="GnDstT7PFTw1D84xYt1xL6"><tr data-page-node-id="W3hOmTHAtGMuwnxaVvoCA7"><th data-page-node-id="DGx2hpvqDniT2jpuq0huiw">指标</th><th data-page-node-id="AmVobCakRkGDOhHVroEq3H">2026年1月</th><th data-page-node-id="MvHt9QRMXYKvhSS8YtdXtd">2026年2月</th><th data-page-node-id="6AtSYSBSjGNKNfk13Sim9E">腊月窗口（推算）</th><th data-page-node-id="HUI5XRrDECaO4WPe5vHFGC">口径 / 来源</th></tr></thead>
+      <tbody data-page-node-id="MOrode6r5e3i90tO46dIW0">
+        <tr data-page-node-id="HFrcUDNuXsppLJsMuzw4qg"><td data-page-node-id="s4SMBckHBVNX6gvHrzCVA1">生猪定点屠宰量（万头）</td><td data-page-node-id="CB6ZiK0ttRLk7Yh9BwbZd2">4,404</td><td data-page-node-id="yNN1YKOCpRrJrZ8dzgQLTx">3,177</td><td data-page-node-id="KiSBd4jQH08F8XOZxxE0cC">≈ 4,160（日均 143.4）</td><td data-page-node-id="nkiwsp7cA4jHDCFuZAWlCV"><span class="tag o" data-page-node-id="xFij7ljkMkmsKc9AxjWSyo">官方</span>五部门《生猪产品数据》</td></tr>
+        <tr data-page-node-id="BZZOIqSqhSic6rmK8WbL8K"><td data-page-node-id="MfQiEzGwIi0pPgGas4BRw0">　环比 / 同比</td><td data-page-node-id="QZ5qm8FOyX3GXiTaDqSx6S">−10.0% / <b class="up" data-page-node-id="8941YuXBO6DdZhC5FxG9fC">+15.4%</b></td><td data-page-node-id="HbY2g8l4fqYqVEcP3LtHoT">−27.9% / <b class="up" data-page-node-id="5sfSzSjEYNhKJY9TJTvuvp">+40.7%</b></td><td data-page-node-id="30XOpkmTNkR3kgPSfYbs7k">—</td><td data-page-node-id="wfUveUw7lCCoDjr4q0KkzS">1–2月累计 7,581 万头，同比 +21.9%</td></tr>
+        <tr data-page-node-id="qsnF7JJvEvI1E5MWZJlowL"><td data-page-node-id="QAB4hB0oDBfttdtAJVABM6">生猪出栏量（万头）</td><td colspan="2" data-page-node-id="sruwd1LM0jDPJGVbHaXFGR">Q1 合计 20,026（同比 +2.8%）</td><td data-page-node-id="XAHErchiUCj5csfAXrdlP4">≈ 6,450（日均 222.5 万头/日）</td><td data-page-node-id="JbyQDqQal5w1IvBGByW22k"><span class="tag o" data-page-node-id="UoPIEds8iHSz3vfi0XE6Nc">官方</span>统计局季度 / <span class="tag e" data-page-node-id="wRd26EEAwgS6f8913XjJ8G">推算</span>月度</td></tr>
+        <tr data-page-node-id="QuchVC9V4xbjMjO499H4pe"><td data-page-node-id="hJJGL4XzDc7siiu1B9wEnl">猪肉产量（万吨）</td><td colspan="2" data-page-node-id="WVyTFWp8wONqsX5d0zaSWW">Q1 合计 1,669（同比 +4.2%）</td><td data-page-node-id="z1MwiD8GIFjE3PgbRoyQTV">≈ 538（日均 18.54 万吨/日）</td><td data-page-node-id="nd2BGgLjAcYJIlf1QCVMQP"><span class="tag o" data-page-node-id="gvhe1kNZ6HJVGzGHLvMEgH">官方</span>统计局季度 / <span class="tag e" data-page-node-id="If77iXJGPZxz0cF3HFCv1E">推算</span>月度</td></tr>
+        <tr data-page-node-id="kHwiqpwkpuGRJkHna9XDL5"><td data-page-node-id="74LD3aEqXifLKBuGsf4zIX">生猪存栏（万头）</td><td data-page-node-id="Re0Wvxdw1AB7y5PNhMLNt9">42,902（1月末）</td><td data-page-node-id="DHV2gs2W9llfc9xj0SlK0y">—</td><td data-page-node-id="etF6mzCPkLbyBrxmKfIps3">—</td><td data-page-node-id="UEUpVWxmPgWJ4KslKREtRY"><span class="tag o" data-page-node-id="NkpJBJ9TGgmgWPjnbGz3ir">官方</span>农业农村部监测，环比 −0.15%</td></tr>
+        <tr data-page-node-id="WaG5sSZ2Jt6p0oREzhFKsB"><td data-page-node-id="pZSYJVfzVVZJSkRBoz9FDp">能繁母猪存栏（万头）</td><td colspan="2" data-page-node-id="LvYmmznIF0nUZJWhuTlMzX">Q1 末 3,904（同比 −3.3%，保有量 100.1%）</td><td data-page-node-id="rGQZBgd7vLPaYULCPRpcO9">—</td><td data-page-node-id="dCSmW343JI2bMhJPBxQN4S"><span class="tag o" data-page-node-id="yoE60ugHyhoTdby6Nhd9Gw">官方</span>国家统计局</td></tr>
+        <tr data-page-node-id="NWpErJnhDnnzK2XA3Lw3YN"><td data-page-node-id="1HofCaq6jbJQMkC00BSMGF">出栏均重（公斤）</td><td data-page-node-id="LAxTcE1zKYyQWG8OZrDCEo">124（1月底，近三年同期最高）</td><td data-page-node-id="dktr4bFZOyNqLJAgVdCjvl">—</td><td data-page-node-id="WxZM2K58rWO8nuC30KDvC8">≈124</td><td data-page-node-id="uLF5VAWioyqJs5w0GejK8U"><span class="tag g" data-page-node-id="EGm8FhhNgRgBjXoWVUiGgW">三方</span>卓创 / 涌益</td></tr>
+        <tr data-page-node-id="A3i1ziZH0QxiWIP8XQ5wdf"><td data-page-node-id="3xF3YDXn0yCmcaWmV1lb3N">90–140kg 适重待出栏猪占比</td><td colspan="2" data-page-node-id="R0VXdI8uKDATTfXy80zHCo">超 1/3</td><td data-page-node-id="70BpDLDm7PF0op5t70ZDga">—</td><td data-page-node-id="Xc6BFSf5A5WnWhHeFVpuEk"><span class="tag g" data-page-node-id="wCBrnQb11t1FfF0t1ngMlX">三方</span>卓创（2026-02）</td></tr>
+        <tr data-page-node-id="AGyklBn4uuT4zpxvkBkOm7"><td data-page-node-id="8r30fByuKihW65t8FOJ3go">全国新生仔猪数量</td><td data-page-node-id="WCbALynzTvWR7FMDoJS2EG">环比 +0.45%</td><td data-page-node-id="BhjV82L1xq5ZsTVSKfVr0i">—</td><td data-page-node-id="D9kJq1M6fmDQ3ittIS4ndO">—</td><td data-page-node-id="hiFL79B1qQxZShiiwmTS0Y"><span class="tag o" data-page-node-id="o6JCVupTFfCIfnoDYEjuSF">官方</span>农业农村部（对应 2026 年 7 月出栏）</td></tr>
+        <tr data-page-node-id="ekMQCyugytINJxymQP9tlI"><td data-page-node-id="3AFIwIYgIu5EfJx242XKd0">猪肉进口 / 出口（万吨）</td><td colspan="2" data-page-node-id="msIn9YMWeeIQg1wK5FGsoW">1–2月 进口 11.96（同比 −34.9%）；出口 0.85（+78.1%）</td><td data-page-node-id="j2OlMZUG2AlFuDi0bDjCbM">净进口 ≈5.5 万吨</td><td data-page-node-id="SLVKyn2IUTDzozvNi2AjB3"><span class="tag o" data-page-node-id="GPE3V1dPhxyMlj67ie0xbt">官方</span>海关总署</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="src" data-page-node-id="4ldQvxDmI7edjTx4QfgBAB">
+    数据来源：农业农村部、国家发改委、商务部、海关总署、国家统计局五部门联合发布《生猪产品数据》（1月数据 2026-03-02 发布，2月数据 2026-03-30 发布）；
+    国家统计局 2026-04-16 发布一季度数据；卓创资讯、Mysteel 钢联、涌益咨询为三方监测（非一手来源，需核实原文）。
+  </div>
+</div>
+
+<h3 data-page-node-id="CEM6IiHynesQaNuB7S2AO3">3.2 需求端</h3>
+<div class="card" data-page-node-id="Z25Dl64V0e3TcPR2rGA8sf">
+  <table data-page-node-id="Bs8he0jUBEN657I3bVeOx1">
+    <thead data-page-node-id="nPF3Qaal0ioBasxTHJUP0W"><tr data-page-node-id="oLknrkygHvDbeMBcbb985i"><th data-page-node-id="67DlmeJ9e0mn3qDFydVo6d">指标</th><th data-page-node-id="55zV2mOXsRqRPDsMBHgJ2D">数值</th><th data-page-node-id="EIwmKv493bFIOM8G46iK8i">同比 / 环比</th><th data-page-node-id="kD5yFEKLAj5Bm8asg31HdZ">解读</th></tr></thead>
+    <tbody data-page-node-id="QwH3yD2AR0zHDWysHmEctO">
+      <tr data-page-node-id="gMA1BlXHPDv10gaqa9Akdi"><td data-page-node-id="Px1d1D7HC7DxvKJUA26DHt">定点屠宰量（1–2月累计）</td><td data-page-node-id="F37e6ICnIqUoLtbmVMVJAZ">7,581 万头</td><td class="up" data-page-node-id="4JA4U81CayjN31NLNDM1sY">同比 +21.9%</td><td data-page-node-id="teD2aBA4akK3k5diHYiycM">屠宰量远高于出栏增速（+2.8%），主因统计口径调整 + 被动入库，<b data-page-node-id="VOAmjGhBqtr4gQgSfj1sqD">不等于终端消费增长</b></td></tr>
+      <tr data-page-node-id="0jDV7QtpMqYD5RfHEDWFyL"><td data-page-node-id="xy0AamRtc7MjXFmBSf3oct">屠宰企业开工率（2月）</td><td data-page-node-id="ZA8TMtsHFyPpHoWxXnmKgm">28.02%</td><td class="dn" data-page-node-id="WrY9F7678J4EgIrkydhB2D">环比 −8.22pct</td><td data-page-node-id="k3B4DZHKhFRREhBDXu7VAT">产能严重过剩，开工率处历史低位</td></tr>
+      <tr data-page-node-id="sqrrTmxsiIYwYmIJQx36iS"><td data-page-node-id="iJBmcGdDERCmgxyI4eFvZo">屠宰企业鲜销率</td><td data-page-node-id="b9t9E3CeAnC7HRilnkPczO">约 80%</td><td class="dn" data-page-node-id="FAoRI73ry7pcXaRK6axkfM">2022–23 约 90%</td><td data-page-node-id="j3qoBBwZHMJASfAWkO4A2f">鲜销不畅，大量白条被动转冻品</td></tr>
+      <tr data-page-node-id="caTLYqdVtSmcBD4KAVsUdZ"><td data-page-node-id="ukOC5D7goU7CADjxNYkpiz">冻品库容率</td><td data-page-node-id="sWnfJoKWQMwWP6dowCg5OY">约 24%（2月）</td><td data-page-node-id="xQOAYCXdwHN2RTAJol1sDW">4月 23.91%</td><td data-page-node-id="eAug7dXxfboRg7vffFN5Ul">8月升至 32.56%（同比 +15pct），隐性供给压力持续累积</td></tr>
+      <tr data-page-node-id="wBz5yNJ4sHNXmacOrxDgFa"><td data-page-node-id="tK0svTCLrce7kebDYBYbov">居民家庭人均猪肉消费（2025）</td><td data-page-node-id="V0OBldCqMdqxcbEuAjUDUY">26.6 公斤</td><td class="dn" data-page-node-id="sRxJVNOlbVfTac5pNJ92zR">同比 −5.4%</td><td data-page-node-id="4yUWxAGwSSmqVIYsGBcvZK">连续多年下滑，需求趋势性收缩</td></tr>
+      <tr data-page-node-id="nEIKENpdckqT2pmkGvs7MJ"><td data-page-node-id="KnAOpgkuZXrgqjTj7slWm4">猪肉占肉类消费比重</td><td data-page-node-id="GH07rkcBqzsckgi7aDcK9o">约 58%</td><td class="dn" data-page-node-id="f30lZCFXVOg9clPjogDAA0">2018 年约 62%</td><td data-page-node-id="MWMjZ2AVZTAGwwo4nYzWxT">禽肉 / 牛羊肉 / 水产持续分流</td></tr>
+      <tr data-page-node-id="0mIDwdvlM0snbyvLZmaujS"><td data-page-node-id="1hOAcCk1w3OXW55M1LkIqt">替代品供给（2025）</td><td data-page-node-id="1Gbg6RaBjwyqBCr98WUgbE">禽肉 +6.7%</td><td data-page-node-id="BHB9xY2nZOYI5mJPql2GIG">2026H1 禽肉 +9.4%</td><td data-page-node-id="xKFz7Q6qBtSrzwbMnPKgea">替代竞争加剧，压制猪肉定价权</td></tr>
+      <tr data-page-node-id="Avql887VgbUkbeYldijIMX"><td data-page-node-id="ist4HM7V5masT4b5mVqQDK">窗口表观消费量（推算）</td><td data-page-node-id="HZ8C3s178FlSHyYcRaIl70">≈ 548 万吨（18.9 万吨/日）</td><td data-page-node-id="HkoYHMe1FEFCOftlX34RYk">节前年内峰值</td><td data-page-node-id="rnf7bOamYQ1eVAS5aVvkhK">产量 + 净进口，缺口/盈余由冻品库存调节</td></tr>
+    </tbody>
+  </table>
+  <div class="src" data-page-node-id="7HeZTqx8AyPqcDMHRodS0c">
+    来源：农业农村部、卓创资讯、Mysteel、国家统计局居民住户调查、中国畜牧业协会。屠率开工率与冻品库容率为三方监测口径（非一手来源）。
+  </div>
+  <div class="note" data-page-node-id="TZIG3nNBpjbUmaQEkasFGi">
+    <b data-page-node-id="qntM6hzLdxhI3HGgOEGCD6">需求侧的关键矛盾：</b>腊月是全年猪肉消费的峰值窗口（腌腊收尾 + 年货备货 + 团餐），但 2026 年腊月呈现典型的
+    <b data-page-node-id="1hTksceGXHY5PJiDlKLsFH">"旺季不旺"</b>——猪价在 1 月 19 日冲到 13.26 元/公斤后一路下行至 2 月 6 日的 11.97 元/公斤。
+    原因是供给增幅（屠宰同比 +21.9%）远大于需求增幅，<b data-page-node-id="nHBM9jtjDw2VUmSrBFJxpS">旺季只托住了价格的下跌斜率，没能扭转方向</b>。
+  </div>
+</div>
+
+<h3 data-page-node-id="00F2chjGaKBkL16GCEUws4">3.3 价格端</h3>
+<div class="card" data-page-node-id="ueAYP4YjvBFaWyHH1D181s">
+  <table data-page-node-id="jUIWviXs2R7PcfuIuTLkRi">
+    <thead data-page-node-id="KSzmAENaUO6jUVkz5NB4p7"><tr data-page-node-id="euJQYzW8EB3qu1BxkWdMUU"><th data-page-node-id="dzif53BVVGaeKxcDoCnCsN">价格指标</th><th data-page-node-id="xCgH3DaPbJ933AnSvUFKD0">2026年1月</th><th data-page-node-id="oBIhCVquzeNfdTGNmj2tGO">2026年2月</th><th data-page-node-id="694LeWioqWJ9qiR1OhymyU">腊月窗口加权</th><th data-page-node-id="nVnoU3wxcjnID2qJ6sdrXa">同比</th><th data-page-node-id="ncf4FKmGCDNz2zl1AjwkrD">口径</th></tr></thead>
+    <tbody data-page-node-id="1HDwqN0HGiQ9FjvTU0jSwQ">
+      <tr data-page-node-id="iTZ9jBCRLryDpt7XjYTMBj"><td data-page-node-id="nPoGOYMm8Ds5JPFZoxIDUq"><b data-page-node-id="91ZBGub7K2nVnlf2pp9YI3">生猪出场价</b>（元/公斤）</td><td data-page-node-id="6u8kEIGFu6BaCiDigmdVad">13.10（环比 +9.3%）</td><td data-page-node-id="71C2cjRbNSyQDXVyuvkvPG">12.54（环比 −4.3%）</td><td data-page-node-id="YLCtiYv0RXG3AEs0s5FJuP"><b data-page-node-id="yvmsGBkO08vSwx2ja6Zqc5">12.79</b></td><td class="dn" data-page-node-id="J8njihwArNFISqGukcAnv0">−20.2% / −20.5%</td><td data-page-node-id="9BpOUCOdeAI7XZQGx81oVa">发改委</td></tr>
+      <tr data-page-node-id="X8lrBecp5HdV5rGewTW4kV"><td data-page-node-id="TVm3CbiWpG521lJA5U9Jie">生猪集贸价（元/公斤）</td><td data-page-node-id="6klAAHALBJRMGVp9iCSr1r">13.07（环比 +7.4%）</td><td data-page-node-id="Z5g6nG0TFHnT4qPjAEwLLH">12.82（环比 −1.9%）</td><td data-page-node-id="FMHyDgEEpJgcOihc1BQLGP">12.93</td><td class="dn" data-page-node-id="g2IPS9HH5K7bOcMnJbVTjH">−21.3% / −19.9%</td><td data-page-node-id="eYnoY8oABaf6aTVXJFaSyG">农业农村部 500 县</td></tr>
+      <tr data-page-node-id="byPSr5OHS8WnkozyF2rRvg"><td data-page-node-id="7mb5WmB11zjZeGMtytBbWu">猪肉集贸价（元/公斤）</td><td data-page-node-id="YgGOFgHXrxDIGeVLjagFwH">23.28（环比 +3.1%）</td><td data-page-node-id="ENrh25yMPeSlYNefuej8uF">23.73（环比 +1.9%）</td><td data-page-node-id="Hp0mX91dVpx9AUNSoeKKmW"><b data-page-node-id="CgemSfEXKP1t92dgFwAb1b">23.53</b></td><td class="dn" data-page-node-id="eWJFXxrE6vsr18MRj5AxoT">−16.5% / −13.6%</td><td data-page-node-id="qW6Bldrvd7CSlzxN4yAQhE">农业农村部 500 县</td></tr>
+      <tr data-page-node-id="qfihQEG4y2TqDjmxa9cYHm"><td data-page-node-id="YpmSeFDCJXQLKd51VRHjTf">白条猪批发价（元/公斤）</td><td data-page-node-id="rryHhIZshzVMH5OwSdDDKF">18.18（环比 +3.5%）</td><td data-page-node-id="ys5y5w4cxRBTuOzni8x8KJ">18.18（持平）</td><td data-page-node-id="bt9aCXgDpXGMfe6zypwmdV">18.18</td><td class="dn" data-page-node-id="IdBDxkgK7epkmJUsDMJQRI">−20.3% / −17.7%</td><td data-page-node-id="hQnHZqrOu50IYEnUVQUdMc">农业农村部 200 批发市场</td></tr>
+      <tr data-page-node-id="7pUVC9ZaQCp4AcHHM89BTF"><td data-page-node-id="IcdBRcHX0wDUglaiSNfkDm">仔猪价（元/公斤）</td><td data-page-node-id="MvjpGH9sFZbnH3tUuaVSCm">24.99（环比 +6.8%）</td><td data-page-node-id="PWZJTM2HntOC5fUjjikALQ">27.57（环比 +10.3%）</td><td data-page-node-id="0Q1pb0pS6K8dO0GXr75JS7">26.41</td><td class="dn" data-page-node-id="ACnq5HNcDWbjMjCVtcLSfW">−26.4% / −23.9%</td><td data-page-node-id="wS8AMstmJvSH3q4uDHqwt7">农业农村部</td></tr>
+      <tr data-page-node-id="Xd2JiLgLSONmoen0bYjgYU"><td data-page-node-id="20XPNoeEUcvH8ctl20YOmL">二元母猪价（元/公斤）</td><td data-page-node-id="uyqkanN7OGvUGR34YepBRa">29.32</td><td data-page-node-id="cppv0idXCK45w9abUlZDzm">29.59</td><td data-page-node-id="cgVizdIrzGGBqr4UYLF2tw">29.47</td><td class="dn" data-page-node-id="gGQ6LkC7GCiTj8FHbkDnzR">−16.9% / −15.9%</td><td data-page-node-id="Spzvh4CrQHMuD0iBuHr5TN">发改委</td></tr>
+      <tr data-page-node-id="gW4XPMeKpHa3EEyy3CAxjo"><td data-page-node-id="efdJknkdcapUzcufyywuhO">猪粮比价</td><td data-page-node-id="DGaOIVbtoshXI7jUS0S8j1">5.36 : 1</td><td data-page-node-id="WSLd4yU8AjnVHcEC393vBD">5.59 : 1</td><td data-page-node-id="ggQhXliE1ARLtPzqC6NjQA">5.49 : 1</td><td class="dn" data-page-node-id="AqEQnokg9o3eW8fr8EY9gW">低于 5.5 盈亏线附近</td><td data-page-node-id="NUFY6AyKhXVKQf48B2rvGA">发改委</td></tr>
+      <tr data-page-node-id="DJB3wNUjP9V1XSvCnPuoyD"><td data-page-node-id="HLusKQR4p79CH1fKlZjNKt">自繁自养头均利润（元）</td><td data-page-node-id="SUyAIo4KF9h5HvgoGfQMCZ">≈ −6（接近盈亏平衡）</td><td data-page-node-id="dq6lPNMg7lzATIl0gceZ3U">−96.05</td><td data-page-node-id="JdLyJ8dVBfLjW202F5aqUR">≈ −50</td><td class="dn" data-page-node-id="W8BmVR00F76Gccif4oGcDX">由盈转亏</td><td data-page-node-id="BBp9KV7YIXVSOLKc9ruYsg">卓创资讯</td></tr>
+      <tr data-page-node-id="tX1EXiJG35e16tiYE8eJxF"><td data-page-node-id="RgovLmyjMvDCrTk8ABc7R5">瘦肉型生猪月均价（元/公斤）</td><td data-page-node-id="QrO9OEEz4zZvCmC7o4BNqo">12.68（环比 +9.58%）</td><td data-page-node-id="3dELNyn7UMeZefLFjM9mRy">2/25 跌至 10.74</td><td data-page-node-id="4ZlTDuIPv5h0FxKd5DowFA">—</td><td class="dn" data-page-node-id="nbh1qpDA1nDamMcWi4sJoW">−19.52%</td><td data-page-node-id="XXZQznpAx9kKDDirUU218C">卓创资讯外三元</td></tr>
+    </tbody>
+  </table>
+  <div class="src" data-page-node-id="A4wppBJz2Pl09HnR5IaSGF">
+    腊月窗口加权值 = 按 1 月占 13 天、2 月占 16 天对本表月度官方值加权（<span class="tag e" data-page-node-id="3PGDwmWUplPkZfHWwMfb3N">推算</span>）。
+    来源：农业农村部 / 国家发改委 / 商务部《生猪产品数据》（2026-03-02、2026-03-30 发布）；卓创资讯为三方监测（非一手来源，需核实原文）。
+  </div>
+</div>
+
+<div class="card" data-page-node-id="ANtKIO53rTw3wvjeiakHjG">
+  <h3 style="margin-top:0;" data-page-node-id="XfNxJvQfaTBlvVwgJA5hBz">腊月窗口内价格路径：先冲高、后失守</h3>
+  <div id="chartLayue" class="chart" style="height:300px;" data-page-node-id="AUGXEb5k5sNRTk3PsoLT6D"></div>
+  <div class="src" data-page-node-id="fcN9ot0BWwFRBwwSuhXkBV">
+    数据来源：卓创资讯瘦肉型生猪出栏均价（1/4 12.43、1/19 13.26、1月月均 12.68、2/6 11.97、2/25 10.74）；
+    农业农村部周度监测（1月最后一周冲高 13.43，2月第1周猪肉 23.87 高点）。三方监测口径，需核实原文。
+  </div>
+</div>
+
+<!-- ============ 预测逻辑 ============ -->
+<h2 data-page-node-id="j7sGPfqwF6qROdJE7uPlOU">四、2027 年 1 月的供给是怎么决定的（10 个月传导链）</h2>
+
+<div class="card" data-page-node-id="vY6BkV09AC0ArqAHjhwYdn">
+  <div class="flow" data-page-node-id="CHkeEiiRTak4Mq8Oc5W3lW">
+    <div class="step" data-page-node-id="z0X3twodFE5C9WMNSSmG3i"><div class="t" data-page-node-id="Gu1jegzQ5npmgmc21Fk8KY">① 能繁母猪存栏 / 配种</div><div class="v" data-page-node-id="lX8ouKd8EI5METRHlgWR5A">2026 年 3 月<br data-page-node-id="EHsT5FJighkLgWiFehytMX">≈ 3,900 万头</div><div class="t" data-page-node-id="YTKBZ4npzvULZDtUfiKO5y">同比 −3.3%</div></div>
+    <div class="step" data-page-node-id="zDi8Jx3rSpw86vJx2XGKpw"><div class="t" data-page-node-id="wplWLpJmJTPsnDmGGmBFX4">② 妊娠 114 天 → 仔猪出生</div><div class="v" data-page-node-id="7X5C96l486pEztPVU9CNRJ">2026 年 6–7 月</div><div class="t" data-page-node-id="cJ34IgWgQMqB9cIASN666c">窝均健仔 +1.85%</div></div>
+    <div class="step" data-page-node-id="E453VukLpzP6QAfChZYUEw"><div class="t" data-page-node-id="YDFe0XZeNMU87wGTQHeY7m">③ 育肥 6 个月</div><div class="v" data-page-node-id="xiIEdAtC5sETg6wzrjQ2FJ">2026 年 7 月 ~ 2027 年 1 月</div><div class="t" data-page-node-id="ShmKTpOEm8RoSXSGSpQHpv">出栏均重同比 −2%~−5%</div></div>
+    <div class="step" data-page-node-id="Y5BMeCPZyZEpOSWn5olReb"><div class="t" data-page-node-id="EGb7E9kSl6zIMD1S2qoLzo">④ 商品猪出栏</div><div class="v" data-page-node-id="GBCKiipIKy0Wc6vhp9DUHS">2027 年 1 月<br data-page-node-id="MMC3BG0ch2naQFwwjucNjP">≈ 6,650 万头</div><div class="t" data-page-node-id="YaKI6PNcQoElH8LdF8H4im">日均同比 −3.6%</div></div>
+  </div>
+  <div id="chartSow" class="chart" style="height:320px;" data-page-node-id="34RDNgSiV3Bmz29MI0c1fj"></div>
+  <div class="src" data-page-node-id="HzyPXO7PjTXN6CryP80yAA">
+    能繁母猪数据来源：国家统计局（2025-12 末 3,961 万头；2026Q1 末 3,904 万头，同比 −3.3%；2026Q2 末 3,780 万头，同比 −6.5%）；
+    农业农村部监测（2026-04 末 3,898 万头）；本轮高点约 4,080 万头（2025 年年中）。PSY：行业平均 23 头以上，头部 29–32 头。
+  </div>
+  <div class="warn" data-page-node-id="JDCNIHfaJeD2KUIVNQzp6m">
+    <b data-page-node-id="qrJwa04yjG2BdIZ6tGWAUm">传导链最关键的一点：2027 年 1 月对应的只是 2026 年 3 月（同比 −3.3% 的产能），而不是 2026 年二季度（同比 −6.5% 的产能）。</b>
+    2026 年二季度加速去化的那批母猪，要到 <b data-page-node-id="pkvnDwF3JhRCZBeAhDJzCn">2027 年 4 月以后</b>才传导为出栏收缩。
+    机构普遍说的"2027 年出栏同比 −3%~−7%"（高盛：2027 年 6.65 亿头，同比 −5.1%）是<b data-page-node-id="HGIQvJFt8YctMvG9ql5zNO">全年口径</b>，
+    <b data-page-node-id="cEt9ekzOAKFLjKHp5uJHM4">2027 年 1 月只能吃到这个收缩幅度的约一半</b>——这是本报告与"2027 年 1 月就大反转"叙事的最大分歧点。
+  </div>
+</div>
+
+<!-- ============ 2027年1月预测 ============ -->
+<h2 data-page-node-id="7nB3Ksuj9TScwIvUI7Q9PG">五、2027 年 1 月供需与价格预测</h2>
+
+<h3 data-page-node-id="oTR12dESbpDF0djP2jobdc">5.1 供应端预测</h3>
+<div class="card" data-page-node-id="ua5b7FaxogmBso2vD3ESdF">
+  <table data-page-node-id="6y3uxEauNoGHZxT29trVrP">
+    <thead data-page-node-id="eoWNGotljZDAC2H0g6jcJ9"><tr data-page-node-id="0bkuE2poiYVLT0W7deAbFq"><th data-page-node-id="PbUM0ZZ9YNcGySovmLDKWx">指标</th><th data-page-node-id="N0R5cTUJR1WRCBwXz7a11R">去年腊月（基准）</th><th data-page-node-id="gWDsWwnPRpaOrEc02jitug">2027年1月预测</th><th data-page-node-id="l0DFfhKMVqZyXViEDVNXce">同比（日均口径）</th><th data-page-node-id="uXJw3MPBqauPSGS7ULs1Tz">驱动逻辑</th></tr></thead>
+    <tbody data-page-node-id="RirurHSPIo50Agq91grakN">
+      <tr data-page-node-id="y0a2yHWLh4xbXymV8Fy0cb"><td data-page-node-id="ngU5OCFE77DKaU0qOgpWyI"><b data-page-node-id="sv03XS1pN6cUHjYmLuUoAI">生猪出栏量</b></td><td data-page-node-id="xHBs0LdvMjY5KTL6YqE8Cr">≈6,450 万头<br data-page-node-id="Cbb5qMjO30QDAsZvyMTYcD">（222.5 万头/日）</td><td data-page-node-id="Ws4sjb6BEwsXMEZbxPTn9x"><b data-page-node-id="0C08NQ6mdVEypSptLtgvXw">6,550 ~ 6,750 万头</b><br data-page-node-id="V3sJ25ZBBMJa01Nypw4kFs">中枢 6,650（214.5 万头/日）</td><td class="dn" data-page-node-id="bwADIi5lrHVdleW4UCq0VE"><b data-page-node-id="nnyDAs18paGX1RChW4eoOn">−3.6%</b></td><td data-page-node-id="SNmB60ncU71pqBBHTCR7Ov">能繁 −3.3% × PSY 对冲 +2% × 均重 −2%~−5%</td></tr>
+      <tr data-page-node-id="o3etByt8xwTiglsyWWRWlh"><td data-page-node-id="imNLFlS6tQi5NWlRdDGFCt">生猪定点屠宰量</td><td data-page-node-id="A2d2AQ6lzvrkPCW4383YY7">≈4,160 万头<br data-page-node-id="HXzQVSC7dyIZ5AV7tM7ywF">（143.4 万头/日）</td><td data-page-node-id="0cUMTJwWDFMsNAZT2ecUSq"><b data-page-node-id="3HfodxMn2ei9bLb6hnY33m">4,300 ~ 4,400 万头</b><br data-page-node-id="gquAcP8qoYdHXHlXQ6woDB">中枢 4,350（140.3 万头/日）</td><td class="dn" data-page-node-id="eCUNqEZuuqDP0e4NhKMGgE">−2.2%</td><td data-page-node-id="toQ5iFcoxGiNvgb5wOtmXC">供给收缩 −3.6%，但春节提前使 1 月节前集中度提升 +1.5%，部分对冲</td></tr>
+      <tr data-page-node-id="WDyKfc15fiDsMUmFFYeY0o"><td data-page-node-id="C54Ab8ioDyTHM70ml18hA1">猪肉产量</td><td data-page-node-id="SfPre2AzlJBf8fEn6R3nVE">≈538 万吨<br data-page-node-id="kfVw97rICugnXnxqVhOHUJ">（18.54 万吨/日）</td><td data-page-node-id="88KA91HwfGXBXf2cc1qABi"><b data-page-node-id="QlOr8lH1Nyl3jqXb3zsnsD">540 ~ 565 万吨</b><br data-page-node-id="g3Cnhg92gzSnMI2Rtnhenl">中枢 553（17.84 万吨/日）</td><td class="dn" data-page-node-id="JEfVFqYuUmDH6ExF2KORbC">−3.8%</td><td data-page-node-id="QoY93fgk297ALfcqC4MW02">出栏量下滑 + 出栏均重下降（124 → 118~122 公斤）</td></tr>
+      <tr data-page-node-id="22dbsfHudMhezyZ4qHBa0M"><td data-page-node-id="f1Gdz1rP4EH8MCbXiYscs6">净进口猪肉</td><td data-page-node-id="6iYiJrzYBN1d87EAaXMscn">≈5.5 万吨</td><td data-page-node-id="vpTjRdOxCRWnFOvGpAHxty">5 ~ 7 万吨</td><td class="flat" data-page-node-id="fDKsjhKHR3QVrFNETIiCfj">持平略降</td><td data-page-node-id="pXaPznqeLqjEZL0pbAuoTq">国内自给恢复，进口连续萎缩（2026 年 1–2 月 −34.9%）</td></tr>
+      <tr data-page-node-id="7wzqpmS8nVDrMwzNJxVVZr"><td data-page-node-id="WBFbwPFRQLyvWV4qr2ZAXF">出栏均重</td><td data-page-node-id="hCrGGTUxT8NPsbGWtKK4kv">124 公斤</td><td data-page-node-id="xw6ElIBUyFV3Chz95F33QW">118 ~ 122 公斤</td><td class="dn" data-page-node-id="5STc5ZxQ0OtrNny0NzFFUd">−2% ~ −5%</td><td data-page-node-id="bqiqro5UK9vYnyDpkLX9EQ">持续亏损 + 政策"降体重、控二育"，散户压栏能力耗尽</td></tr>
+      <tr data-page-node-id="3tHM6KTaGwTCBbLLabjfHe"><td data-page-node-id="cWLwBciwvK6kVtEXIuMTHX">能繁母猪（对应时点）</td><td data-page-node-id="EECUkRd1YIVPVlQwlLNcp0">3,961 万头<br data-page-node-id="QBcGan2o0D14q1dJI4mGZu">（2025 年末）</td><td data-page-node-id="GGr04XPCeB3ZcTvSbrR6E1">≤3,750 万头<br data-page-node-id="RKwTbvnqhCNaFDEySSEf2c">（2026Q3 末预期）</td><td class="dn" data-page-node-id="TCOlptKEg266uSZobOS1u0">−5.3% 以上</td><td data-page-node-id="6AxxsRqpizv2BTrXgn5cQ1">政策红线 3,750 万头，9 月底目标进入绿色区间</td></tr>
+      <tr data-page-node-id="e975ZIFeDlCibZuhR839EW"><td data-page-node-id="xNKRiMxqaCgc6TfVeTp6of"><b data-page-node-id="jVhz1C1enIF70YZ0jcSJyC">总供给（产量+净进口）</b></td><td data-page-node-id="YqlkJvXhgMaz9sf7i53YRg">≈543 万吨<br data-page-node-id="5yD1oNHbJAGBRojyfGWnJ2">（18.73 万吨/日）</td><td data-page-node-id="HOBCEhVgxwvxqh4ubFztAO"><b data-page-node-id="22SEA6wZBrlsEiWIfwMVWT">≈559 万吨</b>（18.02 万吨/日）</td><td class="dn" data-page-node-id="lQPMogpbR7U7wdw2pUHWir">−3.9%</td><td data-page-node-id="tUqPrKB5UdRUwn32RSXv10">—</td></tr>
+    </tbody>
+  </table>
+  <div class="src" data-page-node-id="qpeDa2fxHA9dCG9rABZl4A">2027 年数据为本报告推算（<span class="tag e" data-page-node-id="gdEZf9OY4DR1GH1pvs4dtl">推算</span>）；基准期数据见第三节。</div>
+</div>
+
+<h3 data-page-node-id="uz9NlCousA9B6HLgxAJiKF">5.2 需求端预测</h3>
+<div class="card" data-page-node-id="4mxlcDn6br6KxhskWTJnBS">
+  <table data-page-node-id="PPVMkQo9fUGmE9whEVo2jH">
+    <thead data-page-node-id="smOznquv7AcV98KiEjI0fH"><tr data-page-node-id="XC8lZ6SA7y0N7IGBNdkpSZ"><th data-page-node-id="lByjYir4ZS3wQmOOUT8ltq">指标</th><th data-page-node-id="hnlzMG4D1a0wmVm0sQwOtg">去年腊月（基准）</th><th data-page-node-id="jtDFQJYOMuDxoVIYMVEGcD">2027年1月预测</th><th data-page-node-id="ZFNHd2wCXqK8GQ0GzZXju2">同比</th><th data-page-node-id="d7B4UT4s5Z3CCra2u1JH5s">驱动逻辑</th></tr></thead>
+    <tbody data-page-node-id="jlznb81JCGDAN9LWy5QRF0">
+      <tr data-page-node-id="1PXrudRipLh93peaLy7Ftf"><td data-page-node-id="PyPH7Lhj2ArBc85KDUzDDv"><b data-page-node-id="kXOLzbZ9ZaUZgRmuNqMBmh">猪肉表观消费量</b></td><td data-page-node-id="8976Gb4nUKW3Ovh0WfOB3j">≈548 万吨<br data-page-node-id="pqXyzVBMAt783Fo6v0mTTj">（18.9 万吨/日）</td><td data-page-node-id="fAnojUzJbcWCsATNmQoJIv"><b data-page-node-id="8AG9VSGSSDaDAyEgnnItuv">565 ~ 590 万吨</b><br data-page-node-id="co7drbVPombunDQfNdAkid">中枢 577（18.6 万吨/日）</td><td class="dn" data-page-node-id="WEcR23vCTgUxsHUthXiU1f">−1.6%（日均）</td><td data-page-node-id="FicDyvopD0oDpZUNv3Zk5G">总量因 31 天而增加，<b data-page-node-id="D6INSexYZcCtGYNuMxYkxO">日均仍下滑</b>：人均消费 −3%~−5%/年趋势未变</td></tr>
+      <tr data-page-node-id="smf50RbFlF4r0FNl6Kh1Ai"><td data-page-node-id="L2KBEOCRbMynVanFvjjUPh">屠宰企业开工率</td><td data-page-node-id="9zHc9yMBpvI4yaBNIgUwvQ">春节前冲高后 2 月回落至 28.02%</td><td data-page-node-id="aQkB53T76hanaqQPqN4Q8k">38% ~ 46%</td><td class="up" data-page-node-id="0GsxZnXhuiluRlCuGDSic3">显著提升</td><td data-page-node-id="dsDEHh0PTWPhLhQwbdu35L">2027 年 1 月无春节假期停工，为完整节前生产月</td></tr>
+      <tr data-page-node-id="LPbWEPHOXH5IUzBah7ZGWt"><td data-page-node-id="RUzxhGxGwsBgwBYA0oJYax">冻品库容率</td><td data-page-node-id="TP9IW1KbCVHs7SDX8sIWrg">约 24%（2月）</td><td data-page-node-id="vhYuOasu5RwLBM2ZygSFHj">由 32%+ 去库至 28% ~ 30%</td><td class="up" data-page-node-id="gGg7NL8pPphokuhnIXaMrs">去库约 18 万吨</td><td data-page-node-id="JVzGpuZh300aO1NNbDnpP8">供需缺口靠冻品出库补足，这是<b data-page-node-id="BOajZmHOKxTe0gTd3F3MeA">价格上行斜率的核心压制项</b></td></tr>
+      <tr data-page-node-id="iuLAPtc4RKKTsiZZ3f6ZBG"><td data-page-node-id="j1sC7lDSGR76SmSq0G9J3S">居民人均猪肉消费（年）</td><td data-page-node-id="5I91WJN8SBRGPmHIYNB8oN">26.6 公斤（2025）</td><td data-page-node-id="nL37ogAJE3ohco0DYV4pED">2026 年约 25.2~25.8；2027 年继续 −2%~−4%</td><td class="dn" data-page-node-id="6hepTXxHOZ7Mrww9FhHWIb">持续下滑</td><td data-page-node-id="v2upeGxe5GOuJqDHYVmQap">人口结构 + 健康饮食 + 禽肉替代（2026H1 禽肉 +9.4%）</td></tr>
+      <tr data-page-node-id="NK6uDE6GbZLYgHTqzxZ2pq"><td data-page-node-id="KXx153Ak3BY9bpKrg06kuK">猪肉占肉类消费比重</td><td data-page-node-id="XQejacoHdd8n1CHlxXDRlU">约 58%</td><td data-page-node-id="LwRJwIa5WofjD4cD6gjMgB">约 56% ~ 57%</td><td class="dn" data-page-node-id="MNvG9qwPwdcVd4tIAXM4gJ">继续下降</td><td data-page-node-id="sSOSygRNXKN8jPIMBpzDhg">《中国农业产业发展报告 2026》判断趋势不可逆</td></tr>
+      <tr data-page-node-id="GkphH6BbovyhbUmZbXshjt"><td data-page-node-id="Ykp7vQoIWfB3PUMGaDpYTp">节前备货强度</td><td data-page-node-id="2BHIC1ImSLSiV3QPc8hNHR">节前 17~47 天，高峰仅 3 天落在 1 月</td><td data-page-node-id="aB3S9CKUbRtWKeDj7680mD">节前 6~36 天，<b data-page-node-id="JFaEfrvQMRX9dZGoBDpE4W">高峰全部落在 1 月</b></td><td class="up" data-page-node-id="RfoD2PCDN0UHyxQOQ11xZA">季节性前移利好</td><td data-page-node-id="Fvg35KMZAxGMxj1NLt1hFJ">2027 春节（2/6）较 2026 春节（2/17）提前 11 天</td></tr>
+    </tbody>
+  </table>
+  <div class="note" data-page-node-id="PhHNspAsy5bHCLSUI0QAzG">
+    <b data-page-node-id="dBQ10YCbuNKot70j1WbzHE">供需平衡结论：</b>2027 年 1 月总供给约 559 万吨 vs 表观消费约 577 万吨，<b data-page-node-id="EEcE8AILJ5QBb2FiRVNZyc">出现约 15~20 万吨的季节性缺口</b>，
+    由冻品去库补足（库容率由 32%+ 回落至 28%~30%）。相比去年腊月"供增 21.9%、需增不足"的严重过剩，
+    2027 年 1 月是<b data-page-node-id="CWLFIVeF2vQQfp9SknEvCM">从过剩转向紧平衡的过渡月</b>——这是价格能"持平略偏强"、但难以"大涨"的根本原因。
+  </div>
+</div>
+
+<h3 data-page-node-id="V9Y7JugsxaPANZ5cXvCUI4">5.3 价格预测（三情景）</h3>
+<div class="card" data-page-node-id="NeOa4KTOBNLSLUFHMhYUHC">
+  <div id="chartScenario" class="chart" style="height:360px;" data-page-node-id="AIWEst6FwGRCFQyG52PyqG"></div>
+  <div class="legend" data-page-node-id="4MTaYjif3tIMUiw1MDjDnG">柱高为情景中枢；灰色区间为 2026 年 1 月实际（13.10）与期货 LH2701 隐含（11.84）作为上下参照。</div>
+  <table style="margin-top:16px;" data-page-node-id="CZuac8dgT2qHBvAO5HwhLJ">
+    <thead data-page-node-id="GBhUDfJVGl2HsHd9ucvtuY"><tr data-page-node-id="N7cY4AXK9B34CQBfcoRMHd"><th data-page-node-id="YnN0OQbZRaUR7EgKBqOHAy">情景</th><th data-page-node-id="O4l0SQkGFhRYCCS7RoFI4Y">概率</th><th data-page-node-id="buIbchrGHUbetCaClGdNKI">生猪出场价（元/公斤）</th><th data-page-node-id="ifdZTBlHAAaF6v43UJLcs5">中枢</th><th data-page-node-id="6HS47Iw1flCQezHmnCmwWJ">同比（vs 去年腊月 12.79）</th><th data-page-node-id="9qAPyhBa3T6zyYFXG5GlHV">触发条件</th></tr></thead>
+    <tbody data-page-node-id="boD2GzEoTvIR8XyLP5QH7L">
+      <tr data-page-node-id="GNI6G47ibYNrExxmf8xZ80">
+        <td data-page-node-id="UNyEgl2LnftpfCzfan94PT"><b style="color:#2e7d32;" data-page-node-id="tQXygSQApTCG9kJi2bxcpR">悲观</b></td><td data-page-node-id="Mepa3WseITo66ELQM7yJKn">30%</td><td data-page-node-id="v4KhXKd8Ja7UGoXoLOUOs0">11.6 ~ 12.4</td><td data-page-node-id="ACHNEZ3vpfIvggcGEWeKoq"><b data-page-node-id="dmk7FUc80tL7DxBvzwQC0j">12.0</b></td><td class="dn" data-page-node-id="YjeTBjZCl2PZ2dj59zQv9G">−6.2%</td>
+        <td data-page-node-id="cRk3iQgHSugrSSJN4CGcPq">三季度去化停滞 / 冻品集中出库 / 二次育肥再度入场，四季度高点止步 11.5 元</td>
+      </tr>
+      <tr style="background:#f8fafc;" data-page-node-id="7zhRvfMHJBlVTKY4GOXWmz">
+        <td data-page-node-id="s074LlXNW6AfxSjTkOY7Bt"><b style="color:#1d4ed8;" data-page-node-id="3MODCsnspHqD7SGzfzTFuB">基准</b></td><td data-page-node-id="7v1jxqivFqZ2OekId2JMhZ">50%</td><td data-page-node-id="IDDs3PqFEnDVIYowWYl1BO">12.5 ~ 13.4</td><td data-page-node-id="VNy67U3cO2L4nLr9Kz38Yp"><b data-page-node-id="ilJNC99596OjaX8EErNXAw">12.9</b></td><td class="up" data-page-node-id="psO2Cj9vc6h5bPHK9YMCsU">+0.9%</td>
+        <td data-page-node-id="And18NTuW8PDwInKIRkrKR">去化稳步推进，Q4 高点 12~12.5 元，1 月节前效应强于去年同期，环比 +3%~+8%</td>
+      </tr>
+      <tr data-page-node-id="bmEMGeX7qui3yciwQHem4Z">
+        <td data-page-node-id="IDMfxDs9y8XDcApNYjZy69"><b style="color:#c62828;" data-page-node-id="wLfVaNrZKKjdLO10oQNrjF">乐观</b></td><td data-page-node-id="nzpvJrcwQfzBIJIFIPxnJX">20%</td><td data-page-node-id="NWpEn65RsJHcXBETRmO2vE">13.8 ~ 15.2</td><td data-page-node-id="4DtobTuABw9t3vJbtD5ArT"><b data-page-node-id="ge3JFSUBJxrL3DmUmbfqBC">14.5</b></td><td class="up" data-page-node-id="uYImv4wrtCTzeanfuwget2">+13.4%</td>
+        <td data-page-node-id="47Vc4WI8etMth9n7o8ixRM">四季度进入母猪超淘、能繁跌破 3,700 万头，叠加腌腊与春节消费超预期</td>
+      </tr>
+      <tr style="background:#fffbeb;" data-page-node-id="igzhMJvuQOeaMxFvpTb5Wj">
+        <td data-page-node-id="80Gb3vcMrt4aitpkDlKSGA"><b data-page-node-id="RB2Em0NjZcH1ERk8cKB3se">概率加权</b></td><td data-page-node-id="2cZEd4nMESB0SMjFS4ckNd">—</td><td data-page-node-id="IOg3jMwJyB0QOL4bCudw0k">—</td><td data-page-node-id="BQCoEJcbXCG1MABUspStaY"><b data-page-node-id="VmnMtx9WUb5Xlzx7Au8OY7">12.95</b></td><td class="up" data-page-node-id="hhgA58Uuy2BlJzESDU7ymi"><b data-page-node-id="A0a4jHFTP7J9OuXsW6hoaz">+1.3%</b></td><td data-page-node-id="qwsceTzu06lFtmdEVlDc78">0.3×12.0 + 0.5×12.9 + 0.2×14.5</td>
+      </tr>
+    </tbody>
+  </table>
+  <table style="margin-top:18px;" data-page-node-id="05Tc3fkDZwSPlkouZSjyhM">
+    <thead data-page-node-id="2bUuSABJjVoNu1EduKWpIP"><tr data-page-node-id="yj4rkkgn2mBPWxsjI4g38i"><th data-page-node-id="jvQm8w7uYTZk25QtNhBSES">价格指标</th><th data-page-node-id="YR0H8qknqutt2p8LQ09M3F">去年腊月（加权）</th><th data-page-node-id="Kbu5iseu1SEvWbqDH19Rpw">2027年1月预测（基准情景）</th><th data-page-node-id="qEfjrIKvRGP9lDyfyWx7TU">区间</th><th data-page-node-id="xlQPUUaV7VGT2MfXIwBSMh">同比</th></tr></thead>
+    <tbody data-page-node-id="0jtr9dGN2dgPrN60Yd7dh9">
+      <tr data-page-node-id="1iviwAEqE8xUyHkbxqWQi2"><td data-page-node-id="heCHENFzYv98s3o1ZKFQEC"><b data-page-node-id="ivKiklqhxKhZCMWTKTqm4y">生猪出场价</b>（元/公斤）</td><td data-page-node-id="IPxp9MFTdh6nTFr3mc1Fd3">12.79</td><td data-page-node-id="D3TXDG1NOgG2mpPSbzsRFS"><b data-page-node-id="K4B7w0SsXt7XBP8zj2tMxn">12.9</b></td><td data-page-node-id="5WL2MGBbmwI3PgM3uLrSP6">12.5 ~ 13.4</td><td class="up" data-page-node-id="rMfgpP7Frn97cuVkWYQaaO">+0.9%</td></tr>
+      <tr data-page-node-id="MCsofjpCOAYFNCHh9qJuOQ"><td data-page-node-id="pSTcaH5aXSsGTCbCArV2Q5">生猪集贸价（元/公斤）</td><td data-page-node-id="yGTvQavCE3wWp6kteqHq6b">12.93</td><td data-page-node-id="rQU5G6e0GT8Q7zndbqcYdc">13.25</td><td data-page-node-id="cNmBgkc4ftohtFPbg1srfk">12.8 ~ 13.8</td><td class="up" data-page-node-id="0vJdd1PLjjnYFXM2Y0bT6F">+2.5%</td></tr>
+      <tr data-page-node-id="OpUy5oknYttkzZc0s9muGx"><td data-page-node-id="SZZNHPcAbTdoprZLJ8RjhV">猪肉集贸价（元/公斤）</td><td data-page-node-id="h89N2MzKBBRpDu6uBjELoX">23.53</td><td data-page-node-id="l41WzVggo65Iv6AsM5qXOA"><b data-page-node-id="dhm3vOehhGheP9TsFucoLu">24.2</b></td><td data-page-node-id="o9klOeEZCIsqj8JBRiqpyh">23.3 ~ 25.5</td><td class="up" data-page-node-id="o5Poe5wL9DJ95YGyYCNzhO">+2.8%</td></tr>
+      <tr data-page-node-id="4A5UZGqQE3UITUqfMFw1G9"><td data-page-node-id="yyFhMio5QiOZ5cFFUJy699">白条猪批发价（元/公斤）</td><td data-page-node-id="opmQKWFCphKTumURj5bSGO">18.18</td><td data-page-node-id="mTiwCSImlyn9MCXqjkmVO4">18.6</td><td data-page-node-id="DLTvLJ4qx6b0tED8OMGZ2C">18.0 ~ 19.5</td><td class="up" data-page-node-id="MUCUBoVHkBfuIsPujhkOr7">+2.3%</td></tr>
+      <tr data-page-node-id="EzOXn5MB9Mb7547LkK5Xx5"><td data-page-node-id="EEJAh1smcUVSOYMZoOKKAy">仔猪价（元/公斤）</td><td data-page-node-id="RCEJgwwoMrjGipqGXKR1xG">26.41</td><td data-page-node-id="OPK7aOvuJrYWUXqj90HAmI">26.0</td><td data-page-node-id="fvfjtdG2qAkq0yVa7oYl6x">22 ~ 30（高波动）</td><td class="flat" data-page-node-id="GSc5WqTqzp6I5kQm16KS9q">−1.6%</td></tr>
+      <tr data-page-node-id="zs2giDNEHHZZhbdEGwpYp1"><td data-page-node-id="DOSFQ1rmgXC2tgbPQYPHbe">猪粮比价</td><td data-page-node-id="OE4AEIJeldlvpu5hBqFacr">5.49 : 1</td><td data-page-node-id="OitNwQ3PMJwkyHmHZeg67k"><b data-page-node-id="hWk1zSdtIhGgg93HXtdk7N">5.9 : 1</b></td><td data-page-node-id="lTzrctD7KtAabXdGq3VqO9">5.6 ~ 6.3 : 1</td><td class="up" data-page-node-id="dvHAY0VklYkPI7Hr4vR6Np">+7.5%</td></tr>
+      <tr data-page-node-id="Cw5jYhotbkkVccp16EgDux"><td data-page-node-id="QBpOlZMA2L3o9QEnUeFYcX">自繁自养头均利润（元）</td><td data-page-node-id="xzxFQIqA9RevKKkHTCn7DC">≈ −50</td><td data-page-node-id="H5PTTJnINKISLPqhFrGLhH"><b data-page-node-id="rqbLc7t3nxUPsPLac05NuA">+60</b></td><td data-page-node-id="cNYOBePeheWC4BcWMfWwC2">−50 ~ +180</td><td class="up" data-page-node-id="qYDCpO6pdlJYvGySYr56k9">由亏转盈</td></tr>
+      <tr data-page-node-id="JGVMKYDIlkPkv3sbbdZsTA"><td data-page-node-id="6n9s9XxWdOTiUgCr5dJFoO">行业完全成本（元/公斤）</td><td data-page-node-id="ScE0NoyEbbU6BAzHncGtrH">约 13~14</td><td data-page-node-id="V3ua717ON4gxv0txSYBruI">约 12.0~12.5</td><td data-page-node-id="4Qdy2VfdMzg96b0pFlGGyK">—</td><td class="dn" data-page-node-id="NhzTogLw2FlONqlBHpwxG0">成本中枢下移</td></tr>
+    </tbody>
+  </table>
+  <div class="src" data-page-node-id="qhJZiHYNqdIj6ME4BGuffL">
+    生猪→猪肉传导系数取 2026 年 1 月实测（集贸猪肉 23.28 / 集贸生猪 13.07 = 1.78）。
+    行业完全成本：2026 年约 12.5 元/公斤，牧原 7 月 11.5 元/公斤，温氏约 11.8 元/公斤（三方监测与公司公告口径，需核实原文）。
+  </div>
+</div>
+
+<!-- ============ 同比汇总 ============ -->
+<h2 data-page-node-id="MWT0U5qlWysEFjJJhgE0Tz">六、同比变化汇总（核心交付）</h2>
+<div class="card" data-page-node-id="sCksO1ilVS7wT1ttZBLGOe">
+  <div id="chartYoY" class="chart" style="height:380px;" data-page-node-id="ktgnqdwMSeUfuB7B5mXmTv"></div>
+  <div class="legend" data-page-node-id="7odBWtyEPhzQF9j3thzP7M">全部为日均口径同比，已消除 29 天 vs 31 天的天数差异。</div>
+  <table style="margin-top:16px;" data-page-node-id="J5Tfkl6o6Bkd1yXwbhwuJ7">
+    <thead data-page-node-id="5n8pIHBl9q8SIFsxbpElUI">
+      <tr data-page-node-id="DRrc0qKpegFqtVRWyUojjA"><th data-page-node-id="M1r5OdL21sGREH2RRhNAWW">维度</th><th data-page-node-id="iGsQQqQDPSlbXXoTCOfK0b">指标</th><th data-page-node-id="8mLmZjQjMGLLEVY9l25WkG">去年农历腊月<br data-page-node-id="oUWhUGF8Ndz7qNMO6nl8WJ">（2026/1/19–2/16，29天）</th><th data-page-node-id="JB6TrCDbWiOa5G1vJRsYpb">2027年1月预测<br data-page-node-id="6HUvpaFnr3juyvPNKEWjzA">（31天）</th><th data-page-node-id="Q3sD3X0XFmbw7QA94NqQlw">同比（日均口径）</th><th data-page-node-id="Rtkwjc8L3rmAwaNCmrmVx0">方向</th></tr>
+    </thead>
+    <tbody data-page-node-id="OCCuzuQEBBpu57HeaBarG8">
+      <tr style="background:#f1f5f9;" data-page-node-id="d0IUnxoMtxGMLgQFYHuUKV"><td rowspan="5" data-page-node-id="FAylj4aGFc371694Jrvmyf"><b data-page-node-id="OD8yGUnkTX8NVF9tbYDRj7">供应</b></td><td data-page-node-id="1A6VKo7nvPYWPWr3FdDXOE">生猪出栏量</td><td data-page-node-id="wGeRBYUAVz8I2EKdYebegq">222.5 万头/日</td><td data-page-node-id="QlaHg8YEnVooIFUdroCnRl">214.5 万头/日</td><td class="dn" data-page-node-id="owD0CtRSnc9KMN4wscq7VL"><b data-page-node-id="1X6PzpdACdQWEXjPDnaIow">−3.6%</b></td><td data-page-node-id="Mn0bghIUVANiXZOvcUSGvi">↓ 收缩</td></tr>
+      <tr style="background:#f1f5f9;" data-page-node-id="uWJdNvPNwl1BsEgL84aTuW"><td data-page-node-id="B0GOBwcY1zqw7sqym5rDwE">定点屠宰量</td><td data-page-node-id="hvVw5wxlIbK4VkBLtk56yn">143.4 万头/日</td><td data-page-node-id="LZrlbCeDN16DXUQF0ofYFB">140.3 万头/日</td><td class="dn" data-page-node-id="3cBmkOlU2ujcG4NabAMqfQ">−2.2%</td><td data-page-node-id="KVMaad5UjBFQoAveRtq0FR">↓ 微降</td></tr>
+      <tr style="background:#f1f5f9;" data-page-node-id="j4WMgT9qBv1xcjIlEIHPHE"><td data-page-node-id="xSAOEIyaxBYTyxgiVcF6Iq">猪肉产量</td><td data-page-node-id="9uEjKSiK3HWMf90S50YiaU">18.54 万吨/日</td><td data-page-node-id="Kg6LoTznW7vwgMd4n4YYPy">17.84 万吨/日</td><td class="dn" data-page-node-id="ySOsK0CyUVW0gQQC6RR48D"><b data-page-node-id="sc1XA4zaIfwRDolRK0ohTW">−3.8%</b></td><td data-page-node-id="TQKgjzWKjWL05Ho63BfaXA">↓ 收缩</td></tr>
+      <tr style="background:#f1f5f9;" data-page-node-id="g4DAC8fEKq8xG8ERPY45DQ"><td data-page-node-id="Pe4ErVP2o6MygcSA6GvFYx">净进口</td><td data-page-node-id="PiIptQHory8c1wLojlV3Ec">≈0.19 万吨/日</td><td data-page-node-id="cCT2vLZiDizgwqrsZOkVSG">≈0.18 万吨/日</td><td class="flat" data-page-node-id="UPIwFyEAKAzR7E9KPepgal">−5%</td><td data-page-node-id="dAGr2pd1tF2Iqs1Eggbg5m">→ 低位</td></tr>
+      <tr style="background:#f1f5f9;" data-page-node-id="xgGsX5tOnWph6RKkAWwO17"><td data-page-node-id="igKAwK8Z3IyQQM205lbkzY">出栏均重</td><td data-page-node-id="jsHmiPmD7NrAq6J77A81In">124 公斤</td><td data-page-node-id="qgNnWVNj5P16YYAhQKeVX9">118~122 公斤</td><td class="dn" data-page-node-id="CHMAAahLpkwOda0sTjzLND">−2%~−5%</td><td data-page-node-id="E1F5sAa9LSh6sqtHYd0CCk">↓ 降重</td></tr>
+
+      <tr data-page-node-id="KluD7tWDbkDbm3xRNAopcA"><td rowspan="4" data-page-node-id="jHSBoxWy0sshzYM7rItdth"><b data-page-node-id="n123Bq2LIOHSb16Z2Lgvg8">需求</b></td><td data-page-node-id="SYORq2kNfIif5rMbW6uOhL">表观消费量</td><td data-page-node-id="YOSguedmV3YAfmDAbVAMX8">18.9 万吨/日</td><td data-page-node-id="urAnnNdI0KiVy5QAr5NDwA">18.6 万吨/日</td><td class="dn" data-page-node-id="riKGHFUNHMm4o3plCMBM2u"><b data-page-node-id="MSd6DnlYActYGBXTsADkU9">−1.6%</b></td><td data-page-node-id="2sGkyBkOBgkAaW1zonCm58">↓ 结构性走弱</td></tr>
+      <tr data-page-node-id="eCZCW3RWbmsAzPQqZqaMRc"><td data-page-node-id="Pk8H8cYAL38ur21gDzh3de">屠宰开工率</td><td data-page-node-id="FcbfSaxBczmsftlt5TCXEH">节前冲高后回落至 28.02%</td><td data-page-node-id="Kzh0iJc7qPME3BswcNU9ug">38%~46%</td><td class="up" data-page-node-id="wByA7Vfj1ogTwPTEc4fEK4">显著提升</td><td data-page-node-id="UYbSo5xDPxTFeg52Zeh1UC">↑ 旺季</td></tr>
+      <tr data-page-node-id="jBWSEXpoMHBIUr2sfwAASn"><td data-page-node-id="kSFhxFUOdMGgBu5heXJ2RY">冻品库容率</td><td data-page-node-id="cHjoBVKWl1lFZfr1zGgu0H">约 24%</td><td data-page-node-id="TPbrhOOxKOQDgtVqHckXoB">去库至 28%~30%</td><td class="up" data-page-node-id="uTAdHYFGOHbiilBv1A6FCo">去库约 18 万吨</td><td data-page-node-id="7OTAIemICU6GuGKscxqdI5">↑ 压力释放</td></tr>
+      <tr data-page-node-id="3oCcbqRdxuG1pAB4H8KBaY"><td data-page-node-id="Di4nhzYdKBc84k1kDCl0Id">猪肉占肉类消费</td><td data-page-node-id="R3bwxEIzEsjmjumoOl8SGh">约 58%</td><td data-page-node-id="vwxLEEcV0hgzpnMb7PAUub">约 56%~57%</td><td class="dn" data-page-node-id="ifN5qDQos5C8zYz7DEbNkJ">继续下降</td><td data-page-node-id="KYOqoDC45gIh9y5fErPsxF">↓ 被替代</td></tr>
+
+      <tr style="background:#fff7ed;" data-page-node-id="9mNh0183xGvdVSpr1BRA3I"><td rowspan="5" data-page-node-id="UnIuBAIGtB8f3g9hBZeHOv"><b data-page-node-id="95scP7ja2kGHmYwjCpEFPJ">价格</b></td><td data-page-node-id="psJSV4MKizJX5ffYvQPCAk"><b data-page-node-id="wLwJB7xA1pK2qFCdD3tRDc">生猪出场价</b></td><td data-page-node-id="HYLPx3svtsGJR0csFGBTHD">12.79 元/公斤</td><td data-page-node-id="xGO7KJHBso2zvArQdwWO7m"><b data-page-node-id="9EuUrVNTgXBetCJez6ETw3">12.9 元/公斤</b></td><td class="up" data-page-node-id="vGtZq0nFQHUSEZUwLGEqxg"><b data-page-node-id="bbNyBbDAGuRUyGioSjBwDX">+0.9%</b></td><td data-page-node-id="vCtXUsjorkHr3xo3Wa5hTV">↑ 持平略强</td></tr>
+      <tr style="background:#fff7ed;" data-page-node-id="9nTYBWQbzHdwokEN31whfO"><td data-page-node-id="MOJIAeKxxnWdwjE5k4hXSR">猪肉集贸价</td><td data-page-node-id="GtV9E6Jwcc2mbiUF2K8hZW">23.53 元/公斤</td><td data-page-node-id="RGVEfKcLG5m17hl7yqZUI6">24.2 元/公斤</td><td class="up" data-page-node-id="XgbDDqBPWnazic65sRlNw2">+2.8%</td><td data-page-node-id="BRorZePX4CKRsT0b9mZZvh">↑ 小幅上涨</td></tr>
+      <tr style="background:#fff7ed;" data-page-node-id="ebCAjXti3e375sBe48hiGD"><td data-page-node-id="QrnsaYyxfjU13V19ASwV62">白条猪批发价</td><td data-page-node-id="V2NI3qHfGnjXS3gkkagyGo">18.18 元/公斤</td><td data-page-node-id="aFptSUeVlo2qa2DO1MPIny">18.6 元/公斤</td><td class="up" data-page-node-id="m1dZFBAlfh5333wwvyJ2mR">+2.3%</td><td data-page-node-id="ymJcfhuSrv3tKHuW9U8att">↑ 小幅上涨</td></tr>
+      <tr style="background:#fff7ed;" data-page-node-id="9ZqbkrhpnEuWMGDwPGsDbK"><td data-page-node-id="Hprh1qs1nhbRyMopRo0j2C">猪粮比</td><td data-page-node-id="UFr1PPzx8EJvJMx1EfXRFS">5.49 : 1</td><td data-page-node-id="LIeJYmSbGLR6WJZ4Qil1Th">5.9 : 1</td><td class="up" data-page-node-id="6lDCzKbJQJAcShWXNbJWwS">+7.5%</td><td data-page-node-id="3eOGBIMHjFxiQNvJ4Rf9dX">↑ 修复</td></tr>
+      <tr style="background:#fff7ed;" data-page-node-id="73q9SEW9oMQCNzz868NrmX"><td data-page-node-id="UVSyhntzAE9r4VaGXELu0Q">自繁自养利润</td><td data-page-node-id="y88LHdx9mzyFCYP3DnJtSG">≈ −50 元/头</td><td data-page-node-id="FiCKSCCXwbbzxLeGimXgbe">+60 元/头</td><td class="up" data-page-node-id="NhTAz6IDLGyn6NGE48i4H4">由亏转盈</td><td data-page-node-id="cr0x4mmEoYypAeb5ojT1HD">↑ 显著改善</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ============ 分歧与风险 ============ -->
+<h2 data-page-node-id="CmFCuPGElOeFOq1fuLDkw9">七、三方定价分歧与验证清单</h2>
+<div class="card" data-page-node-id="SrxBEcE2qQIHRRB4eLBNCk">
+  <table data-page-node-id="TnbgkdVYRCsiBMoW4PPiCE">
+    <thead data-page-node-id="qFigvf9J3JqkTh5pCWFJZL"><tr data-page-node-id="3H7s7WIFIROQqvZuGo2JBj"><th data-page-node-id="8OkZKFcXMpeUKmwCgZzSFG">定价方</th><th data-page-node-id="pYNEAtHiKMDfvYUekJg6ah">2027年1月隐含猪价</th><th data-page-node-id="zeBrHdx63OFgk2VbDd3nhC">隐含同比</th><th data-page-node-id="BWRh5V2dOkwEYWd6nZWNsU">可信度评估</th></tr></thead>
+    <tbody data-page-node-id="lTGhFAXkwaIvjnlbC3Wr5K">
+      <tr data-page-node-id="xvlCJIMNMsyT6anOurRng3">
+        <td data-page-node-id="OAahRxSEExe1lQFlOCAcP2"><b data-page-node-id="GD5s1bdI3Fey67qGFCaIIt">期货盘面 LH2701</b><br data-page-node-id="QMMxc3oLsB7g2AWLWYRCzN"><span style="font-size:12px;color:#8c97a6;" data-page-node-id="ITVTiU8rMVMGCNus0ldszd">2026-09-15 收盘 11,840 元/吨</span></td>
+        <td data-page-node-id="AGxd05nNFGMCu4nkaE8oR6"><b data-page-node-id="anvuhr706CJtpvXzCYS5fB">11.84 元/公斤</b></td><td class="dn" data-page-node-id="nRD9XPbzkfIkde8RB7EDTu">−7.4%</td>
+        <td data-page-node-id="xUTSlIrgSzD9R6CH4kAm1s">反映"去化兑现延迟 + 升水挤压"。但两周内从 12,440 暴跌至 11,840（−4.8%），情绪指标看跌 100%，<b data-page-node-id="V4TwSAhqNrAv9JX1gumUKd">存在恐慌超跌成分</b>；8 月时该合约还稳定在 12,500~12,700</td>
+      </tr>
+      <tr data-page-node-id="JVnMnapaBSBy8Hm4cEinte">
+        <td data-page-node-id="Y264Y3H1Rg5ZF4sLe77LMw"><b data-page-node-id="xR88v5IeZ1R1a2qM3pF0EV">本报告基准</b></td><td data-page-node-id="tLwUbKZ20wx7zcoOWA40xQ"><b data-page-node-id="A7Fun5R4vgSIlScK0gbzBr">12.9 元/公斤</b></td><td class="up" data-page-node-id="O9by8FsjYbP5OGkiosYifT">+0.9%</td>
+        <td data-page-node-id="O15DFitNVzlSsVoa2FYEJQ">高于盘面约 9%。差异源于：①给"春节提前 11 天、1 月为完整节前月"更高季节性权重；②认为当前盘面已超跌；③但明确承认 1 月只吃到去化传导的一半</td>
+      </tr>
+      <tr data-page-node-id="2WeBw0QiIKHMqEMx50ciPK">
+        <td data-page-node-id="67eXiFmKPBjSyXHpE7CgeX"><b data-page-node-id="OHjc9Hsxg0vOwRHdPrKcFb">高盛 / 部分卖方</b><br data-page-node-id="n9tx385WM0nBdiiW7QCm8Y"><span style="font-size:12px;color:#8c97a6;" data-page-node-id="IvC1M45gjoLajychH4NwQd">高盛 2027 年 15.3 元/公斤</span></td>
+        <td data-page-node-id="CClZViZHVMvYqmUp3bjWX8">15.0 ~ 15.3 元/公斤</td><td class="up" data-page-node-id="AIv3LD849K4Pb9mHQ6PFrT">+17%~+20%</td>
+        <td class="dn" data-page-node-id="9hrFeGFyxSHTBihaN4xytT"><b data-page-node-id="Kw3cXp6SESeXHZmQe96JIP">需大幅下修</b>。高盛 2026 年均价假设 14.4 元/公斤已被证伪（2026 年 1–7 月实际 9.97 元/公斤），其模型对反弹节奏的假设明显过于激进</td>
+      </tr>
+      <tr data-page-node-id="EUkaRg1tsQe3LYI8ttjYyR">
+        <td data-page-node-id="LAHYwTKMBOCvuEktu8tmoQ"><b data-page-node-id="akEm41lU8E8pLtHQNCfeHA">发改委系统专家</b><br data-page-node-id="Aky5TjMcL7gwUjdrEQApsI"><span style="font-size:12px;color:#8c97a6;" data-page-node-id="gxObenG5yUZW5NrQF4HjEK">尹伟华，2026-08</span></td>
+        <td data-page-node-id="95bDPCsrzmSnwtRW4lhATw">12 ~ 12.5 元/公斤<br data-page-node-id="EImxCzSFoSblUSpEjaMCwm">（四季度阶段性高点）</td><td class="dn" data-page-node-id="RmC0UfdGmubBINpIlUVjds">−2%~−6%</td>
+        <td data-page-node-id="OSZk9bByPSqQBdM0GN6VCD">与本报告悲观/基准情景下沿接近，是<b data-page-node-id="ic3d8tDPc8vUEy4t1pNn2T">最贴近现实的官方口径参考</b></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 data-page-node-id="QP43DystRDki5993VqgJtA">验证清单（决定最终落点的四个变量）</h3>
+  <ul data-page-node-id="WZai2trTYVK9oX06HDXxlp">
+    <li data-page-node-id="56v9iHcybXk5SEmRlkMjdh"><b data-page-node-id="yt5dDLqGVUSKZgjQG0N0ou">① 9 月底能繁母猪存栏</b>——能否正式跌破 3,750 万头红线进入绿色区间。跌破 → 向乐观情景倾斜；停滞在 3,780 → 向悲观情景收敛。</li>
+    <li data-page-node-id="zqetSPHtALLLhBlZdXtWOP"><b data-page-node-id="BeimyDBix3rZMFmMTd8J9k">② 四季度腌腊季（12 月）实际高点</b>——若达到 12.5 元以上，1 月基准情景成立；若止步 11.5 元，则 1 月大概率落在 12 元附近（对应盘面）。</li>
+    <li data-page-node-id="THWrhCcE6qAzNdoC2Wnl2R"><b data-page-node-id="xw3ePnBhHHfynWsmUSQeNd">③ 冻品库容率去化速度</b>——当前 32.26%（2026-09），若旺季前不能降至 28% 以下，反弹即遭出库打压。</li>
+    <li data-page-node-id="NP9aHBvmRV6dvjiYgdyRpI"><b data-page-node-id="iz8KrbHAqEopUhOsNF8y2h">④ 二次育肥与压栏节奏</b>——9 月出栏计划环比 +1.33%~+3.13%、均重升至 123.5~129 公斤，若这批"后移供给"延到 12 月—1 月释放，将直接抹平旺季涨幅。</li>
+  </ul>
+
+  <div class="warn" data-page-node-id="zQmRyC9gFNzStorvoeQvft">
+    <b data-page-node-id="eRoYSKAeAE51oFPdUN4Sc4">反向声音（本报告最可能错在哪里）：</b>如果 2026 年四季度猪价反弹引发散户与中小场<b data-page-node-id="ZjMTjrjAmEoHaTqjctT9GO">集中二次补栏、母猪复产</b>，
+    产能去化节奏将被打断，2027 年 1 月供给可能<b data-page-node-id="JGdl6tiLIDcJcoAm3P2He6">不降反升</b>——届时价格会跌破本报告悲观情景下沿（11.6 元），
+    向 LH2701 盘面甚至更低收敛。这是当前市场空头的核心逻辑，也确实是最需要盯防的变量。
+  </div>
+</div>
+
+
+<h2>八、LH2701 跌到多少会触发企业实物交割套利？</h2>
+
+<div class="note">
+  <b>先说结论（河南基准现货按 12.9 元/公斤）：</b>LH2701 跌破 <b class="dn">12.3 元/公斤</b> 即出现试探性交割套利，
+  跌破 <b class="dn">11.9 元/公斤</b> 转为<b>规模性</b>交割，跌破 <b class="dn">11.4 元/公斤</b> 为<b>铁底</b>（几乎无风险套利，多头接货意愿极强）。
+  反向：期货涨到 <b class="up">13.1 元/公斤</b> 以上，卖方（养殖/贸易企业）开始主动交货。
+</div>
+
+<h3>8.1 两个方向的套利，成本并不对称</h3>
+<div class="grid g2">
+  <div class="kpi green">
+    <div class="lab">方向一 · 买方接货套利（多头）</div>
+    <div class="val dn">期货贴水时触发</div>
+    <div class="chg">买入 LH2701 → 到期在河南接猪 → 运回本地/销地屠宰销售。<br>
+    需要期货价 <b>低于</b> 现货到手价，且贴水幅度覆盖全部接货成本。</div>
+  </div>
+  <div class="kpi red">
+    <div class="lab">方向二 · 卖方交货套利（空头）</div>
+    <div class="val up">期货升水时触发</div>
+    <div class="chg">养殖/贸易企业卖出 LH2701 → 到期把猪送到交割库。<br>
+    需要期货价 <b>高于</b> 现货 + 交货成本（约 0.20 元/公斤）。</div>
+  </div>
+</div>
+
+<div class="warn">
+  <b>关键不对称：</b>买方（接猪方）承担的成本显著高于卖方（约 0.75 vs 0.20 元/公斤），
+  且<b>买方无权主动发起滚动交割</b>（只能被动等到最后交易日接货）。这决定生猪期货在结构上
+  <b>天然倾向于贴水交割</b>——即盘面长期略低于基准地现货，而不是升水。
+</div>
+
+<h3>8.2 交割成本明细（元/公斤）</h3>
+<div class="card">
+  <div id="chartCost" class="chart" style="height:320px;"></div>
+  <div class="legend">口径：显性费用按大商所公布标准折算（16 吨/手 ≈ 118 头 × 110kg）；风险溢价为对掉膘、死亡、质检不合格、
+  无票流通与时间占用的综合计提，非交易所标准，属本报告估算。</div>
+</div>
+
+<div class="card">
+  <table>
+    <thead><tr>
+      <th>费用项</th><th>买方·短途<br>（河南本地）</th><th>买方·长途<br>（河南→广东）</th><th>卖方·交货</th><th>说明</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>运输 / 物流</td><td>0.15</td><td>0.48</td><td>0.06</td><td>长途含跨省调运，约 1,500km</td></tr>
+      <tr><td>洗消 + 检疫</td><td>0.10</td><td>0.10</td><td>0.05</td><td>洗消费 ≤300 元/车（买方承担）</td></tr>
+      <tr><td>掉重 + 死亡损耗</td><td>0.15</td><td>0.16</td><td>0.04</td><td>运输 24h 掉重约 1.5%~3%</td></tr>
+      <tr><td>资金占用</td><td>0.05</td><td>0.05</td><td>0.05</td><td>保证金 + 货款占用约 15~30 天</td></tr>
+      <tr style="background:#f1f5f9;font-weight:600;">
+        <td>显性成本小计</td><td>0.45</td><td>0.79</td><td>0.20</td><td>显性成本对应大商所标准 0.453 / 0.785</td></tr>
+      <tr><td>风险溢价（隐性）</td><td>0.30</td><td>0.30</td><td>0.00</td><td>卖方无隐性计提，故合计即显性成本</td></tr>
+      <tr style="background:#fdecec;font-weight:700;">
+        <td>合计，需盘面贴水至少</td><td class="dn">0.75</td><td class="dn">1.09</td><td class="up">+0.20</td><td>企业决策口径（卖方为升水，非贴水）</td></tr>
+    </tbody>
+  </table>
+  <div class="src">数据来源：大连商品交易所《生猪期货交割费用标准》（2025-02-18 修订）：交割手续费 1 元/吨（现行免收）、
+  质检费 3,000 元/3 手（交易所承担）、期货仓储费 5 元/吨·天、洗消费 ≤300 元/车（买方）、出库费 ≤15 元/吨（仓单交割，买方）；
+  运输费与损耗为市场行情估算。地区升贴水：河南 0（基准）、浙江 +900、广东/福建/江苏 +500、黑龙江 −500、云南 −600 元/吨。</div>
+</div>
+
+<h3>8.3 分档临界价（河南基准现货 12.9 元/公斤）</h3>
+<div class="card">
+  <div id="chartArb" class="chart" style="height:330px;"></div>
+</div>
+
+<div class="card">
+  <table>
+    <thead><tr><th>档位</th><th>临界价（元/公斤）</th><th>折元/吨</th><th>企业行为</th><th>预计交割量级</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag g">卖方封顶</span>期货 ≥ </td><td class="up"><b>13.1</b></td><td>13,100</td><td>养殖/贸易企业主动卖出套保并交货（现货 + 0.20）</td><td>交割库排队</td></tr>
+      <tr><td>基准现货（河南）</td><td><b>12.9</b></td><td>12,900</td><td>—</td><td>—</td></tr>
+      <tr><td><span class="tag o">试探性开启</span>期货 ≤ </td><td class="dn"><b>12.3</b></td><td>12,300</td><td>仅少数有销地渠道的贸易商参与，长途路径先打平</td><td>零星，几十手</td></tr>
+      <tr><td><span class="tag o">规模性触发</span>期货 ≤ </td><td class="dn"><b>11.9</b></td><td>11,900</td><td>屠宰企业、大型贸易商批量介入，多路径同时有利润</td><td>数百手级别</td></tr>
+      <tr><td><span class="tag e">铁底（硬支撑）</span>期货 ≤ </td><td class="dn"><b>11.4</b></td><td>11,400</td><td>贴水覆盖全部成本 + 净利空间，接近无风险套利</td><td>多头抢货，快速回归</td></tr>
+    </tbody>
+  </table>
+  <div class="src">临界价 = 到手销地价 − 该路径全部交割成本。销地升水按广东 +500 元/吨（+0.50 元/公斤）计入长途路径。</div>
+</div>
+
+<h3>8.4 现货浮动敏感度</h3>
+<div class="card">
+  <table>
+    <thead><tr><th>2027年1月 河南现货情景</th><th>现货（元/公斤）</th><th>开启价</th><th>规模性价</th><th>铁底价</th><th>卖方封顶价</th></tr></thead>
+    <tbody>
+      <tr><td>乐观</td><td>14.5</td><td>13.9</td><td>13.5</td><td>13.0</td><td>14.7</td></tr>
+      <tr style="background:#eef3ff;font-weight:600;"><td>基准</td><td>12.9</td><td>12.3</td><td>11.9</td><td>11.4</td><td>13.1</td></tr>
+      <tr><td>悲观</td><td>11.5</td><td>10.9</td><td>10.5</td><td>10.0</td><td>11.7</td></tr>
+      <tr><td>深度悲观</td><td>10.2</td><td>9.6</td><td>9.2</td><td>8.7</td><td>10.4</td></tr>
+    </tbody>
+  </table>
+  <div class="src">读法：临界价随现货同步平移。也就是说<b>"跌到多少才有人接货"没有固定数字，取决于届时现货</b>；
+  真正稳定的是<b>贴水幅度</b>——约 0.6（开启）/ 1.0（规模）/ 1.5（铁底）元/公斤。</div>
+</div>
+
+<h3>8.5 三个容易被忽略的执行约束</h3>
+<div class="card">
+  <ul>
+    <li><b>买方不能主动发起滚动交割。</b>生猪期货采用一次性交割（最后交易日后配对），多头无法提前要求交货，
+      意味着"买了期货就想立刻拉猪"在时间上不可行，资金与猪源调度必须按交割月倒推。</li>
+    <li><b>LH002-2025 交割质量标准（自 LH2607 合约起适用）。</b>标准品平均体重 [110,130] kg、单体 [90,150] kg，
+      超限有贴水甚至拒收。集中出栏期猪群体重往往偏轻，<b>能真正进入交割的猪源比想象中少</b>。</li>
+    <li><b>只有交割库养殖的生猪才能交割</b>（目前 65 家交割库），且需提前完成备案与检疫。
+      这进一步限制了"深度贴水 → 大规模套利"的上限。</li>
+  </ul>
+</div>
+
+<h2>九、LH2701 底部价格预测</h2>
+
+<div class="grid g4">
+  <div class="kpi green">
+    <div class="lab">交易底（瞬时超调低点）</div>
+    <div class="val dn">11.3</div>
+    <div class="chg">元/公斤 ｜ 10,000~11,800 元/吨</div>
+  </div>
+  <div class="kpi blue">
+    <div class="lab">概率加权底部</div>
+    <div class="val">11.4</div>
+    <div class="chg">元/公斤 ｜ 四情景加权</div>
+  </div>
+  <div class="kpi blue">
+    <div class="lab">交割月收敛价</div>
+    <div class="val">12.1</div>
+    <div class="chg">元/公斤 ｜ 11,900~12,400 元/吨</div>
+  </div>
+  <div class="kpi orange">
+    <div class="lab">历史极值（期货上市以来）</div>
+    <div class="val dn">9.0</div>
+    <div class="chg">元/公斤 ｜ LH2605，2026-04-13</div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:14px;">
+  <div id="chartBottom" class="chart" style="height:330px;"></div>
+</div>
+
+<div class="card">
+  <table>
+    <thead><tr><th>情景</th><th>概率</th><th>底部区间（元/公斤）</th><th>折元/吨</th><th>触发条件</th></tr></thead>
+    <tbody>
+      <tr><td>基准情景</td><td>45%</td><td><b>11.8 ~ 12.2</b></td><td>11,800~12,200</td><td>供给温和下降，春节前需求旺季正常兑现</td></tr>
+      <tr><td>悲观情景</td><td>30%</td><td><b>11.0 ~ 11.6</b></td><td>11,000~11,600</td><td>二次育肥集中出栏 + 冻品库容 32.56% 高位抛售</td></tr>
+      <tr><td>深度悲观</td><td>18%</td><td><b>10.4 ~ 11.0</b></td><td>10,400~11,000</td><td>2026Q4 反弹打断产能去化，2027年1月供给不降反升</td></tr>
+      <tr><td>极端情景</td><td>7%</td><td><b>9.5 ~ 10.4</b></td><td>9,500~10,400</td><td>重大疫情恐慌性抛售 或 宏观系统性风险</td></tr>
+      <tr style="background:#f1f5f9;font-weight:700;"><td>概率加权</td><td>100%</td><td class="dn"><b>11.4</b></td><td>11,400</td><td>中枢 12.0 / 11.3 / 10.7 / 9.95 加权</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="note">
+  <b>底部为什么在 11.3~11.4 而不是更低？</b>三层支撑叠加：
+  ① <b>交割套利铁底 11.4</b>（第八章）——低于此价多头接货有净利，形成自动买盘；
+  ② <b>自繁自养完全成本线</b>约 13~14 元/公斤，养殖端深度亏损已持续，进一步下跌会触发加速淘汰（反向减少供给）；
+  ③ <b>收储预期</b>——猪粮比跌破 5:1 即进入过度下跌一级预警区间，政策信号会改变市场预期。
+  注意第 ②③ 项只改变预期与斜率，不改变当期供需（详见第十章收储测算）。
+</div>
+
+<h2>十、会不会出现"原油宝式"极端低价？</h2>
+
+<div class="note">
+  <b>结论：几乎不可能（概率 ≈ 0%）。</b>2020 年 4 月 WTI 2005 合约跌至 −37.63 美元/桶，
+  是"<b>现金结算 + 无持仓限制 + 库容耗尽 + 疫情需求归零</b>"四个条件同时成立的结果。
+  生猪期货在这四个维度上<b>全部是相反设置</b>，且多出实物交割这一道天然防火墙。
+</div>
+
+<h3>10.1 制度与商品属性逐项对照</h3>
+<div class="card">
+  <table>
+    <thead><tr><th>维度</th><th>WTI 原油 2005（原油宝事件）</th><th>生猪 LH2701</th><th>是否构成风险</th></tr></thead>
+    <tbody>
+      <tr><td>交割方式</td><td class="up">现金结算，无需提油</td><td class="dn"><b>实物交割（活体车板）</b></td><td class="dn">否</td></tr>
+      <tr><td>个人客户</td><td class="up">可持有至最后交易日</td><td class="dn"><b>交割月限仓 0 手，强制平仓</b></td><td class="dn">否</td></tr>
+      <tr><td>涨跌停板</td><td class="up">无涨跌停（可单日 −300%）</td><td class="dn"><b>±4%（上一日结算价）</b></td><td class="dn">否</td></tr>
+      <tr><td>持仓限额</td><td class="up">无投机硬限</td><td class="dn"><b>交割月 10 手 / 5 手</b></td><td class="dn">否</td></tr>
+      <tr><td>最后交易日</td><td class="up">2020-04-21，BOC 4/20 停交易</td><td class="dn"><b>合约月倒数第 4 个交易日，无夜盘</b></td><td class="dn">否</td></tr>
+      <tr><td>仓储 / 持有成本</td><td class="up">库欣库容耗尽，<b>持有成本为负</b></td><td class="dn"><b>栏位充裕，持有成本约 0.6%/日，恒为正</b></td><td class="dn">否</td></tr>
+      <tr><td>需求端</td><td class="up">疫情封控下需求趋近于零</td><td class="dn"><b>猪肉刚性消费，月 400~500 万吨，恒为正</b></td><td class="dn">否</td></tr>
+      <tr><td>价格理论下限</td><td class="up">可为负</td><td class="dn"><b>为正</b>：跌破可变成本即停产出栏减少</td><td class="dn">否</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>10.2 五道防火墙</h3>
+<div class="card">
+  <div class="flow">
+    <div class="step"><div class="t">防火墙 1 · 事前</div><div class="v">个人客户禁入交割月</div></div>
+    <div class="step"><div class="t">防火墙 2 · 事前</div><div class="v">交割月限仓 10 手（≈160 吨）</div></div>
+    <div class="step"><div class="t">防火墙 3 · 事中</div><div class="v">±4% 涨跌停 + 无夜盘</div></div>
+    <div class="step"><div class="t">防火墙 4 · 事中</div><div class="v">倒数第 4 交易日提前了结</div></div>
+    <div class="step"><div class="t">防火墙 5 · 事后</div><div class="v">实物交割自动产生买盘</div></div>
+  </div>
+  <div class="src">核心逻辑：生猪的多头是<b>接猪方</b>，跌得越深接货越划算——价格下跌会自动创造需求，
+  这与原油"多头必须付钱让人把油拉走"是完全相反的。生猪期货真正的<b>反向极端风险是逼空</b>
+  （空头交不出符合 LH002-2025 标准的猪，价格暴涨），而不是暴跌穿零。</div>
+</div>
+
+<h3>10.3 生猪期货的历史极值参照</h3>
+<div class="card">
+  <table>
+    <thead><tr><th>指标</th><th>数值</th><th>时间</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>期货历史最低（主力连续）</td><td class="dn"><b>9,000 元/吨</b>（9.0 元/公斤）</td><td>2026-04-13，LH2605</td><td>生猪期货 2021 年上市以来最低</td></tr>
+      <tr><td>同期全国现货均价</td><td class="dn"><b>9.23 元/公斤</b></td><td>2026 年 4 月周度低点</td><td>与期货基本平水，无极端价差</td></tr>
+      <tr><td>同期猪粮比</td><td class="dn"><b>3.76 : 1</b></td><td>2026 年 4 月</td><td>深度亏损，过度下跌一级预警区间</td></tr>
+      <tr><td>自繁自养完全成本</td><td>约 13~14 元/公斤</td><td>2026 年行业均值</td><td>现货距成本线已跌约 30%</td></tr>
+    </tbody>
+  </table>
+  <div class="src">参照意义：即便在行业最惨的 2026 年 4 月，期货也只跌到 9.0 元/公斤且<b>与现货基本平水</b>，
+  未出现期货相对现货的超额崩塌。所谓"负价格"需要的制度与物理条件，在生猪上都不存在。</div>
+</div>
+
+<h3>10.4 收储能托底吗？——量级测算</h3>
+<div class="warn">
+  单批中央冻猪肉收储量约 <b>2 万吨</b>，而全国月猪肉消费量 <b>400~500 万吨</b>，收储占比 <b>不足 0.5%</b>。
+  <br><b>结论：收储是信号工具，不是价格工具。</b>它能改变预期、延缓下跌斜率，但无法逆转当期供需。
+  不要把"猪粮比跌破 5:1 触发收储"当作底部保证。
+</div>
+
+<h3>10.5 真正需要防范的三个风险（都不是"负价格"）</h3>
+<div class="card">
+  <ul>
+    <li><b>① 高升水挤压（最现实）。</b>LH2701 现价 11,840 元/吨，相对当前现货约 <b>+1,060 元/吨（+9.8%）</b>。
+      若 2027 年 1 月现货不达 12.9 元/公斤，多头需靠现货上涨约 10% 才能不亏。这是当下最大的价格风险，
+      且它伤害的是<b>多头</b>，不是空头。</li>
+    <li><b>② Contango 移仓损耗。</b>远月升水结构下，多头每次展期都要付出价差成本；持有到 2027 年 1 月
+      意味着数月展期，累计损耗可能超过单纯的方向判断收益。</li>
+    <li><b>③ 疫病导致交割暂停（反向极端）。</b>若某交割库爆发非瘟/口蹄疫被暂停交割资格，已卖出套保的空头
+      无法交货，将被迫平仓并推高价格——这是<b>向上</b>的极端风险，与"原油宝"方向完全相反。</li>
+  </ul>
+</div>
+
+<h3>10.6 极端情形概率分布</h3>
+<div class="card">
+  <table>
+    <thead><tr><th>情形</th><th>概率</th><th>依据</th></tr></thead>
+    <tbody>
+      <tr><td>LH2701 跌破 11,000 元/吨（11.0 元/kg）</td><td><b>约 30%</b></td><td>即本报告悲观情景，二次育肥集中出栏即可触发</td></tr>
+      <tr><td>跌破 10,500 元/吨（10.5 元/kg）</td><td><b>约 12%</b></td><td>需供给超预期 + 冻品抛售共振</td></tr>
+      <tr><td>跌破 10,000 元/吨（10.0 元/kg）</td><td><b>约 5%</b></td><td>需产能去化被打断、供给不降反升</td></tr>
+      <tr><td>跌破 9,000 元/吨（9.0 元/kg，历史极值）</td><td><b>约 2%</b></td><td>需重大疫情恐慌性抛售</td></tr>
+      <tr style="background:#fdecec;font-weight:700;">
+        <td>出现零价格或负价格（原油宝式）</td><td class="dn"><b>≈ 0%</b></td><td>制度设计 + 实物属性双重排除</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<footer data-page-node-id="p1dgBxY84ydvBldLevRlz5">
+  <b data-page-node-id="sjHNYNhEcXWvjByswuDhgj">数据来源汇总</b>：农业农村部 / 国家发改委 / 商务部 / 海关总署 / 国家统计局五部门联合发布《生猪产品数据》（2026 年 1 月、2 月）；
+  国家统计局季度畜牧业数据（2026-04-16、2026-07-24 国新办发布会）；大连商品交易所生猪期货行情（2026-09-15 收盘）；
+  卓创资讯、Mysteel 钢联、涌益咨询、搜猪网（三方监测，非一手来源，需核实原文）；高盛、方正中期、格林大华、长安期货、华龙期货等机构研报（媒体二次引用，需核实原文）。
+  <br data-page-node-id="1uHlYUmTWVWqT4Ez5EZzMH"><br data-page-node-id="Cp1JT0Ho5DF8Dm4H0JZAGz">
+  <b data-page-node-id="kwUFJt6I3T2dZdFIvBOZ9c">口径声明</b>：标注 <span class="tag o" data-page-node-id="GiKm9ab3nenoQZWdKwIKWN">官方</span> 为一手统计发布；标注 <span class="tag e" data-page-node-id="kp1Oah3LgZDCsu2DYqwHUk">推算</span> 为本报告基于官方月度数据的日均拆分或模型推算，非官方发布值，不可作为统计口径引用。
+  三方机构监测数据（卓创 / 钢联 / 涌益）与官方数据存在口径差异，跨源比较时应保持谨慎。
+  <br data-page-node-id="5XB64ap3i4AxfQ4sa58qXC"><br data-page-node-id="kIIYhbuPUdPxvRNw2HqgSz">
+  <b data-page-node-id="10MrgArxsJHWXmWMNYKGEP">免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</footer>
+
+</div>
+
+<script>
+function tab(btn, showId, hideId){
+  var bs = btn.parentNode.querySelectorAll('button');
+  for (var i=0;i<bs.length;i++){ bs[i].className = ''; }
+  btn.className = 'on';
+  document.getElementById(showId).classList.remove('hide');
+  document.getElementById(hideId).classList.add('hide');
+}
+
+var AXIS = { color:'#5b6574', fontSize:11 };
+var GRID = { left:'3%', right:'3%', top:52, bottom:34, containLabel:true };
+
+// ---------- 图1：供应端日均对比 ----------
+echarts.init(document.getElementById('chartSupply')).setOption({
+  tooltip: { trigger:'axis' },
+  legend: { data:['生猪出栏量(万头/日)','定点屠宰量(万头/日)','猪肉产量(万吨/日)'], top:6, textStyle:{fontSize:11} },
+  grid: GRID,
+  xAxis: { type:'category', data:['去年农历腊月\n2026/1/19-2/16','2027年1月（预测）'], axisLabel:{fontSize:12} },
+  yAxis: [
+    { type:'value', name:'万头/日', nameTextStyle:AXIS, min:0, max:260 },
+    { type:'value', name:'万吨/日', nameTextStyle:AXIS, min:0, max:26 }
+  ],
+  series: [
+    { name:'生猪出栏量(万头/日)', type:'bar', barMaxWidth:70,
+      itemStyle:{color:'#93c5fd'}, data:[222.5, 214.5],
+      label:{show:true, position:'top', fontSize:11, color:'#1f2937'} },
+    { name:'定点屠宰量(万头/日)', type:'bar', barMaxWidth:70,
+      itemStyle:{color:'#1d4ed8'}, data:[143.4, 140.3],
+      label:{show:true, position:'top', fontSize:11, color:'#1f2937'} },
+    { name:'猪肉产量(万吨/日)', type:'bar', yAxisIndex:1, barMaxWidth:70,
+      itemStyle:{color:'#e65100'}, data:[18.54, 17.84],
+      label:{show:true, position:'top', fontSize:11, color:'#1f2937'} }
+  ]
+});
+
+// ---------- 图2：腊月窗口价格路径 ----------
+echarts.init(document.getElementById('chartLayue')).setOption({
+  tooltip: { trigger:'axis' },
+  legend: { data:['瘦肉型生猪出栏均价(元/公斤)'], top:6, textStyle:{fontSize:11} },
+  grid: { left:'3%', right:'3%', top:46, bottom:34, containLabel:true },
+  xAxis: { type:'category', boundaryGap:false,
+    data:['1/4','1/19(高点)','1月月均','2/6','2/25'], axisLabel:{fontSize:11} },
+  yAxis: { type:'value', name:'元/公斤', nameTextStyle:AXIS, min:10, max:14 },
+  series: [{
+    name:'瘦肉型生猪出栏均价(元/公斤)', type:'line', smooth:false,
+    symbol:'circle', symbolSize:8, lineStyle:{width:3, color:'#c62828'},
+    itemStyle:{color:'#c62828'},
+    data:[12.43, 13.26, 12.68, 11.97, 10.74],
+    label:{show:true, fontSize:11, position:'top', color:'#1f2937'},
+    markLine:{ silent:true, symbol:'none',
+      data:[{ yAxis:13.43, name:'1月最后一周官方高点',
+        lineStyle:{color:'#1d4ed8', type:'dashed'},
+        label:{formatter:'官方周度高点 13.43', fontSize:10, position:'insideEndTop'} }] }
+  }]
+});
+
+// ---------- 图3：能繁母猪与传导 ----------
+echarts.init(document.getElementById('chartSow')).setOption({
+  tooltip: { trigger:'axis' },
+  legend: { data:['全国能繁母猪存栏(万头)','政策正常保有量目标'], top:6, textStyle:{fontSize:11} },
+  grid: { left:'3%', right:'3%', top:46, bottom:46, containLabel:true },
+  xAxis: { type:'category',
+    data:['2025年中\n(高点)','2025-10','2025-12','2026-03','2026-04','2026-06'],
+    axisLabel:{fontSize:11} },
+  yAxis: { type:'value', name:'万头', nameTextStyle:AXIS, min:3600, max:4200 },
+  series: [
+    { name:'全国能繁母猪存栏(万头)', type:'bar', barMaxWidth:56,
+      itemStyle:{color:'#60a5fa'},
+      data:[4080, 3990, 3961, 3904, 3898, 3780],
+      label:{show:true, position:'top', fontSize:11, color:'#1f2937'}
+    },
+    { name:'政策正常保有量目标', type:'line',
+      lineStyle:{color:'#c62828', type:'dashed', width:2},
+      itemStyle:{color:'#c62828'}, symbol:'none',
+      data:[3900, 3900, 3900, 3750, 3750, 3750] }
+  ],
+  graphic: [{
+    type:'text', right:40, top:80,
+    style:{ text:'2026-03 的 3,904 万头\n→ 10 个月后传导\n→ 2027年1月出栏',
+      fontSize:11.5, fill:'#1d4ed8', lineHeight:17 }
+  }]
+});
+
+// ---------- 图4：三情景 ----------
+echarts.init(document.getElementById('chartScenario')).setOption({
+  tooltip: { trigger:'axis', formatter:function(ps){
+      var nm = ps[0].axisValue;
+      var rng = ['区间 11.6 ~ 12.4','区间 12.5 ~ 13.4','区间 13.8 ~ 15.2','概率加权','2026年1月官方出场价','LH2701 盘面隐含价'][ps[0].dataIndex];
+      return nm + '<br/>' + rng;
+    } },
+  legend: { data:['情景中枢(元/公斤)','情景区间'], top:6, textStyle:{fontSize:11} },
+  grid: { left:'3%', right:'3%', top:46, bottom:34, containLabel:true },
+  xAxis: { type:'category',
+    data:['悲观 (30%)','基准 (50%)','乐观 (20%)','概率加权','参照：2026年1月','参照：LH2701'],
+    axisLabel:{fontSize:11, interval:0} },
+  yAxis: { type:'value', name:'元/公斤', nameTextStyle:AXIS, min:10, max:16 },
+  barGap: '-100%',
+  barCategoryGap: '38%',
+  series: [
+    { name:'情景区间', type:'bar', stack:'r', barMaxWidth:60,
+      itemStyle:{color:'transparent'}, data:[11.6, 12.5, 13.8, 0, 0, 0] },
+    { name:'情景区间', type:'bar', stack:'r', barMaxWidth:60,
+      itemStyle:{color:'#dbeafe'}, data:[0.8, 0.9, 1.4, 0, 0, 0] },
+    { name:'情景中枢(元/公斤)', type:'bar', barMaxWidth:60, z:5,
+      itemStyle:{ color:function(p){ return ['#2e7d32','#1d4ed8','#c62828','#e65100','#94a3b8','#94a3b8'][p.dataIndex]; } },
+      data:[12.0, 12.9, 14.5, 12.95, 13.10, 11.84],
+      label:{ show:true, position:'top', fontSize:11.5, fontWeight:'bold', color:'#1f2937',
+        formatter:'{c}' } }
+  ]
+});
+
+// ---------- 图5：同比变化 ----------
+echarts.init(document.getElementById('chartYoY')).setOption({
+  tooltip: { trigger:'axis', formatter:'{b}<br/>同比：{c}%' },
+  grid: { left:'3%', right:'3%', top:52, bottom:70, containLabel:true },
+  xAxis: { type:'category',
+    data:['生猪出栏量','定点屠宰量','猪肉产量','净进口','出栏均重','表观消费量','生猪出场价','猪肉集贸价','猪粮比'],
+    axisLabel:{fontSize:11, interval:0, rotate:22} },
+  yAxis: { type:'value', name:'同比 %', nameTextStyle:AXIS, min:-8, max:10 },
+  series: [{
+    type:'bar', barMaxWidth:46,
+    data:[
+      { value:-3.6, itemStyle:{color:'#2e7d32'} },
+      { value:-2.2, itemStyle:{color:'#66bb6a'} },
+      { value:-3.8, itemStyle:{color:'#2e7d32'} },
+      { value:-5.0, itemStyle:{color:'#a5d6a7'} },
+      { value:-3.5, itemStyle:{color:'#66bb6a'} },
+      { value:-1.6, itemStyle:{color:'#66bb6a'} },
+      { value:0.9,  itemStyle:{color:'#ef5350'} },
+      { value:2.8,  itemStyle:{color:'#c62828'} },
+      { value:7.5,  itemStyle:{color:'#b71c1c'} }
+    ],
+    label:{ show:true, position:'top', fontSize:11, color:'#1f2937',
+      formatter:function(p){ return p.value + '%'; } },
+    markLine:{ silent:true, symbol:'none',
+      data:[{ yAxis:0, lineStyle:{color:'#94a3b8', width:1} }] }
+  }]
+});
+
+
+echarts.init(document.getElementById('chartCost')).setOption({
+  tooltip:{ trigger:'axis', axisPointer:{type:'shadow'},
+    valueFormatter:function(v){ return v==null?'—':v.toFixed(2)+' 元/公斤'; } },
+  legend:{ data:['运输/物流','洗消+检疫','掉重+死亡损耗','资金占用','风险溢价(隐性)'], top:4, textStyle:{fontSize:11} },
+  grid:{ left:60, right:26, top:52, bottom:52 },
+  xAxis:{ type:'category', data:['买方·短途\n(河南本地)','买方·长途\n(河南→广东)','卖方·交货\n(养殖/贸易)'],
+    axisLabel:{fontSize:11.5, lineHeight:15} },
+  yAxis:{ type:'value', name:'元/公斤', nameTextStyle:{fontSize:11}, max:1.3 },
+  series:[
+    { name:'运输/物流', type:'bar', stack:'c', barWidth:'46%', data:[0.15,0.48,0.06], itemStyle:{color:'#93c5fd'} },
+    { name:'洗消+检疫', type:'bar', stack:'c', data:[0.10,0.10,0.05], itemStyle:{color:'#a7f3d0'} },
+    { name:'掉重+死亡损耗', type:'bar', stack:'c', data:[0.15,0.16,0.04], itemStyle:{color:'#fcd34d'} },
+    { name:'资金占用', type:'bar', stack:'c', data:[0.05,0.05,0.05], itemStyle:{color:'#c4b5fd'} },
+    { name:'风险溢价(隐性)', type:'bar', stack:'c', data:[0.30,0.30,0.00], itemStyle:{color:'#fca5a5'},
+      label:{ show:true, position:'top', fontSize:11.5, fontWeight:600, color:'#1f2937',
+        formatter:function(p){ return ['0.75','1.09','0.20'][p.dataIndex]; } } }
+  ]
+});
+
+echarts.init(document.getElementById('chartArb')).setOption({
+  tooltip:{ trigger:'axis', axisPointer:{type:'shadow'},
+    formatter:function(ps){
+      var i = ps[0].dataIndex;
+      var tip = ['卖方主动交货（期货升水 0.20 元/公斤以上）',
+                 '河南基准现货（2027年1月预测中枢）',
+                 '试探性开启：长途路径先打平，贸易商零星参与',
+                 '规模性触发：多路径同时有利润，屠宰/大贸易商批量介入',
+                 '铁底：贴水覆盖全部成本+净利，多头抢货'][i];
+      return ps[0].name + '<br/>' + ps[0].value + ' 元/公斤<br/><span style="font-size:11px;color:#8c97a6">' + tip + '</span>';
+    } },
+  grid:{ left:150, right:70, top:22, bottom:44 },
+  xAxis:{ type:'value', name:'元/公斤', min:10.8, max:13.6, nameTextStyle:{fontSize:11} },
+  yAxis:{ type:'category',
+    data:['卖方封顶 13.1','基准现货 12.9','开启 12.3','规模性 11.9','铁底 11.4'],
+    axisLabel:{fontSize:12} },
+  series:[{
+    type:'bar', barWidth:'52%',
+    data:[
+      { value:13.10, itemStyle:{color:'#c62828'} },
+      { value:12.90, itemStyle:{color:'#64748b'} },
+      { value:12.30, itemStyle:{color:'#7fb069'} },
+      { value:11.90, itemStyle:{color:'#4c9a5b'} },
+      { value:11.40, itemStyle:{color:'#2e7d32'} }
+    ],
+    label:{ show:true, position:'right', fontSize:11.5, fontWeight:600, color:'#1f2937',
+      formatter:function(p){ return p.value.toFixed(2); } },
+    markLine:{ silent:true, symbol:'none',
+      data:[{ xAxis:11.84, lineStyle:{color:'#1d4ed8', width:1.6, type:'dashed'},
+              label:{ formatter:'LH2701 现价 11.84', fontSize:10.5, color:'#1d4ed8', position:'start' } }] }
+  }]
+});
+
+var bLow  = [11.8, 11.0, 10.4, 9.5];
+var bSpan = [0.4, 0.6, 0.6, 0.9];
+var bMid  = [12.0, 11.3, 10.7, 9.95];
+var bProb = [45, 30, 18, 7];
+echarts.init(document.getElementById('chartBottom')).setOption({
+  tooltip:{ trigger:'axis', axisPointer:{type:'shadow'},
+    formatter:function(ps){
+      var i = ps[0].dataIndex;
+      return ps[0].name + '<br/>区间：<b>' + bLow[i].toFixed(1) + ' ~ ' + (bLow[i]+bSpan[i]).toFixed(1) +
+             ' 元/公斤</b><br/>中枢：' + bMid[i].toFixed(2) + ' 元/公斤<br/>概率：' + bProb[i] + '%';
+    } },
+  legend:{ data:['底部区间','情景中枢(元/公斤)','发生概率'], top:4, textStyle:{fontSize:11} },
+  grid:{ left:58, right:58, top:52, bottom:46 },
+  xAxis:{ type:'category', data:['基准情景','悲观情景','深度悲观','极端情景'], axisLabel:{fontSize:12} },
+  yAxis:[
+    { type:'value', name:'元/公斤', min:9, max:13, nameTextStyle:{fontSize:11} },
+    { type:'value', name:'概率 %', min:0, max:60, nameTextStyle:{fontSize:11} }
+  ],
+  series:[
+    { name:'底部区间', type:'bar', stack:'b', barGap:'-100%', barCategoryGap:'42%',
+      itemStyle:{color:'transparent'}, data:bLow, silent:true },
+    { name:'底部区间', type:'bar', stack:'b', barWidth:'44%',
+      itemStyle:{color:'#bfdbfe', borderColor:'#60a5fa', borderWidth:1}, data:bSpan },
+    { name:'情景中枢(元/公斤)', type:'line', z:5, symbol:'circle', symbolSize:9,
+      itemStyle:{color:'#1d4ed8'}, lineStyle:{width:2.5, color:'#1d4ed8'},
+      data:bMid, label:{ show:true, position:'top', fontSize:11.5, fontWeight:600, color:'#1d4ed8',
+        formatter:function(p){ return p.value.toFixed(2); } } },
+    { name:'发生概率', type:'line', yAxisIndex:1, symbol:'rect', symbolSize:8,
+      itemStyle:{color:'#e65100'}, lineStyle:{width:2, type:'dashed', color:'#e65100'},
+      data:bProb, label:{ show:true, position:'bottom', fontSize:11, color:'#e65100',
+        formatter:function(p){ return p.value + '%'; } } }
+  ]
+});
+
+window.addEventListener('resize', function(){
+  var ids = ['chartSupply','chartLayue','chartSow','chartScenario','chartYoY','chartCost','chartArb','chartBottom'];
+  for (var i=0;i<ids.length;i++){
+    var el = document.getElementById(ids[i]);
+    if (el) { var ins = echarts.getInstanceByDom(el); if (ins) { ins.resize(); } }
+  }
+});
+</script>
+</body>
+</html>

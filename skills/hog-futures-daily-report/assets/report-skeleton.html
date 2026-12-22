@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生猪期货日报 · YYYY-MM-DD（收盘定稿）</title>
+<!-- 离线环境可把 echarts.min.js 放到 ../assets/ 并改为相对引用 -->
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f5f6f8; color:#1f2937; line-height:1.65; }
+  .wrap { max-width:980px; margin:0 auto; padding:18px 14px 40px; }
+  .hd { background:linear-gradient(135deg,#b71c1c,#d84315); color:#fff; border-radius:12px; padding:22px 26px; margin-bottom:14px; }
+  .hd h1 { font-size:22px; }
+  .hd .sub { font-size:12.5px; opacity:.92; margin-top:6px; }
+  .card { background:#fff; border-radius:12px; padding:20px 22px; margin-bottom:14px; box-shadow:0 1px 4px rgba(0,0,0,.06); }
+  .card h2 { font-size:17px; color:#b71c1c; border-left:4px solid #b71c1c; padding-left:10px; margin-bottom:12px; }
+  .tl { background:#fff8f2; border:1px solid #f0c9a0; border-radius:12px; padding:16px 20px; margin-bottom:14px; }
+  .tl .jdg { font-size:19px; font-weight:700; color:#b71c1c; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin:8px 0; }
+  th { background:#fbe9e7; color:#7c2d12; padding:7px 8px; border:1px solid #e8d5d0; }
+  td { padding:6px 8px; border:1px solid #e8d5d0; text-align:center; }
+  .up { color:#c62828; font-weight:700; }   /* A股红涨 */
+  .dn { color:#1e8e3e; font-weight:700; }   /* A股绿跌 */
+  .note { font-size:11.5px; color:#6b7280; margin-top:4px; }
+  .chart { width:100%; height:340px; }
+  .tb-toggle button { background:#f3f4f6; border:1px solid #d1d5db; border-radius:6px; padding:3px 14px; font-size:12px; cursor:pointer; margin:6px 6px 2px 0; }
+  .tb-toggle button.on { background:#b71c1c; color:#fff; border-color:#b71c1c; }
+  .hidetable { display:none; }
+  .disc { background:#374151; color:#e5e7eb; border-radius:10px; padding:16px 20px; font-size:12.5px; line-height:1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 说明：本骨架所有 [占位] 数据必须由 fetch_quotes.py + 检索结果替换，禁止直接交付。
+     用法：复制本文件为 生猪期货日报-YYYYMMDD.html，填数据后运行 validate_report.py。 -->
+
+<div class="hd">
+  <h1>生猪期货日报 · YYYY-MM-DD（收盘定稿）</h1>
+  <div class="sub">数据基准：[日K / 实时收盘快照 + 时点]｜执行时点 18:00｜[交叉核验来源]</div>
+</div>
+
+<div class="tl">
+  <div class="jdg">今日判断：[短线/中期 + 偏多/偏空/中性 + 综合分]</div>
+  <div>[主力收盘、双口径涨跌幅、总持仓变化、升水区间、一句话策略]</div>
+</div>
+
+<div class="card">
+  <h2>一、当日收盘行情与多空四象限</h2>
+  <div class="tb-toggle"><button class="on" onclick="tog('c1','t1',this)">图</button><button onclick="tog('t1','c1',this)">表</button></div>
+  <div id="c1box"><div id="c1" class="chart"></div></div>
+  <div class="hidetable" id="t1box"><table id="t1">
+    <tr><th>合约</th><th>收盘</th><th>vs昨结</th><th>vs前收</th><th>成交量</th><th>持仓量</th><th>仓变</th></tr>
+    <tr><td>[占位]</td><td>[占位]</td><td>[占位]</td><td>[占位]</td><td>[占位]</td><td>[占位]</td><td>[占位]</td></tr>
+  </table><p class="note">[来源 + 时点 + 口径]</p></div>
+  <h2>二、七维打分</h2>
+  <table><tr><th>维度</th><th>权重</th><th>得分</th><th>加权</th><th>依据</th></tr><tr><td>[占位]</td><td>[占位]</td><td>[占位]</td><td>[占位]</td><td>[占位]</td></tr></table>
+</div>
+
+<div class="card">
+  <h2>三、期限结构与基差</h2>
+  <div id="c2box"><div id="c2" class="chart"></div></div>
+  <p class="note">[各合约收盘价、相邻价差、主力对河南升水区间，给区间不给单点]</p>
+  <h2>四、持仓龙虎榜</h2>
+  <div id="c3box"><div id="c3" class="chart"></div></div>
+  <p class="note">[数据日期；当日未发布时必须标注]</p>
+  <h2>五、现货与基本面</h2>
+  <p class="note">[多口径现货、河南基准地、能繁/猪粮比/均重/冻品/出栏计划/收储、成本端]</p>
+</div>
+
+<div class="card">
+  <h2>六、条件化交易建议</h2>
+  <table><tr><th>条件 X</th><th>动作 Y</th><th>风险提示</th></tr><tr><td>若出现 [占位]</td><td>[占位]</td><td>[占位]</td></tr></table>
+  <p class="note">关键价位：压力 [占位] / 支撑 [占位]（元/吨）；失效条件 [占位]</p>
+  <h2>七、反向声音</h2>
+  <p class="note">[当前判断最可能错在哪里，给具体证伪路径]</p>
+  <h2>八、数据来源与时点标注</h2>
+  <p class="note">[一手来源 / 二手来源（需核实原文）/ 当日缺口，分列]</p>
+</div>
+
+<div class="disc">免责声明：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</div>
+</div>
+
+<script>
+function tog(showId, hideId, btn) {
+  document.getElementById(showId + 'box').style.display = 'block';
+  document.getElementById(hideId + 'box').style.display = 'none';
+  var btns = btn.parentNode.querySelectorAll('button');
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove('on');
+  btn.classList.add('on');
+}
+var RED = '#c62828', GREEN = '#1e8e3e';
+/* 图表桩：把 [占位] 数组替换为 fetch_quotes.py 输出的数据。
+   新增图表时，容器 id 必须与 echarts.init 的 getElementById 参数一致（validate_report.py 会检查）。 */
+var cats = ['LH2701','LH2703','LH2705','LH2707','LH2709'];
+
+echarts.init(document.getElementById('c1')).setOption({
+  tooltip:{trigger:'axis'},
+  legend:{data:['vs 昨结算','vs 前收盘']},
+  grid:{left:60, right:30, top:40, bottom:40},
+  xAxis:{type:'category', data:cats},
+  yAxis:{type:'value', name:'涨跌幅(%)'},
+  series:[
+    {name:'vs 昨结算', type:'bar', itemStyle:{color:RED}, data:[0,0,0,0,0]},
+    {name:'vs 前收盘', type:'bar', itemStyle:{color:'#e57373'}, data:[0,0,0,0,0]}
+  ]
+});
+
+echarts.init(document.getElementById('c2')).setOption({
+  tooltip:{trigger:'axis'},
+  legend:{data:['期限结构']},
+  grid:{left:70, right:80, top:40, bottom:40},
+  xAxis:{type:'category', data:cats},
+  yAxis:{type:'value', name:'元/吨', scale:true},
+  series:[{name:'期限结构', type:'line', itemStyle:{color:RED}, data:[0,0,0,0,0]}]
+});
+
+echarts.init(document.getElementById('c3')).setOption({
+  tooltip:{trigger:'axis'},
+  grid:{left:80, right:40, top:30, bottom:40},
+  xAxis:{type:'category', data:['T-2','T-1','T']},
+  yAxis:{type:'value', name:'前20净空(手)'},
+  series:[{type:'bar', itemStyle:{color:RED}, data:[0,0,0]}]
+});
+</script>
+</body>
+</html>

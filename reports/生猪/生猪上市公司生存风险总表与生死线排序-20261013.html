@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生猪上市公司生存风险总表与生死线排序（2026中报）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;padding:0;background:#f5f6f8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#1f2328;line-height:1.7;}
+  .wrap{max-width:1120px;margin:0 auto;padding:32px 20px 60px;}
+  header{border-bottom:2px solid #1f2328;padding-bottom:18px;margin-bottom:26px;}
+  h1{font-size:25px;font-weight:600;margin:0 0 10px;letter-spacing:-.3px;}
+  .meta{font-size:13px;color:#6b7280;}
+  .meta b{color:#1f2328;font-weight:600;}
+  h2{font-size:18px;font-weight:600;margin:40px 0 14px;padding-left:11px;border-left:4px solid #1f2328;}
+  h3{font-size:15px;font-weight:600;margin:24px 0 10px;color:#374151;}
+  p{font-size:14px;margin:10px 0;}
+  .card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px 22px;margin:16px 0;}
+  .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:12px;margin:18px 0;}
+  .kpi .item{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px 18px;}
+  .kpi .lab{font-size:12px;color:#6b7280;margin-bottom:6px;}
+  .kpi .num{font-size:24px;font-weight:600;letter-spacing:-.5px;}
+  .kpi .sub{font-size:12px;color:#9ca3af;margin-top:4px;}
+  .neg{color:#c0392b;}.pos{color:#1d7a4d;}
+  .l1{color:#a02020;}.l2{color:#c05621;}.l3{color:#9a7b0a;}.l4{color:#4b5563;}
+  .chartbox{width:100%;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px;margin:14px 0;}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0;background:#fff;}
+  th,td{padding:8px 9px;text-align:left;border-bottom:1px solid #eceef1;}
+  th{background:#f0f1f3;font-weight:600;font-size:12.5px;color:#374151;white-space:nowrap;}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  tr:hover td{background:#fafbfc;}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;background:#eef0f3;color:#4b5563;white-space:nowrap;}
+  .tag.d1{background:#fbe4e2;color:#9c2b23;}
+  .tag.d2{background:#fcece0;color:#a4501a;}
+  .tag.d3{background:#fbf5da;color:#8a6c08;}
+  .tag.d4{background:#e9eef3;color:#4a5568;}
+  .tag.ok{background:#e8f5ee;color:#1d7a4d;}
+  .note{background:#fffbf0;border-left:4px solid #e0a83a;padding:14px 18px;border-radius:6px;font-size:13.5px;margin:16px 0;}
+  .danger-note{background:#fdf1f0;border-left:4px solid #c0392b;padding:14px 18px;border-radius:6px;font-size:13.5px;margin:16px 0;}
+  .ok-note{background:#f0f8f4;border-left:4px solid #1d7a4d;padding:14px 18px;border-radius:6px;font-size:13.5px;margin:16px 0;}
+  .fix{background:#eef4fb;border-left:4px solid #2f6bab;padding:14px 18px;border-radius:6px;font-size:13.5px;margin:16px 0;}
+  .src{font-size:11.5px;color:#9ca3af;margin:6px 0 18px;}
+  ul{padding-left:20px;font-size:14px;}li{margin:7px 0;}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:12.5px;color:#6b7280;}
+  .disc{background:#f0f1f3;border-radius:8px;padding:16px 18px;font-size:12.5px;color:#4b5563;line-height:1.75;}
+  .hl{background:#fff6cc;padding:0 3px;border-radius:3px;}
+  .flex2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .flex3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  @media(max-width:860px){.flex2,.flex3{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>生猪上市公司生存风险总表与生死线排序</h1>
+  <div class="meta">数据截止：<b>2026 年 6 月 30 日（2026 年中报）</b>　|　编制日期：2026-10-13　|　样本：18 家 A 股生猪养殖相关上市公司　|　货币单位：人民币</div>
+</header>
+
+<div class="card">
+  <h3 style="margin-top:0">一句话结论</h3>
+  <p style="font-size:15px;margin:0">把"净资产缓冲、短期偿债、造血能力、杠杆"四个维度加权成一张表后，<span class="hl">真正的"生死线"只有 4 家</span>：<b class="neg">天邦食品、新五丰、金新农</b> 是三项指标同时亮红灯的"标准濒危组"；<b class="neg">ST 龙大</b>虽净资产仍为正、现金流也为正，但已被实施风险警示并进入预重整，属于"程序性倒计时"。其余 14 家中，<b>牧原、温氏、新希望、正邦、立华</b>落回安全带——它们的共同点是即便亏损也为正现金流或极低杠杆。</p>
+</div>
+
+<div class="kpi">
+  <div class="item"><div class="lab">濒危组（综合分 ≥55）</div><div class="num l1">3 家</div><div class="sub">天邦、新五丰、金新农</div></div>
+  <div class="item"><div class="lab">最薄的净资产</div><div class="num l1">0.53 倍</div><div class="sub">天邦：净资产仅够亏半年</div></div>
+  <div class="item"><div class="lab">最短的归零倒计时</div><div class="num l1">1.07 个季度</div><div class="sub">天邦（按 H1 亏损速度外推）</div></div>
+  <div class="item"><div class="lab">最短的偿债缺口</div><div class="num l1">50.11 倍</div><div class="sub">天邦：短债 ÷ 现金</div></div>
+</div>
+
+<div class="fix">
+  <b>重要更正（对前两份报告）</b>：本报告取得 ST 龙大（002726）2026 年半年报原文，确认其 <b>2026-06-30 归母净资产为 +6.91 亿元（正）</b>，2025 年末为 +6.03 亿元，<b>并非"净资产为负"</b>。其股票简称自 2026-04-30 起变更为"ST 龙大"，系被实施<b>其他风险警示</b>，<b>不是因净资产为负触发的退市风险警示（*ST）</b>。此前两份报告中"ST 龙大 2025 年末净资产已为负""已 *ST"的表述属误，特此更正。其真实风险是<b>流动性 + 预重整</b>，详见第五节。
+</div>
+
+<h2>一、生存风险总表（18 家）</h2>
+
+<p>所有指标均取自 2026 年半年报。<b>净资产覆盖倍数 = 归母净资产 ÷ |2026H1 归母净亏损|</b>，即"按上半年亏损速度还能亏几个半年度"，是判断净资产耗竭速度的核心指标。</p>
+
+<table>
+  <thead>
+    <tr><th>公司</th><th>代码</th><th style="text-align:right">归母净资产<br>(亿元)</th><th style="text-align:right">2026H1<br>归母净利</th><th style="text-align:right">净资产<br>覆盖倍数</th><th style="text-align:right">经营现金流<br>(亿元)</th><th style="text-align:right">现金流<br>/营收</th><th style="text-align:right">负债率</th><th>状态</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>天邦食品</b></td><td>002124</td><td class="n">8.23</td><td class="n neg">−15.43</td><td class="n l1"><b>0.53</b></td><td class="n pos">+2.71</td><td class="n pos">+7.4%</td><td class="n l1">91.22%</td><td><span class="tag d1">预重整中</span></td></tr>
+    <tr><td><b>新五丰</b></td><td>600975</td><td class="n">14.27</td><td class="n neg">−7.36</td><td class="n l1"><b>1.94</b></td><td class="n neg">−3.46</td><td class="n neg">−12.2%</td><td class="n l1">84.17%</td><td><span class="tag d2">拟发 15 亿永续中票</span></td></tr>
+    <tr><td><b>金新农</b></td><td>002548</td><td class="n">8.47</td><td class="n neg">−3.88</td><td class="n l1"><b>2.18</b></td><td class="n pos">+0.50</td><td class="n pos">+2.2%</td><td class="n l1">81.50%</td><td><span class="tag d2">未分配利润 −20.59 亿</span></td></tr>
+    <tr><td>巨星农牧</td><td>603477</td><td class="n">27.13</td><td class="n neg">−8.38</td><td class="n l2">3.24</td><td class="n neg">−2.86</td><td class="n neg">−8.0%</td><td class="n l4">69.40%</td><td><span class="tag d2">大股东质押</span></td></tr>
+    <tr><td>唐人神</td><td>002567</td><td class="n">37.33</td><td class="n neg">−10.46</td><td class="n l2">3.57</td><td class="n neg">−0.66</td><td class="n neg">−0.6%</td><td class="n l4">71.10%</td><td><span class="tag d2">实控权变更风险</span></td></tr>
+    <tr><td>神农集团</td><td>605296</td><td class="n">41.35</td><td class="n neg">−8.09</td><td class="n l3">5.11</td><td class="n neg">−3.75</td><td class="n neg">−15.1%</td><td class="n pos">40.75%</td><td><span class="tag ok">低杠杆</span></td></tr>
+    <tr><td>天域生物</td><td>603717</td><td class="n">3.39</td><td class="n neg">−0.54</td><td class="n l3">6.23</td><td class="n neg">−0.05</td><td class="n neg">−1.4%</td><td class="n l1">80.99%</td><td><span class="tag d2">净资产最薄</span></td></tr>
+    <tr><td>东瑞股份</td><td>001201</td><td class="n">27.56</td><td class="n neg">−4.25</td><td class="n l3">6.48</td><td class="n neg">−1.38</td><td class="n neg">−13.3%</td><td class="n l4">52.88%</td><td><span class="tag d4">供港为主</span></td></tr>
+    <tr><td>ST 龙大</td><td>002726</td><td class="n">6.91</td><td class="n neg">−0.97</td><td class="n l4">7.14</td><td class="n pos">+0.61</td><td class="n pos">+1.6%</td><td class="n l1">81.99%</td><td><span class="tag d1">已 ST + 预重整</span></td></tr>
+    <tr><td>京基智农</td><td>000048</td><td class="n">34.81</td><td class="n neg">−4.89</td><td class="n l4">7.12</td><td class="n pos">+0.41</td><td class="n pos">+1.9%</td><td class="n l4">63.65%</td><td><span class="tag d4">含地产</span></td></tr>
+    <tr><td>温氏股份</td><td>300498</td><td class="n">358.06</td><td class="n neg">−43.66</td><td class="n l4">8.20</td><td class="n pos">+4.22</td><td class="n pos">+0.9%</td><td class="n ok">58.94%</td><td><span class="tag ok">养鸡对冲</span></td></tr>
+    <tr><td>大北农</td><td>002385</td><td class="n">68.64</td><td class="n neg">−6.77</td><td class="n l4">10.14</td><td class="n neg">−12.25</td><td class="n neg">−8.9%</td><td class="n l4">69.89%</td><td><span class="tag d4">饲料占大头</span></td></tr>
+    <tr><td>新希望</td><td>000876</td><td class="n">209.91</td><td class="n neg">−17.02</td><td class="n l4">12.33</td><td class="n pos">+16.46</td><td class="n pos">+3.0%</td><td class="n l4">70.70%</td><td><span class="tag ok">饲料占 74%</span></td></tr>
+    <tr><td>牧原股份</td><td>002714</td><td class="n">801.87</td><td class="n neg">−60.78</td><td class="n l4">13.19</td><td class="n neg">−22.24</td><td class="n neg">−3.7%</td><td class="n ok">54.18%</td><td><span class="tag ok">融资畅通</span></td></tr>
+    <tr><td>正邦科技</td><td>002157</td><td class="n">101.47</td><td class="n neg">−7.36</td><td class="n l4">13.79</td><td class="n neg">−4.07</td><td class="n neg">−5.3%</td><td class="n ok">53.46%</td><td><span class="tag d4">重整后</span></td></tr>
+    <tr><td>正虹科技</td><td>000702</td><td class="n">3.25</td><td class="n neg">−0.21</td><td class="n l4">15.48</td><td class="n neg">−0.63</td><td class="n neg">−11.1%</td><td class="n ok">54.21%</td><td><span class="tag d4">净资产薄但亏得少</span></td></tr>
+    <tr><td>傲农生物</td><td>603363</td><td class="n">29.60</td><td class="n neg">−1.90</td><td class="n l4">15.58</td><td class="n neg">−3.29</td><td class="n neg">−7.3%</td><td class="n l4">62.08%</td><td><span class="tag d4">重整后</span></td></tr>
+    <tr><td>立华股份</td><td>300761</td><td class="n">91.81</td><td class="n neg">−0.72</td><td class="n ok">127.5</td><td class="n pos">+5.21</td><td class="n pos">+5.7%</td><td class="n pos">43.80%</td><td><span class="tag ok">黄羽鸡为主</span></td></tr>
+  </tbody>
+</table>
+<p class="src">来源：各公司 2026 年半年度报告（资产负债表、利润表、现金流量表）；经 westock-data、neodata 财务接口交叉核对，并与时代周报、新猪派、猪场动力网、证券时报、中国养猪网报道互验。"现金流/营收"中营收采用各公司 2026H1 营业总收入。</p>
+
+<h2>二、四维加权评分与生死线排序</h2>
+
+<p>把四个维度按权重加总为"生存风险综合分"（0–100，<b>越高越危险</b>）。评分规则完全透明，可逐家复算：</p>
+
+<div class="card" style="font-size:13px">
+  <b>A. 净资产缓冲（35 分）</b>——覆盖倍数 &lt;1 得 35｜1–2 得 28｜2–3 得 22｜3–5 得 15｜5–10 得 7｜10–20 得 3｜&gt;20 得 0<br>
+  <b>B. 短期偿债（25 分）</b>——有息负债 ÷ 货币资金 &gt;20 得 25｜10–20 得 20｜5–10 得 14｜3–5 得 9｜2–3 得 5｜&lt;2 得 2<br>
+  <b>C. 造血能力（25 分）</b>——经营现金流 ÷ 营业收入 &lt;−15% 得 25｜−15~−10 得 20｜−10~−5 得 14｜−5~−2 得 9｜−2~0 得 6｜0~+3 得 3｜&gt;+3 得 0<br>
+  <b>D. 杠杆（15 分）</b>——负债率 &gt;90% 得 15｜85–90 得 13｜80–85 得 11｜70–80 得 8｜60–70 得 5｜50–60 得 3｜&lt;50 得 1<br>
+  <span style="color:#6b7280">说明：C 维度刻意采用<b>相对指标</b>（除以营收），否则牧原 −22.24 亿元的绝对净流出会因体量大而被误判为最危险；程序性状态（预重整／已 ST）不计入分数，单列为标签。</span>
+</div>
+
+<div class="chartbox"><div id="c1" style="width:100%;height:680px;"></div></div>
+<p class="src">图 1：生存风险综合分排序（分档着色：深红≥70、橙 55–70、黄 35–55、灰 &lt;35）。</p>
+
+<table>
+  <thead>
+    <tr><th>排名</th><th>公司</th><th style="text-align:center">A 净资产<br>(35)</th><th style="text-align:center">B 偿债<br>(25)</th><th style="text-align:center">C 造血<br>(25)</th><th style="text-align:center">D 杠杆<br>(15)</th><th style="text-align:center">综合分</th><th>分档</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td><b>新五丰</b></td><td class="n">28</td><td class="n">20</td><td class="n">20</td><td class="n">11</td><td class="n l1"><b>79</b></td><td><span class="tag d1">濒危</span></td></tr>
+    <tr><td>2</td><td><b>天邦食品</b></td><td class="n">35</td><td class="n">25</td><td class="n">0</td><td class="n">15</td><td class="n l1"><b>75</b></td><td><span class="tag d1">濒危</span></td></tr>
+    <tr><td>3</td><td><b>金新农</b></td><td class="n">22</td><td class="n">20</td><td class="n">3</td><td class="n">11</td><td class="n l2"><b>56</b></td><td><span class="tag d1">濒危</span></td></tr>
+    <tr><td>4</td><td>神农集团</td><td class="n">15</td><td class="n">9</td><td class="n">25</td><td class="n">1</td><td class="n l2"><b>50</b></td><td><span class="tag d2">高危</span></td></tr>
+    <tr><td>5</td><td>巨星农牧</td><td class="n">15</td><td class="n">14</td><td class="n">14</td><td class="n">5</td><td class="n l2"><b>48</b></td><td><span class="tag d2">高危</span></td></tr>
+    <tr><td>6</td><td>东瑞股份</td><td class="n">7</td><td class="n">14</td><td class="n">20</td><td class="n">3</td><td class="n l2"><b>44</b></td><td><span class="tag d2">高危</span></td></tr>
+    <tr><td>7</td><td>ST 龙大</td><td class="n">7</td><td class="n">20</td><td class="n">3</td><td class="n">11</td><td class="n l3"><b>41</b></td><td><span class="tag d1">程序性倒计时</span></td></tr>
+    <tr><td>8</td><td>天域生物</td><td class="n">7</td><td class="n">14</td><td class="n">6</td><td class="n">11</td><td class="n l3"><b>38</b></td><td><span class="tag d2">高危</span></td></tr>
+    <tr><td>9</td><td>傲农生物</td><td class="n">3</td><td class="n">14</td><td class="n">14</td><td class="n">5</td><td class="n l3"><b>36</b></td><td><span class="tag d3">警戒</span></td></tr>
+    <tr><td>10</td><td>正虹科技</td><td class="n">3</td><td class="n">9</td><td class="n">20</td><td class="n">3</td><td class="n l3"><b>35</b></td><td><span class="tag d3">警戒</span></td></tr>
+    <tr><td>11</td><td>唐人神</td><td class="n">15</td><td class="n">5</td><td class="n">6</td><td class="n">8</td><td class="n l3"><b>34</b></td><td><span class="tag d3">警戒</span></td></tr>
+    <tr><td>12</td><td>大北农</td><td class="n">3</td><td class="n">9</td><td class="n">14</td><td class="n">5</td><td class="n l3"><b>31</b></td><td><span class="tag d3">警戒</span></td></tr>
+    <tr><td>13</td><td>新希望</td><td class="n">3</td><td class="n">14</td><td class="n">3</td><td class="n">8</td><td class="n l4"><b>28</b></td><td><span class="tag d4">承压</span></td></tr>
+    <tr><td>14</td><td>温氏股份</td><td class="n">7</td><td class="n">14</td><td class="n">3</td><td class="n">3</td><td class="n l4"><b>27</b></td><td><span class="tag d4">承压</span></td></tr>
+    <tr><td>15</td><td>牧原股份</td><td class="n">3</td><td class="n">9</td><td class="n">9</td><td class="n">3</td><td class="n l4"><b>24</b></td><td><span class="tag d4">承压</span></td></tr>
+    <tr><td>15</td><td>京基智农</td><td class="n">7</td><td class="n">9</td><td class="n">3</td><td class="n">5</td><td class="n l4"><b>24</b></td><td><span class="tag d4">承压</span></td></tr>
+    <tr><td>17</td><td>正邦科技</td><td class="n">3</td><td class="n">2</td><td class="n">14</td><td class="n">3</td><td class="n l4"><b>22</b></td><td><span class="tag d4">承压</span></td></tr>
+    <tr><td>18</td><td>立华股份</td><td class="n">0</td><td class="n">14</td><td class="n">0</td><td class="n">1</td><td class="n ok"><b>15</b></td><td><span class="tag ok">稳健</span></td></tr>
+  </tbody>
+</table>
+
+<div class="danger-note">
+  <b>读表要点：天邦与新五丰的"危险"不是同一种危险。</b>天邦得分 75，靠的是 A（0.53 倍，全样本最薄）和 B（短债是现金的 50.11 倍）双双触顶，但它的 C 是 0 分——<b>现金流反而是正的</b>。新五丰得分 79（最高），是四个维度<b>没有一个亮点</b>：覆盖 1.94、现金流 −12.2%、负债率 84.17%。<b>如果只能挑一家最危险：新五丰的失分面更宽；如果只看"倒计时最短"：天邦离净资产归零只剩一个季度。</b>
+</div>
+
+<h2>三、净资产归零倒计时</h2>
+
+<p>按 2026H1 的亏损速度外推（归母净资产 ÷ 半年度亏损 = 还能撑几个半年度），得到的"归零倒计时"如下：</p>
+
+<div class="chartbox"><div id="c2" style="width:100%;height:470px;"></div></div>
+<p class="src">图 2：净资产归零倒计时（季度）。仅展示倒计时最短的 12 家；立华股份因 H1 仅亏 0.72 亿元，倒计时达 255 个季度，未纳入图形。红色虚线为"3 个季度"警戒线。</p>
+
+<div class="note">
+  <b>这个方法必须标注三个局限，不能当预测用：</b><br>
+  ① 用 H1 亏损 ×2 外推会<b>系统性夸大风险</b>——2026 年 Q3 全国猪价已环比回升（均价 10.73 元/公斤，环比 +13.31%），Q4 有腌腊旺季支撑，2027Q2 存在明确的盈利拐点预期；<br>
+  ② <b>净资产归零 ≠ 退市</b>。退市风险警示要求"最近一个会计年度<b>经审计</b>期末净资产为负"，所以真正的关口在年报；<br>
+  ③ 摊薄速度会被<b>减值节奏</b>主导——猪企有半年报／年报集中计提的惯性，一次 3 亿元级计提就足以改变十亿级净资产公司的整条曲线。
+</div>
+
+<h2>四、两条独立的生死线</h2>
+
+<div class="flex2">
+  <div class="card" style="margin:0">
+    <h3 style="margin-top:0">A 线：净资产耗竭（会计线）</h3>
+    <p style="font-size:13.5px;margin-top:0">谁先"资不抵债"。按覆盖倍数排序：</p>
+    <ul>
+      <li><b class="neg">天邦食品 0.53</b> → 倒计时 1.07 季度</li>
+      <li><b class="neg">新五丰 1.94</b> → 3.88 季度</li>
+      <li><b class="neg">金新农 2.18</b> → 4.37 季度</li>
+      <li>巨星农牧 3.24 → 6.47 季度</li>
+      <li>唐人神 3.57 → 7.14 季度</li>
+    </ul>
+    <p style="font-size:12.5px;color:#6b7280;margin-bottom:0">另需单列<b>天域生物</b>：覆盖倍数高达 6.23（因为半年只亏 0.54 亿），但净资产绝对额仅 <b>3.39 亿元</b>、同比缩水 36%，是"一次 3 亿元级计提就能直接打穿"的最薄一张纸。</p>
+  </div>
+  <div class="card" style="margin:0">
+    <h3 style="margin-top:0">B 线：流动性断裂（现金线）</h3>
+    <p style="font-size:13.5px;margin-top:0">谁先"还不上钱"。按短期债务 ÷ 货币资金排序：</p>
+    <ul>
+      <li><b class="neg">天邦食品 50.11 倍</b>（短债 77.67 亿／现金 1.55 亿）</li>
+      <li><b class="neg">ST 龙大 17.19 倍</b>（短债 23.55 亿／现金 1.37 亿）</li>
+      <li><b class="neg">金新农 12.25 倍</b>（短期借款 18.25 亿／现金 2.36 亿）</li>
+      <li><b class="neg">新五丰 12.09 倍</b>（有息 73.49 亿／现金 6.08 亿）</li>
+      <li>立华 9.72 倍｜天域 7.81 倍｜温氏 7.80 倍</li>
+    </ul>
+    <p style="font-size:12.5px;color:#6b7280;margin-bottom:0">注：新五丰经营模式以租赁猪场为主，租赁负债高达 42.51 亿元；公司称<b>剔除租赁准则影响后资产负债率约 67%</b>，这是其 B 线压力被高估的部分。</p>
+  </div>
+</div>
+
+<div class="danger-note">
+  <b>两条线交汇点就是"双杀"：天邦食品、新五丰、金新农</b>——它们同时出现在 A 线和 B 线的前列。<b>这三家才是本轮周期真正的生死线。</b>
+</div>
+
+<h2>五、四家重点案例</h2>
+
+<h3>1. 天邦食品（002124）——倒计时最短，但它的现金流是正的</h3>
+<div class="card">
+  <p style="margin-top:0">净资产 8.23 亿元、半年亏 15.43 亿元（覆盖 0.53），负债率 91.22%，短债 77.67 亿元对现金 1.55 亿元。<b>它离净资产归零只剩约一个季度</b>，且<b>真的会在 2026 年报上见到负数</b>——这是唯一一家三项指标都指向"必须靠外部救助"的公司。</p>
+  <p>但它的经营现金流是 <b class="pos">+2.71 亿元</b>，原因是巨额减值属于<b>非付现成本</b>，加上 2024 年 8 月进入预重整后部分债务停止计息或展期。<b>它的生死完全取决于预重整结果</b>：产业投资人建发物产已于 2026-09-18 因未获国资核准退出，重启招募（10-15 报名截止、10-23 交方案）。注资与债转股大概率落在 2027 年，<b>赶不上 2026 年报</b>。</p>
+  <p style="margin-bottom:0">另需关注：2026 年 8 月以 1800 万元转让全资孙公司全部股权，同月子公司被法院裁定受理破产重整；9 月披露 9 起诉讼涉案 2.962 亿元。<b>子公司破产出表若产生一次性投资收益（减亏）或担保损失（反之），是 Q3/Q4 损益最大的口径不确定项。</b></p>
+</div>
+
+<h3>2. 新五丰（600975）——失分面最宽</h3>
+<div class="card">
+  <p style="margin-top:0">综合分 79，全样本最高。净资产 14.27 亿元，半年缩水 <b>53.47%</b>（是六家里缩水最猛的），营收 −23.18%，经营现金流由 +6.06 亿元转为 <b class="neg">−3.46 亿元</b>，Q1/Q2 各亏约 3.8／3.6 亿元——<b>亏损还在持续，且没有放缓迹象</b>。毛利率已转负（−5.37%），意味着收入已无法覆盖直接经营成本。</p>
+  <p style="margin-bottom:0">缓冲项：2026-07-20 股东大会通过<b>拟注册发行不超过 15 亿元永续中期票据</b>；能繁母猪存栏由 2025 年末 24.93 万头优化至 22.09 万头；养殖综合成本同比下降 8%。<b>它有一条明确的融资通道，这是它比天邦强的地方。</b></p>
+</div>
+
+<h3>3. 金新农（002548）——最隐蔽的一家</h3>
+<div class="card">
+  <p style="margin-top:0">经营现金流是<b>正的（+0.50 亿元）</b>，容易让人忽略。但净资产仅 8.47 亿元、同比缩水 <b>43.18%</b>，负债率 81.50%，<b>未分配利润 −20.59 亿元——是净资产的 2.4 倍</b>，意味着历史亏损已经吃掉了全部留存收益还要多。短期借款 18.25 亿元对账面现金 2.36 亿元，倍数 12.25。</p>
+  <p style="margin-bottom:0">毛利率 −2.53%（毛损）。它属于典型的<b>"现金流量表看着正常、资产负债表已经撑不住"</b>——与天邦同型，只是程度轻一档。</p>
+</div>
+
+<h3>4. ST 龙大（002726）——风险不在净资产，在流动性和程序</h3>
+<div class="card">
+  <p style="margin-top:0"><b>先纠正常见的误读</b>：其归母净资产 <b>+6.91 亿元（2026-06-30）</b>，比 2025 年末的 6.03 亿元还<b>增长了 14.53%</b>（可转债转股改善了资本结构）；经营现金流 <b>+0.61 亿元</b>；半年亏损收窄至 0.97 亿元（同比减亏 63.16%）。<b>它既不是资不抵债，也不是现金流断裂。</b></p>
+  <p>它的问题是两个别的东西：<b>① 流动性</b>——负债率仍高达 81.99%，短期借款 13.24 亿元＋一年内到期非流动负债 10.31 亿元，流动比率仅 0.44，且<b>受限资产 13.57 亿元占总资产 31.5%</b>（含受限货币资金 5,355 万元），可动用的融资空间被自己的资产锁死了；<b>② 程序</b>——2026-07-09 债权人以"不能清偿到期债务且明显缺乏清偿能力"为由向烟台中院申请重整及预重整，法院已决定启动预重整。</p>
+  <p style="margin-bottom:0"><b>它被 ST（2026-04-30 起）是"其他风险警示"，不是退市风险警示。</b>但预重整若失败或重整计划未获批准，可能面临破产清算。核心资产（年屠宰 1,250 万头产能、33 万吨食品加工产能、"龙大"品牌）具备重整价值，这决定了它对债权人的吸引力。</p>
+</div>
+
+<h2>六、反向声音：什么情况下这份排序会失效</h2>
+
+<div class="ok-note">
+  <b>如果 2027 年猪价站上 12.5～13 元/公斤，第三档以下基本都不会出事。</b>本轮排序是"当前价格体系下的静态快照"，而猪价是唯一能同时修复四项指标的变量：涨价→毛利转正→经营现金流转正→止住净资产流失→融资能力恢复。目前的支撑证据是：二季度末全国能繁母猪存栏已降至 <b>3,780 万头</b>，逼近农业农村部 3,750 万头调控目标；8 月以来猪价连续回升；中央储备冻猪肉轮换启动、大型养殖企业被要求带头压减产能。<br><br>
+  <b>反过来，如果 2027 只是"磨底期的弱势反弹"（部分机构给出的 2027 均价仅 12.5～13 元、行业仅微利），濒危组会从 3 家扩到 5～6 家</b>，警戒档的唐人神、大北农也会被拖入。<b>真正的分水岭不是今天的覆盖倍数，而是"还剩多少可变现资产、股东愿不愿意在净资产归零前出手"。</b>
+</div>
+
+<h2>七、方法论与数据缺口</h2>
+
+<div class="note">
+  <b>1. 综合分的权重是主观设定。</b>35/25/25/15 的分配基于"净资产耗竭是最终死因、但偿债和造血是先行指标"的判断。换权重会改变相邻名次，但<b>前三名（新五丰、天邦、金新农）和倒数五名的构成是稳健的</b>，不随权重调整而互换。<br>
+  <b>2. B 维度用"有息负债 ÷ 货币资金"近似短债覆盖。</b>严格口径应为"短期借款＋一年内到期非流动负债 ÷ 货币资金"。天邦（50.11 倍）、ST 龙大（17.19 倍）用的是严格口径；其余用有息负债近似，会<b>略微高估</b>其短期压力。<br>
+  <b>3. 样本为 18 家。</b>未纳入港股中粮家佳康、德康农牧，也未纳入华统股份、光明肉业、得利斯等屠宰／肉制品公司（业务性质不同，风险传导路径不同）。<br>
+  <b>4. 一处仍存疑的口径。</b>ST 龙大 2025 年 12 月 31 日资产负债率在不同来源显示 85.68%（westock）与 81.99%（半年报口径的当期值），二者时点不同，已在表中统一采用 2026-06-30 的 81.99%。<br>
+  <b>5. 未审计。</b>所有月度销售数据、季度推算均为未审计数据，与定期报告可能存在差异。
+</div>
+
+<footer>
+  <div class="disc">
+    <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+  </div>
+  <p style="margin-top:14px;color:#9ca3af;font-size:11.5px;">数据来源：各公司 2026 年半年度报告（含 ST 龙大 2026 年半年度报告原文，深交所披露）；westock-data、neodata 财务数据接口；时代周报、新猪派、猪场动力网、中国养猪网、证券时报、凤凰网、腾讯新闻等公开报道。全部数据截止 2026-06-30，编制于 2026-10-13。本报告整合并更正了同日前序两份报告（《天邦食品 Q3 亏损测算与净资产转负时点》《养猪企业净资产转负风险排查》）的相关表述。</p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  if (typeof echarts === 'undefined') { return; }
+
+  var c1 = echarts.init(document.getElementById('c1'));
+  var rows = [
+    { n: '新五丰', s: 79, g: 'l1' },
+    { n: '天邦食品', s: 75, g: 'l1' },
+    { n: '金新农', s: 56, g: 'l1' },
+    { n: '神农集团', s: 50, g: 'l2' },
+    { n: '巨星农牧', s: 48, g: 'l2' },
+    { n: '东瑞股份', s: 44, g: 'l2' },
+    { n: 'ST 龙大', s: 41, g: 'l3' },
+    { n: '天域生物', s: 38, g: 'l2' },
+    { n: '傲农生物', s: 36, g: 'l3' },
+    { n: '正虹科技', s: 35, g: 'l3' },
+    { n: '唐人神', s: 34, g: 'l3' },
+    { n: '大北农', s: 31, g: 'l3' },
+    { n: '新希望', s: 28, g: 'l4' },
+    { n: '温氏股份', s: 27, g: 'l4' },
+    { n: '牧原股份', s: 24, g: 'l4' },
+    { n: '京基智农', s: 24, g: 'l4' },
+    { n: '正邦科技', s: 22, g: 'l4' },
+    { n: '立华股份', s: 15, g: 'ok' }
+  ];
+  var cmap = { l1: '#a02020', l2: '#c05621', l3: '#c9a227', l4: '#6b7280', ok: '#1d7a4d' };
+  c1.setOption({
+    title: { text: '生存风险综合分（0–100，越高越危险）', left: 0, top: 0, textStyle: { fontSize: 14, fontWeight: 600 } },
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: function (p) { return p[0].name + '：' + p[0].value + ' 分'; } },
+    grid: { left: 92, right: 66, top: 40, bottom: 22 },
+    xAxis: { type: 'value', max: 100, axisLine: { show: false }, splitLine: { lineStyle: { color: '#eceef1' } }, axisLabel: { fontSize: 11 } },
+    yAxis: {
+      type: 'category', inverse: true,
+      data: rows.map(function (r) { return r.n; }),
+      axisLine: { show: false }, axisTick: { show: false }, axisLabel: { fontSize: 12 }
+    },
+    series: [
+      {
+        type: 'bar', barWidth: '56%',
+        data: rows.map(function (r) { return { value: r.s, itemStyle: { color: cmap[r.g] } }; }),
+        markLine: {
+          silent: true, symbol: 'none',
+          data: [{ xAxis: 70 }, { xAxis: 55 }, { xAxis: 35 }],
+          lineStyle: { type: 'dashed', color: '#b9bec7', width: 1 },
+          label: { formatter: '{c}', fontSize: 10, color: '#9ca3af' }
+        },
+        label: { show: true, position: 'right', fontSize: 11, color: '#4b5563', formatter: '{c}' }
+      }
+    ]
+  });
+
+  var c2 = echarts.init(document.getElementById('c2'));
+  var d2 = [
+    { n: '天邦食品', q: 1.07 }, { n: '新五丰', q: 3.88 }, { n: '金新农', q: 4.37 },
+    { n: '巨星农牧', q: 6.47 }, { n: '唐人神', q: 7.14 }, { n: '神农集团', q: 10.22 },
+    { n: '天域生物', q: 12.56 }, { n: '东瑞股份', q: 12.97 }, { n: '京基智农', q: 14.24 },
+    { n: 'ST 龙大', q: 14.28 }, { n: '温氏股份', q: 16.40 }, { n: '大北农', q: 20.28 }
+  ];
+  c2.setOption({
+    title: { text: '净资产归零倒计时（按 2026H1 亏损速度外推，季度）', left: 0, top: 0, textStyle: { fontSize: 14, fontWeight: 600 } },
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: function (p) { return p[0].name + '：约 ' + p[0].value.toFixed(2) + ' 个季度'; } },
+    grid: { left: 92, right: 70, top: 40, bottom: 30 },
+    xAxis: { type: 'value', max: 22, axisLine: { show: false }, splitLine: { lineStyle: { color: '#eceef1' } }, axisLabel: { fontSize: 11 } },
+    yAxis: {
+      type: 'category', inverse: true,
+      data: d2.map(function (r) { return r.n; }),
+      axisLine: { show: false }, axisTick: { show: false }, axisLabel: { fontSize: 12 }
+    },
+    series: [{
+      type: 'bar', barWidth: '56%',
+      data: d2.map(function (r) {
+        var c = r.q < 3 ? '#a02020' : (r.q < 8 ? '#c05621' : (r.q < 16 ? '#c9a227' : '#6b7280'));
+        return { value: r.q, itemStyle: { color: c } };
+      }),
+      markLine: {
+        silent: true, symbol: 'none', data: [{ xAxis: 3 }],
+        lineStyle: { type: 'dashed', color: '#a02020', width: 1.4 },
+        label: { formatter: '3 个季度', fontSize: 10, color: '#a02020', position: 'end' }
+      },
+      label: { show: true, position: 'right', fontSize: 11, color: '#4b5563', formatter: function (p) { return p.value.toFixed(2); } }
+    }]
+  });
+
+  window.addEventListener('resize', function () { c1.resize(); c2.resize(); });
+})();
+</script>
+</body>
+</html>

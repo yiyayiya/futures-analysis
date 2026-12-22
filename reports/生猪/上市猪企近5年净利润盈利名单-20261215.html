@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A股上市猪企近5年净利润与盈利名单（2021—2025）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --sub:#5b6675; --line:#e5eaf0;
+    --up:#c0392b; --upbg:#fdecea; --down:#1e8449; --downbg:#e8f6ee;
+    --accent:#1f4e79; --accent2:#eef3f8; --warn:#b8860b; --warnbg:#fbf6e6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.6;font-size:15px}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  header{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:22px}
+  h1{font-size:25px;margin:0 0 6px;letter-spacing:.3px}
+  .meta{color:var(--sub);font-size:13px}
+  .meta b{color:var(--accent)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:20px 22px;margin-bottom:20px;box-shadow:0 2px 10px rgba(20,40,70,.04)}
+  h2{font-size:18px;margin:0 0 14px;padding-left:10px;border-left:4px solid var(--accent)}
+  h3{font-size:15px;margin:18px 0 8px;color:var(--accent)}
+  /* 结论卡 */
+  .tldr{background:linear-gradient(135deg,#1f4e79,#2c6690);color:#fff;border:none}
+  .tldr h2{border:none;color:#fff;padding:0;font-size:20px}
+  .big{font-size:40px;font-weight:800;line-height:1;margin:6px 0 4px}
+  .big small{font-size:15px;font-weight:500;opacity:.9}
+  .names{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+    border-radius:30px;padding:7px 14px;font-size:14px}
+  .chip b{font-size:15px}
+  .chip.win{background:rgba(255,255,255,.95);color:var(--accent)}
+  .tldr p{margin:10px 0 0;font-size:13.5px;opacity:.95}
+  /* 表格 */
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:8px 9px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{background:var(--accent2);color:var(--accent);font-weight:600;text-align:center;
+    position:sticky;top:0}
+  th:nth-child(1),th:nth-child(2),th:nth-child(3){text-align:left}
+  td:nth-child(1){text-align:left;color:var(--sub)}
+  td.name{text-align:left;font-weight:600}
+  td.code{text-align:left;color:var(--sub);font-size:12.5px}
+  .up{color:var(--up);font-weight:600}
+  .down{color:var(--down);font-weight:600}
+  tr.pos{background:#fff6f4}
+  tr.total td{border-top:2px solid var(--accent);font-weight:700;background:#f0f5fa}
+  .tblwrap{overflow-x:auto}
+  /* 图表 */
+  .chart{width:100%;height:auto}
+  #chart1{height:560px}
+  #chart2{height:320px}
+  #chart3{height:340px}
+  .toggle{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:10px}
+  .toggle button{border:0;background:#fff;color:var(--sub);padding:5px 14px;cursor:pointer;font-size:13px}
+  .toggle button.active{background:var(--accent);color:#fff}
+  .note{background:var(--warnbg);border-left:4px solid var(--warn);padding:11px 14px;
+    border-radius:4px;font-size:13.5px;margin:12px 0;color:#6b5410}
+  ul{margin:8px 0;padding-left:20px}
+  li{margin:6px 0}
+  .src{font-size:12.5px;color:var(--sub);line-height:1.8}
+  .src a{color:var(--accent);text-decoration:none}
+  .disc{font-size:12px;color:var(--sub);border-top:1px dashed var(--line);padding-top:14px;margin-top:10px}
+  .legend-tip{font-size:12.5px;color:var(--sub);margin-top:6px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>A股上市猪企 · 近5年净利润与盈利名单</h1>
+  <div class="meta">
+    统计窗口：<b>2021—2025 五个完整财年</b>（2025年报已于2026年3—4月披露）　|　
+    口径：<b>归母净利润</b>（归属于上市公司股东的净利润，合并报表）　|　
+    单位：人民币亿元　|　检索日：2026-12-15
+  </div>
+</header>
+
+<!-- 结论先行 -->
+<div class="card tldr">
+  <h2>结论：16家样本中，5年累计净利润为正的有 <span style="font-size:24px">5 家</span></h2>
+  <div class="big">5 <small>/ 16 家 · 占比约 31%</small></div>
+  <div class="names">
+    <div class="chip win"><b>① 牧原股份</b> 002714 · +492.75亿</div>
+    <div class="chip win"><b>② 京基智农</b> 000048 · +37.75亿</div>
+    <div class="chip win"><b>③ 神农集团</b> 605296 · +11.26亿</div>
+    <div class="chip win"><b>④ 巨星农牧</b> 603477 · +3.21亿</div>
+    <div class="chip"><b>⑤ 温氏股份</b> 300498 · +0.41亿（几乎打平）</div>
+  </div>
+  <p>口径说明：以归母净利润计。若温氏股份按“含少数股东损益的净利润”口径，5年合计约 +8.6亿，仍为正、结论不变。牧原一家的累计利润超过其余15家之和，龙头抗周期优势极其突出。</p>
+</div>
+
+<!-- 累计净利润排名图 -->
+<div class="card">
+  <h2>一、16家猪企 5年累计归母净利润排名</h2>
+  <div class="toggle">
+    <button id="btnC1" class="active">图</button>
+    <button id="btnT1">表</button>
+  </div>
+  <div id="chart1" class="chart"></div>
+  <div id="table1" class="tblwrap hidden">
+    <table>
+      <thead><tr><th>排名</th><th>公司</th><th>代码</th><th>5年累计(亿元)</th><th>判定</th></tr></thead>
+      <tbody id="tbodyRank"></tbody>
+    </table>
+  </div>
+  <div class="legend-tip">红=累计为正（盈利），绿=累计为负（亏损），遵循A股红涨绿跌惯例。样本为A股主业涉及生猪养殖、数据完整的16家主要上市公司。</div>
+</div>
+
+<!-- 完整数据表 -->
+<div class="card">
+  <h2>二、完整数据：16家猪企 2021—2025 逐年归母净利润</h2>
+  <div class="tblwrap">
+    <table>
+      <thead>
+        <tr><th>#</th><th>公司</th><th>代码</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>5年累计</th></tr>
+      </thead>
+      <tbody id="tbodyFull"></tbody>
+    </table>
+  </div>
+  <div class="legend-tip">单位：亿元。正数为盈利（红），负数为亏损（绿）。浅红底=5年累计为正。正邦科技2023年利润含破产重整收益，详见口径提示。来源见文末。</div>
+</div>
+
+<!-- 行业周期 -->
+<div class="card">
+  <h2>三、猪周期视角：行业年度合计与头部走势</h2>
+  <h3>16家样本归母净利润年度合计（亿元）</h3>
+  <div id="chart2" class="chart"></div>
+  <div class="note">典型的猪周期形态：2021年深度亏损（-435.6亿）→2022年小幅修复→2023年二次探底（-157.6亿，其中正邦科技含重整收益+85.3亿，剔除后约-242.9亿）→2024年高点（+331.9亿）→2025年回落（+146.3亿）。累计5年合计约 -66亿，说明整个板块五年维度整体并未创造净收益，盈利高度集中在牧原一家。</div>
+
+  <h3>5家盈利公司逐年走势（亿元）</h3>
+  <div id="chart3" class="chart"></div>
+  <div class="legend-tip">牧原量级远超其他公司（右轴或需注意量级差，图中以独立序列呈现）；其余4家在盈亏平衡线附近波动。温氏波动最大（2021亏134亿、2024盈92.8亿）。</div>
+</div>
+
+<!-- 口径与提示 -->
+<div class="card">
+  <h2>四、关键口径提示（影响判定结果）</h2>
+  <ul>
+    <li><b>净利润 vs 归母净利润</b>：本表统一采用归母净利润（合并报表）。若用“含少数股东损益的净利润”口径，个别公司数值会变化，但仅温氏接近临界，换口径后仍为正，5家名单不变。</li>
+    <li><b>温氏股份（300498）临界</b>：5年累计仅 +0.41亿，本质上是“五年打平”，并非稳定盈利；且为猪+鸡双主业，非纯养猪标的。判定为正但盈利质量弱。</li>
+    <li><b>京基智农（000048）利润来源</b>：2023年归母 +17.46亿主要来自房地产项目集中交付贡献，并非全部来自生猪养殖；2024年起生猪养殖才成为利润主力。其“正盈利”受非养殖业务影响，需拆分看待。</li>
+    <li><b>正邦科技（002157）重整收益</b>：2023年 +85.29亿为破产重整确认的一次性收益，扣非归母为 -48.83亿。即便计入该收益，5年累计仍为 -240.06亿，不改亏损判定。</li>
+    <li><b>样本边界</b>：A股无官方“养猪企业”名单。本表选取主业涉及生猪养殖、且能取到完整5年序列的16家主要公司；主业为饲料/屠宰/肉制品的公司（如双汇、龙大等）未纳入。扩大或收紧样本可能影响“家数”，但在主流生猪养殖标的中，结论稳定。</li>
+  </ul>
+</div>
+
+<!-- 数据来源 -->
+<div class="card">
+  <h2>数据来源与时点</h2>
+  <div class="src">
+    · 财务数据：上市公司 2021—2025 各年度报告“归属于上市公司股东的净利润”（合并报表，年报重述口径）；经 westock-data 与 neodata 利润表接口交叉核验。<br>
+    · 具体披露：2025年报披露期为 2026年3—4月；2021—2024数据取自各年报“主要会计数据”及后续年报重述值。<br>
+    · 交叉来源：巨潮资讯/交易所公告、公司2024年度财务决算报告、东方财富/新浪财经财报数据（媒体口径仅作辅助核对）。<br>
+    · 数据检索与计算完成时间：2026-12-15。所有数值为历史已披露数据，非实时行情。
+  </div>
+  <div class="disc">
+    <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+  </div>
+</div>
+
+</div>
+
+<script>
+const comps = [
+  {n:'牧原股份', c:'002714.SZ', y:[69.04,132.66,-42.63,178.81,154.87], s:492.75},
+  {n:'京基智农', c:'000048.SZ', y:[3.89,7.73,17.46,7.14,1.53], s:37.75},
+  {n:'神农集团', c:'605296.SH', y:[2.45,2.56,-4.01,6.87,3.39], s:11.26},
+  {n:'巨星农牧', c:'603477.SH', y:[2.59,1.58,-6.45,5.19,0.30], s:3.21},
+  {n:'温氏股份', c:'300498.SZ', y:[-134.04,52.89,-63.90,92.80,52.66], s:0.41},
+  {n:'东瑞股份', c:'001201.SZ', y:[2.12,0.43,-5.16,-0.66,-1.61], s:-4.88},
+  {n:'华统股份', c:'002840.SZ', y:[-1.92,0.88,-6.05,0.73,-1.36], s:-7.72},
+  {n:'天康生物', c:'002100.SZ', y:[-7.03,2.81,-13.63,6.05,2.11], s:-9.69},
+  {n:'金新农',   c:'002548.SZ', y:[-9.92,0.20,-6.60,0.30,-2.93], s:-18.95},
+  {n:'新五丰',   c:'600975.SH', y:[-2.96,-0.78,-12.03,0.39,-8.76], s:-24.14},
+  {n:'大北农',   c:'002385.SZ', y:[-4.40,0.51,-21.74,3.46,-6.42], s:-28.59},
+  {n:'唐人神',   c:'002567.SZ', y:[-11.47,1.35,-15.26,3.55,-11.87], s:-33.70},
+  {n:'傲农生物', c:'603363.SH', y:[-15.20,-10.38,-36.51,5.79,0.78], s:-55.52},
+  {n:'天邦食品', c:'002124.SZ', y:[-44.62,4.89,-28.83,14.59,-13.09], s:-67.06},
+  {n:'新希望',   c:'000876.SZ', y:[-95.91,-14.60,2.49,4.74,-17.84], s:-121.12},
+  {n:'正邦科技', c:'002157.SZ', y:[-188.19,-133.86,85.29,2.16,-5.46], s:-240.06}
+];
+const UP = '#c0392b', DOWN = '#1e8449';
+const sgn = v => (v > 0 ? '+' : '') + v.toFixed(2);
+const colorOf = v => (v >= 0 ? UP : DOWN);
+
+// 排名表 + 图1
+const asc = comps.slice().sort((a,b)=>a.s-b.s); // 横向柱状从下到上递增
+const chart1 = echarts.init(document.getElementById('chart1'));
+chart1.setOption({
+  tooltip:{trigger:'axis', axisPointer:{type:'shadow'},
+    formatter: p => p[0].name + '<br/>5年累计：<b>' + sgn(p[0].value) + '</b> 亿元'},
+  grid:{left:76, right:80, top:16, bottom:36},
+  xAxis:{type:'value', name:'亿元', nameTextStyle:{color:'#5b6675'},
+    axisLine:{lineStyle:{color:'#c9d2dd'}}, splitLine:{lineStyle:{color:'#eef2f6'}}},
+  yAxis:{type:'category', data:asc.map(c=>c.n),
+    axisLine:{lineStyle:{color:'#c9d2dd'}}, axisTick:{show:false}},
+  series:[{
+    type:'bar', barWidth:'62%',
+    data: asc.map(c => ({value:c.s, itemStyle:{color:colorOf(c.s), borderRadius:[0,3,3,0]}})),
+    label:{show:true, position:'right', formatter: p=>sgn(p.value), fontSize:11},
+    markLine:{silent:true, symbol:'none', lineStyle:{color:'#8894a3',type:'dashed'},
+      data:[{xAxis:0}]}
+  }]
+});
+
+const tbodyRank = document.getElementById('tbodyRank');
+comps.slice().sort((a,b)=>b.s-a.s).forEach((c,i)=>{
+  const tr = document.createElement('tr');
+  if(c.s>0) tr.className='pos';
+  tr.innerHTML = '<td>'+(i+1)+'</td><td class="name">'+c.n+'</td><td class="code">'+c.c+
+    '</td><td class="'+(c.s>=0?'up':'down')+'">'+sgn(c.s)+'</td><td class="'+(c.s>=0?'up':'down')+'">'+(c.s>0?'正盈利 ✓':'亏损')+'</td>';
+  tbodyRank.appendChild(tr);
+});
+
+// 完整表
+const tbodyFull = document.getElementById('tbodyFull');
+comps.forEach((c,i)=>{
+  const tr = document.createElement('tr');
+  if(c.s>0) tr.className='pos';
+  let cells = '<td>'+(i+1)+'</td><td class="name">'+c.n+'</td><td class="code">'+c.c+'</td>';
+  c.y.forEach(v=>{ cells += '<td class="'+(v>=0?'up':'down')+'">'+sgn(v)+'</td>'; });
+  cells += '<td class="'+(c.s>=0?'up':'down')+'"><b>'+sgn(c.s)+'</b></td>';
+  tr.innerHTML = cells;
+  tbodyFull.appendChild(tr);
+});
+// 合计行
+const trT = document.createElement('tr'); trT.className='total';
+const yrTot = [0,1,2,3,4].map(k=>comps.reduce((s,c)=>s+c.y[k],0));
+let tcells = '<td>—</td><td class="name">样本合计</td><td class="code">16家</td>';
+yrTot.forEach(v=>{ tcells += '<td class="'+(v>=0?'up':'down')+'">'+sgn(v)+'</td>'; });
+tcells += '<td class="down"><b>'+sgn(yrTot.reduce((s,v)=>s+v,0))+'</b></td>';
+trT.innerHTML = tcells;
+tbodyFull.appendChild(trT);
+
+// 图2 行业年度合计
+echarts.init(document.getElementById('chart2')).setOption({
+  tooltip:{trigger:'axis'},
+  grid:{left:56, right:24, top:24, bottom:36},
+  xAxis:{type:'category', data:['2021','2022','2023','2024','2025']},
+  yAxis:{type:'value', name:'亿元', axisLine:{lineStyle:{color:'#c9d2dd'}},
+    splitLine:{lineStyle:{color:'#eef2f6'}}},
+  series:[{
+    type:'bar', barWidth:'46%',
+    data: yrTot.map(v=>({value:+v.toFixed(2), itemStyle:{color:colorOf(v)}})),
+    label:{show:true, position:'top', formatter:p=>sgn(p.value), fontSize:11}
+  }]
+});
+
+// 图3 五家盈利公司走势
+const winners = comps.filter(c=>c.s>0);
+const series3 = winners.map(c=>({name:c.n, type:'line', data:c.y, smooth:true,
+  symbol:'circle', symbolSize:6, lineStyle:{width:2.4},
+  emphasis:{focus:'series'}}));
+echarts.init(document.getElementById('chart3')).setOption({
+  tooltip:{trigger:'axis', valueFormatter:v=>sgn(v)+' 亿'},
+  legend:{data:winners.map(c=>c.n), top:0, textStyle:{fontSize:12}},
+  grid:{left:56, right:24, top:44, bottom:36},
+  xAxis:{type:'category', boundaryGap:false, data:['2021','2022','2023','2024','2025']},
+  yAxis:{type:'value', name:'亿元', axisLine:{lineStyle:{color:'#c9d2dd'}},
+    splitLine:{lineStyle:{color:'#eef2f6'}}},
+  series: series3
+});
+
+// 图/表切换
+const btnC1=document.getElementById('btnC1'), btnT1=document.getElementById('btnT1');
+btnC1.onclick=()=>{document.getElementById('chart1').classList.remove('hidden');
+  document.getElementById('table1').classList.add('hidden');
+  btnC1.classList.add('active');btnT1.classList.remove('active');chart1.resize();};
+btnT1.onclick=()=>{document.getElementById('chart1').classList.add('hidden');
+  document.getElementById('table1').classList.remove('hidden');
+  btnT1.classList.add('active');btnC1.classList.remove('active');};
+
+window.addEventListener('resize',()=>{
+  ['chart1','chart2','chart3'].forEach(id=>{const el=document.getElementById(id);
+    const ins=echarts.getInstanceByDom(el); if(ins) ins.resize();});
+});
+</script>
+</body>
+</html>

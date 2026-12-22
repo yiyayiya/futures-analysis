@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>汤臣倍健（300146.SZ）近半年业绩：收入变好、利润承压</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background:#f7f8fa; color:#1f2329; margin:0; padding:24px; }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color:#6b7280; font-size: 13px; margin-bottom: 20px; }
+  .card { background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:18px 20px; margin-bottom:16px; }
+  .verdict { border-left: 4px solid #d97706; }
+  .verdict h2 { margin:0 0 8px; font-size:17px; }
+  .grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin-top:12px; }
+  .kpi { background:#f9fafb; border:1px solid #eceef1; border-radius:8px; padding:12px; text-align:center; }
+  .kpi .v { font-size:20px; font-weight:700; }
+  .kpi .l { font-size:12px; color:#6b7280; margin-top:4px; }
+  .up { color:#c0392b; } .down { color:#1e8449; } .neutral { color:#1f2329; }
+  table { width:100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border-bottom:1px solid #eceef1; padding:8px 10px; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { background:#f9fafb; font-weight:600; }
+  .note { font-size:12px; color:#8a929e; margin-top:8px; line-height:1.6; }
+  h2.sec { font-size:16px; margin:0 0 10px; }
+  ul.tight { margin:8px 0 0; padding-left:20px; font-size:13.5px; line-height:1.8; }
+  .disclaimer { font-size:12px; color:#8a929e; line-height:1.7; border-top:1px dashed #d1d5db; padding-top:12px; margin-top:20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>汤臣倍健（300146.SZ）近半年业绩：收入在变好，利润在变坏</h1>
+  <div class="sub">数据截至 2026-09-22 收盘 · 财报口径：2026 年半年报（2026-08-07 披露）</div>
+
+  <div class="card verdict">
+    <h2>30 秒结论</h2>
+    <p style="font-size:14px; line-height:1.9; margin:0;">
+      <b>收入端在变好：</b>营收已连续四个季度同比正增长，2026H1 营收 36.71 亿元（+3.94%），线上（+15.51%）、境外（+18.03%）、商超（+32%，其中山姆 +101%）等新引擎放量。<br>
+      <b>利润端在变坏：</b>2026H1 归母净利润 6.03 亿元（-18.11%），扣非 -19.74%；2026Q2 单季归母 -28.57%，降幅比 Q1 扩大——主因销售费用同比 +25.25%、销售费用率同比 +8.17pct 至 47.82%，是公司为抢占兴趣电商/跨境渠道和新品铺货的<b>主动费用前置</b>。<br>
+      <b>毛利率反而在创新高</b>（Q2 达 71.56%），说明"变坏"的不是产品盈利能力，而是费投节奏。<b>需警惕的暗点：经营现金流 -72.21%。</b>整体属于"以利润换份额"的转型期，不是经营基本面恶化。
+    </p>
+    <div class="grid">
+      <div class="kpi"><div class="v up">+3.94%</div><div class="l">2026H1 营收同比</div></div>
+      <div class="kpi"><div class="v down">-18.11%</div><div class="l">2026H1 归母净利同比</div></div>
+      <div class="kpi"><div class="v up">70.33%</div><div class="l">2026H1 毛利率（+1.78pct）</div></div>
+      <div class="kpi"><div class="v down">-72.21%</div><div class="l">2026H1 经营现金流同比</div></div>
+    </div>
+    <div class="note">来源：公司 2026 年半年度报告（2026-08-07 披露），经中证网/证券时报（2026-08-08）交叉核对。</div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">一、单季趋势：收入连续四季度正增长，利润降幅在扩大</h2>
+    <div id="chart1" style="width:100%;height:360px;"></div>
+    <div class="note">来源：公司定期报告（2025Q2—2026Q2 五个报告期），westock-data 利润表数据。营收为柱（左轴），归母净利为线（右轴）；2025Q4 为单季亏损（Q4 传统费用集中计提）。2026Q2 单季营收 18.03 亿元（+3.56%），归母 2.01 亿元（-28.57%），扣非 1.81 亿元（-36.33%）。</div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">二、利润率剪刀差：毛利率创新高，净利率被费用压下去</h2>
+    <div id="chart2" style="width:100%;height:340px;"></div>
+    <div class="note">2026Q2 销售费用率 47.82%（同比 +8.17pct），其中平台费用 6.66 亿元（2026H1 口径，同比 +61.31%），投向核心品类运营、兴趣电商与跨境渠道；研发费用 5021.7 万元（+65.22%）。来源：公司 2026 半年报；国泰海通/中金/国盛中报点评（2026-08-09/10）。</div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">三、结构拆解：新旧引擎冰火两重天</h2>
+    <div id="chart3" style="width:100%;height:320px;"></div>
+    <table style="margin-top:14px;">
+      <tr><th>维度（2026H1 / Q2）</th><th>收入</th><th>同比</th><th>解读</th></tr>
+      <tr><td>线上渠道（H1）</td><td>19.45 亿</td><td class="up">+15.51%</td><td>兴趣电商驱动，Q2 单季 +19.17% 提速</td></tr>
+      <tr><td>线下渠道（H1）</td><td>17.10 亿</td><td class="down">-4.85%</td><td>药店业态整体收缩，Q2 单季 -13.58%</td></tr>
+      <tr><td>商超（H1）</td><td>—</td><td class="up">+32%</td><td>山姆渠道 +101%，Yep 铁饮成热销单品</td></tr>
+      <tr><td>境外（H1）</td><td>8.13 亿</td><td class="up">+18.03%</td><td>占 22.15%，主要增量来源之一</td></tr>
+      <tr><td>主品牌"汤臣倍健"（Q2）</td><td>8.88 亿</td><td class="down">-1.88%</td><td>受线下药店拖累小幅承压</td></tr>
+      <tr><td>健力多（Q2）</td><td>1.99 亿</td><td class="down">-5.24%</td><td>骨关节赛道竞争加剧；新品氨糖 H1 +618%</td></tr>
+      <tr><td>Lifespace（Q2）</td><td>3.97 亿</td><td class="up">+8.51%</td><td>益生菌高景气，H1 累计 7.41 亿（+5.59%）</td></tr>
+    </table>
+    <div class="note">来源：公司 2026 年半年报及中报点评（国泰海通 2026-08-09、中证网 2026-08-08）。同比口径均为 YoY。</div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">四、市场怎么定价这个"半好半坏"</h2>
+    <table>
+      <tr><th>指标</th><th>数值</th><th>时点</th></tr>
+      <tr><td>收盘价</td><td>9.43 元</td><td>2026-09-22</td></tr>
+      <tr><td>年初至今涨跌幅</td><td class="down">-18.45%</td><td>2026-09-22</td></tr>
+      <tr><td>PE（TTM）/ PB</td><td>24.59x / 1.47x</td><td>2026-09-22</td></tr>
+      <tr><td>股息率（TTM）</td><td>4.73%</td><td>2026-09-22</td></tr>
+      <tr><td>机构综合目标价</td><td>12.33 元（隐含约 +30%）</td><td>近 90 天，21 家机构</td></tr>
+      <tr><td>评级分布</td><td>买入 5 / 增持 5 / 中性 1</td><td>近 90 天 11 家</td></tr>
+    </table>
+    <ul class="tight">
+      <li>中报后卖方普遍的定性是<b>"收入逐季修复、主动增投致利润承压"</b>（光大、国盛、中金、国泰海通、华泰 2026-08-09/10 中报点评），方向判断与上文一致。</li>
+      <li>机构一致预期 2026E 归母净利约 7.0 亿元（<b>同比约 -10%</b>），即市场已定价"全年利润下滑"；2027E 起预期重回 +11% 左右——费用换来的收入规模若兑现，规模效应是下一阶段的核心变量。</li>
+      <li>华创是分歧方：下调盈利预测、维持"中性"（目标价 12.0 元），顾虑在药店渠道继续收缩与费投效率。</li>
+    </ul>
+    <div class="note">来源：westock-data 行情与资金流（2026-09-22）；腾讯财经机构预测汇总（截至 2026-09-23）；研报评级为非一手来源，需核实原文。</div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">五、判断与后续验证点</h2>
+    <ul class="tight">
+      <li><b>我的判断：</b>近半年不是简单"变好"或"变坏"，而是<b>收入质量改善 + 利润主动让渡</b>的组合。真正的变坏信号目前只有两个：经营现金流 -72.21%（净现比仅 29.58%），以及线下渠道降幅从 H1 的 -4.85% 扩大到 Q2 单季 -13.58%。</li>
+      <li><b>验证"变好"：</b>2026Q3 线上增速能否守住 15%+，Lifespace 与境外能否延续双位数，药店降幅是否收窄。</li>
+      <li><b>验证"变坏"：</b>销售费用率若全年维持 45%+ 而收入未回到双位数增长，则费投效率证伪，机构一致预期（2026 全年净利 -10%）存在进一步下修风险。</li>
+      <li><b>改变判断的信号：</b>现金氿流连续两个报告期恶化、或 2026 全年营收增速回落至低个位数以下。</li>
+    </ul>
+  </div>
+
+  <div class="disclaimer">
+    来源汇总：公司 2026 年半年度报告（2026-08-07 披露，一手来源）；中证网、证券时报（2026-08-08）；westock-data 财务/行情/资金流数据（截至 2026-09-22）；券商中报点评（国泰海通、中金、华泰、华创、国盛、光大、东吴、浙商，2026-08-09/10，非一手来源需核实原文）。财务数据均为人民币口径、自然年财年；估值指标为 TTM 口径。<br>
+    <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+  </div>
+</div>
+
+<script>
+echarts.init(document.getElementById('chart1')).setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['单季营收(亿元)', '单季归母净利(亿元)'] },
+  grid: { left: 60, right: 60, top: 50, bottom: 30 },
+  xAxis: { type: 'category', data: ['2025Q2', '2025Q3', '2025Q4', '2026Q1', '2026Q2'] },
+  yAxis: [
+    { type: 'value', name: '营收(亿)', min: 0, max: 22 },
+    { type: 'value', name: '归母净利(亿)', min: -3, max: 6 }
+  ],
+  series: [
+    { name: '单季营收(亿元)', type: 'bar', data: [17.41, 13.83, 13.50, 18.69, 18.03],
+      itemStyle: { color: '#4a7fc1' }, label: { show: true, position: 'top', fontSize: 11 } },
+    { name: '单季归母净利(亿元)', type: 'line', yAxisIndex: 1, data: [2.82, 1.71, -1.25, 4.02, 2.01],
+      itemStyle: { color: '#d97706' }, lineStyle: { width: 3 }, symbolSize: 8,
+      label: { show: true, position: 'bottom', fontSize: 11 } }
+  ]
+});
+
+echarts.init(document.getElementById('chart2')).setOption({
+  tooltip: { trigger: 'axis', valueFormatter: function(v){ return v + '%'; } },
+  legend: { data: ['毛利率', '净利率', '销售费用率'] },
+  grid: { left: 60, right: 30, top: 50, bottom: 30 },
+  xAxis: { type: 'category', data: ['2025Q2', '2025Q3', '2025Q4', '2026Q1', '2026Q2'] },
+  yAxis: { type: 'value', name: '%', min: -12, max: 80 },
+  series: [
+    { name: '毛利率', type: 'line', data: [68.43, 68.56, 65.51, 69.15, 71.56],
+      itemStyle: { color: '#c0392b' }, lineStyle: { width: 3 } },
+    { name: '净利率', type: 'line', data: [16.20, 12.35, -9.27, 21.57, 11.51],
+      itemStyle: { color: '#1e8449' }, lineStyle: { width: 3 } },
+    { name: '销售费用率', type: 'line', data: [39.65, null, null, null, 47.82],
+      itemStyle: { color: '#8e5ea2' }, lineStyle: { type: 'dashed' } }
+  ]
+});
+// 注：2026Q2 销售费用率 47.82%（同比+8.17pct，即 2025Q2 为 39.65%）；中间季度未取数，空值不入图。
+
+echarts.init(document.getElementById('chart3')).setOption({
+  tooltip: { trigger: 'axis', valueFormatter: function(v){ return v + '%'; } },
+  grid: { left: 60, right: 30, top: 30, bottom: 60 },
+  xAxis: { type: 'category', data: ['线上渠道\n(H1)', '境外收入\n(H1)', '商超渠道\n(H1)', 'Lifespace\n(Q2)', '主品牌\n(Q2)', '线下渠道\n(H1)', '健力多\n(Q2)'],
+    axisLabel: { fontSize: 11, interval: 0 } },
+  yAxis: { type: 'value', name: '同比 %' },
+  series: [{
+    name: '收入同比', type: 'bar',
+    data: [
+      { value: 15.51, itemStyle: { color: '#c0392b' } },
+      { value: 18.03, itemStyle: { color: '#c0392b' } },
+      { value: 32.00, itemStyle: { color: '#c0392b' } },
+      { value: 8.51,  itemStyle: { color: '#c0392b' } },
+      { value: -1.88, itemStyle: { color: '#1e8449' } },
+      { value: -4.85, itemStyle: { color: '#1e8449' } },
+      { value: -5.24, itemStyle: { color: '#1e8449' } }
+    ],
+    label: { show: true, position: 'top', fontSize: 11, formatter: '{c}%' }
+  }]
+});
+// A股语境：红=增长，绿=下滑
+</script>
+</body>
+</html>

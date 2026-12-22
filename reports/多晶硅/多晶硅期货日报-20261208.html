@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>多晶硅期货日报 · 2026-12-08（收盘定稿）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#f5f6f8; color:#1f2937; line-height:1.65; }
+  .wrap { max-width:980px; margin:0 auto; padding:18px 14px 40px; }
+  .hd { background:linear-gradient(135deg,#b71c1c,#d84315); color:#fff; border-radius:12px; padding:22px 26px; margin-bottom:14px; }
+  .hd h1 { font-size:22px; }
+  .hd .sub { font-size:12.5px; opacity:.92; margin-top:6px; }
+  .card { background:#fff; border-radius:12px; padding:20px 22px; margin-bottom:14px; box-shadow:0 1px 4px rgba(0,0,0,.06); }
+  .card h2 { font-size:17px; color:#b71c1c; border-left:4px solid #b71c1c; padding-left:10px; margin:6px 0 12px; }
+  .tl { background:#fff8f2; border:1px solid #f0c9a0; border-radius:12px; padding:16px 20px; margin-bottom:14px; }
+  .tl .jdg { font-size:19px; font-weight:700; color:#1e8e3e; }
+  .tl .jdg2 { font-size:15px; font-weight:700; color:#b71c1c; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin:8px 0; }
+  th { background:#fbe9e7; color:#7c2d12; padding:7px 8px; border:1px solid #e8d5d0; }
+  td { padding:6px 8px; border:1px solid #e8d5d0; text-align:center; }
+  td.l { text-align:left; }
+  .up { color:#c62828; font-weight:700; }
+  .dn { color:#1e8e3e; font-weight:700; }
+  .note { font-size:11.5px; color:#6b7280; margin-top:6px; }
+  .warn { font-size:12px; color:#8a4b00; background:#fff6e8; border-radius:6px; padding:8px 10px; margin:8px 0; }
+  .chart { width:100%; height:340px; }
+  .tb-toggle button { background:#f3f4f6; border:1px solid #d1d5db; border-radius:6px; padding:3px 14px; font-size:12px; cursor:pointer; margin:6px 6px 2px 0; }
+  .tb-toggle button.on { background:#b71c1c; color:#fff; border-color:#b71c1c; }
+  .hidetable { display:none; }
+  .disc { background:#374151; color:#e5e7eb; border-radius:10px; padding:16px 20px; font-size:12.5px; line-height:1.7; }
+  h3 { font-size:14px; color:#374151; margin:12px 0 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hd">
+  <h1>多晶硅期货日报 · 2026-12-08（收盘定稿）</h1>
+  <div class="sub">广州期货交易所 PS 合约｜数据基准：新浪期货日 K（一手，12-08 当日已入库）+ hq.sinajs.cn 收盘快照 + DBM 广期所 15:01:28 快照 + 新湖期货 12-08 仓单持仓表（交易所口径）｜执行时点 20:00｜前收/昨结/前持仓/前成交四项与 12-07 记录逐项零差异</div>
+</div>
+
+<div class="tl">
+  <div class="jdg">今日判断：短线（1–3 日）偏空（缩量增仓下跌、远月新空延续）；中期（1–2 周）偏空但下方受现金成本区与现货止跌的软约束｜七维加权综合分 −1.99（12-07 −2.05，微升 0.06，基本持平）</div>
+  <div>主力 PS2701 收 32,035（vs 前收 −1.46% / vs 昨结 −2.45%），低开低走、收盘 32,035 低于今结 32,140、日内最低 31,910。六活跃总持仓 142,109（<span class="up">+3,181 / +2.29% 真增仓</span>）、成交 50,200（<span class="dn">−16.95% 缩量</span>）；远月 2702–2705 全「跌＋增」合计 +6,496 手新空布局，主力多头大幅平仓 −3,377。</div>
+  <div class="jdg2">最大边际变化：由 12-07「放量 +39.7% ＋ 总仓 +3,641 ＋ 远月新空 +4,032」转为 12-08「缩量 −16.95% ＋ 总仓 +3,181 ＋ 远月新空 +6,496」——空头方向延续但量能衰减，主力多头缴械放大。基差主流贴水 +1,465～+4,805（4.3%～13.0%），收敛由期货单边下跌完成、现货日度止跌持平（规则 17）。</div>
+  <div style="font-size:12.5px;margin-top:6px;">一句话策略：不追多、不裸空；持多者破 31,910 止损，空仓者等待站回 32,140 或贴水按同一口径收敛信号，激进者仅在远月新空确认后续空并严控仓位。</div>
+</div>
+
+<div class="card">
+  <h2>一、多空意愿判断与当日收盘行情（四象限专表）</h2>
+  <div class="tb-toggle"><button class="on" onclick="tog('c1','t1',this)">图</button><button onclick="tog('t1','c1',this)">表</button></div>
+  <div id="c1box"><div id="c1" class="chart"></div></div>
+  <div class="hidetable" id="t1box">
+    <table id="t1">
+      <tr><th>合约</th><th>收盘</th><th>今结</th><th>vs 前收</th><th>vs 昨结</th><th>成交量</th><th>持仓量</th><th>仓变</th><th>四象限</th></tr>
+      <tr><td>PS2701</td><td>32,035</td><td>32,140</td><td class="dn">−1.46%</td><td class="dn">−2.45%</td><td>29,343</td><td>56,713</td><td class="dn">−3,377</td><td>跌＋减（主力·多头平仓）</td></tr>
+      <tr><td>PS2702</td><td>32,125</td><td>32,160</td><td class="dn">−1.31%</td><td class="dn">−2.25%</td><td>5,017</td><td>18,982</td><td class="up">+2,221</td><td>跌＋增（新空）</td></tr>
+      <tr><td>PS2703</td><td>32,245</td><td>32,455</td><td class="dn">−1.10%</td><td class="dn">−1.93%</td><td>1,934</td><td>8,449</td><td class="up">+1,334</td><td>跌＋增（新空）</td></tr>
+      <tr><td>PS2704</td><td>30,440</td><td>30,505</td><td class="dn">−1.38%</td><td class="dn">−2.20%</td><td>10,915</td><td>42,003</td><td class="up">+2,663</td><td>跌＋增（新空·次主力）</td></tr>
+      <tr><td>PS2705</td><td>30,485</td><td>30,575</td><td class="dn">−1.55%</td><td class="dn">−2.31%</td><td>2,784</td><td>15,167</td><td class="up">+278</td><td>跌＋增（新空）</td></tr>
+      <tr><td>PS2706</td><td>32,300</td><td>32,640</td><td class="dn">−3.58%</td><td class="dn">−3.58%</td><td>207</td><td>795</td><td class="up">+62</td><td>持仓&lt;5,000，按 0 处理</td></tr>
+      <tr><td colspan="5">六活跃合计（2701–2706）</td><td>50,200</td><td>142,109</td><td class="up">+3,181</td><td>cross_check OK</td></tr>
+    </table>
+    <p class="note">来源：新浪日 K（InnerFuturesNewService.getDailyKLine）+ hq.sinajs.cn 收盘快照（一手，12-08 日 K 已入库）；DBM 广期所 15:01:28 快照「多晶硅主连 32,035 / −2.45% / 成交 2.93 万 / 持仓 5.67 万」逐位印证；新湖期货 12-08 全品种表「多晶硅 ps 142,549 / +2,747 / 仓单 10,390」与脚本 11 合约持仓 142,494 + PS2708 的 55 手逐手闭合。前收 = 12-07 日 K 收盘，昨结 = 12-07 结算，前持仓 60,090 / 前成交 42,257 均与上一期记录零差异。PS2612（成交 100 手、持仓 210）与 PS2707–2711（持仓 32–55 手，无有效成交）剔除统计。</p>
+  </div>
+  <div class="warn">双口径符号：12-07 收 32,510 &lt; 结 32,840，故 12-08 昨结（32,840）高于前收（32,510）330 元，下跌使主力 vs 昨结跌幅（−2.45%）较 vs 前收（−1.46%）放大 0.99pp，两口径同向下跌、方向不翻转。按固化规则以 <b>vs 前收为四象限主口径</b>。今日收 32,035 &lt; 今结 32,140，次日昨结高于前收 105 元，放大方向不翻转（下跌时 vs 昨结放大），32,035–32,140 窄区内会出现「vs 前收涨 / vs 昨结跌」方向相反，仍以 vs 前收为准。</div>
+  <h3>四象限裁决</h3>
+  <p style="font-size:13px;">主口径下六活跃 <b>6/6 全跌</b>：主力 2701「跌＋减 −3,377」（多头平仓，规模较 12-07 −391 放大 8.6 倍），远月 2702–2705 四合约全「跌＋增 +6,496」（空头主动开仓，较 12-07 +4,032 扩大），2706 按 0。近月减 3,377 / 远月增 6,496，名义承接率 52.0%，<b>总仓净增 +3,181、成交缩量 −16.95%</b> → 按规则 16/31/45 判为「近月多头平仓 + 远月新空布局 + 增量资金入场（方向为空）」，不套用 12-07「放量增仓」的形态强度；按任务硬要求，远月「跌＋增」新空不读作移仓承接利多。逐合约求和 +3,181 与总持仓反推逐手闭合（cross_check OK）；全 11 合约持仓 142,494 / 仓变 +2,747 与新湖期货交易所口径表逐手一致。</p>
+
+  <h2>二、七维打分表</h2>
+  <table>
+    <tr><th>维度</th><th>权重</th><th>得分</th><th>加权</th><th>依据</th></tr>
+    <tr><td class="l">① 价格动量</td><td>20%</td><td class="dn">−2.0</td><td class="dn">−0.40</td><td class="l">主力 −1.46%（主口径），低开 32,430 后单边下行、收 32,035 贴近日内低点 31,910，收盘低于今结 105 元；跌幅较 12-07（−1.19%）扩大</td></tr>
+    <tr><td class="l">② 持仓变化</td><td>20%</td><td class="dn">−2.0</td><td class="dn">−0.40</td><td class="l">六活跃总仓 +3,181 真增仓、主力 −3,377 多头平仓、远月新空 +6,496，增仓下跌＝空头主导；席位二手数据仅作定性约束、不改分</td></tr>
+    <tr><td class="l">③ 成交配合</td><td>10%</td><td class="dn">−1.5</td><td class="dn">−0.15</td><td class="l">成交 −16.95% 缩量但总仓净增，为缩量增仓下跌（非平仓型放量）；量能不支持强趋势，抛压边际减弱，较 12-07 放量下跌收窄</td></tr>
+    <tr><td class="l">④ 期现基差</td><td>15%</td><td class="dn">−1.5</td><td class="dn">−0.225</td><td class="l">主流贴水 +1,465～+4,805（4.3%～13.0%），走扩由期货单边跌、现货日度持稳造成（规则 17），非现货补跌；盘面跌破现金成本扩至 −6.1%，破成本≠安全垫（规则 15）</td></tr>
+    <tr><td class="l">⑤ 期限结构</td><td>12%</td><td class="dn">−1.5</td><td class="dn">−0.18</td><td class="l">近月 2701–2703 窄幅 32,035–32,245，2703→2704 断层 −1,805（较 12-07 −1,740 略扩）；远月增仓为跌＋增新空，非去化定价接力</td></tr>
+    <tr><td class="l">⑥ 远月持仓</td><td>10%</td><td class="dn">−2.5</td><td class="dn">−0.25</td><td class="l">远月四合约全跌＋增合计 +6,496（2704 +2,663、2702 +2,221），规模较 12-07 +4,032 扩大；按规则 16 增量方向成立但方向为空</td></tr>
+    <tr><td class="l">⑦ 现货端</td><td>13%</td><td class="dn">−3.0</td><td class="dn">−0.39</td><td class="l">现货日度报价持平（被动硬扛、有价无市），但厂库去化艰难（38.80～40+ 万吨）、硅片库存 27.57GW 累库、183N 周 −3.91%、12 月减产缺口回填</td></tr>
+    <tr><td colspan="3"><b>加权综合分</b></td><td class="dn"><b>−1.99</b></td><td class="l">12-07 −2.05 → 12-08 −1.99，微升 0.06。差异主要来自 ②③ 各上修 0.10/0.05（缩量使抛压边际减弱）、① 下修 0.10（跌幅扩大），其余维持</td></tr>
+  </table>
+  <div class="tb-toggle"><button class="on" onclick="tog('c4','t4',this)">图</button><button onclick="tog('t4','c4',this)">表</button></div>
+  <div id="c4box"><div id="c4" class="chart"></div></div>
+  <div class="hidetable" id="t4box"><table id="t4">
+    <tr><th>维度</th><th>得分</th><th>维度</th><th>得分</th></tr>
+    <tr><td class="l">① 价格动量</td><td class="dn">−2.0</td><td class="l">⑤ 期限结构</td><td class="dn">−1.5</td></tr>
+    <tr><td class="l">② 持仓变化</td><td class="dn">−2.0</td><td class="l">⑥ 远月持仓</td><td class="dn">−2.5</td></tr>
+    <tr><td class="l">③ 成交配合</td><td class="dn">−1.5</td><td class="l">⑦ 现货端</td><td class="dn">−3.0</td></tr>
+    <tr><td class="l">④ 期现基差</td><td class="dn">−1.5</td><td class="l">综合分</td><td class="dn">−1.99</td></tr>
+  </table></div>
+</div>
+
+<div class="card">
+  <h2>三、期限结构与期现基差</h2>
+  <div class="tb-toggle"><button class="on" onclick="tog('c2','t2',this)">图</button><button onclick="tog('t2','c2',this)">表</button></div>
+  <div id="c2box"><div id="c2" class="chart"></div></div>
+  <div class="hidetable" id="t2box">
+    <table id="t2">
+      <tr><th>合约</th><th>PS2701</th><th>PS2702</th><th>PS2703</th><th>PS2704</th><th>PS2705</th></tr>
+      <tr><td>收盘价（元/吨）</td><td>32,035</td><td>32,125</td><td>32,245</td><td>30,440</td><td>30,485</td></tr>
+      <tr><td>相邻价差</td><td>—</td><td class="up">+90</td><td class="up">+120</td><td class="dn">−1,805</td><td class="up">+45</td></tr>
+    </table>
+    <p class="note">来源：新浪日 K + hq 快照（一手），2026-12-08 收盘。PS2706（32,300、成交 207 手、持仓 795）为流动性缺失失真价，不入期限结构判断。</p>
+  </div>
+  <p class="note">近月三合约 32,035–32,245 窄幅近强，2703→2704 断层 −1,805（11 月广期所调整交割质量标准、颗粒硅纳入交割品体系，二手需核实原文，若自 PS2704 起适用可解释断层，仅作成因参考；规则 22）。主力 2701 对最远有效月 2705 升水 +1,550，呈「近月升水 + 远月深贴水」倒挂。远月增仓为跌＋增新空，去化定价接力未成立。</p>
+  <h3>期货对现货升贴水（给区间，不给单点）</h3>
+  <table>
+    <tr><th>现货口径</th><th>报价（元/吨）</th><th>主力贴水</th><th>贴水率</th><th>来源/时点</th></tr>
+    <tr><td class="l">N 型致密料（周均中间价）</td><td>36,000</td><td>+3,965</td><td>11.0%</td><td class="l">Mysteel 周报 11-30～12-04（周 −9.32%，需核实原文）</td></tr>
+    <tr><td class="l">N 型复投料</td><td>36,840</td><td>+4,805</td><td>13.0%</td><td class="l">北方有色网 12-08 日报，日持平（需核实原文）</td></tr>
+    <tr><td class="l">N 型料区间（SMM）</td><td>34,500～39,200</td><td>+1,465～+7,165</td><td>4.3%～18.3%</td><td class="l">华泰 12-08 日报转 SMM 12-07（0.00，需核实原文）</td></tr>
+    <tr><td class="l">N 型颗粒硅</td><td>36,000</td><td>+3,965</td><td>11.0%</td><td class="l">东财 12-08 文复盘 12-07（需核实原文）</td></tr>
+    <tr><td class="l">头部挺价复投料</td><td>43,000</td><td>+10,965</td><td>25.5%</td><td class="l">DBM 12-04 价格指数，持平（有价无市，需核实原文）</td></tr>
+  </table>
+  <div class="warn"><b>基差收敛两条反向路径必须同时核对：</b>① 现货补跌向期货（深贴水是伪低估，④应下修）；② 期货反弹向现货（贴水修复利多）。今日现货日度报价持平（北方有色网明确「按兵不动、有价无市、被动硬扛」），期货大跌 1.46%，基差走扩由路径①的反向（期货下跌）完成，<b>并非现货补跌兑现</b>（规则 17）。现货「连续 3 日下跌」裁决进度维持 2/3 未触发（12-04 周均 −9.32% 大跌，12-07/12-08 日度持平中断），按规则 32/42 不越过证伪档，12-09 为裁决日；不同口径不可互换、不可比较日环比。</div>
+</div>
+
+<div class="card">
+  <h2>四、持仓龙虎榜（PS2701，前 20 双腿 · 最近可得日 12-07）</h2>
+  <div id="c3box"><div id="c3" class="chart"></div></div>
+  <div class="hidetable" id="t3box">
+    <table id="t3">
+      <tr><th>口径</th><th>持买</th><th>持卖</th><th>净持仓</th><th>较 12-04</th></tr>
+      <tr><td>前 10 名</td><td>28,592</td><td>35,845</td><td class="dn">−7,253</td><td>头部集中</td></tr>
+      <tr><td>11–20 名</td><td>11,304</td><td>9,500</td><td class="up">+1,804</td><td>尾部反向偏多</td></tr>
+      <tr><td><b>前 20 合计</b></td><td><b>39,896</b></td><td><b>45,345</b></td><td class="dn"><b>−5,449</b></td><td>净空收窄 871（12-04 −6,320）</td></tr>
+    </table>
+    <p class="note">逐席位重算（规则 38）：多头前 20 39,896（+375）、空头前 20 45,345（−495），分段 −7,253+1,804=−5,449 闭合；单边入榜门槛：多头 925 手、空头 675 手，只给区间。来源：东方财富 Choice 12-07 二手整理，需核实原文。</p>
+  </div>
+  <p class="note"><b>日期标注：12-08 当日龙虎榜未取到有效数据 → 全文、图表、摘要三处标注采用最近可得日 12-07。</b>本次检索返回的榜单均为缓存旧值：东财 va=pt 页多单 56,169 / 空单 58,443、上日 57,504/60,208 为 11-24 缓存（规则 33）；奇货可查 53,432/56,458、国泰君安净空 3,345、东证净空 2,680 为 11-27 缓存（与 11-27 记录逐位重合）——两组整组剔除。榜单为第三方二手整理，广期所官方一手 20 行原文未直读 → <b>不作七维加减分</b>（规则 6/8/18/39）。定性：12-07 主力净空收窄、多单增快于空单减，与 12-07 主力减仓一致；本期增量空头集中在远月（席位榜缺失），远月新空的席位性质仍是最大验证缺口。</p>
+</div>
+
+<div class="card">
+  <h2>五、现货、库存、成本与政策</h2>
+  <h3>产业链价格与库存（多口径并列）</h3>
+  <table>
+    <tr><th>项目</th><th>数值</th><th>变动</th><th>来源/时点</th></tr>
+    <tr><td class="l">N 型致密料</td><td>36,000 元/吨</td><td>日持平（周 −9.32%）</td><td class="l">Mysteel 周报 11-30～12-04，需核实原文</td></tr>
+    <tr><td class="l">N 型复投料</td><td>36,840 元/吨</td><td>日持平（0.00）</td><td class="l">北方有色网 12-08 日报 / SMM 12-07</td></tr>
+    <tr><td class="l">N 型颗粒硅</td><td>36,000～36,500 元/吨</td><td>日持平</td><td class="l">东财 12-08 文 / 华泰转 SMM 12-07（需核实原文）</td></tr>
+    <tr><td class="l">厂家库存</td><td>38.80（SMM）/ 超 40（Mysteel）万吨</td><td>−0.51% / 去化艰难</td><td class="l">华泰 12-08 日报转 SMM / Mysteel 周报，口径分歧并列</td></tr>
+    <tr><td class="l">期货仓单</td><td>10,390 手</td><td class="up">+340（注销后制度性回补）</td><td class="l">财联社/东财 12-08 快讯，广期所仓单日报（规则 25/30）</td></tr>
+    <tr><td class="l">硅片 183N / 210N / 210R</td><td>0.86 / 1.05 / 0.93 元/片</td><td>日 0.00 / 周 −3.91%</td><td class="l">华泰转 SMM 12-07 / Mysteel 周报</td></tr>
+    <tr><td class="l">硅片库存</td><td>27.57 GW</td><td class="up">+0.40%（累库）</td><td class="l">华泰 12-08 日报转 SMM 12-07</td></tr>
+    <tr><td class="l">电池片 PERC182 / TopconM10</td><td>0.27 / 0.26 元/W</td><td>0.00 / 0.00</td><td class="l">华泰 12-08 日报转 SMM 12-07</td></tr>
+    <tr><td class="l">组件 N 型 182 / 210</td><td>0.69～0.70 / 0.71～0.72 元/W</td><td>0.00</td><td class="l">华泰 12-08 日报转 SMM 12-07</td></tr>
+    <tr><td class="l">11 月产量 / 12 月排产</td><td>8.81 / 8.5 万吨（硅业分会）；8.4（Mysteel）</td><td>−19.5% / −3.5%</td><td class="l">硅业分会周评（一手）/ Mysteel 周报，口径分歧并列</td></tr>
+    <tr><td class="l">周度产量 / 硅片产量</td><td>19,700 吨 / 11.79 GW</td><td>−1.99% / −3.04%</td><td class="l">华泰 12-08 日报转 SMM 12-07</td></tr>
+  </table>
+  <p class="note">供需：12 月 1 家硅料厂复产 + 3 家计划减产（硅业分会周评），但机构口径分歧（Mysteel 8.4 万吨 vs 硅业分会 8.5 万吨），减产缺口回填压力仍在；北方有色网 12-08「期货盘面的加速下行正是资金对后续现货补跌风险的提前定价，实质性去库开启前弱势寻底难改」。仓单 10,390 手（+340）为 11-30 集中注销后制度性回补延续，不作去库利多、也不作累库利空（规则 25/30）。</p>
+  <h3>成本端（工业硅 + 多晶硅成本区间）</h3>
+  <p style="font-size:13px;">工业硅主力 SI2701 收 <b>8,375</b>（vs 前收 +0.54% / vs 昨结 +0.06%），成交 97,117（−45.27%）、持仓 128,478（<span class="dn">−13,446</span>），缩量减仓小幅企稳（新浪日 K + DBM 广期所 15:01:28 快照，2026-12-08；注意 neodata SI0I00.GFE 滞留旧值已剔除）。多晶硅现金成本：<b>34,100</b>（Mysteel 12-04）/ 34,300（南华 11-13）/ 行业 30,000～35,000 元/吨；完全成本：45,900（Mysteel）/ 46,100（南华）/ 行业 45,000～48,000 元/吨。盘面 32,035 低于现金成本中枢约 2,065～2,265 元（−6.1%），较 12-07（−4.7%）扩大。规则 15：光大「减产放弃/缺口回填」、破成本不构成稳定利多；但北方有色网「厂家在亏损压力下被动硬扛」，成本区提供软约束，不写「强支撑」。</p>
+  <h3>政策分级（严格区分官方落地与未证实传闻）</h3>
+  <p style="font-size:13px;"><b>官方已发布但未生效：</b>GB 29447-2026《硅多晶和锗单位产品能源消耗限额》2026-06-27 发布、2027-01-01 实施，在产达标产能不受冲击、约束的是停产产能重启（潜在增量），「抬底不推涨」，不计即期利多。《光伏制造行业规范条件（2026 年本）》10-16 征求意见、11-15 截止，截至 12-08 正式稿未发布，不计入。<br><b>官方已落地但非价格利多：</b>〔2026〕76 号 12-01 起单日开仓限额 200→600 手（限仓放宽≠资金入场，本期总仓 +3,181 但成交缩量，不得归因于此）；广期所 12-04 新增亚洲硅业（青海）互助县厂区为「亚硅牌」注册品牌，增加交割资源预期（偏空/中性）。<br><b>未证实传闻/方案阶段，一律不计入：</b>收储 2.0（厦门建发牵头、拟收 30 万吨约 100 亿、无目标价、11 家未全签字、未落地）；收储 1.0 已于 2026-01-06 因涉嫌垄断被约谈搁浅；通威收购丽豪（≤48 亿）12-03 公告「仍在协商」、未交割，股权交易≠产能退出；国资委 11-27「坚决合并精简」为会议表态；700 亿基金等传闻均不计入。</p>
+  <h3>涨跌停板口径（需核实）</h3>
+  <p style="font-size:13px;">现行常态化执行值 <b>±9%</b>：长江期货《12-08 保证金收取标准》「广期所 多晶硅 ps 18 18 9」+ 国新国证 12-08 公示「多晶硅 17% / ±9%」+ 申银万国 12-08 保证金表「ps2701 13%/20%/9.0%」+ 盘面反证（12-08 昨结 32,840 → 涨停 35,795 / 跌停 29,885 = ×1.09/×0.91）多源互证；<b>±4%</b> 为业务细则第十一条静态条款（交割月 ±6%，PS2612 提保至 25%）。官网公告原文未直读，标「需核实」。次日基准今结 32,140 → ±9% 参考涨停 <b>35,033</b> / 跌停 <b>29,247</b>；±4% 静态条款 33,426 / 30,854。</p>
+</div>
+
+<div class="card">
+  <h2>六、条件化交易建议</h2>
+  <div class="warn">以下均为条件化建议，不构成无条件方向性买卖指令。表 A 可机械执行；表 B 须人工确认后触发。关键价位（元/吨）：压力 <b>32,140（今结）/ 32,245（2703 收盘，近月高位）/ 32,510（前收）/ 32,840（昨结）</b>；支撑 <b>31,910（今低）/ 31,000（整数关）/ 30,440（2704 收盘，远月定价锚）</b>。失效条件：站回 32,840 且总仓转净减，则「跌＋增新空」形态瓦解，短线偏空判断失效。</div>
+  <h3>表 A｜仅交易数据触发（可机械执行）</h3>
+  <table>
+    <tr><th>条件 X</th><th>动作 Y</th><th>风险提示</th></tr>
+    <tr><td class="l">若 PS2701 收盘跌破 31,910（今低）且六活跃总仓连续 2 日净增</td><td class="l">远月新空趋势确认，持多者止损离场；空仓者不追空，激进者可轻仓续空远月</td><td class="l">跌破现金成本区后政策/减产消息易引发急反弹，空头需设 31,000 保护</td></tr>
+    <tr><td class="l">若 PS2701 收盘站回 32,140（今结）且总仓转为净减</td><td class="l">空头回补、跌＋增形态瓦解，空头减仓止盈；短线下修至中性</td><td class="l">主力换月可能导致总仓口径失真，须核对远月是否同步减仓</td></tr>
+    <tr><td class="l">若主力对 N 型致密料贴水按同一口径收敛至 &lt; +1,500 且由现货止跌连涨完成</td><td class="l">基差维上修、减空转中性；持仓者可减空观察</td><td class="l">不同口径不可互换、不可比较日环比，须锁定同一现货口径连续跟踪（规则 24）</td></tr>
+    <tr><td class="l">若六活跃总仓连续 2 日净增且 PS2704 持仓单周续增 &gt;1,000 手</td><td class="l">确认远月新空趋势、偏空判断强化，空头可续持</td><td class="l">警惕远月增仓为跨期套利双开（见反向声音），误判将高估空头力度</td></tr>
+  </table>
+  <h3>表 B｜基本面／政策情景（非机械执行，须人工确认后触发）</h3>
+  <table>
+    <tr><th>条件 X</th><th>动作 Y</th><th>风险提示</th></tr>
+    <tr><td class="l">若硅业分会/SMM 现货 N 型致密料连续 3 日下跌（当前裁决 2/3、12-07/12-08 中断）</td><td class="l">确认现货补跌路径，④下修、中期转弱，多头离场</td><td class="l">须核对一手周度成交价，日度报价「持平」不计入连续下跌</td></tr>
+    <tr><td class="l">若厂家库存（SMM/Mysteel 口径）连续两周去化</td><td class="l">供给收缩兑现，⑦上修、空头分批止盈</td><td class="l">当前 38.80 万吨（−0.51%）去化艰难 / 超 40 万吨，尚未触发；仓单变动含制度性注销回补须剔除</td></tr>
+    <tr><td class="l">若 12 月减产兑现（月产量 ≤8.4 万吨且无复产/推迟检修）</td><td class="l">缺口回填压力解除，上修远月与现货端，偏空降级</td><td class="l">当前 1 复产 + 3 家计划减产、口径分歧 8.4～8.5 万吨，减产不及预期，尚未触发</td></tr>
+    <tr><td class="l">若官方净收储落地或能耗淘汰名单正式发布（非传闻）</td><td class="l">中期转多，空头离场、可布局远月多单</td><td class="l">当前收储 2.0 为传闻、规范条件未定稿、能耗新标 2027-01-01 才实施，均未触发；传闻不得当作利多已兑现</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>七、反向声音：当前判断最可能错在哪里</h2>
+  <p style="font-size:13px;">当前「偏空、远月新空入场」判断最可能错在：<b>把远月 2704/2705 的「跌＋增 +6,496」全部读作单向投机新空</b>。因 11 月广期所调整交割质量标准（基准品与替代品档位互换、颗粒硅纳入，规则 22）自 PS2704 起适用，2704/2705 的增仓可能主要是产业客户针对新标准的<b>跨期套利/套保双开持仓</b>（多近月、空远月），而非纯粹看空。当前龙虎榜仅有 PS2701（二手整理且为 12-07 最近可得日）、远月会员持仓为明确缺口，无法证实增仓席位性质。</p>
+  <p style="font-size:13px;"><b>证伪路径与量化下修：</b>若后续广期所官方 PS2704/PS2705 会员持仓排名显示空头增仓主要来自产业套保席位、且多头同步增仓（双开特征），则 ⑥ 由 −2.5 上修至 −1.0、② 由 −2.0 上修至 −1.5，综合分上修 0.15+0.10 = <b>0.25 至 −1.74</b>，短线「偏空」应降级为「中性偏空」。裁决依据：官方远月会员持仓排名（当前缺口）+ 远月仓单注册速度（本期 10,390/+340）+ 2703→2704 价差随交割月临近是否收敛。<br>另一路径为强化方向：若现货 N 型致密料连续 3 日下跌（进度 2/3、12-07/12-08 中断），确认现货补跌，④由 −1.5 下修至 −2.5、综合分下修 0.15 至 −2.14，中期「下方软约束」作废——此为强化偏空而非推翻，故主反向声音取前者。</p>
+</div>
+
+<div class="card">
+  <h2>八、数据来源与时点标注</h2>
+  <h3>一手来源（可直接采信）</h3>
+  <p style="font-size:12.5px;" class="l">新浪期货日 K（InnerFuturesNewService.getDailyKLine，2026-12-08 收盘后入库）——各合约收盘/结算/成交/持仓/前值基准；hq.sinajs.cn 收盘快照 + DBM 广期所 15:01:28 快照（32,035/−2.45%）——当日定稿双口径；新湖期货 12-08 全品种持仓仓单表（ps 142,549/+2,747、仓单 10,390/+340）——交易所口径逐手闭合；财联社/东财 12-08 仓单快讯；硅业分会周评——11 月产量 8.81 万吨、12 月排产 8.5 万吨；市场监管总局/国家标准委 GB 29447-2026（6-27 发布、2027-01-01 实施）；广期所〔2026〕76 号限仓通知与业务细则第十一条（±4% 静态条款）、12-04 注册品牌公告。</p>
+  <h3>二手来源（需核实原文）</h3>
+  <p style="font-size:12.5px;" class="l">华泰期货《多晶硅日报》12-08（复盘 12-07，转 SMM 现货/库存：复投料 36.84、厂库 38.80 万吨、硅片 27.57GW）；北方有色网 12-08 硅和光伏市场日报；Mysteel 周报 11-30～12-04（致密料 36.0、颗粒 34.5、周 −9.32%/−9.69%）；东财 12-08《有色/贵金属》（复盘 12-07 现货）；东方财富 Choice PS2701 龙虎榜（12-07 二手整理，不作加减分）；申银万国《期货保证金标准表 20261208》、长江期货《12-08 保证金收取标准》、国新国证 12-08 公示（±9% 板幅佐证）；奇货可查持仓详情（缓存旧值已剔除）。各机构现货与库存口径分歧大，已并列展示。</p>
+  <h3>明确缺口（不得编造）</h3>
+  <p style="font-size:12.5px;" class="l">① 广期所当日全 12 合约官方日行情表与官方龙虎榜 20 行原文均未直读，以新浪日 K + hq 快照 + DBM 广期所快照 + 新湖期货交易所口径表三源交叉替代，官方口径标需核实；② 12-08 当日龙虎榜未取到有效数据，采用最近可得日 12-07（三处标注），远月 PS2704/PS2705 会员持仓排名缺失，无法验证远月增仓是投机新空还是套利双开（反向声音核心缺口）；③ 卓创/搜猪类口径不适用于本品种，未取；④ 收储 2.0 无官方公告，仅传闻；⑤ 次日涨跌停以广期所当日公告/结算单为准，官网原文未直读。</p>
+  <h3>滞留旧值/日期错配识别（本期复核）</h3>
+  <p style="font-size:12.5px;" class="l">① 广期所周行情页（查询日 20261208）返回 12-07 整行缓存（收 32,510/结 32,840/持仓 60,090/成交 42,257），反向作前值核验锚，非当日值（规则 19）；② 东财 va=pt 龙虎榜多单 56,169/空单 58,443、上日 57,504/60,208 = 11-24 缓存，整组剔除（规则 33）；③ 奇货可查 53,432/56,458、国泰君安净空 3,345/东证净空 2,680 = 11-27 缓存，整组剔除；④ 华泰期货 12-08 日报复盘 12-07（32,510/−1.31%）；⑤ 东财 12-08《有色/贵金属》复盘周一（12-07）32,510/−1.31%、颗粒硅 36/复投料 36.85/致密料 36.25；⑥ 广期所延时品种页长期缓存价未采信；⑦ 合约文本 ±4% 与机构日表 ±9% 口径冲突 → 双口径并列。本期定稿多源逐位一致、四项前值与 12-07 零差异，滞留旧值均已识别并弃用。</p>
+</div>
+
+<div class="disc">免责声明：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</div>
+</div>
+
+<script>
+function tog(showId, hideId, btn) {
+  document.getElementById(showId + 'box').style.display = 'block';
+  document.getElementById(hideId + 'box').style.display = 'none';
+  var btns = btn.parentNode.querySelectorAll('button');
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove('on');
+  btn.classList.add('on');
+}
+var RED = '#c62828', GREEN = '#1e8e3e';
+var cats = ['PS2701','PS2702','PS2703','PS2704','PS2705'];
+
+echarts.init(document.getElementById('c1')).setOption({
+  tooltip:{trigger:'axis'},
+  legend:{data:['vs 前收(主口径)','vs 昨结']},
+  grid:{left:60, right:30, top:40, bottom:40},
+  xAxis:{type:'category', data:cats},
+  yAxis:{type:'value', name:'涨跌幅(%)'},
+  series:[
+    {name:'vs 前收(主口径)', type:'bar', itemStyle:{color:GREEN}, data:[-1.46,-1.31,-1.10,-1.38,-1.55]},
+    {name:'vs 昨结', type:'bar', itemStyle:{color:'#81c784'}, data:[-2.45,-2.25,-1.93,-2.20,-2.31]}
+  ]
+});
+
+echarts.init(document.getElementById('c2')).setOption({
+  tooltip:{trigger:'axis'},
+  legend:{data:['收盘价']},
+  grid:{left:70, right:40, top:40, bottom:40},
+  xAxis:{type:'category', data:cats},
+  yAxis:{type:'value', name:'元/吨', scale:true},
+  series:[{name:'收盘价', type:'line', itemStyle:{color:RED}, symbolSize:8, data:[32035,32125,32245,30440,30485]}]
+});
+
+echarts.init(document.getElementById('c3')).setOption({
+  tooltip:{trigger:'axis'},
+  legend:{data:['持仓变化']},
+  grid:{left:70, right:40, top:40, bottom:40},
+  xAxis:{type:'category', data:cats},
+  yAxis:{type:'value', name:'仓变(手)'},
+  series:[{name:'持仓变化', type:'bar', data:[
+    {value:-3377, itemStyle:{color:GREEN}},
+    {value:2221, itemStyle:{color:RED}},
+    {value:1334, itemStyle:{color:RED}},
+    {value:2663, itemStyle:{color:RED}},
+    {value:278, itemStyle:{color:RED}}
+  ]}]
+});
+
+echarts.init(document.getElementById('c4')).setOption({
+  tooltip:{trigger:'axis'},
+  grid:{left:80, right:40, top:30, bottom:60},
+  xAxis:{type:'category', data:['价格动量','持仓变化','成交配合','期现基差','期限结构','远月持仓','现货端'], axisLabel:{rotate:30}},
+  yAxis:{type:'value', name:'得分', max:0, min:-4},
+  series:[{name:'七维得分', type:'bar', itemStyle:{color:GREEN}, data:[-2.0,-2.0,-1.5,-1.5,-1.5,-2.5,-3.0]}]
+});
+</script>
+</body>
+</html>

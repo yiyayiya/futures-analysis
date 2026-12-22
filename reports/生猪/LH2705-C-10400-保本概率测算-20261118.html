@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LH2705-C-10400 保本概率测算 · 2026-11-18</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{--ink:#1a2233;--sub:#5b6472;--line:#e3e7ee;--bg:#f5f7fa;--card:#fff;--red:#c0392b;--redbg:#fdecea;--blue:#2b5fa8;--bluebg:#eaf1fb;--green:#1e8449;--amber:#b7791f;--amberbg:#fff7e6;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;font-size:14px}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  header h1{font-size:25px;margin:0 0 6px;letter-spacing:.3px}
+  header .meta{color:var(--sub);font-size:12.5px;margin-bottom:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-bottom:18px;box-shadow:0 1px 3px rgba(20,30,50,.04)}
+  h2{font-size:18px;margin:0 0 14px;padding-left:10px;border-left:4px solid var(--blue)}
+  h3{font-size:15px;margin:18px 0 8px;color:var(--ink)}
+  .tldr{background:linear-gradient(135deg,#fff 0%,#f0f5fc 100%);border-left:5px solid var(--red)}
+  .tldr .big{font-size:40px;font-weight:700;color:var(--red);line-height:1.1;margin:6px 0 2px}
+  .tldr .big small{font-size:16px;color:var(--sub);font-weight:400}
+  .tldr p{margin:8px 0 0;color:var(--sub);font-size:13.5px}
+  .kpi-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
+  .kpi{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  .kpi .l{font-size:12px;color:var(--sub)}
+  .kpi .v{font-size:20px;font-weight:650;margin-top:4px}
+  .red{color:var(--red)} .blue{color:var(--blue)} .green{color:var(--green)} .amber{color:var(--amber)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+  th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#f7f9fc;color:var(--sub);font-weight:600;white-space:nowrap}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:none}
+  .chart{width:100%;height:340px}
+  .note{font-size:12px;color:var(--sub);margin-top:8px}
+  .src{font-size:11.5px;color:#8791a0;margin-top:6px}
+  .tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11.5px;margin-right:6px}
+  .tag.r{background:var(--redbg);color:var(--red)}
+  .tag.b{background:var(--bluebg);color:var(--blue)}
+  .tag.a{background:var(--amberbg);color:var(--amber)}
+  ul{margin:8px 0;padding-left:20px} li{margin:5px 0}
+  .disc{background:#fbfbfc;border:1px dashed #cfd5de;border-radius:8px;padding:14px 16px;font-size:12px;color:#666;margin-top:24px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.split{grid-template-columns:1fr}.chart{height:300px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>LH2705-C-10400 买入认购 · 到期保本概率测算</h1>
+  <div class="meta">测算时点：2026-11-18（收盘后） · 标的：大商所生猪期货 2705 合约 · 期权美式 · 到期日 2027-04-20 · 剩余 153 天</div>
+</header>
+
+<div class="card tldr">
+  <span class="tag r">核心结论</span>
+  <div class="big">≈ 31% <small>（持有到期口径）</small></div>
+  <p>以当前盘面为起点、无系统性漂移假设，<b>期货结算价在 2027-04-20 达到 11010.56 元/吨以上（即涨 6.90%）的概率约 30.9%</b>；计入风险中性漂移约 32.8%。若相信市场远月升水隐含的看涨预期兑现（年化漂移 +10%），概率升至约 <b>40.7%</b>。综合判断：<b>持有到期的保本概率大致在三成到四成之间，中枢约 1/3</b>。</p>
+  <div class="kpi-row">
+    <div class="kpi"><div class="l">开仓成本</div><div class="v">610.56 <span style="font-size:12px">元/吨</span></div></div>
+    <div class="kpi"><div class="l">保本价（期货）</div><div class="v red">11010.56 <span style="font-size:12px">元/吨</span></div></div>
+    <div class="kpi"><div class="l">标的现价</div><div class="v blue">10300 <span style="font-size:12px">元/吨</span></div></div>
+    <div class="kpi"><div class="l">需涨幅</div><div class="v red">+6.90%</div></div>
+    <div class="kpi"><div class="l">当前浮亏</div><div class="v green">−1160 元</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>一、持仓拆解与数据口径校验</h2>
+  <table>
+    <tr><th>项目</th><th>数值</th><th>来源 / 校验方式</th></tr>
+    <tr><td>合约</td><td>LH2705-C-10400（买入认购，权利仓）</td><td>截图；大商所合约编码 73900879，美式，1 手=16 吨</td></tr>
+    <tr><td>持仓 / 可用</td><td>9 / 9 手（合计 144 吨）</td><td>截图“9/9”</td></tr>
+    <tr><td>开仓成本</td><td>610.56 元/吨（约 8.78 万元）</td><td>截图；非 2.5 整数倍 → 必为均价而非现价</td></tr>
+    <tr><td>当前浮亏</td><td>−1160 元</td><td>截图</td></tr>
+    <tr><td>反推现价</td><td class="blue">602.5 元/吨</td><td>610.56 − 1160÷(9×16)=602.50，恰为最小变动价位 2.5 的整数倍，校验通过</td></tr>
+    <tr><td>隐含波动率</td><td>约 24.6%</td><td>由现价 602.5 + 期货价 10300 用 Black-76 反推；同系列 C-12000 IV 25.58%、C-14000 IV 30.64%（11-17）</td></tr>
+    <tr><td>当前内在价值</td><td>0（虚值）</td><td>标的 10300 &lt; 行权价 10400，602.5 元/吨全部为时间价值</td></tr>
+  </table>
+  <p class="note">说明：外部检索曾给出该档权利金 180–260 元/吨的“估算”，系把深度虚值档线性外推到近平值档，方法有误。按 Black-76 以市场 IV 计算，10400 档理论价约 600 元/吨，与持仓反推现价 602.5 吻合，故采用后者。</p>
+</div>
+
+<div class="card">
+  <h2>二、三种“保本”口径的概率（差异极大，务必区分）</h2>
+  <div id="chart1" class="chart"></div>
+  <table>
+    <tr><th>口径</th><th>含义</th><th class="num">概率</th><th>现实约束</th></tr>
+    <tr><td><span class="tag r">A 持有到期</span></td><td>到期结算价 ≥ 11010.56，行权或到期平仓不亏</td><td class="num red"><b>30.9%</b></td><td>最严格、最可执行；不依赖择时</td></tr>
+    <tr><td><span class="tag b">B 期货曾触及</span></td><td>153 天内期货价曾达到 11010.56（此时行权可保本）</td><td class="num blue"><b>65.2%</b></td><td>需盯盘并在触及点行权/平仓；反射原理解析解</td></tr>
+    <tr><td><span class="tag a">C 期权曾回本</span></td><td>因还有时间价值，期货价不必涨到 11010.56，期权市价即可回到 610.56</td><td class="num amber"><b>91.7%</b></td><td>蒙特卡洛 2 万条路径；<b>强假设 IV 维持 24.6% 不变</b>，当前 IV 处年内高分位，回落风险大，实际概率显著低于此值</td></tr>
+  </table>
+  <p class="note"><b>解读：</b>“到期前能保本”若按字面理解为“期间出现过回本机会”，概率其实不低；但机会出现≠兑现，尤其口径 C 高度依赖高波动率维持。作为投资决策依据，应以口径 A（约 31%）为主基准。</p>
+  <div class="src">模型：几何布朗运动；行权/到期规则据大商所生猪期权合约（美式，到期日=交割月前一月第 12 个交易日）。</div>
+</div>
+
+<div class="card">
+  <h2>三、敏感性分析：波动率 × 漂移</h2>
+  <div id="chart2" class="chart"></div>
+  <table>
+    <tr><th>年化波动率 ↓ / 年化漂移 →</th><th class="num">−10%</th><th class="num">0%</th><th class="num">+10%</th><th class="num">+15%</th></tr>
+    <tr><td>20%（低波）</td><td class="num green">18.3%</td><td class="num">28.1%</td><td class="num">39.9%</td><td class="num red">46.2%</td></tr>
+    <tr><td>24.6%（当前 IV）</td><td class="num green">22.3%</td><td class="num blue"><b>30.9%</b></td><td class="num red">40.7%</td><td class="num red">45.9%</td></tr>
+    <tr><td>32%（高波）</td><td class="num green">26.5%</td><td class="num">33.5%</td><td class="num red">41.2%</td><td class="num red">45.1%</td></tr>
+  </table>
+  <p class="note">漂移（μ）代表对未来 5 个月猪价趋势的判断：−10% 对应升水回归、供给仍宽松；0% 对应随机游走；+10%~15% 对应能繁去化在 2027Q2 兑现拐点。波动率对结果影响相对有限（28%–34%），<b>方向性漂移才是保本概率的主导变量</b>。</p>
+</div>
+
+<div class="card">
+  <h2>四、到期日期货价格分布</h2>
+  <div id="chart3" class="chart"></div>
+  <table>
+    <tr><th>分位数</th><th class="num">P05</th><th class="num">P25</th><th class="num">P50</th><th class="num">P75</th><th class="num">P95</th></tr>
+    <tr><td>到期期货价（元/吨）</td><td class="num green">7828</td><td class="num">9135</td><td class="num">10170</td><td class="num">11323</td><td class="num red">13213</td></tr>
+  </table>
+  <p class="note">保本价 11010.56 介于 P75（11323）附近偏下，对应约 31% 的右尾概率。蒙特卡洛（2 万条路径）验证到期保本概率 31.4%，与解析解 30.9% 一致；到期每吨期望损益约 +6.8 元，9 手合计约 +978 元（期望值接近 0，符合期权定价的公平性）。</p>
+  <div class="src">分布参数：μ=0、σ=24.6%、T=0.419 年；对数正态。分位数与蒙特卡洛结果均为本次测算，非市场报价。</div>
+</div>
+
+<div class="split">
+  <div class="card">
+    <h2>五、基本面：多空因素</h2>
+    <h3>支撑保本（偏多）</h3>
+    <ul>
+      <li>三季度末能繁母猪存栏 3602 万头，同比 −10.7%，首次跌破 3750 万头正常保有量。</li>
+      <li>多家机构判断猪周期拐点在 2027 年二季度，与 2705 交割窗口重合；申万宏源预计 2027 年均价同比 +30%。</li>
+      <li>盘面对 2705 的预期养殖盈利仍为 −1411 元/吨，远月价格低于完全成本，构成下方支撑。</li>
+    </ul>
+    <h3>压制保本（偏空）</h3>
+    <ul>
+      <li>现货约 9.26 元/公斤，2705 折算 10.30 元/公斤，升水约 1100 元/吨（12%），需现货在 5 月涨至 11 元/公斤以上才能兑现。</li>
+      <li>PSY 提升与出栏均重高企对冲存栏下降，猪肉产量仍增；11 月规模场出栏计划环比 +2.56%。</li>
+      <li>11-17 至 11-18 期货连续大跌 2.74%、2.14%，远月升水正在被压缩。</li>
+      <li>当前 IV 处年内 90% 以上分位，买方承担波动率回落（Vega）与时间价值衰减（Theta）双重损耗。</li>
+    </ul>
+    <div class="src">来源：domain_search 汇总的华泰期货、南华期货、申万宏源、卓创资讯等公开观点（2026-11-13 至 11-18），非一手研报，具体数据需核实原文。</div>
+  </div>
+  <div class="card">
+    <h2>六、关键提示</h2>
+    <ul>
+      <li><b>成本记忆无关未来概率</b>：610.56 是已发生成本，不影响标的未来分布；决策应只看当前 602.5 的重置成本与剩余 153 天。</li>
+      <li><b>时间价值是最大对手</b>：现价 602.5 全部为时间价值，若标的横盘，Theta 将逐月侵蚀，IV 回落会加速这一过程。</li>
+      <li><b>远月流动性一般</b>：LH2705 期权单日成交多在百手量级，9 手平仓的冲击成本需纳入考量。</li>
+      <li><b>美式期权的行权选择</b>：远月深虚值认购提前行权通常不划算（放弃剩余时间价值），更多应通过平仓了结。</li>
+      <li><b>保证金与限额</b>：LH2705 期货保证金已上调至 10%（期货公司多收至 13%–15%），起行情剧烈波动时需注意资金占用。</li>
+    </ul>
+    <div class="note">若以“保本”为硬性目标，可关注的变量是现货能否在 2027 年 3–4 月站上 11 元/公斤、以及能繁去化月度数据是否继续验证——这两项是保本概率从 31% 上修到 40%+ 的前提。</div>
+  </div>
+</div>
+
+<div class="disc">
+  <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</div>
+</div>
+
+<script>
+var c1 = echarts.init(document.getElementById('chart1'));
+c1.setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: '{b}<br/>{c}%' },
+  grid: { left: 55, right: 30, top: 30, bottom: 70 },
+  xAxis: { type: 'category', data: ['A 持有到期保本', 'B 期货曾触及保本价', 'C 期权曾回到成本价'], axisLabel: { interval: 0, fontSize: 11 } },
+  yAxis: { type: 'value', name: '概率(%)', max: 100 },
+  series: [{
+    type: 'bar', barWidth: '45%',
+    data: [
+      { value: 30.9, itemStyle: { color: '#c0392b' } },
+      { value: 65.2, itemStyle: { color: '#2b5fa8' } },
+      { value: 91.7, itemStyle: { color: '#d9a441' } }
+    ],
+    label: { show: true, position: 'top', formatter: '{c}%', fontWeight: 'bold' }
+  }]
+});
+
+var c2 = echarts.init(document.getElementById('chart2'));
+c2.setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['σ=20%', 'σ=24.6%(当前)', 'σ=32%'], top: 0 },
+  grid: { left: 55, right: 30, top: 40, bottom: 40 },
+  xAxis: { type: 'category', data: ['−10%', '0%', '+10%', '+15%'], name: '年化漂移' },
+  yAxis: { type: 'value', name: '到期保本概率(%)', max: 60 },
+  series: [
+    { name: 'σ=20%', type: 'bar', data: [18.3, 28.1, 39.9, 46.2], itemStyle: { color: '#7fa8d9' } },
+    { name: 'σ=24.6%(当前)', type: 'bar', data: [22.3, 30.9, 40.7, 45.9], itemStyle: { color: '#c0392b' } },
+    { name: 'σ=32%', type: 'bar', data: [26.5, 33.5, 41.2, 45.1], itemStyle: { color: '#e0b071' } }
+  ]
+});
+
+var c3 = echarts.init(document.getElementById('chart3'));
+var S0 = 10300, sig = 0.2458, TY = 153/365, muLog = Math.log(S0) - 0.5*sig*sig*TY, sdLog = sig*Math.sqrt(TY);
+var pts = [];
+for (var p = 7500; p <= 14000; p += 80) {
+  var z = (Math.log(p) - muLog) / sdLog;
+  var dens = Math.exp(-0.5*z*z) / (p * sdLog * Math.sqrt(2*Math.PI));
+  pts.push([p, +(dens*10000).toFixed(4)]);
+}
+c3.setOption({
+  tooltip: { trigger: 'axis', formatter: function (v) { return '期货价 ' + v[0].value[0] + ' 元/吨<br/>相对密度 ' + v[0].value[1]; } },
+  grid: { left: 55, right: 30, top: 30, bottom: 45 },
+  xAxis: { type: 'value', name: '到期期货价(元/吨)', min: 7500, max: 14000, splitLine: { show: false } },
+  yAxis: { type: 'value', name: '对数正态密度(×10000)' },
+  series: [{
+    type: 'line', data: pts, showSymbol: false, smooth: true,
+    lineStyle: { width: 2.5, color: '#2b5fa8' },
+    areaStyle: { color: 'rgba(43,95,168,0.12)' },
+    markLine: {
+      symbol: 'none',
+      data: [
+        { xAxis: 11010.56, name: '保本价', lineStyle: { color: '#c0392b', width: 2, type: 'dashed' }, label: { formatter: '保本价 11010.56', position: 'insideEndTop', color: '#c0392b' } },
+        { xAxis: 10300, name: '现价', lineStyle: { color: '#7f8c8d', width: 1.5, type: 'dotted' }, label: { formatter: '现价 10300', position: 'insideEndBottom', color: '#7f8c8d' } }
+      ]
+    }
+  }]
+});
+
+window.addEventListener('resize', function () { c1.resize(); c2.resize(); c3.resize(); });
+</script>
+</body>
+</html>

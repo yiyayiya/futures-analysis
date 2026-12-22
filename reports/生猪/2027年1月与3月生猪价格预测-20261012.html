@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027年1月与3月生猪价格预测（2026-10-12 更新）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --line:#e3e6ea; --txt:#1c2024; --sub:#5b6570;
+    --red:#c8342f; --green:#1f8a4c; --blue:#2f6fb0; --amber:#b07d18;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 60px;}
+  h1{font-size:25px;line-height:1.4;margin:0 0 6px;letter-spacing:-.2px;}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:22px;}
+  h2{font-size:18px;margin:38px 0 12px;padding-left:10px;border-left:4px solid var(--blue);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0;
+    box-shadow:0 1px 2px rgba(20,30,40,.04);}
+  .tldr{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:10px;padding:18px 20px;}
+  .row{display:flex;gap:12px;flex-wrap:wrap;}
+  .pill{flex:1 1 165px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:12px 14px;}
+  .pill .k{font-size:12px;color:var(--sub);letter-spacing:.4px;}
+  .pill .v{font-size:20px;font-weight:700;margin-top:3px;line-height:1.3;}
+  .pill .v small{font-size:12px;font-weight:400;color:var(--sub);}
+  .pill.dn{border-left:4px solid var(--green);}
+  .pill.up{border-left:4px solid var(--red);}
+  .pill.nu{border-left:4px solid var(--blue);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0;}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;}
+  th{background:#f3f5f8;font-weight:600;color:#39424c;font-size:12.5px;}
+  th:first-child,td:first-child{text-align:left;}
+  td.l,th.l{text-align:left;white-space:normal;}
+  tbody tr:hover{background:#fafbfc;}
+  .red{color:var(--red);font-weight:600;}
+  .green{color:var(--green);font-weight:600;}
+  .muted{color:var(--sub);}
+  .code{display:inline-block;background:#eef1f5;color:#4a545e;border-radius:4px;padding:0 5px;font-size:11.5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+  .note{background:#fffaf0;border:1px solid #f0e0bd;border-radius:8px;padding:12px 15px;font-size:13.5px;color:#5a4718;}
+  .warn{background:#fdf3f2;border:1px solid #f0cfcb;border-radius:8px;padding:12px 15px;font-size:13.5px;color:#6b2b27;}
+  .ok{background:#f1f8f3;border:1px solid #cbe4d3;border-radius:8px;padding:12px 15px;font-size:13.5px;color:#1d5c37;}
+  ul,ol{margin:8px 0 8px 20px;padding:0;}
+  li{margin:6px 0;}
+  .chartbox{width:100%;height:380px;}
+  .caption{font-size:12px;color:var(--sub);text-align:center;margin-top:-2px;line-height:1.6;}
+  footer{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--sub);}
+  .disc{margin-top:12px;font-size:12px;color:#7a838d;line-height:1.7;}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:#eef1f5;color:#5b6570;}
+  .tag.one{background:#e9f3ec;color:#1f7a48;}
+  .tag.two{background:#fdf1e5;color:#9a6413;}
+  .push{background:#eef4fb;border:1px solid #c9dcef;border-radius:8px;padding:12px 15px;font-size:13px;color:#1f4e79;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>2027 年 1 月 &amp; 3 月生猪价格预测 <span style="font-size:15px;color:#5b6570;font-weight:400">· 2026-10-12 更新</span></h1>
+  <div class="meta">
+    数据基准：期货 2026-10-12 收盘（大连商品交易所）；现货 2026-10-11/12（搜猪网 / 同花顺 iFinD）；官方月度数据截至 2026-09-30
+    ｜ 覆盖合约：LH2701（2027-01 交割，新主力）、LH2703（2027-03 交割）
+  </div>
+
+  <!-- ===================== 结论 ===================== -->
+  <div class="tldr">
+    <div class="row">
+      <div class="pill nu">
+        <div class="k">2027年1月 全国生猪均价（基准情景）</div>
+        <div class="v">10.9 <small>元/公斤</small></div>
+        <div class="muted" style="font-size:12.5px">区间 10.7 ~ 11.1　｜　概率加权 ~11.0<br>当前期货 LH2701 收盘 10,885（≈10.89）</div>
+      </div>
+      <div class="pill nu">
+        <div class="k">2027年3月 全国生猪均价（基准情景）</div>
+        <div class="v">10.7 <small>元/公斤</small></div>
+        <div class="muted" style="font-size:12.5px">区间 10.5 ~ 10.9　｜　概率加权 ~10.7<br>当前期货 LH2703 收盘 10,750（≈10.75）</div>
+      </div>
+      <div class="pill dn">
+        <div class="k">较 10-08 版基准变化</div>
+        <div class="v">−0.6 <small>元/公斤</small></div>
+        <div class="muted" style="font-size:12.5px">1 月原基准 11.5 → 现 10.9<br>10-12 全线暴跌，市场重新定价</div>
+      </div>
+      <div class="pill">
+        <div class="k">真正供给拐点</div>
+        <div class="v">Q1末~Q2初</div>
+        <div class="muted" style="font-size:12.5px">LH2705 已跳升至 11,875 定价</div>
+      </div>
+    </div>
+
+    <div style="margin-top:14px;font-size:13.8px;color:#333b44;">
+      <b>一句话判断：</b>2026-10-12 生猪期货<b>全线增仓暴跌（LH2701 / LH2703 均 −3.24%）</b>，LH2701 超越 LH2611 成为<b>新主力合约</b>。这轮下跌由<b>空头主动加仓</b>驱动（不是多头止损），说明市场对"10—12 月出栏高峰 + 冻品抛压 + 节后需求回落"的近端压制重新定价。结果：1 月（LH2701）被砸回 <b>10.9</b>、3 月（LH2703）砸回 <b>10.75</b>，<b>上一版（10-08）11.5 的 1 月基准已失效，降级为乐观情景</b>。两月共性：都从"旺季 / 转折"回到"磨底"。区别：1 月含 24 天腊月（春节 2027-02-06）仍有确定性节前反弹，3 月是节后淡季但供给拐点临近——这也是为何期货曲线在 LH2703（10,750）见远月低谷后，LH2705（11,875）直接跳升近 1,125 元。
+    </div>
+  </div>
+
+  <div class="warn" style="margin-top:14px">
+    <b>关键分歧提示：</b>机构（卓创 2027 年均价 12.0~12.5、正大猪博士 Q1 12~14、高盛 15.3）的预测多成稿于 8—9 月现货 11 元以上时。本报告基准 10.7~10.9 落在这些机构区间<b>下沿甚至下方</b>。分歧本质只有一个：<b>2026 年 Q4 现货能否守住 10 元/公斤、冻品能否顺畅去库</b>。若 Q4 现货站稳 10.5 以上 + 启动净收储，1 月基准应上修至 11.5~12.0（即原版情景）。
+  </div>
+
+  <!-- ===================== 一 ===================== -->
+  <h2>一、10-12 盘面：增仓暴跌，LH2701 成新主力</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>合约</th><th>收盘价(元/吨)</th><th>涨跌幅</th><th>持仓(手)</th><th class="l">性质</th></tr></thead>
+      <tbody>
+        <tr><td class="l">LH2611（原主力）</td><td>10,310</td><td class="green">−3.06%</td><td>115,661</td><td class="l">临近交割，多头上週获利了结</td></tr>
+        <tr><td class="l"><b>LH2701（新主力）</b></td><td><b>10,885</b></td><td class="green">−3.24%</td><td><b>161,500</b></td><td class="l">持仓超越 2611，空头主动加仓</td></tr>
+        <tr><td class="l"><b>LH2703</b></td><td><b>10,750</b></td><td class="green">−3.24%</td><td>128,100</td><td class="l">节后淡季，低于 2701 约 135 元</td></tr>
+        <tr><td class="l">LH2705</td><td>11,875</td><td class="green">−2.54%</td><td>51,300</td><td class="l">Q2 供给收缩预期定价</td></tr>
+        <tr><td class="l">LH2707</td><td>12,825</td><td class="green">−1.72%</td><td>34,500</td><td class="l">远月抗跌，去化兑现预期</td></tr>
+        <tr><td class="l">生猪加权</td><td>11,028</td><td class="green">−2.78%</td><td>—</td><td class="l">全天成交 26.0 万手 / 453 亿</td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:10px">
+      <b>结构要点：</b>近月（2611）与远月（2701/2703）同步暴跌，但远月跌幅仍小于现货近端——资金在"卖近端现实、留远端预期"。LH2703（10,750）<b>低于</b> LH2701（10,885）135 元，反映 3 月是春节后消费淡季；而 LH2705 较 LH2703 跳升 1,125 元，正是市场对"<b>2027 年 Q1 末—Q2 初供给收缩</b>"的集中定价。
+    </div>
+  </div>
+
+  <!-- ===================== 二 ===================== -->
+  <h2>二、期现结构：近弱远强，1月>3月，5月跳升</h2>
+  <div class="card">
+    <div id="chart1" class="chartbox"></div>
+    <div class="caption">单位：元/吨 ｜ 2026-10-12 收盘 ｜ 现货为同花顺 iFinD 全国外三元 10,120 元/吨（≈10.12 元/公斤）</div>
+    <div class="note" style="margin-top:10px">
+      <b>如何读这张图：</b>典型的<b>深 Contango（远月升水）</b>——远端 LH2705/LH2707 比近端贵 1,000~2,000 元，是市场用真金白银押注"2027 年去化兑现、周期反转"。但 2703 相对 2701 的<b>局部倒挂（贴水 135）</b>，是 3 月淡季的季节性折价，不是趋势反转信号。
+    </div>
+  </div>
+
+  <!-- ===================== 三 ===================== -->
+  <h2>三、基本面更新（截至 2026-10-12）</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th class="l">指标</th><th class="l">最新值</th><th class="l">同比 / 趋势</th><th class="l">对 1 月 / 3 月的含义</th></tr></thead>
+      <tbody>
+        <tr><td class="l">能繁母猪（核心）</td><td class="l">Q2 末 <b>3,780 万头</b>；官方保有量目标 2026-05 由 3,900 下调至 <b>3,750 万头</b></td><td class="l">同比 −6.5%，距红线仅 30 万；牧原 9 月末 297.4 万头</td><td class="l">去化方向确定；2027 年 1 月对应 2026 年 3 月能繁（约 3,900 万），同比仅降 ~3.3%——收缩落在 Q1 末后</td></tr>
+        <tr><td class="l">"减母不减肉"</td><td class="l">行业 MSY 约 18~22.98，PSY 由 2020 年 19.9 升至 2025 年 23.4</td><td class="l">效率对冲数量去化</td><td class="l">头数降 ≠ 肉降，这是 1 月供给不再收缩的最核心原因</td></tr>
+        <tr><td class="l">出栏均重</td><td class="l">129.18 公斤（涌益 10-08）/ 123.96 公斤（卓创）/ 123.91 公斤（钢联样本）</td><td class="l">123~129 公斤高位，同比 +0.7~+1.2 公斤</td><td class="l">单头供肉增加，放大供给压力；口径分歧需注意</td></tr>
+        <tr><td class="l">冻品库容率</td><td class="l">9 月中 32.56% → 9-24 降至 22.29% → 10 月报道"32% 附近"</td><td class="l">同比大幅偏高（历史高位）</td><td class="l">反弹即抛压，封堵涨价空间；口径差异大，整体判断"高位待出库"</td></tr>
+        <tr><td class="l">养殖利润</td><td class="l">自繁自养 −252.3 元/头（10-09）；外购仔猪 −170.9 元/头</td><td class="l">连续约 1 年亏损，一级预警</td><td class="l">深度亏损倒逼去产能，利多远月；猪粮比全国 4.55:1</td></tr>
+        <tr><td class="l">现货（近期）</td><td class="l">10-11 全国 10.09、10-12 约 10.12~10.14 元/公斤</td><td class="l">同比 −8.9%（vs 去年 11.08）</td><td class="l">Q4 磨底区，卓创预计 10 月均价 10.07、四季度 10.0~10.6</td></tr>
+        <tr><td class="l">出栏总量</td><td class="l">卓创：2026 年约 <b>7.39 亿头</b>（+2.78%，或超 2014 历史纪录）；2027 年约 7.21 亿头（−2.49%）</td><td class="l">2027 回落但仍高于 2025</td><td class="l">缓坡非断崖；3 月作为过渡月，供给仍处高位回落过程</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===================== 四 ===================== -->
+  <h2>四、2027 年 1 月价格预测（三情景，较 10-08 版下修）</h2>
+  <div class="card">
+    <div id="chart2" class="chartbox" style="height:330px"></div>
+    <div class="caption">单位：元/公斤 ｜ 横条为情景区间，圆点/短条为中枢 ｜ 灰线为 2026 年 1 月实际 13.07（农业农村部口径）</div>
+    <table style="margin-top:16px">
+      <thead><tr><th class="l">情景</th><th>概率</th><th>价格区间</th><th>中枢</th><th>同比 vs 13.07</th><th class="l">触发条件</th></tr></thead>
+      <tbody>
+        <tr><td class="l"><b class="red">乐观</b></td><td>20%</td><td>11.8 ~ 12.5</td><td class="red">12.2</td><td class="red">−6.7%</td><td class="l">Q4 深亏→恐慌去化 + 启动净收储 + 二育集中补栏，1 月供给阶段性断档（= 原 10-08 版基准）</td></tr>
+        <tr><td class="l"><b>基准</b></td><td>55%</td><td>10.7 ~ 11.1</td><td><b>10.9</b></td><td class="green">−16.6%</td><td class="l">Q4 现货 9.6~10.4 磨底，12 月腌腊/元旦反弹，1 月节前旺季兑现但被冻品出库部分对冲</td></tr>
+        <tr><td class="l"><b class="green">悲观</b></td><td>25%</td><td>9.8 ~ 10.6</td><td class="green">10.2</td><td class="green">−21.8%</td><td class="l">规模场冲量 + 压栏大猪与二育猪源集中释放 + 冻品集中抛售 + 春节备货不及预期</td></tr>
+        <tr style="background:#f7f9fb"><td class="l"><b>概率加权</b></td><td>100%</td><td>—</td><td><b>~11.0</b></td><td class="green">−15.8%</td><td class="l">0.20×12.2 + 0.55×10.9 + 0.25×10.2 ≈ 11.0，与期货 10,885 基本吻合</td></tr>
+      </tbody>
+    </table>
+    <div class="warn" style="margin-top:10px">
+      <b>与 10-08 版的对照：</b>原版基准 11.5（现降级为乐观情景上限附近）；原版"概率加权底部 10.3、交易底 10.0~10.5"——本次暴跌后，期货已落在 10.9，<b>原版底部区间被直接击穿</b>。下修理由：① Q4 现货起点比预期弱（10 月均价预测 10.07 vs 原假设 10.2）；② 冻品去库中断、重新累库（10 月报道重回 32% 高位）；③ 空头主动加仓显示机构下修远月预期。
+    </div>
+  </div>
+
+  <!-- ===================== 五 ===================== -->
+  <h2>五、2027 年 3 月价格预测（过渡月，LH2703）</h2>
+  <div class="card">
+    <div id="chart3" class="chartbox" style="height:330px"></div>
+    <div class="caption">单位：元/公斤 ｜ 灰线为 2026 年 3 月实际（农业农村部未单列，参考 2026Q1 月度区间约 12~13）</div>
+    <table style="margin-top:16px">
+      <thead><tr><th class="l">情景</th><th>概率</th><th>价格区间</th><th>中枢</th><th class="l">触发条件</th></tr></thead>
+      <tbody>
+        <tr><td class="l"><b class="red">乐观</b></td><td>25%</td><td>11.0 ~ 11.5</td><td class="red">11.25</td><td class="l">产能去化加速，Q1 末供给收缩提前兑现，3 月"淡季不淡"</td></tr>
+        <tr><td class="l"><b>基准</b></td><td>50%</td><td>10.5 ~ 10.9</td><td><b>10.7</b></td><td class="l">节后消费淡季 + 2026Q4—Q1 出栏仍偏高，但供给拐点临近，跌幅有限</td></tr>
+        <tr><td class="l"><b class="green">悲观</b></td><td>25%</td><td>9.8 ~ 10.4</td><td class="green">10.1</td><td class="l">Q1 供给仍宽松（出栏高峰滞后释放）+ 冻品抛售 + 节后需求真空</td></tr>
+        <tr style="background:#f7f9fb"><td class="l"><b>概率加权</b></td><td>100%</td><td>—</td><td><b>~10.7</b></td><td class="l">0.25×11.25 + 0.50×10.7 + 0.25×10.1 ≈ 10.7，与期货 10,750 一致</td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:10px">
+      <b>3 月的特殊定位：</b>它是"节后淡季"与"供给拐点"的交汇月。季节性上 3 月是年内低点窗口（春节后消费回落），但 2027 年 3 月恰好踩在产能去化（2026 Q2—Q3 加速去化，10 个月传导）开始兑现的时点上。期货曲线在 LH2703（10,750）见远月低谷、LH2705（11,875）跳升，正说明<b>市场认为真正的上行启动在 5 月而非 3 月</b>。因此 3 月基准（10.7）略高于 1 月（10.9）下方的悲观区，但整体仍是"磨底—转折"而非"反转"。
+    </div>
+  </div>
+
+  <!-- ===================== 六 ===================== -->
+  <h2>六、1 月 vs 3 月：季节性与转折的对照</h2>
+  <div class="card">
+    <div id="chart4" class="chartbox" style="height:400px"></div>
+    <div class="caption">单位：元/公斤 ｜ 蓝线＝上年同期实际路径（2025-10 → 2026-01）；红线＝本年度路径（2026-10 实际 / 11—次年3月预测）</div>
+    <div class="ok" style="margin-top:10px">
+      <b>结构差异：</b>上年同期 10 月→次年 1 月走出了清晰的"+10%"节前反弹（11.52 → 12.68）；本年度路径因 Q4 起点更低、供给更宽松，反弹斜率更平——<b>1 月（10.9）仍高于 Q4 低点（9.6~10.0），确认"先破后立"</b>；而 3 月（10.7）作为节后月，几乎持平于 1 月下方，体现淡季折价。两条线在 2027 年初的缺口，正是"减母不减肉 + 冻品压制"导致的同比下修。
+    </div>
+  </div>
+
+  <!-- ===================== 七 ===================== -->
+  <h2>七、验证清单：决定预测上修还是下修的四个变量</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th class="l">观察指标</th><th class="l">当前值（2026-10-12）</th><th class="l">利多阈值（→基准上修）</th><th class="l">利空阈值（→基准下修）</th></tr></thead>
+      <tbody>
+        <tr><td class="l"><b>① 能繁母猪存栏</b></td><td class="l">Q2 末 3,780 万；9 月样本环比 −0.5%~−2.9%（分歧）</td><td class="l">跌破 <b>3,700 万头</b></td><td class="l">回升至 3,800 万以上</td></tr>
+        <tr><td class="l"><b>② 冻品库容率</b></td><td class="l">口径分歧：22.29%（9-24）~ 32%（10 月报道）</td><td class="l">降至 <b>25% 以下</b>且持续去库</td><td class="l">持续高于 30%</td></tr>
+        <tr><td class="l"><b>③ 出栏均重</b></td><td class="l">123~129 公斤高位</td><td class="l">降至 <b>120 公斤以下</b></td><td class="l">维持 128 公斤以上</td></tr>
+        <tr><td class="l"><b>④ 政策：净收储</b></td><td class="l">9 月仅等量轮换（净投放为零）；10-08 座谈会"只开会未收储"</td><td class="l">启动<b>净收储</b></td><td class="l">仅轮换、无净增量</td></tr>
+        <tr><td class="l"><b>⑤ 二育栏舍利用率</b></td><td class="l">42%~43%（低位，9 月底初进场迹象）</td><td class="l">回升至 <b>60% 以上</b>（集中入场托价）</td><td class="l">维持 45% 以下（无承接）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===================== 八 ===================== -->
+  <h2>八、数据来源、时点与缺口</h2>
+  <div class="card">
+    <h3 style="margin-top:0">一手来源（可直接采信）</h3>
+    <ul>
+      <li><span class="tag one">一手</span> <b>大连商品交易所 2026-10-12 收盘数据</b>：LH2701 10,885（−3.24%，持仓 161,500）、LH2703 10,750（−3.24%，128,100）、LH2705 11,875、LH2707 12,825、LH2611 10,310 元/吨。</li>
+      <li><span class="tag one">一手</span> <b>农业农村部《2026 年 9 月生猪供需形势》</b>（2026-10-12 发布）：9 月全国生猪均价 11.42 元/公斤（环比 +0.5%、同比 −17.3%），猪肉 21.17 元/公斤；能繁正常保有量由 3,900 下调至 3,750 万头，Q2 末 3,780 万头回绿色区间。</li>
+      <li><span class="tag one">一手</span> <b>牧原股份 2026 年 9 月销售简报</b>（2026-10-11）：9 月销商品猪 642.3 万头（同比 +15.24%）、均价 10.36 元/公斤、9 月末能繁 297.4 万头。</li>
+    </ul>
+    <h3>非一手来源（第三方，需核实原文）</h3>
+    <ul>
+      <li><span class="tag two">非一手</span> <b>搜猪网</b>：10-11 全国标准体重生猪均价 10.09 元/公斤（同比 −8.94%）、10-12 瘦肉型出栏均价约 10.14；10-12 期货观察（增仓暴跌点评）。</li>
+      <li><span class="tag two">非一手</span> <b>同花顺 iFinD / 东方财富 / 金投网</b>：10-12 现货 10,120 元/吨、自繁自养 −252.3 元/头（10-09）、期货收评。</li>
+      <li><span class="tag two">非一手</span> <b>卓创资讯</b>：10 月均价预计 10.07 元/公斤（环比 −6.28%）、四季度 10.0~10.6、2026 出栏 7.39 亿头、2027 出栏 7.21 亿头、2027 年均价 12.0~12.5。</li>
+      <li><span class="tag two">非一手</span> <b>钢联 Mysteel / 涌益咨询 / 开源 · 山西 · 国金 · 银河 · 申万 期货研报</b>：能繁样本环比、出栏均重、冻品库容率、机构观点（银河"逢高抛空"、申万"供给宽松震荡"）。</li>
+    </ul>
+    <h3>数据缺口（未获取，未做任何估算填充）</h3>
+    <ul>
+      <li><b>2026 年 9 月官方能繁母猪存栏数</b>未单独发布（非季度末），报告只用 Q2 末官方数 + 第三方样本环比。</li>
+      <li><b>冻品库容率存在 22.29%（9-24 钢联/涌益）与 32%（10 月报道）两个口径</b>，差约 10 个百分点，本报告同时列出、不做平均。</li>
+      <li><b>出栏均重存在 129.18（涌益）/ 123.96（卓创）/ 123.91（钢联样本）口径差异</b>，差约 5 公斤。</li>
+      <li><b>2027 年 1 月 / 3 月为预测值，无一手来源</b>；本报告所有 2027 年数据均为推算，已在文中逐处标注。</li>
+      <li><b>2026 年 3 月实际月度均价</b>未获取单一权威值，图六灰线仅作季节性参照，不用于量化同比。</li>
+    </ul>
+  </div>
+
+  <!-- ===================== 推送摘要 ===================== -->
+  <div class="push">
+    <b>📩 推送摘要（≤250 字符）：</b>2027年1月生猪基准预测下修至10.9元/kg（区间10.7~11.1），3月10.7元/kg（10.5~10.9）。10-12生猪期货全线增仓暴跌3%+，LH2701成新主力收10885、LH2703收10750，市场重定价令原11.5基准失效。近端承压（出栏高峰+冻品抛压），真正供给拐点看Q1末—Q2初（LH2705跳升已定价）。数据截至2026-10-12收盘，仅供参考非投资建议。
+  </div>
+
+  <footer>
+    <div><b>2027 年 1 月 &amp; 3 月生猪价格预测 · 2026-10-12 更新</b>　｜　报告生成时点：2026-10-12 收盘后（北京时间）　｜　上一版：2026-10-08（仅 1 月）</div>
+    <div class="disc">
+      <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。期货交易因杠杆机制存在放大亏损的可能。
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var c1 = document.getElementById('chart1');
+  if (c1) {
+    echarts.init(c1).setOption({
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: function (v) { return v + ' 元/吨'; } },
+      grid: { left: 70, right: 30, top: 30, bottom: 40 },
+      xAxis: { type: 'category', data: ['现货 10/12', 'LH2611', 'LH2701', 'LH2703', 'LH2705', 'LH2707'] },
+      yAxis: { type: 'value', name: '元/吨', min: 9000, max: 13500 },
+      series: [{
+        type: 'bar', barWidth: '52%',
+        data: [
+          { value: 10120, itemStyle: { color: '#8a8f99' } },
+          { value: 10310, itemStyle: { color: '#b8860b' } },
+          { value: 10885, itemStyle: { color: '#c8342f' } },
+          { value: 10750, itemStyle: { color: '#4a6fa5' } },
+          { value: 11875, itemStyle: { color: '#2f8f5b' } },
+          { value: 12825, itemStyle: { color: '#1f7a48' } }
+        ],
+        label: { show: true, position: 'top', fontSize: 11, color: '#3d454e', formatter: function (p) { return p.value; } }
+      }]
+    });
+  }
+
+  function scenarioChart(id, base, span, labelArr) {
+    var el = document.getElementById(id);
+    if (!el) { return; }
+    echarts.init(el).setOption({
+      tooltip: {
+        trigger: 'axis', axisPointer: { type: 'shadow' },
+        formatter: function (p) {
+          var name = p[0].name;
+          if (name === '概率加权') { return name + '<br/>加权值 ' + base[3] + ' 元/公斤'; }
+          var i = p[0].dataIndex;
+          return name + '<br/>区间：' + base[i] + ' ~ ' + (Math.round((base[i] + span[i]) * 10) / 10) + ' 元/公斤<br/>' + labelArr[i];
+        }
+      },
+      grid: { left: 105, right: 175, top: 30, bottom: 40 },
+      xAxis: { type: 'value', name: '元/公斤', min: 9.5, max: 13 },
+      yAxis: { type: 'category', inverse: true, data: ['乐观', '基准', '悲观', '概率加权'] },
+      series: [
+        { name: '区间下限', type: 'bar', stack: 'r', barWidth: '46%', itemStyle: { color: 'transparent' }, data: base },
+        {
+          name: '情景区间', type: 'bar', stack: 'r', barWidth: '46%',
+          itemStyle: {
+            color: function (p) {
+              var cs = ['#e0b3b0', '#b9d3e8', '#b6dcc4', '#8fb6dd'];
+              return cs[p.dataIndex];
+            }
+          },
+          label: { show: true, position: 'right', fontSize: 11.5, color: '#3d454e', formatter: function (p) { return labelArr[p.dataIndex]; } },
+          data: span
+        }
+      ]
+    });
+  }
+
+  scenarioChart('chart2', [11.8, 10.7, 9.8, 11.0], [0.7, 0.4, 0.8, 0.05],
+    ['11.8~12.5　中枢 12.2', '10.7~11.1　中枢 10.9', '9.8~10.6　中枢 10.2', '加权值 ~11.0']);
+
+  scenarioChart('chart3', [11.0, 10.5, 9.8, 10.7], [0.5, 0.4, 0.6, 0.05],
+    ['11.0~11.5　中枢 11.25', '10.5~10.9　中枢 10.7', '9.8~10.4　中枢 10.1', '加权值 ~10.7']);
+
+  var c4 = document.getElementById('chart4');
+  if (c4) {
+    echarts.init(c4).setOption({
+      tooltip: { trigger: 'axis', valueFormatter: function (v) { return (v == null ? '—' : v) + ' 元/公斤'; } },
+      legend: { data: ['上年同期实际（2025-10→2026-01）', '本年度路径（2026-10 实际 / 预测）'], top: 0 },
+      grid: { left: 60, right: 30, top: 50, bottom: 40 },
+      xAxis: { type: 'category', boundaryGap: false, data: ['10 月', '11 月', '12 月', '次年 1 月', '次年 3 月'] },
+      yAxis: { type: 'value', name: '元/公斤', min: 9, max: 14 },
+      series: [
+        {
+          name: '上年同期实际（2025-10→2026-01）',
+          type: 'line', symbolSize: 8, lineStyle: { width: 3, color: '#2f6fb0' }, itemStyle: { color: '#2f6fb0' },
+          label: { show: true, position: 'top', fontSize: 11, color: '#2f6fb0' },
+          data: [11.52, 11.69, 11.58, 12.68, null]
+        },
+        {
+          name: '本年度路径（2026-10 实际 / 预测）',
+          type: 'line', symbolSize: 8, lineStyle: { width: 3, type: 'dashed', color: '#c8342f' }, itemStyle: { color: '#c8342f' },
+          label: { show: true, position: 'bottom', fontSize: 11, color: '#c8342f' },
+          data: [10.1, 9.8, 10.3, 10.9, 10.7]
+        }
+      ]
+    });
+  }
+})();
+</script>
+</body>
+</html>

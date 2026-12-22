@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生猪期货日报 · 2026-09-28（行情基准 2026-09-24 收盘）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1b1f24; --ink2:#4a5560; --ink3:#7b8792;
+    --line:#e3e7ec; --up:#c62828; --down:#1e8e3e; --warn:#b26a00; --accent:#1a4f8a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7;font-size:15px}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+  header.top{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:.5px}
+  .sub{color:var(--ink3);font-size:13px}
+  h2{font-size:19px;margin:34px 0 12px;padding-left:10px;border-left:4px solid var(--accent)}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--ink)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+  .tldr{background:#fff8f2;border:1px solid #f0d6c0;border-left:6px solid #d9632b}
+  .tldr h2{margin-top:0;border:none;padding:0;font-size:18px;color:#a63f13}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+  .kpi .k{font-size:12px;color:var(--ink3)}
+  .kpi .v{font-size:22px;font-weight:700;margin-top:2px}
+  .kpi .n{font-size:12px;color:var(--ink3);margin-top:2px}
+  .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--ink2)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:right}
+  th{background:#eef1f5;font-weight:600;text-align:center;color:var(--ink2)}
+  td:first-child,th:first-child{text-align:left}
+  tbody tr:nth-child(even){background:#fafbfc}
+  .src{font-size:12px;color:var(--ink3);margin-top:8px;line-height:1.6}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;margin-left:6px;vertical-align:1px}
+  .t1{background:#e6f2ff;color:#14508c}   /* 一手 */
+  .t2{background:#fff2e0;color:#8a5a00}   /* 二手 */
+  .viewbox{margin:16px 0}
+  .toggles{display:flex;gap:6px;margin-bottom:8px}
+  .tg{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:6px;
+    padding:3px 14px;font-size:12.5px;cursor:pointer;font-family:inherit}
+  .tg.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .chart{width:100%;height:330px}
+  .note{background:#f4f8fd;border:1px solid #d7e5f7;border-radius:8px;padding:12px 15px;font-size:13.5px;color:var(--ink2);margin:12px 0}
+  .bear{background:#fdf3f3;border:1px solid #f2cdcd;border-radius:8px;padding:12px 15px;font-size:13.5px;margin:12px 0}
+  .bull{background:#f1f9f3;border:1px solid #cbe7d2;border-radius:8px;padding:12px 15px;font-size:13.5px;margin:12px 0}
+  ul{margin:8px 0;padding-left:20px}
+  li{margin:5px 0}
+  .cond{border:1px solid var(--line);border-radius:9px;padding:12px 15px;margin:10px 0;background:#fff}
+  .cond .if{font-weight:600;color:var(--accent)}
+  .cond .then{margin-top:5px}
+  .disc{background:#f0f1f3;border:1px solid #d9dde3;border-radius:9px;padding:16px 18px;
+    font-size:13px;color:var(--ink2);margin-top:30px}
+  .lv{display:inline-block;min-width:74px;font-weight:700}
+  @media(max-width:640px){h1{font-size:21px}.chart{height:290px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>生猪期货日报 · 2026-09-28</h1>
+  <div class="sub">行情基准：大连商品交易所 2026-09-24（周四）收盘 · 9/25–9/27 中秋休市，9/28 恢复交易 · 生成时间 2026-09-28 12:40（北京时间，午间休市）</div>
+</header>
+
+<!-- ============ 结论先行 ============ -->
+<div class="card tldr">
+  <h2>核心结论：偏空（七维加权 −2.55，前值 +0.85，单日翻转 −3.40）</h2>
+  <div class="grid">
+    <div class="kpi"><div class="k">综合评分</div><div class="v down">−2.55</div><div class="n">前值 +0.85（9/23）</div></div>
+    <div class="kpi"><div class="k">主力 LH2611 收盘</div><div class="v down">10,655</div><div class="n">−230 元 / −2.11%（收盘价口径）</div></div>
+    <div class="kpi"><div class="k">全合约总持仓</div><div class="v down">540,066</div><div class="n">净减 4,574 手（−0.84%）</div></div>
+    <div class="kpi"><div class="k">四象限落格</div><div class="v down">4/5 空方</div><div class="n">跌+增＝空头主动开仓</div></div>
+  </div>
+  <p style="margin:10px 0 0"><b>一句话：</b>9/24 全曲线五合约齐跌、近月多头大幅止损（LH2611 减仓 16,148 手）、远月同步增仓下跌（LH2701 +6,938、LH2703 +3,668），构成「多头投降 + 新空进场」的双重空头信号；9/28 早盘主力进一步下探至 10,385 元/吨（较 9/24 结算价 −3.17%），跌势未见止住。<b>但反向风险同样明确</b>——总持仓是净减而非净增，且期货对河南基准交割地已压至平水，追空近月的赔率正在恶化。</p>
+  <div class="src">数据来源：大连商品交易所日行情（经生意社期货频道 futures.100ppi.com 与 neodata 结构化期货历史行情双源校验），交易日 2026-09-24<span class="tag t1">一手</span>；9/28 早盘价引自同花顺／猪好多网转述<span class="tag t2">二手·需核实原文</span></div>
+</div>
+
+<!-- ============ 一、行情总览 ============ -->
+<h2>一、期货行情总览（2026-09-24 收盘）</h2>
+
+<div class="viewbox">
+  <div class="toggles">
+    <button class="tg active" onclick="sw(this,'chart')">图：期限结构与涨跌幅</button>
+    <button class="tg" onclick="sw(this,'table')">表：合约明细</button>
+  </div>
+  <div class="v-chart"><div id="c_term" class="chart"></div></div>
+  <div class="v-table" style="display:none">
+    <table>
+      <thead><tr><th>合约</th><th>收盘价</th><th>较前结算</th><th>收盘涨跌幅</th><th>结算价</th><th>成交量(手)</th><th>持仓量(手)</th><th>持仓变化(手)</th></tr></thead>
+      <tbody>
+        <tr><td>LH2609（交割月）</td><td>10,300</td><td class="up">+70</td><td class="up">+0.68%</td><td>10,300</td><td>9</td><td>0</td><td class="down">−9</td></tr>
+        <tr><td><b>LH2611（主力）</b></td><td><b>10,655</b></td><td class="down">−230</td><td class="down">−2.11%</td><td>10,725</td><td>142,750</td><td>203,765</td><td class="down">−16,148</td></tr>
+        <tr><td>LH2701</td><td>11,600</td><td class="down">−250</td><td class="down">−2.11%</td><td>11,680</td><td>51,715</td><td>136,823</td><td class="up">+6,938</td></tr>
+        <tr><td>LH2703</td><td>11,495</td><td class="down">−200</td><td class="down">−1.71%</td><td>11,560</td><td>21,144</td><td>119,148</td><td class="up">+3,668</td></tr>
+        <tr><td>LH2705</td><td>12,525</td><td class="down">−185</td><td class="down">−1.46%</td><td>12,595</td><td>9,759</td><td>47,456</td><td class="up">+19</td></tr>
+        <tr><td>LH2707</td><td>13,270</td><td class="down">−100</td><td class="down">−0.75%</td><td>13,325</td><td>5,719</td><td>32,874</td><td class="up">+958</td></tr>
+        <tr><td><b>全合约合计</b></td><td>—</td><td>—</td><td>—</td><td>—</td><td>231,096</td><td><b>540,066</b></td><td class="down"><b>−4,574</b></td></tr>
+      </tbody>
+    </table>
+    <div class="src">来源：大连商品交易所日行情（生意社 futures.100ppi.com 列序解析 + neodata 结构化数据交叉校验），2026-09-24 收盘<span class="tag t1">一手</span>。涨跌幅统一为「收盘价 vs 前结算价」口径（与结算价口径 −1.52% 不同，四象限判读必须用收盘口径）。LH2609 已于 9/28 进入最后交割阶段，成交仅 9 手、持仓归零，<b>数据不具参考性</b>。</div>
+  </div>
+</div>
+
+<div class="viewbox">
+  <div class="toggles">
+    <button class="tg active" onclick="sw(this,'chart')">图：持仓量与持仓变化</button>
+    <button class="tg" onclick="sw(this,'table')">表：移仓/增仓归因</button>
+  </div>
+  <div class="v-chart"><div id="c_oi" class="chart"></div></div>
+  <div class="v-table" style="display:none">
+    <table>
+      <thead><tr><th>持仓归因项</th><th>手数</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>近月 LH2611 减仓</td><td class="down">−16,148</td><td>收盘价 −2.11% → 跌+减＝<b>多头平仓（多头止损离场）</b></td></tr>
+        <tr><td>远月四合约增仓合计</td><td class="up">+11,583</td><td>2701 +6,938／2703 +3,668／2707 +958／2705 +19</td></tr>
+        <tr><td>LH2609 交割月减仓</td><td class="down">−9</td><td>可忽略</td></tr>
+        <tr><td><b>全合约净变化</b></td><td class="down"><b>−4,574</b></td><td>与各行持仓变化之和 −4,574 <b>完全闭合</b></td></tr>
+        <tr><td>总持仓：9/23 → 9/24</td><td>544,640 → 540,066</td><td>−0.84%</td></tr>
+      </tbody>
+    </table>
+    <div class="src">口径说明：<b>持仓变化之和与总持仓变动完全闭合</b>，说明数据自洽、非统计误差。远月增仓 11,583 手小于近月减仓 16,148 手，差额 4,565 手为真实资金离场——因此本日<b>不是纯移仓</b>，而是「近月多头投降 + 远月新空进场 + 整体小幅净流出」。</div>
+  </div>
+</div>
+
+<div class="viewbox">
+  <div class="toggles">
+    <button class="tg active" onclick="sw(this,'chart')">图：主力 LH2611 七日价／仓／量</button>
+    <button class="tg" onclick="sw(this,'table')">表：七日序列</button>
+  </div>
+  <div class="v-chart"><div id="c_main" class="chart"></div></div>
+  <div class="v-table" style="display:none">
+    <table>
+      <thead><tr><th>日期</th><th>LH2611 收盘价</th><th>涨跌</th><th>持仓量(手)</th><th>持仓变化</th><th>成交量(手)</th></tr></thead>
+      <tbody>
+        <tr><td>09-16</td><td>11,130</td><td class="down">−195</td><td>220,648</td><td>—</td><td>141,170</td></tr>
+        <tr><td>09-17</td><td>11,230</td><td class="up">+30</td><td>209,450</td><td class="down">−11,198</td><td>108,115</td></tr>
+        <tr><td>09-18</td><td>11,060</td><td class="down">−150</td><td>219,849</td><td class="up">+10,399</td><td>143,585</td></tr>
+        <tr><td>09-21</td><td>10,940</td><td class="down">−165</td><td>220,208</td><td class="up">+359</td><td>140,604</td></tr>
+        <tr><td>09-22</td><td>10,935</td><td class="down">−40</td><td>220,514</td><td class="up">+306</td><td>132,922</td></tr>
+        <tr><td>09-23</td><td>10,820</td><td class="down">−35</td><td>219,913</td><td class="down">−601</td><td>126,985</td></tr>
+        <tr><td>09-24</td><td>10,655</td><td class="down">−230</td><td>203,765</td><td class="down">−16,148</td><td>142,750</td></tr>
+      </tbody>
+    </table>
+    <div class="src">来源：Mysteel「大商所生猪期货盘面」系列快讯（9/16–9/24）<span class="tag t2">二手·需核实原文</span> ＋ 生意社 DCE 日行情持仓数据<span class="tag t1">一手</span>。9/17 持仓骤降与中秋／国庆双节前提保、资金离场有关，属节前效应，不应简单解读为多头投降。</div>
+  </div>
+</div>
+
+<!-- ============ 二、多空意愿四象限 ============ -->
+<h2>二、多空意愿判断：价格方向 × 持仓量变化 四象限</h2>
+
+<div class="viewbox">
+  <div class="toggles">
+    <button class="tg active" onclick="sw(this,'chart')">图：四象限落位</button>
+    <button class="tg" onclick="sw(this,'table')">表：判读明细</button>
+  </div>
+  <div class="v-chart"><div id="c_quad" class="chart"></div></div>
+  <div class="v-table" style="display:none">
+    <table>
+      <thead><tr><th>合约</th><th>价格方向</th><th>持仓方向</th><th>四象限判读</th><th>多空归属</th></tr></thead>
+      <tbody>
+        <tr><td>LH2611（主力）</td><td class="down">跌 −2.11%</td><td class="down">减 −16,148</td><td>跌＋减＝<b>多头平仓</b></td><td class="down">偏空（多头止损离场）</td></tr>
+        <tr><td>LH2701</td><td class="down">跌 −2.11%</td><td class="up">增 +6,938</td><td>跌＋增＝<b>空头主动开仓</b></td><td class="down">空（空头发力）</td></tr>
+        <tr><td>LH2703</td><td class="down">跌 −1.71%</td><td class="up">增 +3,668</td><td>跌＋增＝<b>空头主动开仓</b></td><td class="down">空</td></tr>
+        <tr><td>LH2705</td><td class="down">跌 −1.46%</td><td class="up">增 +19</td><td>跌＋增（微弱）≈ 平衡</td><td class="down">弱空</td></tr>
+        <tr><td>LH2707</td><td class="down">跌 −0.75%</td><td class="up">增 +958</td><td>跌＋增＝<b>空头主动开仓</b></td><td class="down">空</td></tr>
+      </tbody>
+    </table>
+    <div class="src">判读规则（沿用既有方法论）：涨+增＝多头开仓；跌+增＝空头开仓；涨+减＝空头平仓（偏多）；跌+减＝多头平仓（偏空）。<b>必须用收盘价口径</b>——若误用结算价口径，LH2611 为 −1.52%、LH2707 亦收窄，会得到偏轻的结论。</div>
+  </div>
+</div>
+
+<div class="note">
+  <b>关键判读：</b>本日是全曲线「通杀」格局——五个在交易合约全部收跌，无一幸免。结构上呈现<b>近月减仓下跌（多头投降）+ 远月增仓下跌（新空进场）</b>的组合，这比单一方向的信号更强：说明资金不是在做合约间的轮动，而是在<b>整体下移价格中枢</b>。9/28 早盘主力续跌至 10,385 元/吨，进一步印证抛压未释放完毕。
+</div>
+
+<div class="bear">
+  <b>但必须先做「移仓 / 节前效应」扣减：</b>全合约总持仓<b>净减 4,574 手（−0.84%）</b>，不是净增。真正强烈的空头进攻应表现为总持仓显著扩张（参考 9/21 的 +16,235 手 / +3.10%）。本日近月减仓 16,148 手中，有相当部分可能是<b>国庆长假前的资金离场</b>（9/30 晚无夜盘、10/1–10/7 休市，交易所通常上调保证金）。因此本日空头信号<b>成色为「中等」而非「强」</b>，评分上不按极值的 −5 处理。
+</div>
+
+<!-- ============ 三、期限结构与基差 ============ -->
+<h2>三、期限结构、升贴水与基差</h2>
+
+<table>
+  <thead><tr><th>价差项</th><th>数值（元/吨）</th><th>幅度</th><th>解读</th></tr></thead>
+  <tbody>
+    <tr><td>LH2701 − LH2611</td><td>+945</td><td>+8.87%</td><td>近月塌陷速度快于远月，近弱远强</td></tr>
+    <tr><td>LH2703 − LH2701</td><td class="down">−105</td><td class="down">−0.91%</td><td><b>全曲线唯一倒挂段</b>（春节月溢价），较 9/23 的 −140 收窄</td></tr>
+    <tr><td>LH2705 − LH2703</td><td>+1,030</td><td>+8.96%</td><td>正常 Contango</td></tr>
+    <tr><td>LH2707 − LH2705</td><td>+745</td><td>+5.95%</td><td>正常 Contango</td></tr>
+    <tr><td><b>LH2707 − LH2611</b></td><td><b>+2,615</b></td><td><b>+24.5%</b></td><td>市场对 2027 年回暖的定价仍然充分</td></tr>
+  </tbody>
+</table>
+
+<table>
+  <thead><tr><th>基差口径（LH2611 vs 现货）</th><th>现货价（元/公斤）</th><th>基差（元/吨）</th><th>含义</th></tr></thead>
+  <tbody>
+    <tr><td>河南基准交割地 · 钢联／金投期货（9/24）</td><td>10.51</td><td class="down">−145</td><td>期货升水 145</td></tr>
+    <tr><td>河南基准交割地 · 广发期货引述（9/24）</td><td>10.71</td><td class="up">+55</td><td>现货小幅升水</td></tr>
+    <tr><td>河南基准交割地 · 卓创区间中值（9/24）</td><td>10.58</td><td>−75</td><td>接近平水</td></tr>
+    <tr><td>河南基准交割地 · 同花顺 iFinD（9/28）</td><td>10.79</td><td class="up">+135</td><td>现货升水（对 9/24 收盘价）</td></tr>
+    <tr><td>河南 · 搜猪网实时看板（9/28）</td><td>10.40</td><td class="down">−15</td><td>接近平水</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <b>基差结论：</b>无论采用哪一套河南口径，LH2611 与基准交割地现货的价差都已收敛进 <b>±150 元/吨（±1.4%）的窄带</b>，中枢约 −50 元/吨，<b>基本平水</b>。这构成对继续做空近月的硬约束——期货要再跌，必须现货同步下台阶；若现货不跟，基差转负加深后空头回补压力会快速积累。
+  <br><b>口径警示：</b>河南现货同一日存在 10.40 / 10.51 / 10.58 / 10.71 / 10.79 五套读数，跨度近 0.4 元/公斤（400 元/吨），<b>不可混用</b>；全国均价另有 10.12–10.37 的分歧。切勿用全国均价计算基差，会把期货升水高估约 120–200 元/吨。
+</div>
+
+<div class="viewbox">
+  <div class="toggles">
+    <button class="tg active" onclick="sw(this,'chart')">图：搜猪网现货 9/16–9/24 走势</button>
+    <button class="tg" onclick="sw(this,'table')">表：9/28 现货多口径对照</button>
+  </div>
+  <div class="v-chart"><div id="c_spot" class="chart"></div></div>
+  <div class="v-table" style="display:none">
+    <table>
+      <thead><tr><th>口径</th><th>时点</th><th>价格（元/公斤）</th><th>较前值</th></tr></thead>
+      <tbody>
+        <tr><td>我的农产品网 / Mysteel 全国外三元</td><td>09-28</td><td>10.12</td><td class="down">−0.13</td></tr>
+        <tr><td>行业机构综合（猪好多／同花顺引述）</td><td>09-28</td><td>10.21</td><td class="down">−0.06</td></tr>
+        <tr><td>中国养猪网 外三元</td><td>09-27</td><td>10.37</td><td class="down">−0.04</td></tr>
+        <tr><td>搜猪网 日报口径（瘦肉型出栏均价）</td><td>09-24</td><td>10.47</td><td class="down">−0.08</td></tr>
+        <tr><td>搜猪网 各省实时看板 · 河南</td><td>09-28</td><td>10.40</td><td class="up">+0.10</td></tr>
+        <tr><td>同花顺 iFinD · 河南基准交割地</td><td>09-28</td><td>10.79</td><td>持平</td></tr>
+        <tr><td>全国月度起点（对照）</td><td>08-31</td><td>11.09</td><td>9 月累计 <span class="down">−7.9%</span></td></tr>
+      </tbody>
+    </table>
+    <div class="src">来源：搜猪网日报／实时看板、Mysteel 全国外三元汇总表（20260928）、中国养猪网猪价系统、同花顺 iFinD<span class="tag t2">二手·需核实原文</span>。<b>方向分歧必须点出：</b>Mysteel 全国口径 9/28 −0.13，而搜猪网实时看板全国 <span class="up">+0.20</span>、河南 <span class="up">+0.10</span>，两者方向相反——这是当前最需盯住的矛盾点。</div>
+  </div>
+</div>
+
+<!-- ============ 四、多空打分 ============ -->
+<h2>四、多空力量打分（七维加权）</h2>
+
+<div class="viewbox">
+  <div class="toggles">
+    <button class="tg active" onclick="sw(this,'chart')">图：七维雷达</button>
+    <button class="tg" onclick="sw(this,'table')">表：打分明细</button>
+  </div>
+  <div class="v-chart"><div id="c_score" class="chart"></div></div>
+  <div class="v-table" style="display:none">
+    <table>
+      <thead><tr><th>维度</th><th>权重</th><th>得分</th><th>加权</th><th>打分依据（9/24 收盘口径）</th></tr></thead>
+      <tbody>
+        <tr><td>价格动量</td><td>20%</td><td class="down">−4.0</td><td class="down">−0.80</td><td>五合约全跌，主力 −2.11%，9/28 早盘再跌逾 3%；下跌动量明确</td></tr>
+        <tr><td>持仓变化</td><td>20%</td><td class="down">−3.0</td><td class="down">−0.60</td><td>总持仓净减 4,574（−0.84%）；近月多头平仓 16,148 + 远月新空 11,583。因总量是减不是增，不给 −5</td></tr>
+        <tr><td>成交配合</td><td>10%</td><td class="down">−3.0</td><td class="down">−0.30</td><td>主力成交 142,750 手（前日 126,985，放量 +12.4%），放量下跌＝空头有效</td></tr>
+        <tr><td>期现基差</td><td>15%</td><td class="up">+1.0</td><td class="up">+0.15</td><td>LH2611 对河南基准地平水／小幅升水（±150 元/吨），挤升水主段已走完，继续追空赔率差</td></tr>
+        <tr><td>期限结构</td><td>10%</td><td class="down">−2.0</td><td class="down">−0.20</td><td>Contango 完整但近月塌陷更快（2707−2611 = +24.5%），结构上近弱远强</td></tr>
+        <tr><td>远月持仓</td><td>10%</td><td class="down">−3.5</td><td class="down">−0.35</td><td>LH2701 +6,938、LH2703 +3,668、LH2707 +958 — 远月增仓下跌＝新空进场</td></tr>
+        <tr><td>现货端</td><td>15%</td><td class="down">−3.0</td><td class="down">−0.45</td><td>9 月累计 −7.9%，节后需求回落、集团增量出栏、冻品高位；唯一利多＝出栏均重连降两周</td></tr>
+        <tr><td><b>加权综合</b></td><td>100%</td><td>—</td><td class="down"><b>−2.55</b></td><td>前一交易日 +0.85 → <b>单日翻转 −3.40 分</b></td></tr>
+      </tbody>
+    </table>
+    <div class="src">权重体系（沿用固定方法论）：价格动量 20% / 持仓变化 20% / 成交配合 10% / 期现基差 15% / 期限结构 10% / 远月持仓 10% / 现货端 15%。评分区间 −5 ~ +5。</div>
+  </div>
+</div>
+
+<div class="bear">
+  <b>判断：偏空（−2.55）。</b>不给「强空」的核心原因是<b>总持仓净减而非净增</b>——本轮下跌中约 4,565 手是真实离场而非对赌加码，说明推动力中掺杂节前效应，而非纯粹的新空大军压境。
+</div>
+
+<h3>反向声音：当前判断最可能错在哪</h3>
+<ul>
+  <li><b>① 总持仓是净减 4,574 手，不是净增。</b>典型的空头大举进攻应伴随总持仓显著扩张（9/21 为 +16,235 手 / +3.10%）。若本日减仓主要是国庆前提保导致的被动离场，则 10/8 复市后可能出现<b>空头集中回补的反弹</b>，当前的下跌会被部分回吐。</li>
+  <li><b>② 期货已压到与河南现货平水，继续下跌需要现货配合，而现货口径正在打架。</b>Mysteel 全国 9/28 报 −0.13，但搜猪网实时看板全国 <span class="up">+0.20</span>、河南 <span class="up">+0.10</span>，方向完全相反。若按搜猪网口径现货已在企稳反弹，那么 9/28 早盘期货跌至 10,385 就是<b>透支下跌</b>。</li>
+  <li><b>③ 供给端出清的三个领先信号同时出现。</b>出栏均重连续两周下降（9/24 全国 128.82 kg，环比 −0.43；散户单周降超 1 kg）、二育栏舍利用率降至 36.27%（9/20，较 9/10 降 6.51pct）、7kg 仔猪跌至 130 元/头（9/22，周环比 −9.72%）。历史上这三者常领先猪价见底 1–2 个月。9/24 的全曲线下跌可能是在交易「最后一批压栏猪集中出栏」的短期冲击，而非趋势延续。</li>
+  <li><b>④ 能繁去化正在加速，且 9/24 的跌幅排序已经反映。</b>LH2707 跌幅最小（−0.75%）＜ 2705（−1.46%）＜ 2703（−1.71%）＜ 2701／2611（−2.11%）。8 月 Mysteel 样本能繁环比 −2.94% 为年内最大，按 10 个月传导对应 2027 年 6 月后出栏——正好是 LH2707。<b>远月抗跌说明资金是理性的</b>，一旦市场开始定价 2027 年缺口，远月先企稳、近月随后跟。</li>
+</ul>
+
+<!-- ============ 五、基本面 ============ -->
+<h2>五、基本面：产能、库存与成本</h2>
+
+<table>
+  <thead><tr><th>指标</th><th>最新值</th><th>时点</th><th>变化</th><th>方向</th></tr></thead>
+  <tbody>
+    <tr><td>全国能繁母猪存栏（官方）</td><td>3,780 万头</td><td>2026Q2 末</td><td>同比 −6.5%（−263 万头），为 3,750 万头目标的 100.8%</td><td class="up">中期偏多</td></tr>
+    <tr><td>样本能繁去化 · Mysteel 208 家</td><td>482.87 万头</td><td>2026-08</td><td>环比 <b>−2.94%</b>（年内最大单月降幅）</td><td class="up">中期偏多</td></tr>
+    <tr><td>样本能繁去化 · 卓创 196 家</td><td>850.83 万头</td><td>2026-08</td><td>环比 −1.61%，同比 −7.11%</td><td class="up">中期偏多</td></tr>
+    <tr><td>样本能繁去化 · 涌益（规模场）</td><td>—</td><td>2026-08</td><td>环比 −2.37%</td><td class="up">中期偏多</td></tr>
+    <tr><td>淘汰母猪量（钢联样本）</td><td>22.2 万头</td><td>2026-08</td><td>环比 +27%，同比 +95%</td><td class="up">中期偏多</td></tr>
+    <tr><td>猪粮比</td><td>4.54 / 4.43 / 4.66</td><td>09-18 / 09-25 / 09-28</td><td>持续低于一级预警线（6:1 为盈亏平衡）</td><td class="down">偏空（但触发收储条件）</td></tr>
+    <tr><td>出栏均重（全国/集团/散户）</td><td>128.82 / 124.97 / 149.04 kg</td><td>2026-09-24</td><td>环比 −0.43 / −0.11 / −1.02 kg，<b>连续第二周下降</b></td><td class="up">偏多（大猪出清）</td></tr>
+    <tr><td>二次育肥栏舍利用率</td><td>36.27%</td><td>2026-09-20</td><td>较 9/10 的 42.78% 降 6.51pct</td><td class="up">偏多（压力出清）</td></tr>
+    <tr><td>冻品库容率（钢联屠企口径）</td><td>32.23%</td><td>2026-09-17</td><td>环比 −0.05pct，<b>同比 +14.67pct</b>，历史同期高位</td><td class="down">偏空（反弹封堵器）</td></tr>
+    <tr><td>冻品库容率（开源证券口径）</td><td>22.29%</td><td>2026-09-24</td><td>较 9/17 降 0.34pct，连续两周去库</td><td class="up">边际偏多</td></tr>
+    <tr><td>9 月规模场计划出栏</td><td>—</td><td>2026-09</td><td>环比 +1.33%，<b>日均 +4.7%</b>（另口径 +2.96%~3.13%）</td><td class="down">偏空</td></tr>
+    <tr><td>屠宰开工率 / 日均屠宰量</td><td>约 37% / 17.35 万头</td><td>2026-09-24</td><td>日均屠宰较前周 +8.60%（15.98 → 17.35 万头）</td><td class="up">偏多（但量增价跌）</td></tr>
+    <tr><td>自繁自养头均利润</td><td>−193.23 元/头</td><td>2026-09-24</td><td>环比 −25.20 元/头</td><td class="down">偏空（倒逼去化）</td></tr>
+    <tr><td>7kg 仔猪价格</td><td>130 元/头</td><td>2026-09-22</td><td>较 9/15 的 144 元降 9.72%</td><td class="down">偏空（补栏信心弱）</td></tr>
+    <tr><td>中央储备冻猪肉</td><td>出库 2,500 吨</td><td>2026-09-28</td><td><b>出库，非收储</b>；9/15–18 为 28,400 吨等量双向轮换</td><td class="down">中性偏空</td></tr>
+  </tbody>
+</table>
+<div class="src">
+  一手来源<span class="tag t1">一手</span>：农业农村部／国新办 2026-07-24 发布会（能繁 3,780 万头）；华储网 9/28 出库竞价公告（2,500 吨）。<br>
+  二手来源<span class="tag t2">二手·需核实原文</span>：Mysteel 农产品、卓创资讯、涌益咨询、钢联数据、开源证券《农林牧渔行业周报》（9/27）、光大期货《农产品日报》（9/28）、广发期货、中国养猪网、搜猪网。
+</div>
+
+<div class="viewbox">
+  <div class="toggles">
+    <button class="tg active" onclick="sw(this,'chart')">图：成本端玉米 / 豆粕</button>
+    <button class="tg" onclick="sw(this,'table')">表：成本端明细</button>
+  </div>
+  <div class="v-chart"><div id="c_cost" class="chart"></div></div>
+  <div class="v-table" style="display:none">
+    <table>
+      <thead><tr><th>品种</th><th>主力合约</th><th>收盘价（元/吨）</th><th>涨跌</th><th>涨跌幅</th><th>成交量(手)</th><th>持仓量(手)</th></tr></thead>
+      <tbody>
+        <tr><td>玉米</td><td>C2611</td><td>2,181</td><td class="down">−3</td><td class="down">−0.14%</td><td>465,704</td><td>1,156,580</td></tr>
+        <tr><td>豆粕</td><td>M2701</td><td>3,426</td><td class="up">+12</td><td class="up">+0.35%</td><td>1,112,326</td><td>2,662,957</td></tr>
+      </tbody>
+    </table>
+    <div class="src">来源：大商所日行情（2026-09-24 收盘）<span class="tag t1">一手</span>。豆粕涨跌幅存在双口径：相对<b>前结算</b>（3,414）为 +0.35%，相对<b>昨收盘</b>（3,404）为 +0.65%；本报告统一采用「收盘 vs 前结算」口径。玉米现货口径亦分裂（iFinD 全国均价 2,392 vs 卓创 2,168.93 元/吨），<b>不混用</b>。</div>
+  </div>
+</div>
+
+<div class="note">
+  <b>成本端解读：</b>玉米 −0.14%（东北新粮集中上市压制，弱势整理）、豆粕 +0.35%，饲料成本整体平稳。但猪价跌幅远大于饲料成本降幅，猪粮比仍在 4.4–4.7 的一级预警线下方——<b>亏损倒逼去化的机制仍在运转</b>，这是中期偏多的底层逻辑，短期则继续压制盘面情绪。
+</div>
+
+<!-- ============ 六、关键价位 ============ -->
+<h2>六、关键价位（主力 LH2611，元/吨）</h2>
+
+<table>
+  <thead><tr><th>类型</th><th>价位</th><th>依据</th></tr></thead>
+  <tbody>
+    <tr><td>压力位 R3</td><td class="lv">11,060</td><td>9/18 收盘平台，本轮下跌起点</td></tr>
+    <tr><td>压力位 R2</td><td class="lv">10,885</td><td>9/24 前结算价（＝9/23 结算），9/28 跳空缺口上沿</td></tr>
+    <tr><td>压力位 R1</td><td class="lv">10,725</td><td>9/24 结算价，当日空头成本区</td></tr>
+    <tr><td style="color:var(--ink3)">— 现价区间 —</td><td class="lv">10,385 ~ 10,655</td><td>9/28 早盘 10,385；9/24 收盘 10,655</td></tr>
+    <tr><td>支撑位 S1</td><td class="lv">10,385</td><td>9/28 早盘价，短期第一承接位</td></tr>
+    <tr><td>支撑位 S2</td><td class="lv">10,300</td><td>LH2609 最后交易日参考价 + 整数关口</td></tr>
+    <tr><td>支撑位 S3</td><td class="lv">10,000</td><td>整数关口，对应现货 10.0 元/公斤（陕西、四川、云贵、广西已跌破）</td></tr>
+  </tbody>
+</table>
+<div class="src">价位依据均为 2026-09-24 及 9/28 早盘的实际成交／结算数据，非模型推算。</div>
+
+<!-- ============ 七、条件化交易建议 ============ -->
+<h2>七、条件化交易建议（若 X 则 Y）</h2>
+<div class="note" style="background:#fff8f2;border-color:#f0d6c0">
+  <b>前提假设：</b>① 趋势跟随型账户，非产业套保；② 单品种风险敞口不超过账户权益 10%；③ 国庆长假（10/1–10/7）休市 7 天，跨节持仓需额外计提跳空风险；④ 以下均为条件触发式，<b>不构成无条件方向性指令</b>。
+</div>
+
+<div class="cond">
+  <div class="if">条件 1：若 LH2611 反弹至 10,725–10,885 区间，<u>且持仓量同步增加</u></div>
+  <div class="then">→ 说明反弹由空头继续加码推动后的技术性修复，可视为<b>反弹做空窗口</b>；止损设于 10,900 上方。
+  <br><b>风险提示：</b>若反弹同时伴随持仓<b>大幅减少</b>（单日 −8,000 手以上），则是空头回补而非新多，应离场观望，不可追空。</div>
+</div>
+
+<div class="cond">
+  <div class="if">条件 2：若 LH2611 跌破 10,385，<u>且河南基准地现货同步跌破 10.40 元/公斤</u></div>
+  <div class="then">→ 期现同跌，趋势确认，可持有空单看下探 10,300 → 10,000。
+  <br><b>风险提示：</b>若期货下跌但河南现货站稳 10.60 以上（尤其同花顺 iFinD 口径维持 10.79），基差将转为期货贴水并快速加深，<b>此时不宜追空，应分批止盈</b>。</div>
+</div>
+
+<div class="cond">
+  <div class="if">条件 3：若近月升水归零，并转为<b>期货贴水河南现货超过 100 元/吨</b></div>
+  <div class="then">→ 挤升水行情正式结束，做空近月的赔率结构破坏，<b>空单减仓至半仓以下或全部离场</b>。
+  <br><b>风险提示：</b>当前基差已在 ±150 元/吨窄带，此条件可能在 1–2 个交易日内触发，需每日复核。</div>
+</div>
+
+<div class="cond">
+  <div class="if">条件 4：若<b>全国均价连续 3 日上涨</b>（以搜猪网日报口径为准，且需 Mysteel 口径同步确认）</div>
+  <div class="then">→ 现货底部初步确认，前期空单<b>止盈离场</b>；激进者可小仓位试多近月，止损 10,300。
+  <br><b>风险提示：</b>单日反弹或个别省份反弹（如 9/28 广东、北京、天津、河北小幅偏强）不构成信号——<b>必须是全国均价连续 3 日</b>，且至少两个独立口径同步。</div>
+</div>
+
+<div class="cond">
+  <div class="if">条件 5：若<b>出栏均重连续 3 周下降</b>，且散户均重跌破 145 公斤</div>
+  <div class="then">→ 压栏大猪出清接近尾声，近月供给压力缓解，<b>警惕空头集中回补</b>，空单止盈位上移。
+  <br><b>风险提示：</b>均重口径混乱（涌益 129 公斤级 vs 钢联 123 公斤级，相差近 6 公斤），<b>必须固定跟踪同一家机构序列</b>，不可跨机构比较。</div>
+</div>
+
+<div class="cond">
+  <div class="if">条件 6：若 9 月能繁母猪样本数据确认环比<b>再降 2% 以上</b>（Mysteel 口径，10 月中旬发布）</div>
+  <div class="then">→ 远月多头逻辑强化，可考虑<b>多 LH2707／空 LH2611 的跨期套利</b>（买远抛近），赚产能去化传导的时间价值。
+  <br><b>风险提示：</b>PSY 已升至 24 头以上（头部 29–32 头），「减母不减肉」会显著削弱去化的实际效果，<b>不要把能繁降幅线性映射为出栏降幅</b>。</div>
+</div>
+
+<div class="cond">
+  <div class="if">条件 7：若猪粮比跌破 4.4，且华储网公告<b>净收储</b>（非等量轮换、非出库）</div>
+  <div class="then">→ 政策底信号落地，短线空单离场。
+  <br><b>风险提示：</b>必须区分「出库」与「收储」——9/28 华储网 2,500 吨为<b>出库竞价</b>，9/15–18 的 28,400 吨为<b>等量双向轮换</b>（库内总量不变），两者都不是净收储，<b>不构成利多</b>。</div>
+</div>
+
+<div class="cond">
+  <div class="if">条件 8：若国庆前（9/29–9/30）集团场出栏节奏放缓、屠宰开工率回升至 37% 以上且现货企稳</div>
+  <div class="then">→ 节前短线反弹窗口，<b>空单减持过半，轻仓或空仓过节</b>。
+  <br><b>风险提示：</b>9/30 晚无夜盘、10/1–10/7 休市（依据上期所〔2026〕327 号推导，<b>大商所公告原文未检索到，需核实</b>）。跨节 7 天跳空风险显著，且节后需求惯性回落概率大，不宜持重仓过节。</div>
+</div>
+
+<!-- ============ 八、数据来源 ============ -->
+<h2>八、数据来源与时点标注</h2>
+<table>
+  <thead><tr><th>数据块</th><th>来源</th><th>时点</th><th>级别</th></tr></thead>
+  <tbody>
+    <tr><td>LH 各合约收盘价／成交／持仓／持仓变化</td><td>大连商品交易所日行情（生意社 futures.100ppi.com 列序解析）</td><td>2026-09-24 收盘</td><td><span class="tag t1">一手</span></td></tr>
+    <tr><td>LH 合约结构化历史行情校验</td><td>neodata 期货历史行情（含前结算／收盘／结算／持仓变化字段）</td><td>2026-09-24</td><td><span class="tag t1">一手</span></td></tr>
+    <tr><td>主力 LH2611 七日序列</td><td>Mysteel「大商所生猪期货盘面」快讯</td><td>2026-09-16 ~ 09-24</td><td><span class="tag t2">二手</span></td></tr>
+    <tr><td>9/28 早盘主力价 10,385</td><td>同花顺／猪好多网转述</td><td>2026-09-28 盘中</td><td><span class="tag t2">二手·需核实</span></td></tr>
+    <tr><td>能繁母猪 3,780 万头</td><td>农业农村部／国务院新闻办发布会</td><td>2026-07-24（Q2 末数据）</td><td><span class="tag t1">一手</span></td></tr>
+    <tr><td>中央储备冻猪肉出库 2,500 吨</td><td>华储网竞价交易公告</td><td>2026-09-28</td><td><span class="tag t1">一手</span></td></tr>
+    <tr><td>能繁样本去化（Mysteel／卓创／涌益）</td><td>各机构样本监测，经券商周报引用</td><td>2026-08</td><td><span class="tag t2">二手·需核实</span></td></tr>
+    <tr><td>猪粮比、出栏均重、冻品库容率</td><td>钢联数据／卓创／开源证券周报</td><td>2026-09-17 ~ 09-24</td><td><span class="tag t2">二手·需核实</span></td></tr>
+    <tr><td>现货全国均价、河南基准地价</td><td>搜猪网、Mysteel、中国养猪网、同花顺 iFinD</td><td>2026-09-24 ~ 09-28</td><td><span class="tag t2">二手·需核实</span></td></tr>
+    <tr><td>玉米 C2611、豆粕 M2701</td><td>大商所日行情（Mysteel 快讯 + 中财网行情页校验）</td><td>2026-09-24 收盘</td><td><span class="tag t1">一手</span></td></tr>
+    <tr><td>休市安排</td><td>上期所公告〔2026〕327 号推导；<b>大商所原文未检索到</b></td><td>—</td><td><span class="tag t2">需核实</span></td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <b>已知数据缺口与口径分歧（不回填、不估算）：</b>
+  <ul>
+    <li>河南基准交割地现货同日存在 10.40 / 10.51 / 10.58 / 10.71 / 10.79 五套读数，跨度近 400 元/吨。</li>
+    <li>全国均价 9/28 有 10.12（Mysteel）／10.21（行业综合）／10.37（中国养猪网，9/27）三套，且搜猪网实时看板方向相反（+0.20）。</li>
+    <li>冻品库容率两套口径不可比较：32.23%（钢联屠企，9/17）vs 22.29%（开源证券，9/24）。</li>
+    <li>出栏均重：涌益口径约 129 公斤级 vs 钢联／开源口径 123–128 公斤级，不可互换。</li>
+    <li>8 月全国官方能繁存栏未单独发布（非季度末），本报告不引用「8 月全国官方数」，只用 Q2 末官方数 + 第三方样本环比。</li>
+    <li>LH2703／2705／2707 的 9/16–9/22 逐日持仓在部分来源缺失，报告中未作估算填充。</li>
+    <li>持仓龙虎榜口径存疑（疑似跨合约合计），本报告一律不采用。</li>
+  </ul>
+</div>
+
+<div class="disc">
+  免责声明：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</div>
+
+</div>
+
+<script>
+var UP = '#c62828', DOWN = '#1e8e3e', ACC = '#1a4f8a', GREY = '#8d9aa6';
+
+function mk(id, opt){
+  var el = document.getElementById(id);
+  if(!el){ return; }
+  var ins = echarts.init(el);
+  ins.setOption(opt);
+  return ins;
+}
+
+function sw(b, m){
+  var box = b.parentNode.parentNode;
+  var ch = box.querySelector('.v-chart');
+  var tb = box.querySelector('.v-table');
+  var bs = box.querySelectorAll('.tg');
+  for(var i = 0; i < bs.length; i++){ bs[i].className = 'tg'; }
+  b.className = 'tg active';
+  if(m === 'chart'){
+    ch.style.display = '';
+    tb.style.display = 'none';
+    var d = ch.querySelector('[_echarts_instance_]');
+    if(d){
+      var ins = echarts.getInstanceByDom(d);
+      if(ins){ ins.resize(); }
+    }
+  } else {
+    ch.style.display = 'none';
+    tb.style.display = '';
+  }
+}
+
+var CONTRACTS = ['LH2611', 'LH2701', 'LH2703', 'LH2705', 'LH2707'];
+var CLOSE = [10655, 11600, 11495, 12525, 13270];
+var PCT = [-2.11, -2.11, -1.71, -1.46, -0.75];
+var OI = [203765, 136823, 119148, 47456, 32874];
+var OICHG = [-16148, 6938, 3668, 19, 958];
+var VOL = [142750, 51715, 21144, 9759, 5719];
+
+function barColor(v){ return v >= 0 ? UP : DOWN; }
+
+// 1. 期限结构与涨跌幅
+mk('c_term', {
+  tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+  legend: { data: ['收盘价', '收盘涨跌幅'], top: 4 },
+  grid: { left: 62, right: 62, top: 46, bottom: 34 },
+  xAxis: { type: 'category', data: CONTRACTS },
+  yAxis: [
+    { type: 'value', name: '元/吨', min: 9500, max: 14000, axisLabel: { formatter: '{value}' } },
+    { type: 'value', name: '%', min: -3, max: 1, axisLine: { lineStyle: { color: ACC } } }
+  ],
+  series: [
+    {
+      name: '收盘价', type: 'bar', barWidth: '46%',
+      data: CLOSE,
+      itemStyle: { color: '#9fb6d1' },
+      label: { show: true, position: 'top', fontSize: 11 }
+    },
+    {
+      name: '收盘涨跌幅', type: 'line', yAxisIndex: 1, symbolSize: 9,
+      data: PCT,
+      itemStyle: { color: DOWN }, lineStyle: { width: 3, color: DOWN },
+      label: { show: true, formatter: '{c}%', fontSize: 11, position: 'bottom' }
+    }
+  ]
+});
+
+// 2. 持仓量与持仓变化
+mk('c_oi', {
+  tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+  legend: { data: ['持仓量', '持仓变化'], top: 4 },
+  grid: { left: 70, right: 66, top: 46, bottom: 34 },
+  xAxis: { type: 'category', data: CONTRACTS },
+  yAxis: [
+    { type: 'value', name: '持仓量(手)' },
+    { type: 'value', name: '持仓变化(手)' }
+  ],
+  series: [
+    {
+      name: '持仓量', type: 'bar', barWidth: '44%',
+      data: OI,
+      itemStyle: { color: '#9fb6d1' },
+      label: { show: true, position: 'top', fontSize: 10 }
+    },
+    {
+      name: '持仓变化', type: 'bar', barWidth: '44%', yAxisIndex: 1,
+      data: [
+        { value: -16148, itemStyle: { color: DOWN } },
+        { value: 6938, itemStyle: { color: UP } },
+        { value: 3668, itemStyle: { color: UP } },
+        { value: 19, itemStyle: { color: UP } },
+        { value: 958, itemStyle: { color: UP } }
+      ],
+      label: { show: true, position: 'top', fontSize: 10 }
+    }
+  ]
+});
+
+// 3. 四象限
+mk('c_quad', {
+  title: {
+    text: '跌+增＝空头开仓（右下）　跌+减＝多头平仓（左下）',
+    left: 'center', top: 2, textStyle: { fontSize: 12, color: '#7b8792', fontWeight: 'normal' }
+  },
+  tooltip: { trigger: 'item', formatter: function(p){ return p.data[2] + '：涨跌幅 ' + p.data[0] + '%，持仓变化 ' + p.data[1] + ' 手'; } },
+  grid: { left: 76, right: 40, top: 40, bottom: 44 },
+  xAxis: { type: 'value', name: '收盘涨跌幅(%)', min: -3, max: 1, nameLocation: 'middle', nameGap: 26 },
+  yAxis: { type: 'value', name: '持仓变化(手)', min: -20000, max: 12000, nameLocation: 'middle', nameGap: 54 },
+  series: [{
+    type: 'scatter', symbolSize: 20,
+    data: [
+      { value: [-2.11, -16148, 'LH2611'], itemStyle: { color: DOWN } },
+      { value: [-2.11, 6938, 'LH2701'], itemStyle: { color: UP } },
+      { value: [-1.71, 3668, 'LH2703'], itemStyle: { color: UP } },
+      { value: [-1.46, 19, 'LH2705'], itemStyle: { color: UP } },
+      { value: [-0.75, 958, 'LH2707'], itemStyle: { color: UP } }
+    ],
+    label: {
+      show: true, position: 'right', fontSize: 11,
+      formatter: function(p){ return p.data.value[2]; }
+    },
+    markLine: {
+      symbol: 'none', silent: true,
+      lineStyle: { type: 'dashed', color: '#b9c2cc' },
+      data: [ { xAxis: 0 }, { yAxis: 0 } ]
+    }
+  }]
+});
+
+// 4. 主力 LH2611 七日
+mk('c_main', {
+  tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+  legend: { data: ['收盘价', '持仓量', '成交量'], top: 4 },
+  grid: { left: 66, right: 70, top: 46, bottom: 34 },
+  xAxis: { type: 'category', data: ['09-16', '09-17', '09-18', '09-21', '09-22', '09-23', '09-24'] },
+  yAxis: [
+    { type: 'value', name: '元/吨', min: 10000, max: 11400 },
+    { type: 'value', name: '手' }
+  ],
+  series: [
+    {
+      name: '收盘价', type: 'line', symbolSize: 9,
+      data: [11130, 11230, 11060, 10940, 10935, 10820, 10655],
+      itemStyle: { color: ACC }, lineStyle: { width: 3, color: ACC },
+      label: { show: true, fontSize: 10 }
+    },
+    {
+      name: '持仓量', type: 'bar', barWidth: '30%',
+      data: [220648, 209450, 219849, 220208, 220514, 219913, 203765],
+      itemStyle: { color: '#cbd8e6' }
+    },
+    {
+      name: '成交量', type: 'bar', barWidth: '30%', yAxisIndex: 1,
+      data: [141170, 108115, 143585, 140604, 132922, 126985, 142750],
+      itemStyle: { color: '#e8c9a0' }
+    }
+  ]
+});
+
+// 5. 七维雷达
+mk('c_score', {
+  tooltip: { trigger: 'item' },
+  legend: { data: ['2026-09-24 评分', '上一交易日 09-23'], top: 4 },
+  radar: {
+    center: ['50%', '56%'], radius: '64%',
+    min: -5, max: 5, splitNumber: 5,
+    axisName: { fontSize: 12, color: '#4a5560' },
+    indicator: [
+      { name: '价格动量', max: 5, min: -5 },
+      { name: '持仓变化', max: 5, min: -5 },
+      { name: '成交配合', max: 5, min: -5 },
+      { name: '期现基差', max: 5, min: -5 },
+      { name: '期限结构', max: 5, min: -5 },
+      { name: '远月持仓', max: 5, min: -5 },
+      { name: '现货端', max: 5, min: -5 }
+    ]
+  },
+  series: [{
+    type: 'radar',
+    symbolSize: 6,
+    data: [
+      {
+        name: '2026-09-24 评分',
+        value: [-4, -3, -3, 1, -2, -3.5, -3],
+        itemStyle: { color: DOWN },
+        lineStyle: { width: 2, color: DOWN },
+        areaStyle: { color: 'rgba(30,142,62,0.16)' },
+        label: { show: true, fontSize: 11, formatter: function(p){ return p.value; } }
+      },
+      {
+        name: '上一交易日 09-23',
+        value: [-1, 2.5, 0, 2, 0.5, 2, -1],
+        itemStyle: { color: '#c9a227' },
+        lineStyle: { width: 2, type: 'dashed', color: '#c9a227' },
+        areaStyle: { color: 'rgba(201,162,39,0.10)' }
+      }
+    ]
+  }]
+});
+
+// 6. 现货走势
+mk('c_spot', {
+  tooltip: { trigger: 'axis', formatter: '{b}：{c} 元/公斤' },
+  legend: { data: ['搜猪网日报口径（全国瘦肉型出栏均价）'], top: 4 },
+  grid: { left: 70, right: 40, top: 46, bottom: 34 },
+  xAxis: { type: 'category', data: ['09-16', '09-17', '09-18', '09-20', '09-21', '09-22', '09-23', '09-24'] },
+  yAxis: { type: 'value', name: '元/公斤', min: 10.3, max: 10.85, axisLabel: { formatter: function(v){ return v.toFixed(2); } } },
+  series: [{
+    name: '搜猪网日报口径（全国瘦肉型出栏均价）',
+    type: 'line', symbolSize: 9,
+    data: [10.71, 10.69, 10.60, 10.62, 10.57, 10.58, 10.55, 10.47],
+    itemStyle: { color: DOWN }, lineStyle: { width: 3, color: DOWN },
+    label: { show: true, fontSize: 10, formatter: '{c}' },
+    areaStyle: { color: 'rgba(30,142,62,0.10)' }
+  }]
+});
+
+// 7. 成本端
+mk('c_cost', {
+  tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
+  legend: { data: ['收盘价(元/吨)', '涨跌幅(%)'], top: 4 },
+  grid: { left: 70, right: 66, top: 46, bottom: 34 },
+  xAxis: { type: 'category', data: ['玉米 C2611', '豆粕 M2701'] },
+  yAxis: [
+    { type: 'value', name: '元/吨', min: 0, max: 4000 },
+    { type: 'value', name: '%', min: -1, max: 1 }
+  ],
+  series: [
+    {
+      name: '收盘价(元/吨)', type: 'bar', barWidth: '42%',
+      data: [2181, 3426],
+      itemStyle: { color: '#9fb6d1' },
+      label: { show: true, position: 'top', fontSize: 11 }
+    },
+    {
+      name: '涨跌幅(%)', type: 'bar', barWidth: '42%', yAxisIndex: 1,
+      data: [
+        { value: -0.14, itemStyle: { color: DOWN } },
+        { value: 0.35, itemStyle: { color: UP } }
+      ],
+      label: { show: true, position: 'top', fontSize: 11, formatter: '{c}%' }
+    }
+  ]
+});
+
+window.addEventListener('resize', function(){
+  var ids = ['c_term', 'c_oi', 'c_quad', 'c_main', 'c_score', 'c_spot', 'c_cost'];
+  for(var i = 0; i < ids.length; i++){
+    var el = document.getElementById(ids[i]);
+    if(el){
+      var ins = echarts.getInstanceByDom(el);
+      if(ins){ ins.resize(); }
+    }
+  }
+});
+</script>
+</body>
+</html>

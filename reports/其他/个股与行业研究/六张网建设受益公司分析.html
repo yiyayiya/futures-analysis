@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>"六张网"建设全景图：政策、受益公司与盈利预测</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif; background: #f5f6f8; color: #1f2733; line-height: 1.75; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 60px; }
+  .header { background: linear-gradient(135deg, #0e3a66 0%, #155a9e 100%); color: #fff; border-radius: 14px; padding: 34px 38px; margin-bottom: 22px; }
+  .header h1 { font-size: 27px; font-weight: 700; letter-spacing: 1px; margin-bottom: 10px; }
+  .header .sub { font-size: 14px; opacity: .88; }
+  .header .meta { margin-top: 14px; font-size: 12.5px; opacity: .75; }
+  .card { background: #fff; border-radius: 12px; padding: 26px 30px; margin-bottom: 20px; box-shadow: 0 1px 4px rgba(15,35,70,.06); }
+  h2.sec { font-size: 20px; font-weight: 700; color: #0e3a66; border-left: 5px solid #c8102e; padding-left: 12px; margin-bottom: 16px; }
+  h3.sub { font-size: 16px; font-weight: 600; color: #155a9e; margin: 18px 0 8px; }
+  .tldr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+  .tldr .kpi { background: #f0f5fb; border-radius: 10px; padding: 16px 18px; text-align: center; }
+  .tldr .kpi .num { font-size: 26px; font-weight: 800; color: #c8102e; }
+  .tldr .kpi .lab { font-size: 12.5px; color: #5a6b80; margin-top: 4px; }
+  .tldr .kpi.blue .num { color: #155a9e; }
+  .keybox { background: #fff7f0; border: 1px solid #f3d9bd; border-radius: 10px; padding: 14px 18px; font-size: 14px; margin-top: 14px; }
+  .keybox b { color: #b3541e; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0 6px; }
+  th { background: #0e3a66; color: #fff; padding: 8px 9px; text-align: left; font-weight: 600; white-space: nowrap; }
+  td { padding: 7px 9px; border-bottom: 1px solid #e8ecf2; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .pos { color: #c8102e; font-weight: 600; }
+  .neg { color: #0a8a4a; font-weight: 600; }
+  .tag { display: inline-block; background: #eaf2fb; color: #155a9e; border-radius: 4px; padding: 1px 7px; font-size: 11.5px; margin-right: 4px; white-space: nowrap; }
+  .badge { display: inline-block; background: #c8102e; color: #fff; border-radius: 20px; padding: 2px 12px; font-size: 12.5px; font-weight: 600; margin-left: 8px; vertical-align: middle; }
+  .badge.blue { background: #155a9e; }
+  .reason { font-size: 13.5px; color: #3a4657; margin: 6px 0 2px; }
+  .note { font-size: 12px; color: #8494a7; margin-top: 8px; }
+  .src { font-size: 11.5px; color: #98a5b5; margin-top: 10px; border-top: 1px dashed #dde3ea; padding-top: 8px; }
+  .src a { color: #155a9e; text-decoration: none; }
+  .chart { width: 100%; height: 360px; margin: 14px 0; }
+  .risk li { margin: 6px 0 6px 20px; font-size: 13.5px; }
+  .disclaimer { background: #f2f4f7; border-radius: 10px; padding: 16px 20px; font-size: 12.5px; color: #5a6b80; margin-top: 18px; }
+  .footer { text-align: center; font-size: 12px; color: #98a5b5; margin-top: 26px; }
+  .timeline { position: relative; margin: 10px 0 4px 6px; padding-left: 22px; border-left: 2px solid #cdd9e6; }
+  .timeline .titem { position: relative; margin-bottom: 13px; }
+  .timeline .titem::before { content: ""; position: absolute; left: -28px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: #c8102e; border: 2px solid #fff; box-shadow: 0 0 0 2px #c8102e; }
+  .timeline .tdate { font-weight: 700; color: #0e3a66; font-size: 13.5px; }
+  .timeline .tdesc { font-size: 13.5px; color: #3a4657; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="header">
+  <h1>"六张网"建设全景图：政策脉络、受益公司与盈利预测</h1>
+  <div class="sub">水网 · 新型电网 · 算力网 · 新一代通信网 · 城市地下管网 · 物流网 —— "十五五"现代化基础设施体系核心工程</div>
+  <div class="meta">报告日期：2026-08-26 ｜ 盈利预测为机构一致预期（2026–2028E，归母净利润口径）｜ 数据截至 2026-08-26</div>
+</div>
+
+<div class="card">
+  <h2 class="sec">TL;DR 核心结论</h2>
+  <div class="tldr">
+    <div class="kpi"><div class="num">6 张</div><div class="lab">国家级网络工程<br>（"十五五"规划纲要 23 项工程核心）</div></div>
+    <div class="kpi"><div class="num">约26万亿</div><div class="lab">"十五五"总投资规模<br>（国家发改委估算）</div></div>
+    <div class="kpi blue"><div class="num">超7万亿</div><div class="lab">2026 年单年投资<br>（国家发改委估算）</div></div>
+  </div>
+  <div class="keybox">
+    <b>一句话结论：</b>"六张网"是"十五五"确定性最高、体量最大的国家级基建主线——2026 年 3 月两会首次纳入顶层部署、4 月与 7 月政治局会议两度加码、8 月发改委连续开会落地投融资机制，政策强度持续上行。<b>业绩兑现排序：算力网（光模块 2026E 净利增速 +77%～+216%）＞ 新型电网（思源/平高 24%～38%）＞ 通信网（光缆高增但估值已高）＞ 水网/管网/物流网（个位数至低双位数，防御属性）</b>。弹性最大的是算力网，确定性最强的是新型电网（特高压招标已超去年全年），低估值防御选水网央企与物流龙头。
+  </div>
+</div>
+
+<div class="card">
+  <h2 class="sec">一、政策脉络：从顶层部署到投融资落地</h2>
+  <div class="timeline">
+    <div class="titem"><div class="tdate">2026年3月 · 全国两会</div><div class="tdesc">发改委主任郑栅洁公开提出"六张网"及重点领域今年投资超 7 万亿元，"六张网"首次纳入国家顶层部署。</div></div>
+    <div class="titem"><div class="tdate">2026年4月28日 · 中央政治局会议</div><div class="tdesc">明确"加强水网、新型电网、算力网、新一代通信网、城市地下管网、物流网等规划建设"，上升为国家战略部署。</div></div>
+    <div class="titem"><div class="tdate">2026年7月30日 · 中央政治局会议</div><div class="tdesc">进一步要求"扎实推进'六张网'规划建设"，推动从规划阶段转向形成实物工作量。</div></div>
+    <div class="titem"><div class="tdate">2026年8月3日 · 发改委/能源局</div><div class="tdesc">发布《新型电力系统建设"十五五"规划》，明确主配微协同的新型电网建设路径。</div></div>
+    <div class="titem"><div class="tdate">2026年8月19日 · 重大项目协调调度机制会</div><div class="tdesc">建立算力网、新型电网、新一代通信网"2+3+N"协调机制（2家电网+3家电信运营商+N家算力企业）。</div></div>
+    <div class="titem"><div class="tdate">2026年8月25日 · "六网协同"协调推进工作会</div><div class="tdesc">专题研究多元化投融资模式，分类细化财政、金融、投资、价格支持政策；2026 年新增专项债额度 4.4 万亿元形成资金支撑。</div></div>
+  </div>
+  <p class="reason">政策增量解读：①"六张网"为<b>首次进入国家顶层部署的新口径</b>，非旧政策重复；②执行工具明确——专项债（2026 年额度 4.4 万亿、下半年发行约 2.3 万亿）、新型政策性金融工具、价格机制改革、吸引民间资本（上半年水网民间资本 108 亿元，同比 +85.8%）；③发改委明确"每张网精准制定专项规划或实施方案"，项目落地路径清晰。机构测算"十五五"期间投资乘数效应可达 52 万亿元。</p>
+  <p class="src">来源：国家发改委官网（2026-08-24）、中国经济网/上海证券报（2026-08-26）、界面新闻（2026-08-25）、人民网财经（2026-08-08）、央视财经（2026-06-25）</p>
+</div>
+
+<div class="card">
+  <h2 class="sec">二、六张网投资版图：钱投向哪里</h2>
+  <div id="chart1" class="chart"></div>
+  <p class="reason">各网投资规模（"十五五"期间）：国家水网<b>超 6 万亿元</b>（新增 300 万+就业岗位）；新型电网<b>超 5 万亿元</b>（带动上下游总规模超 10 万亿元）；城市地下管网<b>约 5 万亿元</b>（建设改造约 77 万公里，撬动 GDP 约 7.5–10 万亿元）；算力网<b>新增直接投资 4 万亿元</b>（以企业投资为主）。新一代通信网官方口径为"未来五年带动上下游总产出约 7 万亿元"（将建设 50 万个 5G-A 基站，拉动 GDP 约 1.5 个百分点，非直接投资口径）；物流网官方未单列投资总额（目标为"十五五"末综合立体交通网主骨架建成率 95%、降低全社会物流成本）。仅水网+电网+管网三项合计即超 16 万亿元。</p>
+  <p class="src">来源：央视财经（2026-06-25）、人民网财经（2026-08-08）、证券时报（2026-08）、泰安市发改委"十五五"期间"六张网"政策解读（2026-08-17）。注：部分媒体/自媒体流传的"总投资 35 万亿""各环节投资占比"等口径未经官方确认，本报告不予采信。</p>
+</div>
+
+<div class="card">
+  <h2 class="sec">三、国家水网 <span class="badge">十五五投资超6万亿</span></h2>
+  <h3 class="sub">受益逻辑</h3>
+  <p class="reason">以重大引调水工程（南水北调中线引江补汉等）、江河防洪减灾、城乡供排水体系为主体。订单主体是水利水电设计施工央企与管材供应商，资金来源以财政/专项债为主，<b>逆周期属性最强、业绩弹性温和但确定性高</b>。上半年水网建设吸引民间资本超 108 亿元（同比 +85.8%）。</p>
+  <table>
+    <tr><th>公司（代码）</th><th>利好理由</th><th>最新业绩</th><th>2026E 净利<br>(增速)</th><th>2027E<br>(增速)</th><th>2028E<br>(增速)</th></tr>
+    <tr><td><b>中国电建</b><br><span class="tag">601669</span></td><td>全球最大水利水电工程承包商，独家中标引江补汉（合同近 120 亿元）等国家级工程，水利+绿电（控股装机超 4200 万千瓦）双轮驱动</td><td>26Q1 营收 1450.7 亿(+1.7%)<br>归母净利 19.5 亿(-25.6%)</td><td class="pos">101.5 亿 (+1.4%)</td><td class="pos">105.5 亿 (+4.0%)</td><td class="pos">113.3 亿 (+7.4%)</td></tr>
+    <tr><td><b>中国能建</b><br><span class="tag">601868</span></td><td>能源基建+水利+地下管网全产业链央企，绿电与水利双赛道卡位</td><td>26Q1 营收 1020 亿<br>归母净利 14.5 亿(-9.8%)</td><td class="pos">66.6 亿 (+14.1%)</td><td class="pos">72.1 亿 (+8.2%)</td><td class="pos">77.6 亿 (+7.7%)</td></tr>
+    <tr><td><b>新兴铸管</b><br><span class="tag">000778</span></td><td>球墨铸铁管龙头，市政供水/排水管道核心供应商，直接受益城乡供水一体化与管网改造</td><td>26H1 营收 211.3 亿(+19.2%)<br>归母净利 3.7 亿(-8.0%)</td><td class="neg">8.0 亿 (-15.9%)</td><td class="pos">9.0 亿 (+12.3%)</td><td class="pos">10.1 亿 (+13.1%)</td></tr>
+    <tr><td><b>青龙管业</b><br><span class="tag">002457</span></td><td>PCCP 输水管道龙头（媒体梳理市占率约 24%，需核实），水网+地下管网双受益</td><td>26H1 归母净利 0.15 亿(+7.6%)</td><td colspan="3">机构覆盖不足，无一致预期</td></tr>
+  </table>
+  <p class="note">其他关注：粤水电、韩建河山、国统股份（管材）；大禹节水（灌区智慧节水）；辰安科技（智慧水利平台）。</p>
+  <p class="src">业绩来源：公司 2026 年一季报/中报；盈利预测：机构一致预期（westock 汇总，2026-08）；标的梳理参考证券时报·数据宝（2026-08）。</p>
+</div>
+
+<div class="card">
+  <h2 class="sec">四、新型电网 <span class="badge">十五五投资超5万亿</span></h2>
+  <h3 class="sub">受益逻辑</h3>
+  <p class="reason">"十五五"投资体量大、资本开支能见度最高的方向：特高压跨区输电（支撑新能源消纳）+ 配网智能化 + 源网荷储一体化三层架构。8 月 3 日《新型电力系统建设"十五五"规划》已落地。2026 年国网上半年固定资产投资超 3100 亿元（同比 +12.6%），特高压项目集中核准开工——2026 年特高压招标中，五大设备龙头合计中标 292.61 亿元、已超去年全年；大连电瓷上半年净利预增 201%–286% 印证行业景气。</p>
+  <table>
+    <tr><th>公司（代码）</th><th>利好理由</th><th>最新业绩</th><th>2026E 净利<br>(增速)</th><th>2027E<br>(增速)</th><th>2028E<br>(增速)</th></tr>
+    <tr><td><b>国电南瑞</b><br><span class="tag">600406</span></td><td>电网二次设备/调度自动化绝对龙头（媒体梳理直流控制保护市占率约 75%，需核实），国网体系核心供应商，特高压+电网数字化+调度全栈能力</td><td>26Q1 营收 95.6 亿(+7.5%)<br>归母净利 7.2 亿(+6.0%)</td><td class="pos">92.4 亿 (+11.6%)</td><td class="pos">102.9 亿 (+11.5%)</td><td class="pos">114.8 亿 (+11.5%)</td></tr>
+    <tr><td><b>思源电气</b><br><span class="tag">002028</span></td><td>民营输配电设备龙头，智能开关/互感器份额领先，网内招标+海外市场双轮驱动，成长性板块内最突出</td><td>26H1 营收 108.0 亿(+27.0%)<br>归母净利 14.6 亿(+13.2%)</td><td class="pos">42.1 亿 (+33.6%)</td><td class="pos">58.2 亿 (+38.2%)</td><td class="pos">76.9 亿 (+32.2%)</td></tr>
+    <tr><td><b>平高电气</b><br><span class="tag">600312</span></td><td>特高压 GIS 组合电器核心供应商，深度参与国网所有重大特高压工程，2026 年特高压核心标段中标超 23 亿元</td><td>26H1 归母净利 8.2 亿(+22.9%)</td><td class="pos">14.0 亿 (+25.1%)</td><td class="pos">17.4 亿 (+24.0%)</td><td class="pos">20.0 亿 (+15.2%)</td></tr>
+    <tr><td><b>特变电工</b><br><span class="tag">600089</span></td><td>全球唯一量产 ±1100kV 特高压直流换流变压器（媒体梳理市占率约 32%，需核实），输变电+新能源+硅料多轮驱动，2027–28 盈利预期大幅上修</td><td>26H1 归母净利 25.5 亿(-19.8%)</td><td class="pos">65.3 亿 (+9.7%)</td><td class="pos">83.7 亿 (+28.1%)</td><td class="pos">119.6 亿 (+42.9%)</td></tr>
+    <tr><td><b>许继电气</b><br><span class="tag">000400</span></td><td>特高压换流阀市占率 40%+（媒体梳理口径，需核实），柔直技术核心标的；智能电表业务短期承压拖累当期业绩</td><td>26H1 归母净利 4.2 亿(-34.4%)</td><td class="pos">12.3 亿 (+5.2%)</td><td class="pos">15.5 亿 (+26.4%)</td><td class="pos">17.9 亿 (+15.0%)</td></tr>
+  </table>
+  <p class="note">其他关注：中国西电（特高压一次设备）、大连电瓷（绝缘子，26H1 净利预增 201%–286%）、南网科技、四方股份、林洋能源（智能电表）、金盘科技（干变/储能）。</p>
+  <p class="src">业绩来源：公司 2026 年一季报/中报、业绩预告；盈利预测：机构一致预期（westock 汇总，2026-08）；行业数据：国家电网（2026H1 投资超 3100 亿元）、证券时报（2026-08）。</p>
+</div>
+
+<div class="card">
+  <h2 class="sec">五、算力网 <span class="badge blue">十五五新增直接投资4万亿</span></h2>
+  <h3 class="sub">受益逻辑</h3>
+  <p class="reason">成长弹性最鲜明的方向：全国一体化算力网（"8+10+3"枢纽布局），截至 2026 年 3 月底全国智算规模已达 188 万 P。需求由 AI 大模型训练/推理直接驱动，<b>光模块、AI 服务器、液冷、IDC 订单能见度最高、业绩兑现最快</b>，且投资以企业为主（民间投资空间大）。光模块"易中天"组合 2026H1 合计净利约 224 亿元；政策红利已在财务报表中体现。</p>
+  <table>
+    <tr><th>公司（代码）</th><th>利好理由</th><th>最新业绩</th><th>2026E 净利<br>(增速)</th><th>2027E<br>(增速)</th><th>2028E<br>(增速)</th></tr>
+    <tr><td><b>中际旭创</b><br><span class="tag">300308</span></td><td>全球光模块龙头，800G/1.6T 市占率第一，订单能见度至 2027 年底，六张网中业绩兑现最猛的标的</td><td>26H1 营收 417.8 亿(+182.5%)<br>归母净利 136.5 亿(+241.7%)</td><td class="pos">341.3 亿 (+216.1%)</td><td class="pos">656.5 亿 (+92.3%)</td><td class="pos">948.7 亿 (+44.5%)</td></tr>
+    <tr><td><b>新易盛</b><br><span class="tag">300502</span></td><td>高速光模块头部厂商，1.6T 加速放量，深度绑定海外算力资本开支</td><td>26H1 营收 209.1 亿(+100.3%)<br>归母净利 75.3 亿(+91.0%)</td><td class="pos">207.1 亿 (+117.3%)</td><td class="pos">345.9 亿 (+67.0%)</td><td class="pos">491.2 亿 (+42.0%)</td></tr>
+    <tr><td><b>天孚通信</b><br><span class="tag">300394</span></td><td>光器件/光引擎平台型公司，CPO 核心卡位，绑定 AI 算力集群；8 月以来获 67 家机构调研</td><td>26H1 归母净利 12.0 亿(+33.9%)</td><td class="pos">35.8 亿 (+77.5%)</td><td class="pos">59.6 亿 (+66.5%)</td><td class="pos">89.8 亿 (+50.6%)</td></tr>
+    <tr><td><b>浪潮信息</b><br><span class="tag">000977</span></td><td>国内 AI 服务器市占率第一，液冷服务器连续四年国内第一；8 月融资净买入 6.24 亿元居概念股前列</td><td>26Q1 归母净利 6.1 亿(+30.7%)</td><td class="pos">46.0 亿 (+90.6%)</td><td class="pos">63.5 亿 (+38.0%)</td><td class="pos">83.6 亿 (+31.8%)</td></tr>
+    <tr><td><b>中科曙光</b><br><span class="tag">603019</span></td><td>国产算力"国家队"，中国首个全国产十万卡 AI 超集群"曙光8000"已接入国家超算互联网，国产替代+算力基建双红利</td><td>26Q1 归母净利 2.3 亿(+22.2%)</td><td class="pos">31.0 亿 (+42.6%)</td><td class="pos">41.0 亿 (+32.0%)</td><td class="pos">55.8 亿 (+36.3%)</td></tr>
+    <tr><td><b>润泽科技</b><br><span class="tag">300442</span></td><td>AIDC 智算中心运营龙头（京津冀枢纽），算力租赁需求拉动；2026E 下滑主因上年高基数与折旧压力</td><td>26Q1 归母净利 5.8 亿(+35.4%)</td><td class="neg">32.3 亿 (-36.1%)</td><td class="pos">42.2 亿 (+30.9%)</td><td class="pos">54.6 亿 (+29.4%)</td></tr>
+  </table>
+  <p class="note">其他关注：工业富联（601138，26H1 数据中心高速网络营收同比 +100%、800G 以上交换机出货 +140%）、寒武纪（688256，8 月融资净买入 6.84 亿）、海光信息、宝信软件、英维克（液冷）、数据港。</p>
+  <p class="src">业绩来源：公司 2026 年一季报/中报；盈利预测：机构一致预期（westock 汇总，2026-08）；行业数据：国家发改委（智算 188 万 P）、证券时报（2026-08）。</p>
+</div>
+
+<div class="card">
+  <h2 class="sec">六、新一代通信网 <span class="badge blue">带动上下游总产出约7万亿</span></h2>
+  <h3 class="sub">受益逻辑</h3>
+  <p class="reason">5G-A 规模商用（"十五五"将建设 50 万个 5G-A 基站）+ 万兆光网 + 卫星互联网组网，为 6G 预研奠基；未来五年预计带动上下游总产出约 7 万亿元、拉动 GDP 增长约 1.5 个百分点。建设主体是三大运营商与设备商，<b>弹性环节在光纤光缆（AI 算力拉动光缆/海缆需求）与卫星互联网</b>。</p>
+  <table>
+    <tr><th>公司（代码）</th><th>利好理由</th><th>最新业绩</th><th>2026E 净利<br>(增速)</th><th>2027E<br>(增速)</th><th>2028E<br>(增速)</th></tr>
+    <tr><td><b>长飞光纤</b><br><span class="tag">601869</span></td><td>光纤光缆全球龙头，受益万兆光网建设与 AI 算力对光纤/空芯光纤需求；2026 年业绩爆发含低基数与产品结构升级因素</td><td>26H1 营收 98.1 亿<br>归母净利 29.3 亿(+888.9%)</td><td class="pos">85.4 亿 (+949.4%)</td><td class="pos">128.7 亿 (+50.8%)</td><td class="pos">167.0 亿 (+29.7%)</td></tr>
+    <tr><td><b>亨通光电</b><br><span class="tag">600487</span></td><td>光纤光缆+海洋通信+电力线缆+AI 算力光互联，横跨通信网/算力网/电网三张网的"多网协同"标的</td><td>26Q1 归母净利 11.1 亿(+98.5%)</td><td class="pos">80.3 亿 (+199.5%)</td><td class="pos">94.4 亿 (+17.6%)</td><td class="pos">107.9 亿 (+14.3%)</td></tr>
+    <tr><td><b>中兴通讯</b><br><span class="tag">000063</span></td><td>全球前四通信设备商，5G-A/6G 标准主力，算力服务器第二曲线；当期净利下滑主因毛利率承压，2027 年起预期修复</td><td>26H1 营收 780.3 亿<br>归母净利 27.5 亿(-45.6%)</td><td class="neg">54.5 亿 (-2.9%)</td><td class="pos">62.9 亿 (+15.3%)</td><td class="pos">73.3 亿 (+16.5%)</td></tr>
+    <tr><td><b>中国卫通</b><br><span class="tag">601698</span></td><td>国内唯一拥有自主可控商用通信卫星资源的基础电信运营商，卫星互联网"国家队"；盈利体量小，属主题弹性标的</td><td>26H1 归母净利 1.1 亿(-37.4%)</td><td class="pos">5.6 亿 (+26.2%)</td><td class="pos">7.4 亿 (+32.7%)</td><td class="pos">9.9 亿 (+33.7%)</td></tr>
+  </table>
+  <p class="note">其他关注：烽火通信、信科移动（5G-A/6G 设备与标准）、中国卫星（小卫星制造）、铖昌科技（星载相控阵 T/R 芯片）、通宇通讯（天线）；"2+3+N"机制中三大运营商（中国移动 600941、中国电信 601728、中国联通 600050）为建设主体。</p>
+  <p class="src">业绩来源：公司 2026 年一季报/中报；盈利预测：机构一致预期（westock 汇总，2026-08）；行业数据：央视财经（2026-06-25）。</p>
+</div>
+
+<div class="card">
+  <h2 class="sec">七、城市地下管网 <span class="badge">十五五投资约5万亿 / 77万公里</span></h2>
+  <h3 class="sub">受益逻辑</h3>
+  <p class="reason">"十五五"期间建设改造燃气、供排水、供热等管网约 77 万公里，带动投资约 5 万亿元、撬动 GDP 约 7.5–10 万亿元，年均带动就业约 280 万人。属<b>补民生短板的安全刚需方向</b>，资金以国债/专项债为主、订单确定性高，但业绩弹性中等——管材看量、检测修复与智慧监测看渗透率提升。</p>
+  <table>
+    <tr><th>公司（代码）</th><th>利好理由</th><th>最新业绩</th><th>2026E 净利<br>(增速)</th><th>2027E<br>(增速)</th><th>2028E<br>(增速)</th></tr>
+    <tr><td><b>隧道股份</b><br><span class="tag">600820</span></td><td>地下工程领军者，城市综合管廊建设核心企业，非开挖施工技术优势明显</td><td>26Q1 归母净利 3.0 亿(-10.1%)</td><td class="pos">23.8 亿 (+7.7%)</td><td class="pos">24.8 亿 (+4.2%)</td><td class="pos">27.1 亿 (+9.0%)</td></tr>
+    <tr><td><b>东宏股份</b><br><span class="tag">603856</span></td><td>水利工程管道（钢丝网骨架管等）供应商，水利水务收入占比高，水网+管网双受益</td><td>26H1 营收 10.7 亿<br>归母净利 1.0 亿(+1.1%)</td><td class="neg">1.8 亿 (-27.2%)</td><td class="pos">2.2 亿 (+23.6%)</td><td class="pos">2.7 亿 (+21.9%)</td></tr>
+    <tr><td><b>汉威科技</b><br><span class="tag">300007</span></td><td>燃气/供排水管网传感器与智慧监测龙头，媒体梳理其管线传感器订单排产至年底、核心产品增速超 30%（公司交流口径，需核实）</td><td>26Q1 归母净利 0.25 亿(+46.1%)</td><td colspan="3">机构覆盖不足，无一致预期</td></tr>
+  </table>
+  <p class="note">其他关注：伟星新材（002372，塑料管道龙头，8 月获 84 家机构调研、与密尔克卫并列第一）、友发集团（601686，焊接钢管，公司称"六张网"带来需求增量）、中国建筑（综合管廊施工龙头）、上海建工、纳川股份、数字政通（智慧管网）、誉帆科技（管网修复）。</p>
+  <p class="src">业绩来源：公司 2026 年一季报/中报；盈利预测：机构一致预期（westock 汇总，2026-08）；行业数据：央视财经（2026-06-25）、同花顺财经（2026-08-21）。</p>
+</div>
+
+<div class="card">
+  <h2 class="sec">八、物流网 <span class="badge blue">通道+枢纽+网络体系</span></h2>
+  <h3 class="sub">受益逻辑</h3>
+  <p class="reason">构建"通道+枢纽+网络"现代物流运行体系（181 个国家物流枢纽互联），目标是降低全社会物流成本，"十五五"末综合立体交通网主骨架建成率 95%。官方未单列投资总额，<b>业绩成长性在六网中最温和，属低估值防御配置</b>；弹性环节在智能仓储装备与冷链。</p>
+  <table>
+    <tr><th>公司（代码）</th><th>利好理由</th><th>最新业绩</th><th>2026E 净利<br>(增速)</th><th>2027E<br>(增速)</th><th>2028E<br>(增速)</th></tr>
+    <tr><td><b>顺丰控股</b><br><span class="tag">002352</span></td><td>综合物流龙头，航空货运+冷链物流+枢纽网络布局最完整，直接受益国家物流枢纽与骨干冷链基地建设</td><td>26Q1 营收 741.4 亿<br>归母净利 25.3 亿(+13.1%)</td><td class="pos">124.6 亿 (+12.1%)</td><td class="pos">142.4 亿 (+14.3%)</td><td class="pos">159.2 亿 (+11.8%)</td></tr>
+    <tr><td><b>中国外运</b><br><span class="tag">601598</span></td><td>货代与跨境物流央企，国际物流通道建设核心受益者</td><td>26Q1 归母净利 6.8 亿(+5.7%)</td><td class="neg">35.2 亿 (-12.4%)</td><td class="pos">38.9 亿 (+10.3%)</td><td>—</td></tr>
+    <tr><td><b>今天国际</b><br><span class="tag">300532</span></td><td>智能仓储自动化系统集成商，受益智慧物流与智能仓储建设，板块内弹性相对较高的小市值标的</td><td>26Q1 归母净利 0.5 亿(-26.0%)</td><td class="pos">2.6 亿 (+10.2%)</td><td class="pos">3.2 亿 (+23.9%)</td><td class="pos">4.3 亿 (+33.0%)</td></tr>
+  </table>
+  <p class="note">其他关注：密尔克卫（603713，8 月获 84 家机构调研并列第一）、中储股份（600787，全国性仓储网络）、铁龙物流（多式联运）、音飞储存（智能仓储）、中国交建（物流枢纽基建）。</p>
+  <p class="src">业绩来源：公司 2026 年一季报/中报；盈利预测：机构一致预期（westock 汇总，2026-08）；行业数据：人民网财经（2026-08-08）。</p>
+</div>
+
+<div class="card">
+  <h2 class="sec">九、横向对比：谁的盈利弹性最大（2026–2028E 归母净利一致预期增速）</h2>
+  <div id="chart2" class="chart"></div>
+  <p class="reason">注：长飞光纤（2026E +949%，低基数）、亨通光电（2026E +199.5%）因增速极端未入图，详见上文各表。一致预期通常仅覆盖未来 2–3 年，"十五五"后段（2029–2030 年）暂无公开一致预期，上表即当前市场可验证的预测窗口。</p>
+  <h3 class="sub">分档结论（按一致预期归母净利增速与确定性综合）</h3>
+  <table>
+    <tr><th>档位</th><th>方向</th><th>代表公司</th><th>2026–2028E 净利增速特征</th><th>定价逻辑与风险</th></tr>
+    <tr><td><b>高弹性·兑现中</b></td><td>算力网</td><td>中际旭创、新易盛、天孚通信、浪潮信息</td><td>2026E +77%～+216%，2027–28 仍保持 30%–92%</td><td>业绩已在报表兑现，但 PE(TTM) 43–120 倍已充分定价；需警惕海外算力资本开支波动与估值回调</td></tr>
+    <tr><td><b>高确定性</b></td><td>新型电网</td><td>国电南瑞、平高电气、思源电气</td><td>三年净利复合 +11%～+38%，订单能见度最高（特高压招标超去年全年）</td><td>估值 20–40 倍合理区间，业绩支撑扎实；关注招标节奏与原材料价格</td></tr>
+    <tr><td><b>弹性与估值平衡</b></td><td>通信网（光缆/海缆）</td><td>长飞光纤、亨通光电</td><td>2026E 低基数爆发（+199%～+949%），2027–28 回归 +14%～+51%</td><td>AI 拉动光纤需求逻辑硬，但估值已抬升（长飞 PE 95 倍）；运营商资本开支下行压制主设备商</td></tr>
+    <tr><td><b>稳健防御</b></td><td>水网/管网/物流网</td><td>中国电建、隧道股份、顺丰控股、中国能建</td><td>三年净利复合 +2%～+13%，个位数至低双位数</td><td>PE 8–19 倍为六网最低，逆周期防御+央企订单确定性；弹性有限、回款周期长</td></tr>
+  </table>
+  <p class="reason"><b>未被充分定价的点：</b>①"六网协同"逻辑——横跨多张网的公司（亨通光电：通信+算力+电网；中国电建：水网+电网+管网；中国能建：能源+水利+管网）享受复合需求，市场多按单一行业给估值；②特高压设备商 2026 年招标已超去年全年，但部分公司（许继电气）当期报表仍在消化电表降价，市场对"订单→收入"的时滞定价不充分；③反向声音：财通证券提示"六张网"投资节奏呈"前高后稳"，2026Q3 或迎施工高峰，若下半年广义财政支出提速不及预期，订单落地节奏可能低于市场乐观假设。</p>
+</div>
+
+<div class="card">
+  <h2 class="sec">十、风险提示</h2>
+  <ul class="risk">
+    <li><b>政策落地节奏风险：</b>"六张网"为五年期顶层规划，项目分批开工、订单转化为收入存在时滞；若专项债发行/财政支出提速不及预期，当期业绩可能低于乐观假设。</li>
+    <li><b>算力板块高位波动风险：</b>光模块/AI 服务器前期涨幅大、机构持仓集中，一致预期隐含的高增长若因海外算力资本开支或技术路线（如 CPO 替代节奏）变化而下修，估值弹性同样巨大。</li>
+    <li><b>基建央企盈利质量风险：</b>水利工程回款周期长，中国电建 26Q1 净利同比 -25.6% 显示盈利压力仍在，低估值并不自动等于安全边际。</li>
+    <li><b>数据口径风险：</b>文中市占率等部分数据为媒体梳理口径（已标注"需核实"）；一致预期为机构综合预测，非公司指引，存在覆盖机构不足导致的偏差（青龙管业、汉威科技、中储股份等无一致预期）。</li>
+    <li><b>重复建设与统筹风险：</b>发改委强调"多网协同、软硬协同"，若跨部门统筹不畅，部分地区算力/枢纽设施存在利用率和回报率不达预期的可能。</li>
+  </ul>
+  <div class="disclaimer">
+    <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。<br><br>
+    <b>数据来源汇总：</b>①政策与投资规模：国家发改委官网（2026-08-24）、中国经济网/上海证券报（2026-08-26）、界面新闻（2026-08-25）、人民网财经（2026-08-08）、央视财经（2026-06-25）、证券时报（2026-08）；②公司业绩：各公司 2026 年一季报/中报及业绩预告（via westock 金融数据，截至 2026-08-26）；③盈利预测：机构一致预期（westock 汇总，2026-08，覆盖 2026–2028E）；④标的梳理：证券时报·数据宝、同花顺财经（2026-08-21）等公开媒体（非一手来源，需核实原文）。
+  </div>
+</div>
+
+<div class="footer">"六张网"建设全景研报 ｜ 生成日期 2026-08-26 ｜ 仅供研究参考，不构成投资建议</div>
+
+
+</div>
+
+<script>
+var c1 = echarts.init(document.getElementById('chart1'));
+c1.setOption({
+  title: { text: '"六张网"十五五期间投资规模（万亿元，官方口径）', left: 'center', textStyle: { fontSize: 15, color: '#1f2733' } },
+  tooltip: { trigger: 'axis' },
+  grid: { left: 60, right: 40, bottom: 60, top: 60 },
+  xAxis: { type: 'category', data: ['国家水网', '新型电网', '城市地下管网', '算力网(新增直接投资)'], axisLabel: { fontSize: 12, interval: 0 } },
+  yAxis: { type: 'value', name: '万亿元' },
+  series: [{
+    type: 'bar',
+    barWidth: '46%',
+    data: [
+      { value: 6, itemStyle: { color: '#155a9e' } },
+      { value: 5, itemStyle: { color: '#2e7bb8' } },
+      { value: 5, itemStyle: { color: '#4a97cf' } },
+      { value: 4, itemStyle: { color: '#c8102e' } }
+    ],
+    label: { show: true, position: 'top', fontSize: 13, fontWeight: 'bold', color: '#1f2733', formatter: '{c} 万亿+' }
+  }]
+});
+
+var c2 = echarts.init(document.getElementById('chart2'));
+c2.setOption({
+  title: { text: '核心受益公司 2026–2028E 归母净利一致预期增速（%）', left: 'center', textStyle: { fontSize: 15, color: '#1f2733' } },
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['2026E', '2027E', '2028E'], top: 30 },
+  grid: { left: 60, right: 30, bottom: 80, top: 70 },
+  xAxis: { type: 'category', data: ['中际旭创', '新易盛', '浪潮信息', '天孚通信', '中科曙光', '思源电气', '平高电气', '顺丰控股', '国电南瑞', '特变电工'], axisLabel: { fontSize: 11, interval: 0, rotate: 35 } },
+  yAxis: { type: 'value', name: '净利同比(%)' },
+  series: [
+    { name: '2026E', type: 'bar', data: [216.1, 117.3, 90.6, 77.5, 42.6, 33.6, 25.1, 12.1, 11.6, 9.7], itemStyle: { color: '#c8102e' } },
+    { name: '2027E', type: 'bar', data: [92.3, 67.0, 38.0, 66.5, 32.0, 38.2, 24.0, 14.3, 11.5, 28.1], itemStyle: { color: '#e0592a' } },
+    { name: '2028E', type: 'bar', data: [44.5, 42.0, 31.8, 50.6, 36.3, 32.2, 15.2, 11.8, 11.5, 42.9], itemStyle: { color: '#e8a33d' } }
+  ]
+});
+
+window.addEventListener('resize', function () { c1.resize(); c2.resize(); });
+</script>
+</body>
+</html>

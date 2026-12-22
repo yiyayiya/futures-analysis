@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>养牛出现全行业亏损了吗？——近十年（2016–2026）肉牛 / 奶牛盈亏周期复盘</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 20px 60px;
+    background: #f5f6f8; color: #1f2329;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 15px; line-height: 1.75;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; padding: 26px 30px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(16,24,40,.06); }
+  h1 { font-size: 25px; line-height: 1.4; margin: 0 0 10px; letter-spacing: -.3px; }
+  h2 { font-size: 18px; margin: 0 0 16px; padding-left: 11px; border-left: 4px solid #c9463c; line-height: 1.3; }
+  h3 { font-size: 15px; margin: 22px 0 8px; color: #333a45; }
+  .meta { color: #8a919e; font-size: 13px; margin-bottom: 18px; }
+  .kicker { display: inline-block; background: #c9463c; color: #fff; font-size: 12px; padding: 3px 10px; border-radius: 20px; letter-spacing: .5px; }
+  .verdict { background: linear-gradient(180deg,#fdf3f1 0%,#fff 100%); border: 1px solid #f0d3ce; border-radius: 10px; padding: 20px 22px; }
+  .verdict .big { font-size: 21px; font-weight: 700; color: #8c2f26; margin-bottom: 10px; }
+  .verdict p { margin: 8px 0; }
+  .push { background: #eef4fb; border-left: 4px solid #3b74b8; border-radius: 6px; padding: 14px 18px; font-size: 14px; color: #2a4a72; }
+  .push b { color: #1c3350; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 6px 0 10px; }
+  th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid #ecedf0; vertical-align: top; }
+  th { background: #f7f8fa; color: #4b5563; font-weight: 600; white-space: nowrap; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .red { color: #c9463c; font-weight: 600; }
+  .grn { color: #3f8f7f; font-weight: 600; }
+  .src { color: #9aa1ad; font-size: 12px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 6px; }
+  .stat { background: #fafbfc; border: 1px solid #ebeef2; border-radius: 10px; padding: 15px 16px; }
+  .stat .lab { font-size: 12.5px; color: #78808e; }
+  .stat .val { font-size: 22px; font-weight: 700; color: #c9463c; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .stat .val.g { color: #3f8f7f; }
+  .stat .sub { font-size: 12px; color: #9aa1ad; }
+  .chart { width: 100%; height: 320px; }
+  ul { margin: 8px 0; padding-left: 22px; }
+  li { margin: 6px 0; }
+  .note { background: #fffbf0; border: 1px solid #f2e3c0; border-radius: 8px; padding: 15px 18px; font-size: 13.5px; color: #6b5a2c; }
+  .note b { color: #8a6d24; }
+  ol.refs { font-size: 13px; color: #566070; padding-left: 22px; }
+  ol.refs li { margin: 5px 0; }
+  ol.refs a { color: #3b74b8; text-decoration: none; word-break: break-all; }
+  .disclaimer { background: #f3f4f6; border-radius: 8px; padding: 16px 20px; font-size: 13px; color: #5b6472; }
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: #566070; margin: 4px 0 10px; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+  @media (max-width: 720px) {
+    .grid3 { grid-template-columns: 1fr; }
+    .card { padding: 20px 16px; }
+    table { font-size: 12.5px; }
+    th, td { padding: 7px 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card">
+    <span class="kicker">行业周期复盘</span>
+    <h1>近十年（2016–2026）"养牛"出现过全行业亏损吗？</h1>
+    <div class="meta">数据截至 2026-10-12｜覆盖中国肉牛（育肥/繁育）与奶牛（生鲜乳）养殖业｜数据来源均为公开一手统计与行业机构监测，见文末来源清单</div>
+
+    <div class="verdict">
+      <div class="big">结论：出现过，而且不止一轮。</div>
+      <p><b>1）奶牛养殖</b>：2016–2018 年一轮深度调整（大面积亏损、"倒奶杀牛"），2021 年 9 月起又走出一轮<b>近十年最长、最深</b>的下行周期，行业亏损面在 2025 年 1 月一度达到 <b class="red">90.9%</b>，是标准的全行业亏损。</p>
+      <p><b>2）肉牛养殖</b>：2023 年 6–7 月至 2025 年 4 月，连续亏损<b class="red">超 600 天（约 20 个月）</b>，2024 年为最深一年，年度头均亏损约 725 元、日度峰值 1420 元/头，行业调研口径 65% 以上养殖场户亏损。</p>
+      <p><b>3）2023–2025 年是"肉牛 + 奶牛"同时全行业亏损的双杀期</b>——这是近十年最值得记住的一段时间窗，也是本轮"牛周期"反转的全部起点。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="push">
+      <b>推送摘要（≤250 字符）</b>：近十年养牛确有全行业亏损。奶牛：2021.9–2026.6 超长下行，亏损面峰值 90.9%（2025年1月），2023–2025 收入损失约 700 亿+喷粉亏损 200 亿元；肉牛：2023.6–2025.4 连续亏损超 600 天，2024 年头均亏 725 元、峰值 1420 元。两大品种在 2023–2025 同时全行业亏损。肉牛 2025.4 已扭亏，奶牛 2026 年中触底回升。详见报告。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>一、十年时间轴：两轮全行业亏损，一条"双杀"重叠带</h2>
+    <div class="legend">
+      <span><i style="background:#c9463c"></i>全行业亏损期</span>
+      <span><i style="background:#3f8f7f"></i>景气 / 盈利期</span>
+      <span><i style="background:#e0b872"></i>利润承压 / 深度调整期</span>
+    </div>
+    <svg viewBox="0 0 1200 340" width="100%" height="340" role="img" aria-label="2016-2026 肉牛与奶牛盈亏周期时间轴">
+      <!-- 双杀重叠带 -->
+      <rect x="794" y="96" width="224" height="154" fill="#c9463c" opacity="0.07"></rect>
+      <text x="906" y="86" text-anchor="middle" font-size="12.5" fill="#8c2f26">肉牛 + 奶牛 同时全行业亏损（2023.6–2025.4）</text>
+
+      <!-- 年刻度 -->
+      <g stroke="#dfe3e9" stroke-width="1" stroke-dasharray="3 4">
+        <line x1="150" y1="96" x2="150" y2="250"></line>
+        <line x1="243" y1="96" x2="243" y2="250"></line>
+        <line x1="336" y1="96" x2="336" y2="250"></line>
+        <line x1="429" y1="96" x2="429" y2="250"></line>
+        <line x1="522" y1="96" x2="522" y2="250"></line>
+        <line x1="615" y1="96" x2="615" y2="250"></line>
+        <line x1="708" y1="96" x2="708" y2="250"></line>
+        <line x1="801" y1="96" x2="801" y2="250"></line>
+        <line x1="894" y1="96" x2="894" y2="250"></line>
+        <line x1="987" y1="96" x2="987" y2="250"></line>
+        <line x1="1080" y1="96" x2="1080" y2="250"></line>
+      </g>
+      <g font-size="12" fill="#78808e" text-anchor="middle">
+        <text x="150" y="272">2016</text>
+        <text x="243" y="272">2017</text>
+        <text x="336" y="272">2018</text>
+        <text x="429" y="272">2019</text>
+        <text x="522" y="272">2020</text>
+        <text x="615" y="272">2021</text>
+        <text x="708" y="272">2022</text>
+        <text x="801" y="272">2023</text>
+        <text x="894" y="272">2024</text>
+        <text x="987" y="272">2025</text>
+        <text x="1080" y="272">2026</text>
+      </g>
+
+      <!-- 泳道标签 -->
+      <text x="16" y="134" font-size="14" font-weight="700" fill="#333a45">奶牛</text>
+      <text x="16" y="152" font-size="11.5" fill="#8a919e">生鲜乳</text>
+      <text x="16" y="214" font-size="14" font-weight="700" fill="#333a45">肉牛</text>
+      <text x="16" y="232" font-size="11.5" fill="#8a919e">育肥/繁育</text>
+
+      <!-- 奶牛泳道 -->
+      <rect x="150" y="112" width="240" height="38" rx="5" fill="#e0b872"></rect>
+      <text x="162" y="137" font-size="13" fill="#4a3a12">深度调整 · 牧场大面积亏损</text>
+      <rect x="406" y="112" width="271" height="38" rx="5" fill="#3f8f7f"></rect>
+      <text x="418" y="137" font-size="13" fill="#ffffff">景气上行 2018.9–2021.8</text>
+      <rect x="684" y="112" width="443" height="38" rx="5" fill="#c9463c"></rect>
+      <text x="696" y="137" font-size="13" fill="#ffffff">全行业亏损 · 亏损面峰值 90.9%（2025.1）</text>
+
+      <!-- 肉牛泳道 -->
+      <rect x="150" y="192" width="186" height="38" rx="5" fill="#e0b872"></rect>
+      <text x="162" y="217" font-size="13" fill="#4a3a12">利润承压</text>
+      <rect x="336" y="192" width="458" height="38" rx="5" fill="#3f8f7f"></rect>
+      <text x="348" y="217" font-size="13" fill="#ffffff">景气上行 · 活牛价格创历史新高</text>
+      <rect x="794" y="192" width="224" height="38" rx="5" fill="#c9463c"></rect>
+      <text x="806" y="217" font-size="13" fill="#ffffff">全行业亏损 &gt;600 天</text>
+      <rect x="1018" y="192" width="109" height="38" rx="5" fill="#3f8f7f"></rect>
+      <text x="1030" y="217" font-size="13" fill="#ffffff">修复上行</text>
+
+      <!-- 关键时点标注 -->
+      <g stroke="#b9bfc9" stroke-width="1">
+        <line x1="1080" y1="112" x2="1080" y2="250"></line>
+      </g>
+      <text x="1086" y="106" font-size="11.5" fill="#8a919e">2026.7 奶价同比转正</text>
+    </svg>
+    <div class="src">口径说明：奶牛泳道时间窗依据生鲜乳价格周期（农业农村部 10 个主产省监测价）与行业调研划分；肉牛泳道依据活牛价格周期与钢联亏损区间测算。灰色虚线为年度刻度，方框为年份区间。</div>
+  </div>
+
+  <div class="card">
+    <h2>二、三轮亏损窗口的关键数据</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>亏损窗口</th>
+          <th>品种</th>
+          <th>持续时间</th>
+          <th>价格变化</th>
+          <th>亏损幅度（行业口径）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2014.02–2018.08</td>
+          <td>奶牛</td>
+          <td>约 4.5 年</td>
+          <td>4.26 → 3.40 元/公斤（生鲜乳）</td>
+          <td>2015 年秋黑龙江收奶价跌至 2.5 元/公斤，低于成本；奶牛淘汰率升至 25%–35%（正常约 15%）</td>
+        </tr>
+        <tr>
+          <td>2021.09–2026.06</td>
+          <td>奶牛</td>
+          <td><b>约 4.8 年（近十年最长）</b></td>
+          <td>4.33 → 3.04 元/公斤，<b class="red">−29.8%</b></td>
+          <td>亏损面 60%（2023 初）→ 80%（2024.5）→ <b class="red">90.9%</b>（2025.1）→ 45.6%（2025 末）</td>
+        </tr>
+        <tr>
+          <td>2023.06–2025.04</td>
+          <td>肉牛</td>
+          <td><b>超 600 天（约 20 个月）</b></td>
+          <td>活牛约 37.5 → 25.7 元/公斤，约 <b class="red">−32%</b></td>
+          <td>2024 年年度头均亏损 725 元、日度峰值 1420 元/头；2024.11 出栏一头平均亏超 1600 元，65% 以上场户亏损</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="src">来源：农业农村部定点监测、中国畜牧业协会、国家奶牛产业技术体系、钢联数据、中国畜牧兽医报（2025-04-15）、天风证券（2025-09）、经济日报《奶业闯关》（2025-06-24）。</div>
+
+    <h3>奶牛亏损面变化（可量化的"全行业"程度）</h3>
+    <div id="lossChart" class="chart"></div>
+    <div class="src">数据来源：国家奶牛产业技术体系监测（2023 年初约 60%、2024 年 5 月末 80%、2025 年 1 月 90.9%）；2025 年末 45.6% 见新京报《2025 财报观察》（2026-04-09）。注：2024 年 5 月末口径为"售价低于生产成本的牧场占比"（USDA FAS 引述同一监测体系）。</div>
+
+    <h3>奶牛端累计经济损失</h3>
+    <div class="grid3">
+      <div class="stat">
+        <div class="lab">2023–2025 养殖业收入损失</div>
+        <div class="val">≈ 700 亿元</div>
+        <div class="sub">国家奶牛产业技术体系测算</div>
+      </div>
+      <div class="stat">
+        <div class="lab">同期生鲜乳喷粉亏损</div>
+        <div class="val">≈ 200 亿元</div>
+        <div class="sub">大包粉成本高于售价所致</div>
+      </div>
+      <div class="stat">
+        <div class="lab">奶牛存栏去化</div>
+        <div class="val">−10.7%</div>
+        <div class="sub">2024.2 高点 → 2026.5 的 579 万头</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>三、"连续亏损"到底有多长？——最长的是奶牛这一轮，约 3 年半</h2>
+    <p style="margin-top:0">这是本文最容易被问糊涂的一个数。<b>"养牛亏了多久"没有唯一答案，取决于三件事：养哪个品种、养产业链哪一段、亏按什么口径算。</b>把所有可量化口径排到一条时间尺度上，最长的一段是奶牛本轮，其次是奶牛上一轮，肉牛的最长一段只有它的一半左右。</p>
+    <div id="durationChart" class="chart" style="height:400px"></div>
+    <div class="src">口径：奶牛·本轮＝行业"连续亏损 3 年"官方表述 + 2026 年年中头部企业集体扭亏，按 2023.01–2026.06 计；奶牛·上一轮＝现代牧业 2016–2018 连续三年归母净利润为负；生猪为对比项。详见下表。</div>
+
+    <h3>分品种 / 分环节连续亏损时长对照</h3>
+    <table>
+      <thead>
+        <tr><th>品种 / 环节</th><th>连续亏损时长</th><th>起止</th><th>幅度与口径</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>奶牛（本轮）</b></td>
+          <td class="num red">约 42 个月（3 年半）</td>
+          <td>2023 年初 – 2026 年年中</td>
+          <td>官方口径"持续 3 年多的生鲜乳价格下滑和深度亏损"；2025 年全年三大牧业公司合计亏损约 23 亿元</td>
+        </tr>
+        <tr>
+          <td>奶牛（上一轮）</td>
+          <td class="num">约 36 个月（3 年）</td>
+          <td>2016 – 2018</td>
+          <td>现代牧业归母净利润 −7.42 / −9.75 / −4.96 亿元，2019 年扭亏；行业深度调整窗口 2015–2018</td>
+        </tr>
+        <tr>
+          <td>肉牛·自繁自养</td>
+          <td class="num">21 个月（超 600 天）</td>
+          <td>2023.07 – 2025.04</td>
+          <td>钢联口径"亏损周期超 600 天"；2024 年年度头均亏损 725 元、峰值 1420 元/头</td>
+        </tr>
+        <tr>
+          <td>生猪（对比参考）</td>
+          <td class="num">18 个月</td>
+          <td>约 2022.11 – 2024.05</td>
+          <td>河北省农业农村厅：生猪价格 2024 年 5 月回升，"结束长达 18 个月的亏损"</td>
+        </tr>
+        <tr>
+          <td>肉牛·犊牛养殖<br><span class="src">犊牛养至 250 公斤，周期 18 个月</span></td>
+          <td class="num">逾 15 个月</td>
+          <td>2024.01 – 2025.04</td>
+          <td>钢联：最大头均亏损 1420.33 元；行业称其 2025 年 4 月"结束了史上最长的亏损周期"</td>
+        </tr>
+        <tr>
+          <td>肉牛·专业育肥<br><span class="src">250 公斤养至 675 公斤，周期 12 个月</span></td>
+          <td class="num">约 5 个月</td>
+          <td>2024.03 – 2024.08</td>
+          <td>钢联：最大头均亏损 1716.59 元，2024 年 8 月 13 日起转盈利</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note" style="margin-top:14px">
+      <p><b>三个容易踩的坑：</b></p>
+      <p><b>① 同一个品种，"养哪一段"决定答案。</b>肉牛这一轮里，自繁自养连续亏 21 个月，但专业育肥只亏了约 5 个月——因为亏损最重的时段（2023 年下半年至 2024 年初）正好落在犊牛/母牛环节，育肥户 2024 年 3 月才入栏、8 月就等到反弹。<b>说"肉牛亏了多久"必须先说是自繁自养还是专业育肥。</b></p>
+      <p><b>② 行业口中的"史上最长"是局部口径。</b>犊牛养殖被称"史上最长亏损周期"（2025 年 4 月结束），但钢联可量化时长为逾 15 个月，短于自繁自养的 21 个月。"史上最长"是相对该细分环节自身历史而言，不能与奶牛本轮的 3 年半放在同一尺度比较。</p>
+      <p><b>③ 价格下行期 ≠ 亏损期。</b>奶牛本轮价格自 2021 年 9 月开始下行、<b>连续 53 个月同比下跌</b>（至 2026 年 7 月才转正），但 2021–2022 年行业仍处景气尾部、牧场并非全亏；真正的行业性亏损是从 2023 年奶价跌破完全成本才开始的。<b>53 个月是"跌"，约 42 个月是"亏"。</b></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>四、为什么会走到"全行业"亏损</h2>
+    <ul>
+      <li><b>生物学周期太长，产能调整严重滞后。</b>母牛到肥牛约 28 个月，繁育到出栏接近 4 年。一旦 2020–2022 年扩产的产能集中投产，亏损期就会被拉得很长——肉牛这一轮超 600 天、奶牛这一轮接近 5 年，本质都是这个原因。</li>
+      <li><b>供给端在价格高点集体扩产。</b>奶牛：2018–2022 年行业增加 100 多万头奶牛，2021–2022 年新扩建牧场项目合计涉及存栏近 200 万头；肉牛：2020–2022 年能繁母牛存栏创历史新高。高价期的扩产，就是低价期的亏损来源。</li>
+      <li><b>进口冲击是共同外因。</b>肉牛：牛肉进口量由 2019 年 166 万吨升至 2024 年 287 万吨，进口份额从约 20% 升至约 30%；奶牛：进口大包粉、液奶、复原乳持续压制国内原奶价格。</li>
+      <li><b>需求端同步走弱。</b>2022 年起奶类消费不增反降，而产量仍在增长；牛肉则受消费降级与猪肉等替代品挤压。2024 年乳制品全渠道销售额同比下降 1.4%，线下渠道下滑 10.9%。</li>
+      <li><b>两类主体的去化速度相反，决定了亏损的"形状"。</b>肉牛以散户为主、抗风险能力弱，2024 年产能去化超 22%，所以亏损深但短（约 20 个月）；奶牛规模化率高、且有乳企兜底与信贷支持，去化慢，所以亏损浅一些但拖成了近五年。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>五、当前状态（2026 年 10 月）</h2>
+    <table>
+      <thead>
+        <tr><th>品种</th><th>周期位置</th><th>最新数据</th><th>判断</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>肉牛</td>
+          <td class="grn">上行周期中段</td>
+          <td>2025 年 4 月起扭亏；2026 年育肥肉牛头均收益约 1600 元（约上年同期两倍多）；2025.12 集贸市场活牛均价 28.40 元/公斤</td>
+          <td>母牛产能出清彻底 + 2026 年起进口牛肉配额制（2026–2028 年配额 268.8/274.2/279.7 万吨，配额外加征 55% 关税），机构普遍预计景气延续至 2027–2028 年</td>
+        </tr>
+        <tr>
+          <td>奶牛</td>
+          <td>触底回升但仍在磨底</td>
+          <td>2026 年 7 月生鲜乳均价结束连续 53 个月同比下跌；8 月第三周 3.06 元/公斤（同比 +1.3%）、9 月第三周 3.08 元/公斤（同比 +1.7%）</td>
+          <td>单产提升对冲了减栏，供需仍偏松；行业自评为"存量博弈、微利运行时代"，2026 年仍预计再减栏 15–20 万头</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="src">来源：农业农村部畜牧兽医局定点监测、中国农科院农经所（2026 年）、商务部 2025-12-31 保障措施公告、中国畜牧业协会、新华财经（2026-09-29）。</div>
+  </div>
+
+  <div class="card">
+    <h2>六、亏这么久，养殖户为什么没"集体破产"？</h2>
+    <p style="margin-top:0"><b>先纠正一个前提：他们确实在成批退出，"破产"这件事已经发生了——只是不以"破产"的形式出现。</b>中国农户与家庭牧场不适用企业破产程序，出清在统计上表现为"存栏下降 + 牧场数量减少 + 牧民负债"，而不是法院公告。下图是已经发生的实际出清幅度：</p>
+    <div id="exitChart" class="chart" style="height:360px"></div>
+    <div class="src">口径各自标注于表内：肉牛产能去化为 2024 单年（钢联）；规模化牧场数量为 2022 → 2024 年底（行业估算）；社会牧场数量为 2023–2024 两年（李胜利行业会议）；奶牛存栏为 2023 年高点近 660 万头 → 2026 年 8 月末 575.9 万头（农业农村部监测）；能繁母牛存栏为 2023 年 → 2025 年 9 月（连续 21 个月下滑）。</div>
+
+    <h3>真实发生的退出与违约事件（节选）</h3>
+    <table>
+      <thead>
+        <tr><th>主体类型</th><th>发生了什么</th><th>量化幅度</th><th>来源</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>奶牛·规模化牧场</td>
+          <td>持续亏损 + 现金流紧张，运营商退出并停止经营</td>
+          <td class="num">4600 家（2022）→ 3700 家（2024 底），<b class="red">约 −20%</b></td>
+          <td>澳亚集团财报据行业估算</td>
+        </tr>
+        <tr>
+          <td>奶牛·社会牧场</td>
+          <td>"两年多的亏损普遍是现金枯竭、债务高垒，处于崩溃的边缘"，成批退出</td>
+          <td class="num">两年减少约 15%，<b>约 510 家</b>；专家预计调整期小牛场退出 <b class="red">30%+</b></td>
+          <td>李胜利；刘长全</td>
+        </tr>
+        <tr>
+          <td>奶牛·上市/挂牌企业</td>
+          <td>沃野牧丰 2024-04 退出新三板；骏华农牧 2024 年净资产为负、2025-05 变 ST 并经债权人申请<b>启动预重整</b>；上陵牧业未弥补亏损超实收股本 1/3；骑士乳业十年来首亏</td>
+          <td class="num">已出现预重整/退市风险个案</td>
+          <td>新京报、观研报告网</td>
+        </tr>
+        <tr>
+          <td>肉牛·规模养殖企业</td>
+          <td>内蒙古通辽养殖企业自 2022 年秋开始亏损，累计亏约 <b class="red">1300 万元</b>，繁殖母牛由 680 头减至 400 头；内蒙古赤峰某育种企业基础母牛由 7000 余头降至<b class="red">不足 1000 头</b>，多年积累的生物资产大幅减值、"危及企业生存"</td>
+          <td class="num">母牛存栏 −86%</td>
+          <td>中国经营报、上海证券报</td>
+        </tr>
+        <tr>
+          <td>肉牛·牧民（散户）</td>
+          <td>锡林郭勒牧民银行贷款 5 万 → 10 万 → 15 万 → 2024 年 <b class="red">50 万元</b>，"牛羊只能勉强抵上贷款，净资产几乎归零"；当地<b>90% 以上牧民背着银行贷款</b>；有人做贷款展期，有人直接"变黑户"</td>
+          <td class="num">个体资产负债率趋近 100%</td>
+          <td>新浪财经（2025-06-19）</td>
+        </tr>
+        <tr>
+          <td>肉牛·繁育户</td>
+          <td>新疆塔城：一头母牛饲养成本 1.5 万元，2024 年冬售价仅约 7000 元，<b class="red">单头亏约 8000 元</b>；能繁母牛存栏连续 21 个月下滑，2025-09 较 2023 年同期 −12.3%，创五年新低</td>
+          <td class="num">能繁母牛 −12.3%</td>
+          <td>上海证券报、中国畜牧业协会</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="src">中国畜牧业协会的原话最直白："很多养殖场户都是贷款养牛，牛卖不上价，贷款就没法还，即便勉强还上，也是负债累累，<b>不得不退出这个行业</b>。"</div>
+
+    <h3>那为什么感觉"没崩"？五个缓冲机制</h3>
+    <ul>
+      <li><b>① 农户没有"破产"这个动作，只有"退出"。</b>家庭经营主体不走破产程序，退出即体现在存栏与场户数的下降上——肉牛 2024 年单年产能去化超 22%，全部是无公告的"无声破产"。</li>
+      <li><b>② 牛是可随时变现的活体资产——这既是缓冲，也是陷阱。</b>缺现金就卖牛，所以现金流断裂被推迟；但低价卖牛等于卖掉下一轮的生产资料，本质是"卖血续命"。赤峰那家企业母牛从 7000 余头卖到不足 1000 头，就是典型。</li>
+      <li><b>③ 政策性金融在"续命"：不抽贷、不断贷、展期续贷 + 贴息 + 保险。</b>2024 年 9 月七部门《关于促进肉牛奶牛生产稳定发展的通知》；2025 年 7 月农业农村部《关于加快奶业纾困》八项措施明确"白名单"制度、"不盲目抽贷、断贷、限贷"、创新"青贮贷"、支持活体与圈舍纳入抵质押、政策性保险"应保尽保"；地方层面甘肃对养殖加工贷款按金额 2% 一次性贴息（单户最高 50 万元），内蒙古连出"奶七条/奶九条/奶33条"及新奶九条，河北 2024 年分两期安排约 1.3 亿元用于喷粉补贴、贷款贴息与兼并重组补贴。<b>结果是亏损被"时间换空间"摊平，代价是债务并未消失，只是往后堆。</b></li>
+      <li><b>④ 头部企业有乳企股东兜底，倒不下来。</b>现代牧业（蒙牛系）、中国圣牧（2026 年遭现代牧业要约收购）、优然牧业（伊利系）——乳企需要通过参股并购锁定奶源，所以"不能让它倒"。现代牧业 2024 年亏 14.17 亿元也没倒，2026 上半年即扭亏。<b>这几年真正退出的从来不是头部，是没有"大树"的社会牧场。</b></li>
+      <li><b>⑤ 报表盈利 ≠ 经营盈利。</b>现代牧业 2026 上半年扭亏，公司自己解释主因是"<b>乳牛公平值变动带来的亏损大幅收窄</b>，加上毛利增加"——即少杀牛、淘汰牛卖得上价。这是生物资产重估带来的"止血"，不是主营改善。这条很关键：它说明"挺没挺住"在财务上可以被生物资产重估掩盖。</li>
+    </ul>
+
+    <h3>谁真的撑不住：四层分化</h3>
+    <table>
+      <thead><tr><th>主体</th><th>抗亏能力</th><th>实际结局</th></tr></thead>
+      <tbody>
+        <tr><td>集团化牧场（现代牧业、优然、圣牧等）</td><td>乳企股东兜底 + 低成本融资 + 规模化成本优势</td><td class="grn">连亏三年不倒，2026 集体扭亏，反而逆势并购（现代牧业要约收购圣牧、赛科星拟将养殖业务置出给优然）</td></tr>
+        <tr><td>3000 头左右中型社会牧场</td><td>无股东兜底、议价弱、负债率高（奶价 2.9 元 vs 大场 3.1–3.2 元）</td><td class="red">最危险的一层——银行断贷即停产。2026 年已出现"贷款逾期导致中小牧场普遍被断贷"</td></tr>
+        <tr><td>千头以下小牧场 / 家庭牧场</td><td>现金流最脆弱、无长期购销合同</td><td class="red">2023–2024 的主退出群体，散户与小低效牧场加速退出</td></tr>
+        <tr><td>肉牛散户（内蒙古占比 80%–85%）</td><td>贷款养牛、无任何兜底</td><td class="red">卖牛还贷 / 展期 / 赖账变黑户 / 转行，"净资产归零"</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note" style="margin-top:16px">
+      <p><b>这笔账最后谁付了？</b>四家分摊：<b>财政</b>（贴息、喷粉补贴、保险赔付）；<b>银行</b>（展期续贷把不良往后推，山东 2026 年上半年官方文件已明确提示"金融流动性风险持续累积"）；<b>牧民自己</b>（净资产归零、征信变黑）；<b>乳企</b>（短期承担成本，长期低价锁定上游奶源，反而是受益方）。</p>
+      <p><b>必须点出的反向声音：</b>"没人破产"的表象，是把产能出清的成本从"破产清算"转换成了"债务展期 + 财政贴息 + 牧民自有资本耗尽"。代价是<b>出清拖得更久，但确实发生了</b>——奶牛存栏已去化 84.1 万头、能繁母牛创五年新低、肉牛 2024 年产能去化超 22%。这意味着下一轮上行的供给弹性比表面看起来更小。</p>
+      <p><b>但"没破产"绝不等于"没损失"：</b>银行体系里的涉农不良、地方财政的贴息支出、牧民永久性的征信损失与草场资产减值，这些隐性账单在行业报表上完全看不见，也不会随奶价回升而自动消失。山东省 2026 年上半年官方研判仍写明："行业整体亏损格局未根本扭转，中小牧场经营压力尤为突出……<b>部分融资能力弱、抗风险能力差的中小牧场可能面临停产、倒闭退出风险</b>。"</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>七、数据口径与分歧（必须说明的部分）</h2>
+    <div class="note">
+      <p><b>1. "全行业亏损"没有统一定义，各口径结论会不一样。</b>本文分别采用了三类可量化口径：亏损面（售价低于生产成本/现金成本的牧场占比）、头均亏损额（元/头）、亏损持续天数。凡是只写"全行业亏损"而不交代口径的表述，都应视为定性描述。</p>
+      <p><b>2. 活牛价格跌幅存在不自洽的两组数字。</b>按 37.5 元/公斤（2022.12 高点）对 25.7 元/公斤（2025.02 低点）计算，跌幅约 <b>31.6%</b>；但有研报写成"累计跌幅达 46%"，与所引端点值在数学上不吻合（可能对应不同的价格序列或不同区域的育肥牛价格）。<b>该结论需核实原文口径</b>，本报告采用可自洽的约 −32%。</p>
+      <p><b>3. 2023 年肉牛是否"全面"转亏存在口径冲突。</b>《全国农产品成本收益资料汇编》口径下 2023 年散养肉牛净利润仍为 +2628 元/头（观研天下整理），而行业调研（中国畜牧兽医报、钢联）认为 2023 年 6 月起行业整体进入亏损。差异来自成本口径——是否计入 2021–2022 年高价购入的犊牛、以及自繁自养与外购犊牛两种模式的权重。<b>更准确的表述是：2023 年行业整体进入亏损，但按全国平均成本口径尚未全面转负；2024 年才是无争议的全行业深度亏损年。</b></p>
+      <p><b>4. 2026 年奶牛亏损面数据不一致。</b>2025 年末监测口径为 45.6% 亏损；2026 年初有券商研报称"行业亏损面仍超过 70%"。两者监测范围与"亏损"定义不同（是否含折旧/现金成本），不可直接比较。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>八、来源清单</h2>
+    <ol class="refs">
+      <li>农业农村部办公厅《关于加快奶业纾困提升奶业高质量发展水平的通知》（2025-07-30，八项措施：白名单、不抽贷断贷限贷、青贮贷、活体抵质押）：<a href="https://www.xmsyj.moa.gov.cn/zcjd/202507/t20250730_6476158.htm">链接</a></li>
+      <li>山东省畜牧兽医局《2026 年上半年奶业生产形势分析及后市展望》（2026-08-17）— 省内养殖成本 3.20–3.40 元/公斤、生鲜乳 3.08 元/公斤仍低于盈亏平衡线；"部分中小牧场可能面临停产、倒闭退出风险"：<a href="http://xm.shandong.gov.cn/art/2026/8/17/art_24614_10355655.html">链接</a></li>
+      <li>新京报《原料奶产量 7 年来首降》（2025-05-14）— 规模化牧场 4600 → 3700 家、沃野牧丰退出新三板、骏华农牧 ST 与预重整、上陵牧业、骑士乳业首亏：<a href="https://news.qq.com/rain/a/20250514A07Y5Q00">链接</a></li>
+      <li>刘长全《2024 年中国奶业经济形势回顾及 2025 年展望》（呼和浩特日报转载）— "社会牧场普遍是现金枯竭、债务高垒，处于崩溃的边缘"；李胜利：社会牧场两年减少约 15%、510 家：<a href="https://static.0471tv.org.cn/sb/pc/att/202503/28/a7f98829-6676-4838-ad31-7aa228018a42.pdf">链接</a></li>
+      <li>中国经营报《牛肉价格大跳水！有养殖企业老板称 2 年亏损超千万元》（新浪财经，2025-01-11）— 通辽案例亏 1300 万元、繁殖母牛 680→400 头；内蒙古母牛屠宰淘汰率 20%–30%：<a href="https://finance.sina.com.cn/roll/2025-01-11/doc-ineeqfth5118354.shtml">链接</a></li>
+      <li>新浪财经《"溜达牛"卖不过"催肥牛"》（2025-06-19）— 锡林郭勒牧民银行贷款 5 万→50 万元、"90% 以上牧民都背着银行贷款"、净资产归零与贷款展期：<a href="https://finance.sina.cn/2025-06-19/detail-infaqzvk4985237.d.html">链接</a></li>
+      <li>上海证券报《国内肉牛产业深陷困境 养殖户期待保障措施尽快出台》— 新疆塔城母牛单头亏约 8000 元；赤峰企业基础母牛 7000 余头 → 不足 1000 头：<a href="https://t.10jqka.com.cn/pid_576048469.shtml">链接</a></li>
+      <li>中国金融新闻网《撬动更多金融资源 支持肉牛奶牛生产稳定发展》（2025-02-13）— 中国畜牧业协会："贷款养牛……负债累累，不得不退出这个行业"：<a href="https://www.financialnews.com.cn/2025-02/13/content_418494.html">链接</a></li>
+      <li>甘肃省《进一步稳定牛羊产业发展的政策措施》— 养殖加工贷款按金额 2% 一次性差额贴息、单户最高 50 万元；续贷展期、不随意限贷抽贷断贷：<a href="https://www.lzxq.gov.cn/doc/003/019/917/00301991717_2c3ec155.pdf">链接</a></li>
+      <li>中研网《2026—2030 年奶牛场行业：从公斤奶成本战到溢价奶源投资战》（2026-07-30）— 千头以下社会牧场受奶价下行、信贷收紧、环保约束三重挤压，部分退出：<a href="https://m.chinairn.com/hyzx/20260730/164949790.shtml">链接</a></li>
+      <li>同花顺《农林牧渔之奶牛养殖行业 2026 年上半年回顾与展望》（2026-08-19）— 行业"内卷式"竞争、中小牧场大面积亏损部分退出；现代牧业要约收购中国圣牧、赛科星拟置出养殖业务给优然牧业：<a href="https://m.10jqka.com.cn/20260819/c679091145.shtml">链接</a></li>
+      <li>经济日报社《证券日报》报道《5 家奶企去年营收 103 亿元 中国圣牧成"亏损王"》（中国经济网，2019-04-11）— 现代牧业 2016–2018 年归母净利润 −7.42 / −9.75 / −4.96 亿元、2019 年扭亏：<a href="https://www.ce.cn/cysc/sp/info/201904/11/t20190411_31832173.shtml">链接</a></li>
+      <li>华安证券《我国牛肉价格大涨可期》（2026）— 上海钢联口径：犊牛养殖 2024.01–2025.04 最大头均亏损 1420.33 元、亏损逾 15 个月；专业育肥 2024.03–2024.08 最大头均亏损 1716.59 元：<a href="http://www.fxbaogao.com/detail/4996277">链接</a></li>
+      <li>中国报告大厅《国内牛肉市场回暖》（2025）— 自繁自养肉牛"结束长达 21 个月的连续亏损"，2025 年 4 月盈利 221.7 元/头：<a href="https://big5.chinabgao.com/info/1260444.html">链接</a></li>
+      <li>艾格农业《中国肉牛产业发展与投资研究报告 2025-2026》（2025-11-24）— "自 4 月起，犊牛养殖结束了史上最长的亏损周期"；2025 年集贸市场活牛均价 2 月低点 25.68 → 12 月 28.40 元/公斤：<a href="https://cnagri.com/news/industry/2025-11-24/11073.html">链接</a></li>
+      <li>李胜利等《连续亏损 3 年，中国奶业如何纾困、稳产能、再出发？》— "持续 3 年多的生鲜乳价格下滑和深度亏损"：<a href="http://www.hebeinaixie.com/news/show-6599.html">链接</a></li>
+      <li>新浪财经《熬过三年"血亏期"，奶价终于翻红》（2026-10-07）— 2025 年现代牧业/优然牧业/澳亚集团合计亏损约 23 亿元；2026 年上半年集体扭亏；生鲜乳 7 月第四周同比转正、9 月第三周 3.08 元/公斤：<a href="https://finance.sina.com.cn/wm/2026-10-07/doc-iniukhki8291711.shtml">链接</a></li>
+      <li>人民日报全国党媒平台《促进全产业链提档升级 一系列举措助力肉牛奶牛纾困》— 农业农村部："去年 4 月起肉牛养殖已连续 9 个月保持盈利，奶牛养殖亏损面已连续 9 个月收窄"：<a href="https://www.hubpd.com/pc.html#/detail?contentId=5188146770735332672">链接</a></li>
+      <li>中国畜牧兽医报《肉牛价格景气大周期或从 2025 年开启》（山东省畜牧兽医局转载，2025-04-15）— 活牛价格、行业亏损起点、母牛产能淘汰：<a href="http://xm.shandong.gov.cn/art/2025/4/15/art_24614_10344229.html">链接</a></li>
+      <li>天风证券·肉牛行业深度（2025-09）— 亏损周期超 600 天、2024 年年度头均亏损 725 元、峰值 1420 元/头、产能去化幅度</li>
+      <li>河北省现代农业产业技术体系肉牛创新团队调研（纵览新闻，2025）— 2025 年一季度活牛价格触底反弹、育肥牛价格区间：<a href="https://zonglan.hebnews.cn/news/321907.html">链接</a></li>
+      <li>经济日报《奶业闯关》（中国农业农村信息网，2025-06-24）— 生鲜乳价格 2022/2023/2024 年度数据、亏损面七成：<a href="https://www.agri.cn/zx/nyyw/202506/t20250624_8744238.htm">链接</a></li>
+      <li>国家奶牛产业技术体系首席科学家李胜利研判（中国农网／南阳市农业农村局，2025-07-24）— 亏损面 90.9%、2023–2025 收入损失 700 亿元、喷粉亏损 200 亿元：<a href="https://nyj.nanyang.gov.cn/2025/07-24/1076893.html">链接</a></li>
+      <li>中国农业大学新闻网《专家研判：奶业去产能需求持续》（2025-07）— 2021–2022 年新扩建牧场项目涉及存栏、规模化牧场数量由 4600 个降至 3700 个：<a href="https://news.cau.edu.cn/mtndnew/aa2ed20491cf46248e81e10716db9cc3.htm">链接</a></li>
+      <li>人民论坛网／《财经》《奶源供需矛盾加剧 养殖企业杀牛鲜奶喷粉喂猪》（2015–2016 年"倒奶杀牛"）— 黑龙江肇东收奶价 2.5 元/公斤、淘汰率 25%–35%、中鼎牧业 2015 年亏损 9181 万元：<a href="https://m.rmlt.com.cn/article/340925">链接</a>｜<a href="https://www.mycaijing.com/article/detail/483458">《财经》链接</a></li>
+      <li>华创证券《乳业：周期之中辨趋势》（2024-12-23）— 2014–2018 年奶价回落 20%、上一轮"倒奶杀牛"、存栏 840 万头（2015）→ 610 万头（2019，USDA）：<a href="https://www.hstong.com/news/hk/detail/24122310530237772">链接</a></li>
+      <li>USDA FAS《Dairy and Products Annual》(CH2024-0133) — 2024 年 5 月末 80% 牧场售价低于生产成本、年初为 60%：<a href="https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Dairy%20and%20Products%20Annual_Beijing_China%20-%20People%27s%20Republic%20of_CH2024-0133.pdf">链接</a></li>
+      <li>新京报《2025 财报观察：上游奶企业绩回升》（2026-04-09）— 2025 年末 45.6% 牧场亏损、生鲜乳 2025 年均价同比 −7.8% 至 3.06 元/公斤、现代牧业/优然牧业存货减亏数据：<a href="https://m.bjnews.com.cn/detail/1775721774168378.html">链接</a></li>
+      <li>新华财经《奶价迎阶段性回暖 奶业将步入存量博弈时代》（2026-09-29）— 2026 年 5/7/8/9 月生鲜乳均价与同比、2026 年预计再减栏 15–20 万头：<a href="https://m.cnfin.com/gs-lb//zixun/20260929/4476233_1.html">链接</a></li>
+      <li>天风农业中期策略《肉牛超级周期持续，奶牛周期反转在即》（2026-08-18）— 2025-12-31 进口牛肉保障措施、2026–2028 年配额与 55% 关税</li>
+      <li>猪好多网《盈亏冰火两重天：2026 畜牧市场大分化》（2026-04-14）— 2026 年肉牛头均利润 1000–3000 元、奶牛头均季度亏损 600–1000 元：<a href="https://m.yangzhu360.com/dianping/20260414/900502.html">链接</a></li>
+      <li>观研报告网《我国肉牛养殖行业陷入成本高企与种源之困》— 2014–2023 年散养肉牛成本收益表（净利润口径）：<a href="https://m.chinabaogao.com/detail/764840.html">链接</a></li>
+      <li>河北省农业农村厅对省人大第 1243 号建议的答复 — 2024 年省内肉牛、奶牛盈亏与纾困政策：<a href="https://nync.hebei.gov.cn/upload/1/cms/1760597154831.pdf">链接</a></li>
+    </ol>
+    <div class="src">注：本报告数据来自上述公开来源，转载与二次引用渠道均非一手发布方，涉及具体数值时建议回溯原始发布机构原文核对。报告生成时间 2026-10-12。</div>
+  </div>
+
+  <div class="card">
+    <h2>免责声明</h2>
+    <div class="disclaimer">
+      以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var el = document.getElementById('lossChart');
+  if (!el || typeof echarts === 'undefined') { return; }
+  var chart = echarts.init(el);
+  chart.setOption({
+    grid: { left: 62, right: 30, top: 44, bottom: 44 },
+    tooltip: {
+      trigger: 'axis',
+      valueFormatter: function (v) { return v + '%'; }
+    },
+    xAxis: {
+      type: 'category',
+      data: ['2023年初', '2024年5月末', '2025年1月', '2025年末'],
+      axisLine: { lineStyle: { color: '#c9ced6' } },
+      axisTick: { show: false },
+      axisLabel: { color: '#4b5563', fontSize: 12 }
+    },
+    yAxis: {
+      type: 'value',
+      max: 100,
+      name: '亏损面',
+      nameTextStyle: { color: '#78808e', fontSize: 12 },
+      axisLabel: { color: '#78808e', fontSize: 12, formatter: '{value}%' },
+      splitLine: { lineStyle: { color: '#eef1f5' } }
+    },
+    series: [{
+      type: 'bar',
+      barWidth: '42%',
+      data: [60, 80, 90.9, 45.6],
+      itemStyle: { color: '#c9463c', borderRadius: [5, 5, 0, 0] },
+      label: {
+        show: true,
+        position: 'top',
+        formatter: '{c}%',
+        color: '#8c2f26',
+        fontSize: 13,
+        fontWeight: 'bold'
+      }
+    }]
+  });
+  window.addEventListener('resize', function () { chart.resize(); });
+})();
+
+(function () {
+  var el = document.getElementById('durationChart');
+  if (!el || typeof echarts === 'undefined') { return; }
+  var chart = echarts.init(el);
+  var names = [
+    '肉牛·专业育肥',
+    '肉牛·犊牛养殖',
+    '生猪（对比参考）',
+    '肉牛·自繁自养',
+    '奶牛·上一轮 2016–2018',
+    '奶牛·本轮 2023–2026'
+  ];
+  var vals = [5, 15, 18, 21, 36, 42];
+  var cols = ['#e0a35c', '#d9834f', '#7a8fb0', '#c9762f', '#d4827a', '#c9463c'];
+  chart.setOption({
+    grid: { left: 172, right: 88, top: 26, bottom: 52 },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      valueFormatter: function (v) { return v + ' 个月'; }
+    },
+    xAxis: {
+      type: 'value',
+      max: 48,
+      name: '连续亏损时长（月）',
+      nameLocation: 'middle',
+      nameGap: 32,
+      nameTextStyle: { color: '#78808e', fontSize: 12 },
+      axisLabel: { color: '#78808e', fontSize: 12 },
+      splitLine: { lineStyle: { color: '#eef1f5' } }
+    },
+    yAxis: {
+      type: 'category',
+      data: names,
+      axisLine: { lineStyle: { color: '#c9ced6' } },
+      axisTick: { show: false },
+      axisLabel: { color: '#4b5563', fontSize: 12 }
+    },
+    series: [{
+      type: 'bar',
+      barWidth: '54%',
+      data: vals.map(function (v, i) {
+        return { value: v, itemStyle: { color: cols[i], borderRadius: [0, 4, 4, 0] } };
+      }),
+      label: {
+        show: true,
+        position: 'right',
+        formatter: '{c} 个月',
+        color: '#4b5563',
+        fontSize: 12
+      }
+    }]
+  });
+  window.addEventListener('resize', function () { chart.resize(); });
+})();
+
+(function () {
+  var el = document.getElementById('exitChart');
+  if (!el || typeof echarts === 'undefined') { return; }
+  var chart = echarts.init(el);
+  var names = [
+    '能繁母牛（2023→2025.9）',
+    '奶牛存栏（2023→2026.8）',
+    '社会牧场（2023–2024）',
+    '规模化牧场（2022→2024）',
+    '肉牛产能（2024 单年）'
+  ];
+  var vals = [12.3, 12.7, 15, 20, 22];
+  var cols = ['#d9834f', '#c9463c', '#d4827a', '#b56b62', '#c9762f'];
+  chart.setOption({
+    grid: { left: 186, right: 76, top: 26, bottom: 52 },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      valueFormatter: function (v) { return v + '%'; }
+    },
+    xAxis: {
+      type: 'value',
+      max: 26,
+      name: '下降 / 去化幅度（%）',
+      nameLocation: 'middle',
+      nameGap: 32,
+      nameTextStyle: { color: '#78808e', fontSize: 12 },
+      axisLabel: { color: '#78808e', fontSize: 12 },
+      splitLine: { lineStyle: { color: '#eef1f5' } }
+    },
+    yAxis: {
+      type: 'category',
+      data: names,
+      axisLine: { lineStyle: { color: '#c9ced6' } },
+      axisTick: { show: false },
+      axisLabel: { color: '#4b5563', fontSize: 12 }
+    },
+    series: [{
+      type: 'bar',
+      barWidth: '54%',
+      data: vals.map(function (v, i) {
+        return { value: v, itemStyle: { color: cols[i], borderRadius: [0, 4, 4, 0] } };
+      }),
+      label: {
+        show: true,
+        position: 'right',
+        formatter: '{c}%',
+        color: '#4b5563',
+        fontSize: 12
+      }
+    }]
+  });
+  window.addEventListener('resize', function () { chart.resize(); });
+})();
+</script>
+</body>
+</html>

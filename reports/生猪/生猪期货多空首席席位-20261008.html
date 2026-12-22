@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生猪期货最大多方 / 最大空方是谁 · 持仓龙虎榜拆解（2026-09-30）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --line:#e3e6ea; --txt:#1c2024; --sub:#5b6570;
+    --red:#c8342f; --green:#1f8a4c; --blue:#2f6fb0; --amber:#b07d18;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 20px 60px;}
+  h1{font-size:25px;line-height:1.4;margin:0 0 6px;letter-spacing:-.2px;}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:22px;}
+  h2{font-size:18px;margin:36px 0 12px;padding-left:10px;border-left:4px solid var(--blue);}
+  h3{font-size:15px;margin:22px 0 8px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0;
+    box-shadow:0 1px 2px rgba(20,30,40,.04);}
+  .tldr{background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:10px;padding:18px 20px;}
+  .tldr .row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px;}
+  .pill{flex:1 1 220px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:12px 14px;}
+  .pill .k{font-size:12px;color:var(--sub);letter-spacing:.4px;}
+  .pill .v{font-size:19px;font-weight:700;margin-top:3px;}
+  .pill .v small{font-size:12px;font-weight:400;color:var(--sub);}
+  .pill.long{border-left:4px solid var(--red);}
+  .pill.short{border-left:4px solid var(--green);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0;}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;}
+  th{background:#f3f5f8;font-weight:600;color:#39424c;text-align:right;font-size:12.5px;}
+  th:first-child,td:first-child{text-align:left;}
+  tbody tr:hover{background:#fafbfc;}
+  .red{color:var(--red);font-weight:600;}
+  .green{color:var(--green);font-weight:600;}
+  .muted{color:var(--sub);}
+  .code{display:inline-block;background:#eef1f5;color:#4a545e;border-radius:4px;padding:0 5px;font-size:11.5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-left:5px;}
+  .note{background:#fffaf0;border:1px solid #f0e0bd;border-radius:8px;padding:12px 15px;font-size:13.5px;color:#5a4718;}
+  .warn{background:#fdf3f2;border:1px solid #f0cfcb;border-radius:8px;padding:12px 15px;font-size:13.5px;color:#6b2b27;}
+  ul,ol{margin:8px 0 8px 20px;padding:0;}
+  li{margin:6px 0;}
+  .chartbox{width:100%;height:380px;}
+  .caption{font-size:12px;color:var(--sub);text-align:center;margin-top:-4px;}
+  footer{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--sub);}
+  .disc{margin-top:10px;font-size:12px;color:#7a838d;line-height:1.7;}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:#eef1f5;color:#5b6570;margin-left:6px;}
+  .tag.one{background:#e9f3ec;color:#1f7a48;}
+  .tag.two{background:#fdf1e5;color:#9a6413;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>生猪期货：最大的多方与空方分别是谁？</h1>
+  <div class="meta">持仓龙虎榜拆解 ｜ 数据截止 <b>2026-09-30</b>（国庆长假前最后一个交易日，也是目前最新一期官方排名） ｜ 生成时点 2026-10-08 10:30（北京时间）</div>
+
+  <div class="tldr">
+    <div class="row">
+      <div class="pill long">
+        <div class="k">最大多方（多单持仓第一）</div>
+        <div class="v red">中信期货 <span class="code">0110</span></div>
+        <div class="muted" style="font-size:12.5px">LH2611 持买 9,839 手 ／ LH2701 持买 9,115 手<br>LH2703 让位于国泰君安，居第 3</div>
+      </div>
+      <div class="pill short">
+        <div class="k">最大空方（空单持仓第一）</div>
+        <div class="v green">国泰君安 <span class="code">0030</span></div>
+        <div class="muted" style="font-size:12.5px">LH2611 持卖 15,723 手 ／ LH2701 持卖 15,275 手<br>LH2703 持卖 14,090 手，<b>三个合约全部第一</b></div>
+      </div>
+    </div>
+    <div style="font-size:13.5px;color:#3d454e;">
+      <b>一句话结论：</b>席位维度上，最大的多方是<b>中信期货</b>，最大的空方是<b>国泰君安</b>，且国泰君安的空头优势在三个合约上都是压倒性的（LH2611 空头首位 15,723 手 是其自身多头 9,032 手的 1.7 倍）。
+      但看"持买量第一"会失真——大户普遍双向持仓，真正反映立场的是<b>净持仓</b>。按净持仓口径，生猪品种第一大净空仍是<b>国泰君安（LH2611 −6,691 手）</b>，而第一大净多是<b>东方财富期货（+4,225 手）</b>，后者是中小投机盘集散地，与产业套保盘不是同一类资金。
+    </div>
+  </div>
+
+  <h2>一、三个合约的多空首席席位</h2>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>合约</th><th>多头第一（持买）</th><th>持仓量(手)</th><th>空头第一（持卖）</th><th>持仓量(手)</th><th>空/多倍数</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>LH2611（节前主力）</td><td class="red">中信期货<span class="code">0110</span></td><td>9,839</td><td class="green">国泰君安<span class="code">0030</span></td><td>15,723</td><td>1.60×</td></tr>
+        <tr><td>LH2701（节后主力）</td><td class="red">中信期货<span class="code">0110</span></td><td>9,115</td><td class="green">国泰君安<span class="code">0030</span></td><td>15,275</td><td>1.68×</td></tr>
+        <tr><td>LH2703</td><td class="green">国泰君安<span class="code">0030</span></td><td>11,682</td><td class="green">国泰君安<span class="code">0030</span></td><td>14,090</td><td>1.21×</td></tr>
+      </tbody>
+    </table>
+    <div class="caption">大连商品交易所会员持仓排名，结算日 2026-09-30；持买量=多头龙虎榜、持卖量=空头龙虎榜</div>
+    <div class="note" style="margin-top:12px">
+      <b>要点：</b>国泰君安在 LH2611 / LH2701 / LH2703 三张合约上全部是空头第一，且 LH2703 上它同时是<b>多头第一</b>——说明该席位客户结构是"多空双向、空头为主"，单看某一侧榜单会误判。
+    </div>
+  </div>
+
+  <h2>二、LH2611 多空两侧前五席位（同时对比）</h2>
+  <div class="card">
+    <div id="chart1" class="chartbox"></div>
+    <div class="caption">单位：手 ｜ 数据日 2026-09-30 ｜ 红色=持买（多单），绿色=持卖（空单）</div>
+  </div>
+
+  <h2>三、更关键的读法：净持仓口径（多空轧差）</h2>
+  <div class="card">
+    <div class="row" style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+      <div class="pill" style="flex:1 1 150px"><div class="k">前20席多单</div><div class="v">24.39<small> 万手</small></div></div>
+      <div class="pill" style="flex:1 1 150px"><div class="k">前20席空单</div><div class="v">31.16<small> 万手</small></div></div>
+      <div class="pill" style="flex:1 1 150px"><div class="k">多空比</div><div class="v">0.78</div></div>
+      <div class="pill" style="flex:1 1 150px"><div class="k">前20席净持仓</div><div class="v green">−67,701<small> 手</small></div></div>
+    </div>
+    <div id="chart2" class="chartbox" style="height:420px"></div>
+    <div class="caption">LH2611 各席位净持仓（多头龙虎榜与空头龙虎榜轧差）｜ 单位：手 ｜ 数据日 2026-09-30</div>
+    <div class="note" style="margin-top:12px">
+      <b>净空前三：</b>国泰君安 −6,691 手 → 国投安信 −5,063 手 → 永安期货 −3,378 手<br>
+      <b>净多前三：</b>东方财富期货 +4,225 手 → 平安期货 +3,033 手 → 国联期货 +2,766 手
+    </div>
+  </div>
+
+  <h2>四、LH2611 全部上榜席位净持仓明细</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th>席位（会员号）</th><th>多单</th><th>空单</th><th>净持仓</th><th>方向</th></tr></thead>
+      <tbody>
+        <tr><td>国泰君安（0030）</td><td>9,032</td><td>15,723</td><td class="green">−6,691</td><td class="green">净空</td></tr>
+        <tr><td>国投期货（0125，曾名国投安信）</td><td>—</td><td>5,063</td><td class="green">−5,063</td><td class="green">净空</td></tr>
+        <tr><td>永安期货（0109）</td><td>2,576</td><td>5,954</td><td class="green">−3,378</td><td class="green">净空</td></tr>
+        <tr><td>格林大华（0181）</td><td>—</td><td>3,377</td><td class="green">−3,377</td><td class="green">净空</td></tr>
+        <tr><td>中泰期货（0043）</td><td>2,986</td><td>5,435</td><td class="green">−2,449</td><td class="green">净空</td></tr>
+        <tr><td>南华期货（0152）</td><td>—</td><td>2,263</td><td class="green">−2,263</td><td class="green">净空</td></tr>
+        <tr><td>首创京都（0246）</td><td>—</td><td>2,097</td><td class="green">−2,097</td><td class="green">净空</td></tr>
+        <tr><td>东吴期货（0143）</td><td>—</td><td>2,072</td><td class="green">−2,072</td><td class="green">净空</td></tr>
+        <tr><td>五矿期货（0134）</td><td>—</td><td>1,990</td><td class="green">−1,990</td><td class="green">净空</td></tr>
+        <tr><td>东证期货（0184）</td><td>4,571</td><td>5,465</td><td class="green">−894</td><td class="green">净空</td></tr>
+        <tr><td>中粮期货（0052）</td><td>1,773</td><td>2,539</td><td class="green">−766</td><td class="green">净空</td></tr>
+        <tr><td>国信期货（0066）</td><td>1,870</td><td>2,540</td><td class="green">−670</td><td class="green">净空</td></tr>
+        <tr><td>华泰期货（0122）</td><td>3,298</td><td>3,225</td><td class="red">+73</td><td class="red">基本中性</td></tr>
+        <tr><td>招商期货（0210）</td><td>2,018</td><td>2,226</td><td class="red">+208</td><td class="red">基本中性</td></tr>
+        <tr><td>海通期货（0049）</td><td>2,376</td><td>2,132</td><td class="red">+244</td><td class="red">净多</td></tr>
+        <tr><td>银河期货（0051）</td><td>4,317</td><td>3,789</td><td class="red">+528</td><td class="red">净多</td></tr>
+        <tr><td>中信建投（0071）</td><td>5,958</td><td>4,970</td><td class="red">+988</td><td class="red">净多</td></tr>
+        <tr><td>方正中期（0058）</td><td>3,471</td><td>1,868</td><td class="red">+1,603</td><td class="red">净多</td></tr>
+        <tr><td>中信期货（0110）</td><td>9,839</td><td>8,149</td><td class="red">+1,690</td><td class="red">净多</td></tr>
+        <tr><td>广发期货（0173）</td><td>3,671</td><td>1,986</td><td class="red">+1,685</td><td class="red">净多</td></tr>
+        <tr><td>申银万国（0056）</td><td>1,780</td><td>—</td><td class="red">+1,780</td><td class="red">净多</td></tr>
+        <tr><td>光大期货（0105）</td><td>1,965</td><td>—</td><td class="red">+1,965</td><td class="red">净多</td></tr>
+        <tr><td>徽商期货（0187）</td><td>2,455</td><td>—</td><td class="red">+2,455</td><td class="red">净多</td></tr>
+        <tr><td>国联期货（0161）</td><td>2,766</td><td>—</td><td class="red">+2,766</td><td class="red">净多</td></tr>
+        <tr><td>平安期货（0203）</td><td>3,033</td><td>—</td><td class="red">+3,033</td><td class="red">净多</td></tr>
+        <tr><td>东方财富（0209）</td><td>4,225</td><td>—</td><td class="red">+4,225</td><td class="red">净多</td></tr>
+      </tbody>
+    </table>
+    <div class="caption">"—"表示该席位未进入当侧前20名，非零持仓缺失。按净持仓升序排列（最空在上）｜ 数据日 2026-09-30</div>
+  </div>
+
+  <h2>五、结构结论：空头集中、多头分散</h2>
+  <div class="card">
+    <ol>
+      <li><b>空头是一个"抱团"的少数派，多头是一群"分散"的大多数。</b>LH2611 上多头前20席合计 73,980 手、空头前20席合计 82,863 手；换成全月份合约加总，前20席空单（31.16万手）比多单（24.39万手）多出 6.77 万手。空单集中在国泰君安、永安、国投安信、格林大华等少数几个席位；多单则散落在东方财富、平安、国联这类"零售属性"席位。</li>
+      <li><b>这种结构与生猪期货的逐月升水（远月 &gt; 近月 &gt; 现货）互为因果。</b>9/30 收盘：LH2611 10,680 ／ LH2701 11,365 ／ LH2703 11,260 ／ LH2705 12,370 ／ LH2707 13,170 ／ LH2709 13,795 元/吨，现货约 10,210 元/吨。远月给出升水，产业客户就有动力在远月卖出套保锁定售价——这也是远月合约"逻辑对、行情不对"（反弹总被压回）的结构性原因。</li>
+      <li><b>9/30 的反弹主要是空头减仓，不是多头进场。</b>当日国泰君安减空 4,751 手、中信期货减空 2,685 手，LH2611 收涨 1.76% 但持仓单日锐减 23,608 手。这是"空头回补型上涨"的典型形态——对本轮节后行情的持续性含义，比涨幅本身更重要。</li>
+    </ol>
+  </div>
+
+  <h2>六、必须说清的两个口径问题</h2>
+  <div class="card">
+    <div class="warn">
+      <b>① 席位 ≠ 主体。交易所不披露客户身份。</b><br>
+      大商所公布的只是<b>期货公司会员席位</b>的合计持仓（含自营与代客），"国泰君安是最大空方"准确说是"国泰君安席位上的客户合计持有最多空单"。真正在盘面上的空头可能是某几家养殖集团、期现公司或投机机构，但公开数据<b>无法确知具体是谁</b>。
+      市场上广泛流传的"永安＝牧原/温氏套保标杆席位""国泰君安承接头部猪企套保"等说法，属于<b>市场推断与媒体报道，非交易所披露</b>，采信时需自行核实原文。
+    </div>
+    <div class="note" style="margin-top:12px">
+      <b>② "净空排行"是第三方衍生口径，不是官方榜单。</b><br>
+      大商所官方只发布各合约"持买单量前20名"与"持卖单量前20名"两张榜，<b>不发布净持仓排名</b>。本文的净持仓数据是第三方（同花顺／奇货可查等）基于前20席位多空轧差计算的衍生指标，与官方持卖量数字口径不同，不能混用。
+    </div>
+    <div class="note" style="margin-top:12px">
+      <b>③ 时效说明。</b>因国庆休市（10/01–10/07），最新一期官方排名截至 <b>9/30</b>。今天是节后首个交易日（10/08），当日持仓排名需待收盘结算后（约 15:30–16:00 起）由交易所发布，届时需重新核对席位是否换仓。本文数据<b>不能代表 10/08 的席位结构</b>。
+    </div>
+  </div>
+
+  <footer>
+    <div><b>数据来源与时点</b></div>
+    <ul style="font-size:12.5px;color:#5b6570">
+      <li><span class="tag one">一手</span> <b>大连商品交易所会员持仓排名</b>（持买单量／持卖单量前20名，分合约），结算日 2026-09-30 —— 经 NeoData 期货会员持仓/成交排名接口转发，并与金投网、曲合网席位持仓页面交叉一致。</li>
+      <li><span class="tag one">一手</span> <b>大连商品交易所行情数据</b>：LH2611 收 10,680 元/吨（+1.76%）、成交 124,980 手、持仓 130,311 手（−23,608 手）、结算 10,590 元/吨；各合约 9/30 收盘价，2026-09-30。</li>
+      <li><span class="tag two">非一手</span> <b>同花顺／叩富网《持仓分析》</b>：前20期商净持仓 −67,701 手、多空比 0.78、净空/净多排行，2026-09-30，<b>需核实原文</b>。</li>
+      <li><span class="tag two">非一手</span> <b>奇货可查</b> 席位持仓结构页：LH2611 各席位净持仓明细，2026-09-30，<b>需核实原文</b>。</li>
+      <li><span class="tag two">非一手</span> <b>博亚和讯</b>《2026年9月30日生猪期货主力合约2611走势情况》，2026-09-30 15:42，<b>需核实原文</b>。</li>
+      <li><span class="tag two">非一手</span> <b>东方财富财富号、今日头条等自媒体</b>关于"产业套保席位"的归因（永安／国泰君安／中信／格林大华为产业空头承接席位），<b>属市场推断非披露数据，需核实原文</b>。</li>
+    </ul>
+    <div style="margin-top:12px"><b>数据缺口（未获取，未做估算填充）</b></div>
+    <ul style="font-size:12.5px;color:#5b6570">
+      <li>10/08（节后首日）官方持仓排名 — 未发布，需待当日结算。</li>
+      <li>各席位背后的实际客户身份（产业客户 / 投机资金占比）— 交易所不披露，公开渠道无一手来源。</li>
+      <li>9/30 之后（10/01–10/07）的席位持仓变动 — 休市期间无数据。</li>
+    </ul>
+    <div class="disc">
+      <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var c1 = document.getElementById('chart1');
+  if (c1) {
+    echarts.init(c1).setOption({
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+      legend: { data: ['持买（多单）', '持卖（空单）'], top: 0 },
+      grid: { left: 70, right: 30, top: 45, bottom: 30 },
+      xAxis: { type: 'category', data: ['中信期货', '国泰君安', '中信建投', '东证期货', '银河期货'] },
+      yAxis: { type: 'value', name: '手' },
+      series: [
+        { name: '持买（多单）', type: 'bar', barGap: '10%',
+          itemStyle: { color: '#c8342f' },
+          label: { show: true, position: 'top', fontSize: 11, color: '#c8342f' },
+          data: [9839, 9032, 5958, 4571, 4317] },
+        { name: '持卖（空单）', type: 'bar',
+          itemStyle: { color: '#1f8a4c' },
+          label: { show: true, position: 'top', fontSize: 11, color: '#1f8a4c' },
+          data: [8149, 15723, 4970, 5465, 3789] }
+      ]
+    });
+  }
+
+  var c2 = document.getElementById('chart2');
+  if (c2) {
+    var names = ['东方财富','平安期货','国联期货','徽商期货','光大期货','申银万国','广发期货','中信期货','中信建投','银河期货','华泰期货','国信期货','中粮期货','东证期货','五矿期货','东吴期货','首创京都','南华期货','中泰期货','格林大华','永安期货','国投期货','国泰君安'];
+    var vals = [4225,3033,2766,2455,1965,1780,1685,1690,988,528,73,-670,-766,-894,-1990,-2072,-2097,-2263,-2449,-3377,-3378,-5063,-6691];
+    var clean = [];
+    var names2 = [];
+    var vals2 = [];
+    for (var i = 0; i < vals.length; i++) {
+      names2.push(names[i]); vals2.push(vals[i]);
+    }
+    for (var j = 0; j < vals2.length; j++) {
+      clean.push({ value: vals2[j], itemStyle: { color: vals2[j] >= 0 ? '#c8342f' : '#1f8a4c' } });
+    }
+    echarts.init(c2).setOption({
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' },
+        formatter: function(p){ var v = p[0].value; return p[0].name + '<br/>净持仓：' + v + ' 手（' + (v >= 0 ? '净多' : '净空') + '）'; } },
+      grid: { left: 90, right: 60, top: 20, bottom: 40 },
+      xAxis: { type: 'value', name: '净持仓（手）', axisLine: { onZero: true } },
+      yAxis: { type: 'category', data: names2, inverse: true, axisLabel: { fontSize: 12 } },
+      series: [
+        { type: 'bar', barWidth: '62%', label: { show: true, position: 'right', fontSize: 11, color: '#5b6570' }, data: clean }
+      ]
+    });
+  }
+})();
+</script>
+</body>
+</html>

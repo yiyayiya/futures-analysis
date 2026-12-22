@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>未来三个月生猪存栏分析（2026-12 ～ 2027-02）· 2026-11-18</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  body{background:#f5f6f8;color:#1f2d3d;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;padding:24px 12px;}
+  .wrap{max-width:1080px;margin:0 auto;}
+  h1{font-size:24px;margin:8px 0 4px;color:#17325c;}
+  .sub{color:#6b7686;font-size:13px;margin-bottom:20px;}
+  .cardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0;}
+  .card{background:#fff;border-radius:10px;padding:14px 16px;box-shadow:0 1px 4px rgba(0,0,0,.06);border-top:3px solid #2b5fa7;}
+  .card.red{border-top-color:#c23a2b;} .card.green{border-top-color:#1e7e34;} .card.orange{border-top-color:#d07d00;}
+  .card h3{font-size:14px;margin:0 0 6px;color:#17325c;}
+  .card p{font-size:13px;line-height:1.7;margin:0;}
+  .num{font-size:20px;font-weight:700;color:#c23a2b;}
+  .num.g{color:#1e7e34;}
+  section{background:#fff;border-radius:10px;padding:20px 22px;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  h2{font-size:18px;color:#17325c;border-left:4px solid #c23a2b;padding-left:10px;margin-top:0;}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0;}
+  th{background:#eef2f8;color:#17325c;padding:8px 10px;text-align:left;border:1px solid #dfe5ee;}
+  td{padding:7px 10px;border:1px solid #e6ebf2;}
+  tr:nth-child(even) td{background:#fafbfc;}
+  .up{color:#c23a2b;font-weight:600;} .down{color:#1e7e34;font-weight:600;}
+  .tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;margin-right:6px;background:#eef2f8;color:#4a5a76;}
+  .tag.first{background:#e7f3ea;color:#1e6b34;} .tag.second{background:#fdf3e3;color:#9c6b00;}
+  .note{font-size:12px;color:#8a94a3;line-height:1.7;}
+  .btn{background:#2b5fa7;color:#fff;border:none;border-radius:6px;padding:5px 14px;font-size:12px;cursor:pointer;margin-bottom:6px;}
+  .chart{width:100%;height:360px;}
+  .warn{background:#fdf0ee;border-left:4px solid #c23a2b;padding:10px 14px;font-size:13px;border-radius:6px;line-height:1.8;}
+  .ok{background:#eef7ef;border-left:4px solid #1e7e34;padding:10px 14px;font-size:13px;border-radius:6px;line-height:1.8;}
+  ul{font-size:13px;line-height:1.9;} li{margin-bottom:4px;}
+  .disclaim{background:#f2f3f5;border-radius:8px;padding:14px 18px;font-size:12px;color:#5a6472;line-height:1.8;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>未来三个月生猪存栏分析：总量仍高、边际转弱、拐点不在这三个月</h1>
+<div class="sub">分析区间：2026 年 12 月 ～ 2027 年 2 月 ｜ 编制时点：2026-11-18 凌晨 ｜ 春节：2027-02-06（正月初一，新华社口径）｜ A 股配色：红涨绿跌</div>
+
+<!-- ===== 结论卡 ===== -->
+<div class="cardgrid">
+  <div class="card red"><h3>① 总存栏：高位缓降</h3><p>三季度末官方存栏 <b>42,533 万头</b>（同比 −2.6%）。未来三个月：12 月出栏为<b>年内理论峰值月</b>＋仔猪出生量续降 → 存栏净减；1 月春节前集中出栏降幅最大；2 月节后低位企稳。<b>2 月末存栏处全年低点区域</b>，但绝对水平仍不低。</p></div>
+  <div class="card red"><h3>② 能繁母猪：去化延续</h3><p>Q3 末 <b>3,602 万头</b>＝保有量 3,750 的 96.0%，同比 −10.7%。10 月三机构样本环比 −0.58%～−1.57% 全线再降。推演 <b>12 月末或降至 3,540～3,600 万头区间</b>，连续第五个季度低于上季，Q4 定性「温和净去化」。</p></div>
+  <div class="card orange"><h3>③ 核心矛盾：减母猪不减肉</h3><p>能繁同比 −10.7%，但 10 月样本商品猪存栏同比 <b class="up">+1.81%</b>、出栏均重约 130 公斤高位、冻品库容率 30.8%～31.6%（同比高 13pct）。<b>效率（PSY 23 头级）＋体重＋库存</b>三样东西在抵消母猪去化。</p></div>
+  <div class="card green"><h3>④ 供应节奏：12 月峰值→2 月转负</h3><p>机构推演未来各月理论出栏同比：12 月 <b class="up">+4.37%</b>（峰值）、1 月 +3.48%、2 月 +1.43%（环比已转负）。<b>10 月新生仔猪同比首次转负</b>（钢联 −2.35%，涌益口径同），按 6 个月育肥传导 → <b>2027 年 4 月后出栏才真正下行</b>。</p></div>
+  <div class="card"><h3>⑤ 反向声音（判断可能错在哪）</h3><p>① 12 月腌腊集中释放＋二育若集中进场（栏舍空置约四成是「弹药」），1 月压力被后移而非释放，存栏降幅小于推演；② 冬季疫病若发酵，成活率季节性下滑叠加主动去化，供给拐点提前；③ 第四批收储若 12 月落地，情绪修复超预期。</p></div>
+</div>
+
+<!-- ===== 第一章 ===== -->
+<section>
+<h2>一、当前存栏基数（分析起点）</h2>
+<table>
+<tr><th>指标</th><th>最新值</th><th>环比</th><th>同比</th><th>来源 / 时点</th></tr>
+<tr><td>全国生猪存栏</td><td><b>42,533 万头</b></td><td>+0.1%（vs Q2 末 42,491）</td><td class="down">−2.6%</td><td><span class="tag first">一手</span>国家统计局 / 农业农村部，2026-10-19 发布（2026Q3 末）</td></tr>
+<tr><td>能繁母猪存栏</td><td><b>3,602 万头</b>（保有量 3,750 的 96.0%）</td><td class="down">−4.7%（本轮最大单季降幅）</td><td class="down">−10.7%</td><td><span class="tag first">一手</span>同上</td></tr>
+<tr><td>前三季度生猪出栏</td><td>53,739 万头</td><td>—</td><td class="up">+1.4%（增速较上半年回落 0.3pct）</td><td><span class="tag first">一手</span>同上</td></tr>
+<tr><td>前三季度猪肉产量</td><td>4,508 万吨</td><td>—</td><td class="up">+3.2%</td><td><span class="tag first">一手</span>同上</td></tr>
+<tr><td>10 月样本商品猪存栏</td><td>3,688.85 万头</td><td class="up">+0.22%</td><td class="up">+1.81%</td><td><span class="tag second">需核实原文</span>钢联样本（华泰期货周报转述，2026-11-16）</td></tr>
+<tr><td>10 月样本商品猪出栏</td><td>1,196.49 万头</td><td class="down">−1.03%</td><td class="up">+4.59%</td><td><span class="tag second">需核实原文</span>同上</td></tr>
+<tr><td>10 月新生仔猪（钢联）</td><td>564.57 万头</td><td class="down">−0.96%</td><td class="down">−2.35%（同比转负）</td><td><span class="tag second">需核实原文</span>钢联（紫金天风 / 华泰周报转述，2026-11-17）</td></tr>
+<tr><td>出栏均重（全国）</td><td>130.11 公斤（11-12 当周）</td><td>−0.06 公斤（结束六周连升）</td><td class="up">+1.63 公斤</td><td><span class="tag second">需核实原文</span>涌益（开源证券周报转述，2026-11-16）</td></tr>
+</table>
+<p class="note">口径提示：官方数为全国季度时点数；钢联/涌益为样本企业口径（能繁样本约 471 万头级、商品猪样本约 3,689 万头级），绝对值不可与官方交叉比较，只能看<b>同口径环比趋势</b>。10 月 21 家上市猪企出栏同比 −14.63%（部分头部主动去产能）与样本整体同比仍增并存，反映「头部收缩、行业惯性」的分化。</p>
+</section>
+
+<!-- ===== 第二章 ===== -->
+<section>
+<h2>二、能繁母猪：未来三个月延续去化，但斜率存分歧</h2>
+<div id="c1-chart" class="chart"></div>
+<p class="note">数据：国家统计局/农业农村部各季度末官方值（一手）。2025 年末 3,961 万头由官方「较 2025 年末减少 359 万头」反推。2026Q4 末推演区间 3,540～3,600 万头为本报告基于样本月降速的情景推算，<b>非官方预测</b>；绿色虚线为农业农村部 2026 年 5 月修订方案定下的正常保有量 3,750 万头。</p>
+<button id="c2-btn" class="btn" onclick="tg('c2')">切换为表格</button>
+<div id="c2-chart" class="chart"></div>
+<table id="c2-table" style="display:none">
+<tr><th>机构口径</th><th>9 月环比</th><th>10 月环比</th><th>10 月同比</th><th>备注</th></tr>
+<tr><td>钢联综合样本（208 家）</td><td class="down">−0.86%</td><td class="down"><b>−1.57%</b>（连续第 9 个月降）</td><td class="down">−9.71%</td><td>规模场 −1.47%、中小散 −4.50%（中小散去化是规模场 3 倍）</td></tr>
+<tr><td>涌益全样本</td><td class="down">−0.52%</td><td class="down">−0.58%～−0.8%（口径差异）</td><td class="down">约 −5.3%</td><td>降幅较 9 月小幅扩大</td></tr>
+<tr><td>卓创 196 家样本</td><td class="down">−1.13%</td><td class="down">−1.09%～−1.13%</td><td class="down">−8.3%</td><td>方向与前两家一致</td></tr>
+</table>
+<p class="note">图/表数据：<span class="tag second">需核实原文</span>三机构原始月度发布，经紫金天风、混沌天成、开源证券、华泰期货等周报转述（2026-11-07 ～ 11-17）。11 月定稿值尚未发布（截至 2026-11-18）；期货公司引用的 11 月中量级口径（涌益 −0.14%、钢联规模场 −0.37%）存在样本期间错配疑点，本报告不采信为定稿数，仅采纳「11 月延续温和净去化」的方向性共识。</p>
+<ul>
+<li><b>去化驱动</b>：自繁自养头均亏损 446 元（钢联，11-13），连亏超 14 个月创纪录；猪粮比 3.94:1 跌破一级预警线；7kg 仔猪 70 元/头（同比 −66.5%），仔猪、商品猪「双端亏损」使去化由被动转主动。</li>
+<li><b>淘汰佐证</b>：10 月钢联样本淘汰母猪 16.5 万～18.3 万头（不同转述口径），环比 +3.6%～+4%、同比 +50% 以上；高胎淘母折价系数降至 65.06%（11-12），较 5 月高点回落 13.2pct——淘汰猪卖不上价＝卖的多、买的少。</li>
+<li><b>政策约束</b>：能繁 10 万头以上集团场已纳入年度生产备案，2027 年大型猪企出栏量要求下降约 4%（硬指标）；「四个带头」（压减产能、严控二育、淘汰弱仔、降低体重）。</li>
+<li><b>对冲因素</b>：PSY 约 23.0～23.7 头且同比提升、窝均健仔 11.7 头/窝（10 月，环比 +0.2）、二元占比 95%——效率提升部分抵消母猪减量，故「存栏头数降得比母猪慢」。</li>
+</ul>
+<p><b>推演结论：</b>11 月机构一致定性「温和净去化」；若 11～12 月样本月降 0.5%～1.5% 延续，则 <b>2026 年末官方能繁或在 3,540～3,600 万头区间</b>（Q3 末 3,602 × 单季再降 1%～2%），即保有量的 94%～96%。注意：能繁去化对出栏的传导时滞约 10 个月，<b>未来三个月市场供应与能繁去化几乎无关</b>——12 月～2 月出栏的猪对应的母猪是 2026 年 2～4 月 3,904 万头附近（去化幅度最小的季度）的那批。</p>
+</section>
+
+<!-- ===== 第三章 ===== -->
+<section>
+<h2>三、传导链定位：未来三个月的出栏，早已注定</h2>
+<svg viewBox="0 0 680 250" width="100%" style="background:#fff">
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5a6b85"/></marker></defs>
+  <text x="10" y="24" font-size="14" fill="#17325c" font-weight="bold">生猪供给生物链（含时滞）</text>
+  <rect x="10" y="45" width="150" height="58" rx="8" fill="#eef2f8"/><text x="30" y="68" font-size="12" fill="#17325c">能繁母猪配种</text><text x="30" y="88" font-size="11" fill="#5a6b85">2025-11 ～ 2026-04</text>
+  <rect x="200" y="45" width="150" height="58" rx="8" fill="#eef2f8"/><text x="220" y="68" font-size="12" fill="#17325c">仔猪出生（6 个月前）</text><text x="220" y="88" font-size="11" fill="#5a6b85">2026-06 ～ 2026-08 出生</text>
+  <rect x="390" y="45" width="150" height="58" rx="8" fill="#fdeeee"/><text x="410" y="68" font-size="12" fill="#8c2f22">未来三个月出栏</text><text x="410" y="88" font-size="11" fill="#8c2f22">2026-12 ～ 2027-02</text>
+  <rect x="580" y="45" width="90" height="58" rx="8" fill="#eef7ef"/><text x="598" y="68" font-size="12" fill="#1e6b34">冻品库存</text><text x="598" y="88" font-size="11" fill="#1e6b34">30.8%~31.6%</text>
+  <line x1="160" y1="74" x2="198" y2="74" stroke="#5a6b85" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="350" y1="74" x2="388" y2="74" stroke="#5a6b85" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="540" y1="74" x2="578" y2="74" stroke="#5a6b85" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ar)"/>
+  <rect x="10" y="130" width="310" height="46" rx="8" fill="#fff7ea" stroke="#d0a960"/>
+  <text x="24" y="150" font-size="12" fill="#7a5a10">锚点 A：2026Q1 末能繁 3,904 万头 → 决定 2027-01/02 出栏基数</text>
+  <text x="24" y="168" font-size="11" fill="#7a5a10">（本轮去化幅度最小的季度 → 节前供应同比仍偏多）</text>
+  <rect x="340" y="130" width="330" height="46" rx="8" fill="#fff7ea" stroke="#d0a960"/>
+  <text x="354" y="150" font-size="12" fill="#7a5a10">锚点 B：2026-06～08 出生仔猪 4 批次均高于去年</text>
+  <text x="354" y="168" font-size="11" fill="#7a5a10">（机构样本：5→8 月 579.86 → 572.73 万头，逐月略降但同比均高）</text>
+  <rect x="10" y="190" width="660" height="46" rx="8" fill="#eef7ef"/>
+  <text x="24" y="210" font-size="12" fill="#1e6b34">前瞻信号：10 月新生仔猪同比首次转负（本轮周期第一次）→ 按 6 个月传导，2027-04 后出栏量才真正下行；</text>
+  <text x="24" y="228" font-size="12" fill="#1e6b34">Q3（-4.7%）加速去化 → 2027 年 7～9 月兑现。供给拐点验证窗口在 2027Q2，不在未来三个月。</text>
+</svg>
+<table>
+<tr><th>新生仔猪（钢联样本，万头）</th><th>1 月</th><th>9 月</th><th>10 月</th><th>11 月</th></tr>
+<tr><td>当月值</td><td>573.70</td><td>570.05</td><td><b>564.57</b></td><td>未发布（11 月末～12 月初发布）</td></tr>
+<tr><td>环比 / 同比</td><td>—</td><td>−0.52%</td><td class="down">−0.96% / −2.35%</td><td>方向：续降（机构共识），无定稿值</td></tr>
+<tr><td>仔猪销量</td><td>—</td><td>—</td><td>41.32 万头，环比 −8.7%（出生只跌 1%、销量跌 8.7% → 主体在收缩外销、不愿养）</td><td>—</td></tr>
+</table>
+<p class="note"><span class="tag second">需核实原文</span>钢联原始月度数据，经紫金天风期货、涌益样本转述（2026-11-17）。涌益「新生健仔」口径 9 月 1,956.52 万头、10 月完成同比转负，与钢联口径不可混用。</p>
+</section>
+
+<!-- ===== 第四章 ===== -->
+<section>
+<h2>四、未来三个月出栏与存栏推演：12 月峰值 → 1 月同比仍增 → 2 月环比转负</h2>
+<button id="c3-btn" class="btn" onclick="tg('c3')">切换为表格</button>
+<div id="c3-chart" class="chart"></div>
+<table id="c3-table" style="display:none">
+<tr><th>机构样本理论出栏推演</th><th>11 月</th><th>12 月</th><th>1 月</th><th>2 月</th><th>3 月</th></tr>
+<tr><td>环比 %</td><td class="up">+1.27</td><td class="up">+1.00</td><td class="down">−0.36</td><td class="down">−1.60</td><td class="down">−0.65</td></tr>
+<tr><td>同比 %</td><td class="up">+1.87</td><td class="up"><b>+4.37</b></td><td class="up">+3.48</td><td class="up">+1.43</td><td class="down">−0.16</td></tr>
+</table>
+<p class="note">图/表：<span class="tag second">需核实原文</span>某头部机构基于 5～8 月仔猪及成活率的 6 个月线性推演（未计春节错期、疫病、压栏与二育迁移），同花顺 2026-11-12 专题转述。12 月为年内理论出栏头数绝对高点、同比压力最大月；2 月同比仍 +1.43% 但环比已连续两月为负。</p>
+<div id="c4-chart" class="chart" style="height:300px"></div>
+<p class="note">均重路径推演（同一机构口径）：11 月 129.4 → 12 月 130.0 见顶 → 1 月 128.0 → 2 月 126.0 公斤；当前实测 130.11 公斤（涌益，11-12 当周）仍处同期高位。若 12 月压栏至 132 公斤，当月活重同比增幅升至 6.8%——<b>头数之外，体重是供应的第二放大器</b>。</p>
+
+<h3 style="color:#17325c;font-size:15px;">未来三个月存栏三情景推演</h3>
+<table>
+<tr><th>情景</th><th>12 月</th><th>1 月（春节 2-06）</th><th>2 月</th><th>触发条件</th></tr>
+<tr><td><b>基准（60% 概率）</b></td><td>出栏兑现年内峰值，存栏净减但体重高位 → 活重存栏降幅小于头数降幅</td><td>节前集中出栏＋二育只出不进（12-10 后补栏窗口关闭）→ 存栏降幅最大</td><td>节后出栏断崖、需求断崖，存栏低位企稳，2 月末处全年低点区域</td><td>腌腊 12 月集中释放、开工率回到 33%～35%、冻品缓去库</td></tr>
+<tr><td><b>压栏后移（25%）</b></td><td>腌腊预期＋标肥价差走阔刺激压栏二育，出栏后移、存栏降幅收窄甚至持平</td><td>大肥＋二育集中回售，节前供应超预期放大，存栏陡降</td><td>压力释放后存栏低于基准情景</td><td>均重升至 132 公斤、标肥价差 &gt;1.0 元/公斤、收储 12 月落地</td></tr>
+<tr><td><b>踩踏抛售（15%）</b></td><td>亏损突破心理阈值，出栏异常放量＋均重陡降，存栏加速去化</td><td>压力提前释放，节前供应反而转松，现货反弹空间打开</td><td>存栏已降至更低平台</td><td>现货再破 8.5 元、自繁亏损扩至 500 元/头以上</td></tr>
+</table>
+<p class="note">情景概率为本报告主观赋值。官方总存栏验证时点：<b>2026Q4 末（12 月末）数据 2027 年 1 月中旬发布；2027Q1 末（2 月末为季内低点参考）4 月发布</b>。截至 2026-11-18，涌益/钢联 12 月及 1 月出栏计划尚未发布——这是本推演的最大数据缺口，计划值一出即应校准。</p>
+<ul>
+<li><b>二育（存栏的「隐藏变量」）</b>：11 月 10 日 17 省栏舍利用率 36.57%，同比低 24 个百分点、栏舍空置约四成——二育不增加总存栏，只打乱节奏：若 12 月集中进场，会把 1 月的供应压力放大为「标猪托底 → 40 天后大猪回售」的脉冲。按日增重 0.75 公斤推算，12 月 10 日后入场的标猪 1 月 19 日后才能回售，<b>春节前二育只会卖出、不会买入</b>。</li>
+<li><b>冻品（供应的后置水库）</b>：库容率 30.76%（钢联 11-13 当周，同比 +12.55pct）、鲜销率 82.11%。冻品不占活体存栏，但它是「影子存栏」——腌腊旺季一旦提价，冻品立即出库抢份额，压住现货反弹高度。第四批中央收储 4 万吨截至 11-14 仍未落地（11-02 华储网 1,200 吨为轮换出库，非净收储）。</li>
+</ul>
+</section>
+
+<!-- ===== 第五章 ===== -->
+<section>
+<h2>五、需求侧：12 月是唯一显著的边际改善窗口</h2>
+<ul>
+<li><b>季节性宰量（过去 20 年均值环比）</b>：11 月 +4.2%、<b>12 月 +18.95%</b>、1 月 +4.14%。12 月机构样本宰量环比：钢联 81 家 +20.5%、涌益 +15.5%，而同期日均供给仅 +1.8%——<b>12 月是春节前唯一一次供需过剩幅度明显收敛的月份</b>。</li>
+<li><b>当前兑现度偏弱</b>：屠企开工率 33.3%（11-16，周 +2.2pct），大规模腌腊备货未启动；暖冬概率偏高，南方集中腌腊可能后置到 12 月，形成「11 月弱、12 月集中」的非对称结构。</li>
+<li><b>春节定位</b>：2027-02-06 正月初一（除夕 2-05），1 月为节前备货高峰（全年需求顶点），<b>2 月节后消费断崖式回落、进入全年淡季低点</b>；节前最后约 5 天采购与出栏同步收缩。</li>
+<li><b>天花板在缓慢下移</b>：居民家庭人均猪肉消费由 2023 年 30.5 公斤降至 2025 年 26.6 公斤（−12.8%），禽肉产量 2026 前三季度 +9.3% 持续分流；旺季弹性逐年衰减、「旺季不旺」近两年反复出现。</li>
+<li><b>判断</b>：12 月均价机构基准约 9.5 元/公斤（区间 9.2～10.8）；1 月节前脉冲后转弱（卓创预计 2026Q4～2027-01 全国均价 9～10 元温和反弹）；2 月节后回落。华泰证券：26Q4～27Q1 猪价中枢仍在行业现金成本（约 11 元/公斤）以下，全行业难改亏损。</li>
+</ul>
+</section>
+
+<!-- ===== 第六章 ===== -->
+<section>
+<h2>六、对期货与价格的含义（合约映射）</h2>
+<table>
+<tr><th>合约</th><th>11-17 收盘（元/吨）</th><th>对应供需窗口</th><th>存栏分析的含义</th></tr>
+<tr><td><b>LH2701</b></td><td>9,685（结算 9,715）</td><td>1 月：节前备货高峰 vs 压栏二育回售</td><td>1 月出栏同比仍 +3.5%，需求顶点要接住「12 月峰值顺延＋二育回售」双重供应；反弹空间受冻品压制</td></tr>
+<tr><td><b>LH2703</b></td><td>9,355</td><td>3 月：节后全年最淡</td><td>2～3 月理论出栏环比转负，但冻品高库存＋需求断崖，最弱月份合约（与当前贴水结构一致）</td></tr>
+<tr><td><b>LH2705</b></td><td>10,525</td><td>2027Q2：供给收缩验证期</td><td>10 月新生仔猪同比转负 → 2027-04 后出栏下行的第一兑现窗口；当前升水（较 2701 高 840 元）即市场对去化的提前定价</td></tr>
+<tr><td><b>LH2707 / 2709</b></td><td>11,695 / 12,770</td><td>2027Q3～Q4</td><td>对应 Q3（−4.7% 单季最大去化）与后续兑现，远月高升水＝「强预期」；若 2027Q1 能繁环比转正，该升水面临压缩</td></tr>
+</table>
+<p class="note">行情来源：大商所 2026-11-17 收盘（本系列日报取数，一手），经金投网交叉核验。远月升水反映预期而非现实，近月仍在交易「弱现实」。</p>
+<div class="warn"><b>关键提醒：</b>未来三个月的存栏与供应数据对 2701/2703 是「现实利空但已在价格内」，对 2705 及以远是「验证材料」。10 月新生仔猪同比转负是<b>远期利多、当期无支撑</b>——它作用于 2027 年 4 月之后的出栏，不会改变 12 月～2 月的供应惯性。把远期信号当近期利多使用，是当下最容易犯的归因错误。</div>
+</section>
+
+<!-- ===== 第七章 ===== -->
+<section>
+<h2>七、条件化跟踪清单（未来三个月每周核对）</h2>
+<table>
+<tr><th>若出现 X</th><th>则意味着 Y</th><th>对判断的影响</th></tr>
+<tr><td>屠企开工率稳定回到 <b>35% 以上</b> 且冻品库容率降到 <b>28% 以下</b></td><td>腌腊需求真实兑现、去库同步</td><td class="up">供需边际改善确认，12 月反弹路径上修</td></tr>
+<tr><td>12 月出栏均重不降反升至 <b>132 公斤</b></td><td>压栏后移、二育进场</td><td class="down">1 月供应压力放大，节前存栏降幅后移但更陡</td></tr>
+<tr><td>11 月新生仔猪环比再降，且 12 月样本能繁续降 &gt;1%</td><td>去化连续性强化</td><td class="up">2027Q2 供给收缩逻辑加固，2705 升水获得支撑</td></tr>
+<tr><td>2027Q1 能繁母猪环比<b>转正</b></td><td>补栏回暖（仔猪价回升至 150 元/头以上为先导）</td><td class="down">供给拐点证伪/后移，远月高升水面临压缩</td></tr>
+<tr><td>第四批中央收储 4 万吨 12 月<b>落地</b></td><td>情绪修复＋冻品端分流</td><td class="up">现货短期脉冲，但不改供应惯性</td></tr>
+<tr><td>冬季疫病（非瘟/腹泻）大范围发酵</td><td>育肥成活率季节性下滑叠加主动去化</td><td class="up">供给拐点可能提前至 2027Q1 末～Q2 初</td></tr>
+</table>
+</section>
+
+<!-- ===== 第八章 ===== -->
+<section>
+<h2>八、数据来源与时点分级</h2>
+<table>
+<tr><th>级别</th><th>来源</th><th>数据项</th><th>时点</th></tr>
+<tr><td><span class="tag first">一手</span></td><td>国家统计局 / 农业农村部（agri.cn 转载）</td><td>Q3 末存栏 42,533 / 能繁 3,602、前三季度出栏 53,739 / 猪肉产量 4,508</td><td>2026-10-19 发布</td></tr>
+<tr><td><span class="tag first">一手</span></td><td>大连商品交易所（本系列日报取数）</td><td>LH 各合约 11-17 收盘价 / 结算价</td><td>2026-11-17 收盘</td></tr>
+<tr><td><span class="tag first">一手</span></td><td>农业农村部《生猪产能综合调控实施方案（2026 年修订）》</td><td>正常保有量 3,750 万头、92%～105% 绿色区间、备案管理</td><td>2026-05 印发</td></tr>
+<tr><td><span class="tag second">需核实原文</span></td><td>钢联 / 涌益 / 卓创样本（原始月度发布）</td><td>10 月能繁环比、商品猪存栏、新生仔猪、淘汰量、均重、冻品、开工率、出栏计划</td><td>各券商期货周报转述，2026-11-07 ～ 11-17</td></tr>
+<tr><td><span class="tag second">需核实原文</span></td><td>某头部机构理论出栏推演（同花顺 2026-11-12 专题转述）</td><td>11 月～次年 3 月理论出栏环比/同比、均重路径</td><td>2026-11-12</td></tr>
+<tr><td><span class="tag second">需核实原文</span></td><td>卓创资讯 2027 年展望 / 中信期货 / 华泰证券 / 信达期货（媒体转述）</td><td>2027 出栏 7.21 亿头（−2.49%）、拐点时点、价格区间</td><td>2026-11 上中旬</td></tr>
+<tr><td><span class="tag second">需核实原文</span></td><td>新华社 / 央视网（历法口径）</td><td>2027 年春节 2027-02-06</td><td>2026-02-16 报道、2026-11-01 光明网确认</td></tr>
+</table>
+<p class="note">数据缺口（截至 2026-11-18）：① 11 月能繁/新生仔猪定稿值未发布；② 涌益、钢联 12 月及 1 月规模场出栏计划未发布；③ 11-17 当日龙虎榜（11-18 晚间可取，与本报告主题弱相关未纳入）。本报告未采信「11 月涌益 −0.14%」等存在口径错配疑点的转述数值。</p>
+</section>
+
+<section>
+<div class="disclaim"><b>免责声明：</b>以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</div>
+</section>
+
+</div>
+
+<script>
+function tg(id){
+  var c=document.getElementById(id+'-chart'),t=document.getElementById(id+'-table'),b=document.getElementById(id+'-btn');
+  if(c.style.display==='none'){c.style.display='block';t.style.display='none';b.textContent='切换为表格';}
+  else{c.style.display='none';t.style.display='block';b.textContent='切换为图表';}
+}
+
+echarts.init(document.getElementById('c1-chart')).setOption({
+  tooltip:{trigger:'axis'},
+  legend:{data:['能繁母猪官方季度值','2026Q4末推演区间中值','正常保有量']},
+  grid:{left:70,right:30,top:40,bottom:40},
+  xAxis:{type:'category',data:['2024年末','2025年末','2026Q1末','2026Q2末','2026Q3末','2026Q4末(推演)']},
+  yAxis:{type:'value',name:'万头',min:3400,max:4200},
+  series:[
+    {name:'能繁母猪官方季度值',type:'line',data:[4078,3961,3904,3780,3602,null],symbolSize:8,
+     itemStyle:{color:'#c23a2b'},
+     label:{show:true,fontSize:11,color:'#17325c'},
+     markLine:{symbol:'none',lineStyle:{type:'dashed',color:'#1e7e34'},
+       data:[{yAxis:3750,label:{formatter:'保有量 3750',color:'#1e7e34'}}]}},
+    {name:'2026Q4末推演区间中值',type:'line',data:[null,null,null,null,null,3570],symbolSize:10,
+     itemStyle:{color:'#d07d00'},lineStyle:{type:'dashed',opacity:0.6},
+     label:{show:true,formatter:'3,540~3,600',fontSize:11,color:'#d07d00'}}
+  ]
+});
+
+echarts.init(document.getElementById('c2-chart')).setOption({
+  tooltip:{trigger:'axis'},
+  legend:{data:['9月环比','10月环比']},
+  grid:{left:70,right:30,top:40,bottom:40},
+  xAxis:{type:'category',data:['钢联综合(208家)','涌益全样本','卓创(196家)']},
+  yAxis:{type:'value',name:'环比 %',max:0,min:-2},
+  series:[
+    {name:'9月环比',type:'bar',data:[-0.86,-0.52,-1.13],itemStyle:{color:'#9db3d0'}},
+    {name:'10月环比',type:'bar',data:[-1.57,-0.58,-1.11],itemStyle:{color:'#1e7e34'},
+     label:{show:true,position:'bottom',formatter:'{c}%',fontSize:11,color:'#1e7e34'}}
+  ]
+});
+
+echarts.init(document.getElementById('c3-chart')).setOption({
+  tooltip:{trigger:'axis'},
+  legend:{data:['理论出栏环比','理论出栏同比']},
+  grid:{left:70,right:70,top:40,bottom:40},
+  xAxis:{type:'category',data:['11月','12月','1月','2月','3月(2027)']},
+  yAxis:[
+    {type:'value',name:'环比 %',min:-2.5,max:2.5},
+    {type:'value',name:'同比 %',min:-1,max:5.5}
+  ],
+  series:[
+    {name:'理论出栏环比',type:'bar',data:[
+      {value:1.27,itemStyle:{color:'#c23a2b'}},
+      {value:1.00,itemStyle:{color:'#c23a2b'}},
+      {value:-0.36,itemStyle:{color:'#1e7e34'}},
+      {value:-1.60,itemStyle:{color:'#1e7e34'}},
+      {value:-0.65,itemStyle:{color:'#1e7e34'}}]},
+    {name:'理论出栏同比',type:'line',yAxisIndex:1,data:[1.87,4.37,3.48,1.43,-0.16],
+     symbolSize:8,itemStyle:{color:'#d07d00'},
+     label:{show:true,fontSize:11,color:'#d07d00',formatter:'{c}%'}}
+  ]
+});
+
+echarts.init(document.getElementById('c4-chart')).setOption({
+  tooltip:{trigger:'axis'},
+  legend:{data:['均重路径推演(公斤)']},
+  grid:{left:70,right:30,top:30,bottom:30},
+  xAxis:{type:'category',data:['11月','12月','1月','2月']},
+  yAxis:{type:'value',name:'公斤',min:120,max:135},
+  series:[
+    {name:'均重路径推演(公斤)',type:'line',data:[129.4,130.0,128.0,126.0],symbolSize:8,
+     itemStyle:{color:'#c23a2b'},label:{show:true,fontSize:11,color:'#17325c'},
+     markPoint:{data:[{name:'当前实测',coord:['11月',130.11],value:'实测130.11'}]}}
+  ]
+});
+</script>
+</body>
+</html>

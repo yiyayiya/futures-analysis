@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="CPESgytnAxyOkbahSLtb35">
+<head data-page-node-id="KWZ2uKqJSnQiJjZuiZrlXh">
+<meta charset="UTF-8" data-page-node-id="ZQaIcxxaOOFQdNVu3N216T">
+<meta name="viewport" content="width=device-width, initial-scale=1" data-page-node-id="WThxdDP9PKACoZG8O4iNYt">
+<title>生猪期货各合约交易数据与多空意愿分析（2026-09-16）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --line:#e3e8ef;
+    --tx:#1f2937; --tx2:#5b6574; --tx3:#8c97a6;
+    --blue:#1d4ed8; --blue-l:#eef3ff;
+    --up:#c62828; --up-l:#fdecec;
+    --dn:#2e7d32; --dn-l:#eaf5ec;
+    --warn:#e65100; --warn-l:#fff4e8;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--tx);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7;font-size:15px;}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px;}
+  header{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 60%,#2563eb 100%);
+    color:#fff;border-radius:14px;padding:30px 32px;margin-bottom:22px;}
+  header h1{margin:0 0 8px;font-size:26px;letter-spacing:.5px;}
+  header .sub{opacity:.9;font-size:14px;}
+  header .meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;}
+  header .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+    padding:4px 12px;border-radius:20px;font-size:12.5px;}
+  h2{font-size:20px;margin:34px 0 14px;padding-left:12px;border-left:5px solid var(--blue);}
+  h3{font-size:16px;margin:22px 0 10px;color:#111827;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:16px;}
+  .grid{display:grid;gap:14px;}
+  .g2{grid-template-columns:repeat(2,1fr);}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  .g4{grid-template-columns:repeat(4,1fr);}
+  @media(max-width:900px){.g2,.g3,.g4{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr;}}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;}
+  .kpi .lab{font-size:12.5px;color:var(--tx3);margin-bottom:6px;}
+  .kpi .val{font-size:24px;font-weight:700;line-height:1.2;}
+  .kpi .chg{font-size:13px;margin-top:5px;}
+  .up{color:var(--up);} .dn{color:var(--dn);} .flat{color:var(--tx2);}
+  .kpi.red{border-left:4px solid var(--up);} .kpi.green{border-left:4px solid var(--dn);}
+  .kpi.blue{border-left:4px solid var(--blue);} .kpi.orange{border-left:4px solid var(--warn);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 4px;}
+  th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:right;}
+  th{background:#f1f5f9;color:#334155;font-weight:600;text-align:right;white-space:nowrap;}
+  th:first-child,td:first-child{text-align:left;}
+  tbody tr:hover{background:#fafcff;}
+  .src{font-size:11.5px;color:var(--tx3);margin-top:8px;line-height:1.6;}
+  .note{background:var(--blue-l);border-left:4px solid var(--blue);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;}
+  .warn{background:var(--warn-l);border-left:4px solid var(--warn);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;}
+  .good{background:var(--dn-l);border-left:4px solid var(--dn);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;}
+  .bad{background:var(--up-l);border-left:4px solid var(--up);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;}
+  .tag{display:inline-block;padding:2px 8px;border-radius:5px;font-size:11.5px;font-weight:600;margin-right:4px;}
+  .tag.o{background:#eef2ff;color:#1d4ed8;}
+  .tag.e{background:#fff4e8;color:#e65100;}
+  .tag.g{background:#f1f5f9;color:#475569;}
+  .tag.r{background:#fdecec;color:#c62828;}
+  .chart{width:100%;height:340px;}
+  .tabs{display:flex;gap:8px;margin-bottom:10px;}
+  .tabs button{border:1px solid var(--line);background:#fff;color:var(--tx2);
+    padding:5px 14px;border-radius:6px;cursor:pointer;font-size:13px;}
+  .tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+  .hide{display:none;}
+  ul{padding-left:20px;margin:8px 0;} li{margin:5px 0;}
+  .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:14px 0;}
+  .flow .step{flex:1;min-width:150px;background:#f8fafc;border:1px solid var(--line);
+    border-radius:10px;padding:12px 14px;position:relative;margin-right:26px;}
+  .flow .step:last-child{margin-right:0;}
+  .flow .step:after{content:"→";position:absolute;right:-22px;top:50%;transform:translateY(-50%);
+    font-size:20px;color:var(--blue);font-weight:700;}
+  .flow .step:last-child:after{content:"";}
+  .flow .t{font-size:12px;color:var(--tx3);} .flow .v{font-size:14.5px;font-weight:600;margin-top:3px;}
+  footer{margin-top:34px;padding:18px 20px;background:#fffbeb;border:1px solid #fde68a;
+    border-radius:10px;font-size:12.8px;color:#78350f;}
+  .legend{font-size:12px;color:var(--tx3);margin-top:6px;}
+</style>
+</head>
+<body data-page-node-id="oxBTXakxcMd9FFBBWqqSyN">
+<div class="wrap" data-page-node-id="v9uc2d88yzGIceadVnBevn">
+
+<header data-page-node-id="Vnj9BmXeME8CHf8twBkPPx">
+  <h1 data-page-node-id="8ImCTshYSdMbgYFEbkrzl8">生猪期货各合约交易数据与多空意愿分析</h1>
+  <div class="sub" data-page-node-id="0FVlB1I9BTBuivWMdzRhxj">大连商品交易所 LH 系列合约 · 2026-09-01 至 2026-09-16</div>
+  <div class="meta" data-page-node-id="ZPyw3pTDGW8WXN3tlF5VPU">
+    <span data-page-node-id="wFVW8Edonz0p0sm3IRIvcE">数据截至 2026-09-16 收盘</span>
+    <span data-page-node-id="EkHAGOYxyJgMns6By0oO0C">合约：LH2609 / 2611 / 2701 / 2703 / 2705 / 2707</span>
+    <span data-page-node-id="I32qST0TsqR7XiEgzBARXk">现货基准：10.78 元/公斤</span>
+    <span data-page-node-id="ggHLQol4l2fWHj4VPWGnY4">16 吨/手 · 元/吨</span>
+  </div>
+</header>
+
+<h2 data-page-node-id="p5DKHlhAHI0TMzpxDEO7IR">一、核心结论（先看这里）</h2>
+
+<div class="grid g4" data-page-node-id="1U2N5RJ9cxhu6LRYBlEYp2">
+  <div class="kpi green" data-page-node-id="9Jjpyp38Fwf6P9WIuQ3qBV">
+    <div class="lab" data-page-node-id="wLcdeaJdk4vsxBbY5VbZB7">多空意愿判断</div>
+    <div class="val dn" data-page-node-id="Y0HFGFdSoUzG9dIZqdmH6N">空头更强</div>
+    <div class="chg" data-page-node-id="6EJT9bUo5kkbHBdWiPEOWw">短期占优，中期分歧加大</div>
+  </div>
+  <div class="kpi red" data-page-node-id="2XxcaZLP4iREKZflxcq9FY">
+    <div class="lab" data-page-node-id="MP1GFEbooi99Ah7G0jNfjU">LH2701 最新价</div>
+    <div class="val up" data-page-node-id="aQVWjqWSp1HziGRJZ7j2Tl">11,865</div>
+    <div class="chg dn" data-page-node-id="fyzOxbqS9ctt9pG6SceYpI">9 月累计 −5.5%（9/7: 12,555）</div>
+  </div>
+  <div class="kpi blue" data-page-node-id="jDOvNnD7yS8KvtKGErQjoY">
+    <div class="lab" data-page-node-id="PV0jGrKgJtlFbJLoz2eS97">LH2701 持仓量</div>
+    <div class="val" data-page-node-id="hzNNwsMnYFbi2toF3plKmW">12.99 万手</div>
+    <div class="chg up" data-page-node-id="7aRwTFBNZtDrluPKyjX8mf">9/15 增仓 +3,010 手</div>
+  </div>
+  <div class="kpi orange" data-page-node-id="gEvRtaJBU4R9Ci9ChFVKfa">
+    <div class="lab" data-page-node-id="t1OHPFfwFP37bq0TLjZ6P2">近月升水（2611 vs 现货）</div>
+    <div class="val" data-page-node-id="5bUDaWx100Cnkj7ppE6uX6">+350 元/吨</div>
+    <div class="chg" data-page-node-id="yfK2h1l7fdksex9eHSTthl">从三周前 950 点压缩而来</div>
+  </div>
+</div>
+
+<div class="warn" style="margin-top:16px;" data-page-node-id="TC6C1HCEP9PfBJ5IILPW7C">
+  <b data-page-node-id="1hIb5hASIMkuHJpeQp6jrX">一句话判断：空头意愿明显强于多头，而且这轮下跌是"增仓下跌"——空头在主动开仓打压，不是多头被动平仓。</b>
+  但力量分布高度不均衡：空头主战场在<b data-page-node-id="o0gNlkiie9Lz6lV2SaWAWl">近月 LH2611</b>（挤压最后 350 点升水），
+  而<b data-page-node-id="itss35Vt89AcgMQq91HHNd">远月 LH2705 / LH2707 持仓逆势大增</b>（2707 持仓两个月增 58%），
+  说明中期资金正在分歧中悄悄布局 2027 年产能缺口。
+</div>
+
+<h3 data-page-node-id="NktA1fRiSACZJoDdrIghhk">分层结论</h3>
+<div class="card" data-page-node-id="UVqTb7Sh5blDkkto8SZiEp">
+  <table data-page-node-id="HDZ6df2A4DzU1xOWgNWd6j">
+    <thead data-page-node-id="KnVPD6M8V2EcDu14je4GCP"><tr data-page-node-id="FSbjTNT7YiFG1I7fc4smqM"><th data-page-node-id="MCxJ41ANIa5up2NJHuArpX">合约</th><th data-page-node-id="eTaNIbirkxVZ8aucSWwzNR">9/16 收盘</th><th data-page-node-id="NarIydAV2P0X99l7lmoHFn">9月涨跌</th><th data-page-node-id="2R94aee4arKbbEGlXEuf8k">持仓变化（9/1→9/15）</th><th data-page-node-id="XioR7RUW1oLdenRBclOCl9">主导力量</th><th data-page-node-id="l5HM1sWHrPPkdxD28aQZV0">判读</th></tr></thead>
+    <tbody data-page-node-id="b4cLtnMoHyLQmJuSbyMOw4">
+      <tr data-page-node-id="0v9SJzBpt1RDI88LhSEGmt"><td data-page-node-id="w0kwCbrdFZxRDS47brDxps"><b data-page-node-id="nD3RtMv7rjXy8tyTY92vdz">LH2611</b>（主力·近月）</td><td class="dn" data-page-node-id="9YUZtFU5rManlfWgyii9KF">11,130</td><td class="dn" data-page-node-id="fOkzL6hguAFkhs8tpO6ysr">−5.6%</td><td class="dn" data-page-node-id="SIwfgz3TO0r9ETAedlD6ua">−7,933 手</td><td class="dn" data-page-node-id="r73jCVvNYJIkbL1Afnsw3q"><b data-page-node-id="wK3aFHtpU3p4B22XRWQhiT">空头绝对主导</b></td><td data-page-node-id="0kdn0WC08mDZGWqIDrcCGl">六连阴、盘中创新低 11,115，减仓下跌＝多头弃仓</td></tr>
+      <tr data-page-node-id="RnexE0AarsOmt73xTjN2to"><td data-page-node-id="LCivYgQVqqucLtHOMpJ6F5"><b data-page-node-id="A0y9uOOB0a36tAVPFvA0FQ">LH2701</b>（中月）</td><td class="dn" data-page-node-id="Ml9xl9rs4mGBCKeBMmmrIu">11,865</td><td class="dn" data-page-node-id="boGaRkUDMKLjWtpMAHKwCA">−5.5%</td><td class="up" data-page-node-id="qMgzJffH0wmJpJtNAW5jBT">+13,179 手</td><td class="dn" data-page-node-id="5lX9iyo1GJ2SX9Tfo0Bxvy"><b data-page-node-id="HO1zMIJCr5rjFwYvUQ9tA5">空头占优</b></td><td data-page-node-id="6HT3SaMxrxXEbAqt6pgirI">增仓下跌＝空头主动打压；但 9/16 明显抗跌</td></tr>
+      <tr data-page-node-id="ewPePyRZCtP56ZYjhGoKOt"><td data-page-node-id="fCgkMU09nVqkyeSMUMPsrP"><b data-page-node-id="0wg31lrKh2Bvad0RtW4ECe">LH2703</b>（中月）</td><td class="dn" data-page-node-id="2xBLDdYuv0xwv5MJuSW1DD">11,665</td><td class="dn" data-page-node-id="ALKBrGXAYyQOV1Oaez3ufr">−6.0%</td><td class="up" data-page-node-id="ifBErxqdAPUSGGpqmRZTBo">+14,149 手</td><td class="dn" data-page-node-id="ffHJ1pUKVYuMHcnauFzeT8"><b data-page-node-id="H77ZDCnzBvCTnpBgHnoAUR">空头占优</b></td><td data-page-node-id="U6rstuDv58JLuboiN9t63J">持仓增幅最大（+14%），分歧最激烈</td></tr>
+      <tr data-page-node-id="2NBWzApncE99hNXCB05hX5"><td data-page-node-id="L00kef1E7XjBgmFQ0F6um6"><b data-page-node-id="58YzZP4qgTIbGOxtHjVtGR">LH2705</b>（远月）</td><td class="dn" data-page-node-id="f3EbZWpzMcVHxmoHveb4tJ">12,690</td><td class="dn" data-page-node-id="UEtNALVFceSZ23mMU0gy5G">−5.5%</td><td class="up" data-page-node-id="busRGDghKD3He0X7DXUMGv">+891 手</td><td class="flat" data-page-node-id="hUBz3EXFEre1DutXnECtGH">多空拉锯</td><td data-page-node-id="fluRAk3ucFBmwVXJOgQ9sh">跟随补跌但持仓稳，远月升水仍在</td></tr>
+      <tr data-page-node-id="hd4wN3f4xAPKG4EBcP9eAF"><td data-page-node-id="uWtcXsHrkXAx3ZHDtB1K4e"><b data-page-node-id="BJGTkMmonuvPP7C6df93P5">LH2707</b>（远月）</td><td data-page-node-id="ycGwC4fyGTlUxRZkDYK6UD">—</td><td class="dn" data-page-node-id="cJAFZEfWW7EveT1T6BAC3L">−4.4%</td><td class="up" data-page-node-id="hMISPuYBFwcpsEQD6EAZ1G"><b data-page-node-id="aPbZGmgDCWIF3rjxNM9wgI">+11,494 手（+58%）</b></td><td class="up" data-page-node-id="iiLD3KSIipToZBnbcjdRPV"><b data-page-node-id="JWLgbsguVduvQovH9FCYVH">多头布局</b></td><td data-page-node-id="oEJGA8jwLensjZXxmSPXpg">持仓逆势大增，赌 2027 产能缺口</td></tr>
+    </tbody>
+  </table>
+  <div class="src" data-page-node-id="DBEGXiCFMVoADB0yne63SK">持仓变化为 2026-09-01 至 2026-09-15 交易所口径对比；LH2611 在 9/10 曾达峰值 238,918 手，此后持续减仓。
+  LH2707 在 9/16 无公开收盘数据，9 月涨跌按 9/1→9/15 计算。</div>
+</div>
+
+<h2 data-page-node-id="uCGm0Vzn1G8YHlAjCRZY6i">二、各合约价格走势</h2>
+
+<div class="card" data-page-node-id="518qMmTI6lHybMY5aTteWE">
+  <div class="tabs" data-page-node-id="KhQPO9k9mX743KBZb8RMPH">
+    <button class="on" onclick="tab(this,'pChart','pTable')" data-page-node-id="W33jj0aIyXlODHPkHwIQtB">图</button>
+    <button onclick="tab(this,'pTable','pChart')" data-page-node-id="pcLu2RnnRifq9GlpBL1soA">表</button>
+  </div>
+  <div id="pChart" data-page-node-id="M2PHdvsK9f0zDo4OQtE1CH"><div id="chartPrice" class="chart" style="height:380px;" data-page-node-id="K4Ag2wpl1jfFUFILreOBi0"></div></div>
+  <div id="pTable" class="hide" data-page-node-id="RnCGiVElbh5QGU1xoYhYdl">
+    <table data-page-node-id="FzDf0jjI1ozUr9EAKtDy7C">
+      <thead data-page-node-id="xrsWSDiKRuv7pZ1AZhPt5y"><tr data-page-node-id="ZxTu5lX7UXEn0070AkYpfk"><th data-page-node-id="VZz4jXZ2qXsCjzC2x3NHmN">日期</th><th data-page-node-id="4WgffPPZFAQn0OGldggB2X">LH2611</th><th data-page-node-id="dQLHYuTAn9fd60H1ndnNi5">LH2701</th><th data-page-node-id="Oa4MBouuMys7FB5LY2UHsG">LH2703</th><th data-page-node-id="P8rDR3DMBPBCnpJgHLGFD6">LH2705</th><th data-page-node-id="XyEox0xAV5TJLxcUOphrUi">LH2707</th></tr></thead>
+      <tbody data-page-node-id="JgxZwEpACogILzxgzQgsdl">
+        <tr data-page-node-id="a5agqTR3hw9zpopn9DUpCb"><td data-page-node-id="T4NthSrzNbj8eydEQ1gmNn">09-01</td><td data-page-node-id="kjRdJLh92uPeB4PAGKda4B">11,685</td><td data-page-node-id="uoQEENBxAtG1wzoCbTANea">12,450</td><td data-page-node-id="JrdAOmzuACO8kVvq1zjpOq">12,290</td><td data-page-node-id="Tp6g7mNqvYvhmEOgKgT6kt">13,205</td><td data-page-node-id="2LMRpqg0zstpeI1w67uNf0">13,755</td></tr>
+        <tr data-page-node-id="B04zi9f8HCMFK4pahLx1KT"><td data-page-node-id="CyXiLWGomIXkHd0u8cBduo">09-07</td><td data-page-node-id="JujWNgDmOJU9J8yxJqhPW1">11,795</td><td data-page-node-id="7txCUoLGiWavdobUcnLSy9">12,555</td><td data-page-node-id="IeToRX66jDwODHsy7bvDiG">12,410</td><td data-page-node-id="TwmfgdWCk7vsCxFQ7hLBqT">13,425</td><td data-page-node-id="MtiNQLvMDlkC7uxBRtUwVv">14,040</td></tr>
+        <tr data-page-node-id="E5Eh5oedZCnxDhn0RXDi34"><td data-page-node-id="AHko7fJvxonccg65artHVS">09-09</td><td data-page-node-id="zoZHSWeqvADr7LYisB7HPm">11,730</td><td data-page-node-id="4MWr0oQDLrOMn96lTXumCH">12,440</td><td data-page-node-id="WMFELKnF1LBufzCysk3s2m">12,285</td><td data-page-node-id="q4GHJBd0tgZjQMY0f9V098">13,310</td><td data-page-node-id="WBFBza7GR7oiuq4tYP4Abc">13,915</td></tr>
+        <tr data-page-node-id="NsFzyvoVES1GqlMchJRAVI"><td data-page-node-id="CtHtL2JaedmxzUpIxRFLcW">09-10</td><td data-page-node-id="VZO4uox4GKlZwPSPLancW0">11,570</td><td data-page-node-id="5bvUBecxhzAGfwaIEgITs0">12,285</td><td data-page-node-id="Et9cXsVKtBJBJoNyUuZdRN">12,185</td><td data-page-node-id="OyGtoUi2rvEU1JXHwQkQVO">13,230</td><td data-page-node-id="VtQL7wsCp2PeHqlJWB1ELv">13,890</td></tr>
+        <tr data-page-node-id="EgAZGmJEft6S5YYlNeDQQ1"><td data-page-node-id="9juZccPDzTWT3Jt9SKRklb">09-11</td><td data-page-node-id="YY0aoDzzFAKtA90mNZyWCD">11,415</td><td data-page-node-id="7UQhiDGJFLqwEGTO4xCJKv">12,190</td><td data-page-node-id="DQuthpZHBhZuttNgUSL87r">12,130</td><td data-page-node-id="8iowqKYh2q0sGKyITtUUxl">13,215</td><td data-page-node-id="X8wc4vfz8DBfrzXwdLM1fJ">13,900</td></tr>
+        <tr data-page-node-id="BzF6b296qLaofb0IEgBXHy"><td data-page-node-id="UVBzPDEiNaSWl2aG1lm1yf">09-14</td><td data-page-node-id="KU7JVEMRGzAi6r2U18NBuz">11,475</td><td data-page-node-id="0oiFG6J2K8XQYkeIs5yk9Q">12,105</td><td data-page-node-id="KVKVEkjXxdA4ES44h2Ezdk">11,910</td><td data-page-node-id="2LTk8fIIGj4XPVKSqNvpTh">12,975</td><td data-page-node-id="f6SimWB8D5DisXyKramYHC">13,695</td></tr>
+        <tr data-page-node-id="Eq1vdnBthKQjeewmzvgmBE"><td data-page-node-id="V4HCNdRE7VnmIsKKWQSxoT">09-15</td><td class="dn" data-page-node-id="3wlyRHtAwCc03Qpo4Kt9Qi">11,235</td><td class="dn" data-page-node-id="N8HfHZNR8UEIhliBlUbZtg">11,840</td><td class="dn" data-page-node-id="76Ba1p37kJfZvByrUyAMDE">11,680</td><td class="dn" data-page-node-id="IdqgzOf0OnjfsHuEFiADyT">12,730</td><td class="dn" data-page-node-id="ns5CJUAyBanB47MGfHZo2z">13,405</td></tr>
+        <tr data-page-node-id="EsKyMKDSGgbf0n4rP8ml6T"><td data-page-node-id="XYaS9nHqPTQZSQaPUBGAk1">09-16</td><td class="dn" data-page-node-id="TlcOgAnz4IghhOooWd4iDW">11,130</td><td class="dn" data-page-node-id="EfSbrccamPghZNqD2XjBCI">11,865</td><td class="dn" data-page-node-id="Gl8X4SbZKC6xG4wAveKRcP">11,665</td><td class="dn" data-page-node-id="0XBVfGPXNooo8Qdzx0nE0L">12,690</td><td data-page-node-id="PZ5N5mUjCe2376C5hbjJe0">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="src" data-page-node-id="F5dnhItnJkCbCgvi8lwl6l">09-01 / 09-09 / 09-10 / 09-11 / 09-14 为大商所收盘价（经中华粮网、生意社转载）；
+  09-07、09-15 来自搜猪网《生猪期货观察》与金投网行情；09-16 来自东方财富股吧盘后分析（非交易所结算数据，标注为盘后口径）。</div>
+</div>
+
+<h2 data-page-node-id="Hg5pFukm6SQmbPcn5ZGzci">三、最关键的信号：增仓下跌 vs 减仓下跌</h2>
+
+<div class="note" data-page-node-id="CTk98wAg7RA6cipe7DZmFo">
+  期货里判断谁在主动出手，看的是<b data-page-node-id="tGHMfWJGDj6vvoIX2xLa2b">价格方向 + 持仓量变化</b>的组合，而不是单看涨跌：
+  <br data-page-node-id="XZTKefJ5wwpGCByzqMw01j"><b data-page-node-id="atbOJsBLX3rmXRcxNSceQB">增仓下跌 = 空头主动开仓打压（空头强）</b>　｜　<b data-page-node-id="oqGJreBKpkGd3LJZwb376i">减仓下跌 = 多头止损平仓（多头投降）</b>
+  <br data-page-node-id="EOadKHrldNrdjB9RnB3xKF"><b data-page-node-id="aQ1FBoet1Li2iGT7uW9u4Z">增仓上涨 = 多头主动进攻</b>　｜　<b data-page-node-id="3XCoVQgfwsoEukyPPzz1gS">减仓上涨 = 空头获利平仓（空头收手）</b>
+</div>
+
+<h3>3.1 为什么"增仓"本身既不偏多、也不偏空</h3>
+<div class="card">
+  <p style="margin-top:0;">期货是撮合交易，<b>每一手合约必然同时对应一个多头和一个空头</b>。
+  持仓量记录的是"多空对赌的规模"，而不是方向。所以"持仓 12.99 万手"意味着
+  有 12.99 万手多单与 12.99 万手空单同时存在——它自己说明不了谁强。</p>
+  <table>
+    <thead><tr><th>持仓量变化</th><th>实际发生的事</th><th>方向含义</th></tr></thead>
+    <tbody>
+      <tr><td class="up">增加</td><td><b>双开</b>：新多头 + 新空头同时进场对赌</td><td>中性，必须结合价格</td></tr>
+      <tr><td class="dn">减少</td><td><b>双平</b>：老多头 + 老空头同时离场</td><td>中性，必须结合价格</td></tr>
+    </tbody>
+  </table>
+  <div class="src">所以"9/15 增仓 3,010 手"只说明当天有 3,010 手新多和 3,010 手新空进场，
+  真正定性的是<b>价格最终往哪一边走</b>——价格是新资金用真金白银投票的结果。</div>
+</div>
+
+<h3>3.2 四象限判读表（价格方向 × 持仓量变化）</h3>
+<div class="card">
+  <table>
+    <thead><tr><th>价格</th><th>持仓量</th><th>谁在主动</th><th>机制</th><th>结论</th></tr></thead>
+    <tbody>
+      <tr><td class="up">↑ 涨</td><td class="up">增</td><td class="up"><b>多头主动开仓</b></td><td>新多主动抬价买入，推高价格</td><td class="up"><b>多头发力</b></td></tr>
+      <tr><td class="up">↑ 涨</td><td class="dn">减</td><td class="dn">空头平仓</td><td>空头买入平仓，被动推涨</td><td class="up">偏多（空头认输）</td></tr>
+      <tr><td class="dn">↓ 跌</td><td class="up">增</td><td class="dn"><b>空头主动开仓</b></td><td>新空主动砸价卖出，压低价格</td><td class="dn"><b>空头发力</b></td></tr>
+      <tr><td class="dn">↓ 跌</td><td class="dn">减</td><td class="dn">多头平仓</td><td>多头割肉平仓，被动杀跌</td><td class="dn">偏空（多头认输）</td></tr>
+    </tbody>
+  </table>
+  <div class="src">四种组合里，只有"增仓"的两种才代表<b>新资金主动进场</b>；"减仓"的两种只是老资金离场，力度弱于前者。
+  9 月 LH2701 共 6 个下跌日中 <b>4 天落在左下格（跌 + 增）</b>，这就是"空头主动"的量化依据。</div>
+</div>
+
+<h3>3.3 撮合机制：价格方向为什么能揭示主动性</h3>
+<div class="card">
+  <p style="margin-top:0;">期货是撮合制，谁算"主动"，取决于<b>谁接受了对手的挂单</b>（谁的报价被成交）：</p>
+  <ul>
+    <li><b>主动买</b>：用市价单吃掉卖一挂单 → 成交在<b>卖价</b> → 价格<b>上移</b> → 记入<b>外盘</b></li>
+    <li><b>主动卖</b>：用市价单砸向买一挂单 → 成交在<b>买价</b> → 价格<b>下移</b> → 记入<b>内盘</b></li>
+  </ul>
+  <p>9/15 LH2701 价格被砸下 <b>365 元（−2.99%）</b>、成交放大到 <b>59,101 手</b>，
+  说明是<b>新空头持续用市价卖单吃买盘</b>，而新多头只是在下方被动挂单接货。
+  若换成多头发力，形态会完全相反：价格上移 + 持仓增加（9 月几乎没有出现）。</p>
+</div>
+
+<h3>3.4 从粗判到确认：三层验证</h3>
+<div class="card">
+  <table>
+    <thead><tr><th>层级</th><th>看什么</th><th>怎么读</th><th>精度</th></tr></thead>
+    <tbody>
+      <tr><td><b>第一步 · 日线粗判</b></td><td>收盘涨跌 × 持仓量变化</td><td>套用 3.2 四象限表，判断当天谁主动</td><td>低</td></tr>
+      <tr><td><b>第二步 · 盘中精判</b></td><td>内外盘 + 分时成交性质标注</td><td>成交明细会标注"双开 / 多开 / 空开 / 多平 / 空平 / 双平 / 多换 / 空换"，
+        可直接看出这笔成交是<b>新开仓</b>还是<b>平仓</b>、以及哪一方主动</td><td>中</td></tr>
+      <tr><td><b>第三步 · 盘后确认</b></td><td>持仓龙虎榜</td><td>对比前 20 名会员的<b>多头持仓变化 vs 空头持仓变化</b>：
+        双方同增＝分歧加大；多头减仓更快＝多头溃退</td><td>高</td></tr>
+    </tbody>
+  </table>
+  <div class="src">本报告主用第一步（数据完整可得）。第三步的龙虎榜数据因各平台口径不一
+  （部分页面为全品种或跨合约合计），未能确认口径，故未采用；如需使用应以交易所会员持仓报告为准。</div>
+</div>
+
+<h3>3.5 四个必须避开的陷阱</h3>
+<div class="card">
+  <ul>
+    <li><b>陷阱一：单日数据噪声太大。</b>必须看连续。9 月是"4 天增仓下跌 + 2 天减仓下跌"形成趋势，
+    单看一天不足以定性。9/15 之所以称"集中发力"，是因为它是 9 月第 4 次增仓下跌，且幅度最大。</li>
+    <li><b>陷阱二：主力换月会被误读。</b>LH2611 → LH2701 的持仓迁移会造成"LH2701 增仓"，
+    但那是移仓而非新空进场。判断时要看<b>全合约总持仓</b>是否同步增加（真增仓）还是此消彼长（移仓）。</li>
+    <li><b>陷阱三：增仓下跌是双刃剑。</b>短期空头占优，但持续增仓意味着空头持仓不断累积，
+    这些仓位是<b>未来反弹的燃料</b>——一旦价格转向，空头集中回补会放大涨幅。9/16 持仓续减 + 价格企稳，
+    就是这个过程的第一个信号。</li>
+    <li><b>陷阱四：内外盘会被算法单与对倒干扰。</b>内外盘只能作为参考，不能单独作为判断依据，
+    需与持仓变化、价格位置共同验证。</li>
+  </ul>
+</div>
+
+<div class="card" data-page-node-id="Gu2HHMlYnBCOA7vlED6vAr">
+  <div id="chartOi" class="chart" style="height:360px;" data-page-node-id="7YDFGpt7STG8u7xD4qiGaH"></div>
+  <div class="legend" data-page-node-id="lNpB0Pxw9TDaKLGLbYzOXJ">LH2701 收盘价（左轴，元/吨）与持仓量（右轴，手）。9/1→9/10 价格跌而持仓增，是典型空头建仓打压；9/11→9/14 减仓下跌为多头止损盘。</div>
+</div>
+
+<div class="card" data-page-node-id="rFYbWsdw2nOdw5hameAjXK">
+  <table data-page-node-id="dqutZkI145X1kJRDg7muuw">
+    <thead data-page-node-id="SqxUat3PsNjcXwLIxEdrxl"><tr data-page-node-id="tWYSlTACX5hpBgb65v8sjU"><th data-page-node-id="ZO0fp0vkdhDQKzhcNPAbgx">日期</th><th data-page-node-id="x0HakpAcp9KxFmC7nqSPFx">LH2701 收盘</th><th data-page-node-id="i0DhMlvr7oM7gDEshW9BuJ">涨跌</th><th data-page-node-id="RiC94D8Th7ZO61hiMHlkf5">持仓量</th><th data-page-node-id="NuwAWWNAUi0lfpDCpCYozP">持仓变化</th><th data-page-node-id="m8TF03kPFz65PrJ0rBoikG">信号判读</th></tr></thead>
+    <tbody data-page-node-id="pVTMFgpbxy4tYC7MmETsm4">
+      <tr data-page-node-id="Z9l91UXzqDHUBiiFAwlLfy"><td data-page-node-id="5ELlXo5LLyH9UrlSwN88Xh">09-01</td><td data-page-node-id="rVAxvamLpOP49Zyi4U36ja">12,450</td><td class="dn" data-page-node-id="TNH3CS5I9pLl7FGJmpNCku">−245</td><td data-page-node-id="hymbO6lrNHV657tZZdKnhO">116,756</td><td class="up" data-page-node-id="PzHIW3P9liEuUwyKvNvKPg">+6,188</td><td class="dn" data-page-node-id="nauidZYWulDtCRaJvyGv0H"><b data-page-node-id="g6ojRtTceXJPmTiZPP1q08">增仓下跌 → 空头开仓</b></td></tr>
+      <tr data-page-node-id="Z6ATDmobKRtJ0SbzKyLJRA"><td data-page-node-id="VkXNYcaLzyMXSsjmBMPypw">09-09</td><td data-page-node-id="0LntvlEJNeWqbAYODooQFo">12,440</td><td class="dn" data-page-node-id="HglGMrpglVkNALAfSINZyr">−110</td><td data-page-node-id="QRgQjDBUiv4UzSLu7n3XQI">123,990</td><td class="up" data-page-node-id="lLtEj69Wpuj2cu4QL3wIsg">+5,883</td><td class="dn" data-page-node-id="zQhPGVDBmzEmLbJbQUxZw9"><b data-page-node-id="zhpll4VK5W0P7DBNvDwTFK">增仓下跌 → 空头加码</b></td></tr>
+      <tr data-page-node-id="QyIaEGHYRLyTFYn9RxRtCF"><td data-page-node-id="BSL2c2rZsyLH99GUyAC7vX">09-10</td><td data-page-node-id="e3aLx42FxvUByN7SNnnKHx">12,285</td><td class="dn" data-page-node-id="tiVHExBBK2kbaH2J5hd6Sd">−150</td><td data-page-node-id="JkNIgsijHCeoCMqX2CGcO0">130,053</td><td class="up" data-page-node-id="NSdLQbsrKSu1hZeA1rhKa0">+6,063</td><td class="dn" data-page-node-id="iaUe2b2AX4qeWPEcsIEOin"><b data-page-node-id="G3ZiNPESnTt6vFdBr2zABV">增仓下跌 → 空头加码</b></td></tr>
+      <tr data-page-node-id="cbVrFRpi4pMcBKHDGdy0TP"><td data-page-node-id="3aSDaGaNyA7RIESGTDE4MA">09-11</td><td data-page-node-id="soiAaYpKsXQnhNcydCFhT0">12,190</td><td class="dn" data-page-node-id="vkAa5iaBkzLi5DSbMmI1He">−90</td><td data-page-node-id="6RigDHlttTZGhxBOKqEFaT">127,804</td><td class="dn" data-page-node-id="TygDml4Vc4PKKCursM706a">−2,249</td><td class="dn" data-page-node-id="6sQASoiF4tyQ4sbppDnLnI">减仓下跌 → 多头止损</td></tr>
+      <tr data-page-node-id="f0B4ueJDRmHMLcSqxcXkoH"><td data-page-node-id="RoCj8FdmSqHlp0TCkeHEDe">09-14</td><td data-page-node-id="tz7tfU2wDVFTpOhG44EQaS">12,105</td><td class="dn" data-page-node-id="z9PHMhZmf0D49FgBOHjUBZ">−45</td><td data-page-node-id="UQF1vBSmbyNlHU39gVZc0w">126,925</td><td class="dn" data-page-node-id="Iv3tYdOFWJYqlIol04cvxc">−879</td><td class="dn" data-page-node-id="Y18DcrTJwNIDNBEeuGuTzf">减仓下跌 → 多头止损</td></tr>
+      <tr data-page-node-id="intyh9TtZYBIkUOo5AsJ3f"><td data-page-node-id="H1N3cViak3vmLWyJaDLFi0">09-15</td><td class="dn" data-page-node-id="HRu6PWoAPOeXqasK38XMiI">11,840</td><td class="dn" data-page-node-id="bqZEnCVDHPAAMd5QDxLAuV">−365</td><td data-page-node-id="EQEbNk8uU4XlpuZxkRpEhB">129,935</td><td class="up" data-page-node-id="GcakO4nmxDCzID9EGsej8C">+3,010</td><td class="dn" data-page-node-id="5QrI4jI5oHbR5U1hbBDvCO"><b data-page-node-id="XyjGoPFFWFOMCr6X16Dail">增仓大跌 → 空头总攻</b></td></tr>
+      <tr data-page-node-id="pUjvAgPiZirBwcfDTOI7L0"><td data-page-node-id="fBaIiva1CmELHvcrJYjFs2">09-16</td><td data-page-node-id="R1al0YohpHsZB7tMl0Iu06">11,865</td><td class="up" data-page-node-id="bHTN2pyCAwloUkS9YZQWWd">+25</td><td data-page-node-id="jqpzbPmDHF5ENuCl4JKxFc">约 125,000</td><td class="dn" data-page-node-id="VCO2SJbHHh3RNTBukvsD93">续减</td><td class="flat" data-page-node-id="oSqCiMG0fxqBOALdWQsMLJ">价稳仓减 → 空头收手迹象</td></tr>
+    </tbody>
+  </table>
+  <div class="src" data-page-node-id="RxfBj2PsDyU6kYFAPraQ6y">9 月共 6 个交易日出现下跌，其中 <b data-page-node-id="bcWQ2J6XnBBAut0lD06lVD">4 天是增仓下跌</b>（9/1、9/9、9/10、9/15），
+  这是判断"空头主动"最硬的证据。9/15 单日大跌 2.99% 同时增仓 3,010 手，成交放大到 59,101 手（近期峰值），
+  属于空头集中发力。9/16 持仓续减、价格企稳，是打压力度衰竭的第一个信号。</div>
+</div>
+
+<h2 data-page-node-id="nYp9w7UhzFlNICgsNTaIXa">四、期限结构与基差：远月仍大幅升水</h2>
+
+<div class="card" data-page-node-id="SjR9Fq3V3akhWHtxbbMuyE">
+  <div id="chartTerm" class="chart" style="height:330px;" data-page-node-id="BdWT8zTdlrNR3mUz1Ez1oD"></div>
+  <div class="legend" data-page-node-id="SI5B4J1UyeflohspdMpusn">2026-09-15 各合约收盘价（元/吨）。整体呈 contango（远月升水）结构，说明市场对 2027 年产能去化的预期并未被抹去。</div>
+</div>
+
+<div class="card" data-page-node-id="QUiLhj5FLa1KAobRqM5YOO">
+  <table data-page-node-id="0Zo0M9IzwtoZ4YpZRPQafi">
+    <thead data-page-node-id="m2x95GxZPIeAq1ScQtMQ8h"><tr data-page-node-id="81oPfJt56hjGCGWDQPfC3A"><th data-page-node-id="D8b3weS3EXBhfunAXGbiVr">合约</th><th data-page-node-id="NMzvIleIfOBrwbYMEnqHb8">9/15 收盘（元/吨）</th><th data-page-node-id="a2wH4lf08u3G5qfHSxMyEu">折 元/公斤</th><th data-page-node-id="WjNllKLMQ0Bv58Q6nZ9U7s">对现货升水</th><th data-page-node-id="cvieCDnziS8i3PwAcEeDxl">升水幅度</th></tr></thead>
+    <tbody data-page-node-id="QOGhmCWv1I1d1KMFwdMKVG">
+      <tr data-page-node-id="hAcSW9beOyTLm5GRFBxR6j"><td data-page-node-id="yEpFcH1dBtdyrP12LyOtp1">LH2611（近月）</td><td data-page-node-id="D2n43g8APOEA7pSAx3DPy2">11,235</td><td data-page-node-id="AwhmgbBN7Wl2C7zja2IuxH">11.24</td><td data-page-node-id="FQkut4VJWWY2Sunpvp1tc7">+455</td><td class="dn" data-page-node-id="GNEGCiPugTHsPQrQZCied1">+4.2%</td></tr>
+      <tr data-page-node-id="CeyAQKi34tUiYyB9TLkDWk"><td data-page-node-id="b6tVBRTJkAljE7O6ZAeNDo">LH2701</td><td data-page-node-id="mZTGRjDAaNGrwaJKUwaJ1Q">11,840</td><td data-page-node-id="AuF8YyPbyWf9YdPLD1yJmS">11.84</td><td data-page-node-id="dCsRqlMvGSUYGZRsBMLkAH">+1,060</td><td class="dn" data-page-node-id="ZHDOAGJCwYG6RSdAAw8Qf4">+9.8%</td></tr>
+      <tr data-page-node-id="8pIrEtVRp1kvcjBHozGa0j"><td data-page-node-id="tRvSo1InzFPm1QHd00WXTn">LH2703</td><td data-page-node-id="93LJsxNHnB55uSsiblkDPV">11,680</td><td data-page-node-id="tkQSjgGrUHcdgaBBHUp3EF">11.68</td><td data-page-node-id="Ey4nvxp6IkjZmX11mrfEE3">+900</td><td class="dn" data-page-node-id="WMxe3vTMzpMYYS4KGD2a6u">+8.4%</td></tr>
+      <tr data-page-node-id="E7ccimOycDZ1cuGGlaUAcH"><td data-page-node-id="zjCUKBnrzybBT5dMy34HxM">LH2705</td><td data-page-node-id="924WlFA6aICeGhvmawGRT3">12,730</td><td data-page-node-id="0OJaYyOmuYwmjRxaS8DULN">12.73</td><td data-page-node-id="8J5CuBDWjIJi8Qb3b3G5DS">+1,950</td><td class="dn" data-page-node-id="Dmc3LmI7SmHgnaQDzK0YJO">+18.1%</td></tr>
+      <tr data-page-node-id="906Ywefp3nNVoBXDpXyLEA"><td data-page-node-id="G15iCBfQM2whs7ZIczKqGh">LH2707</td><td data-page-node-id="EJw8MMD1kCfJFTyC5PRwQX">13,405</td><td data-page-node-id="j2heTAAWavCoKjVT5xXOCR">13.41</td><td data-page-node-id="psVruvOZo9fqt5qRYESKNV">+2,625</td><td class="dn" data-page-node-id="SEcjRFwbgAwKv0fIgBORac">+24.4%</td></tr>
+    </tbody>
+  </table>
+  <div class="src" data-page-node-id="AEBOTXSia27EhJwJpIOseH">现货基准 10.78 元/公斤（搜猪网日报口径，9/15–9/16）；卓创口径全国均价 10.82 元/公斤、河南基准交割地 10.9 元/公斤。
+  注意 LH2701(11,840) &gt; LH2703(11,680)，这是 1 月春节前旺季高于 3 月节后淡季的正常季节性价差，不是异常倒挂。</div>
+</div>
+
+<h2 data-page-node-id="4Dr5xtwkGGuJFHg05C9aIS">五、多空力量七维打分</h2>
+
+<div class="card" data-page-node-id="sFIPlUO6ZzHcOCEfRImiAh">
+  <div id="chartScore" class="chart" style="height:360px;" data-page-node-id="nsWdmSc6LePqE77FCUjhxq"></div>
+  <div class="legend" data-page-node-id="qyKm14xlpk1i27oBmlsYzz">评分范围 −5（极空）～ +5（极多）。红＝偏多，绿＝偏空（A 股语境红涨绿跌）。
+  加权综合分 <b class="dn" data-page-node-id="ckvnzwsrOE5fwxjM8npQqN">−1.3</b>，即空头占优但优势不极端。</div>
+</div>
+
+<div class="card" data-page-node-id="ekEcofPtVaEE2zajQQ0EiG">
+  <table data-page-node-id="Y8qoV4WA5EBvj0SZIIYD8S">
+    <thead data-page-node-id="EQat1gTHsnjOHUkm7EWi8w"><tr data-page-node-id="FMvlMTDgGCp16TeSa0U6hP"><th data-page-node-id="va8EJwCZmBcRZbaN4nkSYq">维度</th><th data-page-node-id="qhGwdxbbdGaRcnZ7BXk2Jz">评分</th><th data-page-node-id="tRyWlhXY0lGC59b0V2DxtC">方向</th><th data-page-node-id="iRxgaXKaRC8KSzWmHytS18">依据</th></tr></thead>
+    <tbody data-page-node-id="32IxdVImutNDOve65qz89P">
+      <tr data-page-node-id="PUHUDDX2P7xM7HumnDSL86"><td data-page-node-id="2AZlmOKCs7V9QsgSjDosc5">价格动量</td><td class="dn" data-page-node-id="3CEmQ8Hsjr2EfHUQsSMoIH">−4</td><td class="dn" data-page-node-id="jcNGOSuhsaGxhbd1qolsRx">空</td><td data-page-node-id="wmsdDwpAKlouhw5QYTPu8V">9 月全线连续下跌，LH2611 六连阴创新低 11,115</td></tr>
+      <tr data-page-node-id="vqUtuqUFuwEkPsVz0fUwXH"><td data-page-node-id="L7a5mH4cCfP1iipVHWwIGH">持仓变化</td><td class="dn" data-page-node-id="ppS4xdRduUpyfV9xn7vzZw">−3</td><td class="dn" data-page-node-id="8G5aZVnRWrKkqEVoNoc5e3">空</td><td data-page-node-id="AegUwSXKZNG01tdiS4PZCc">LH2701 共 4 天增仓下跌，空头主动开仓</td></tr>
+      <tr data-page-node-id="QTi7nwlzdCCFSnlIqoGNdM"><td data-page-node-id="lTkwbcBsPAHKVFsojhbUZE">成交配合</td><td class="dn" data-page-node-id="RNvXiG9H2iOqhATwoxk6ux">−3</td><td class="dn" data-page-node-id="6zZb7xezpFGls2noYEsZbO">空</td><td data-page-node-id="LwsxwImnHywPGSzSrgAVul">9/15 成交 59,101 手为近期峰值，放量下跌</td></tr>
+      <tr data-page-node-id="UBeGVBqq10gp6syXy1E6vW"><td data-page-node-id="HFYDFYdBcBmLMdsuewWHSH">期现基差</td><td class="dn" data-page-node-id="AnfgIQrULy89sojNuWgqJw">−2</td><td class="dn" data-page-node-id="TfwXF7ehMiguuYOMwzLzrE">空</td><td data-page-node-id="WebWe0p1BEkymebsl7kgPk">期货对现货仍升水，升水压缩尚未走完</td></tr>
+      <tr data-page-node-id="ymrKLw4zZBrRuofuQoEiwZ"><td data-page-node-id="VxB4GAM2P5xpmkd66t63AS">期限结构</td><td class="up" data-page-node-id="318VI5Ek4WYsuNQWvVzOPu">+3</td><td class="up" data-page-node-id="nXsjdEwqimTm0ktk4y9cTd">多</td><td data-page-node-id="GinC27MkWZ5FHEhAXuJ3Vd">contango 结构完整，2707 较 2611 高 2,170 元/吨</td></tr>
+      <tr data-page-node-id="3AbEOYIDE2q9AdzHAOYcAD"><td data-page-node-id="c0KMprKIlNV1BFj8gV9Lk5">远月持仓</td><td class="up" data-page-node-id="5nQqKv6Foaj0N8Q4QwN7qI">+3</td><td class="up" data-page-node-id="YYH7PiWRGkSOhTSArJ5hvB">多</td><td data-page-node-id="3cEYtQoXtn32HKrP5pdKVs">LH2707 持仓 +58%、LH2703 +14%，分歧加大有资金进场</td></tr>
+      <tr data-page-node-id="krlURxu4abx6fSZ5TWFzT9"><td data-page-node-id="UHTOv3iZysxfE0MMulejpQ">现货端</td><td class="up" data-page-node-id="ZFdddgC6sQ29g5zZJ59fOW">+1</td><td class="up" data-page-node-id="Cs0RznnUC1geb7H8G6ZWWy">多</td><td data-page-node-id="pPOwuF6qXeehT9E4An8iXf">现货在 10.7–10.8 元横盘一周未续跌；仔猪两日涨 40 元/头、二元母猪涨 75 元/头</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 data-page-node-id="sRbYu5xzuf4PdYvGOAUlVK">六、空头在打什么，多头在赌什么</h2>
+
+<div class="grid g2" data-page-node-id="Dyyx5NvcyHrvdTrYJSmuiP">
+  <div class="kpi green" data-page-node-id="z0DYgIf0aUnWApgKO2gFG1">
+    <div class="lab" data-page-node-id="Xl4OJrK88GnZD14XN7UqZf">空头核心逻辑（短期占优）</div>
+    <div class="val dn" style="font-size:19px;" data-page-node-id="OZ7kKhoHhJQ5GwCcvUllMF">挤压升水 + 供给泄洪</div>
+    <div class="chg" data-page-node-id="ZP86YLnTgB6UfmSHzJtqPK">
+      <ul style="padding-left:18px;margin:8px 0 0;" data-page-node-id="Kn1bnRC1XeAdTX1XpYaFbV">
+        <li data-page-node-id="PQcrz4jZMvUzHARe3gU8wv">前期压栏与二次育肥的"堰塞湖"集中出栏，出栏均重升至 <b data-page-node-id="pDsGrBSHmCVNUnwWr0XyCa">128.76 公斤</b>高位</li>
+        <li data-page-node-id="jCU0eDUsPVlqM10ntzv6g0">9 月企业出栏计划环比仍增：Mysteel +1.33%、卓创 +2.96%</li>
+        <li data-page-node-id="zFYlABEtJRaE2JFP4793s3">冻品库存高位、去化缓慢，终端消费疲软</li>
+        <li data-page-node-id="4IhLaV1GthZRBFH0tBtldt">期货对现货升水 → 猪企逢高卖出套保，形成持续抛压</li>
+      </ul>
+    </div>
+  </div>
+  <div class="kpi red" data-page-node-id="H9HaEsD0aVaHdQRHFN6DAz">
+    <div class="lab" data-page-node-id="hvEnD2jM9Wjp3YwHMopDo4">多头核心逻辑（中期支撑）</div>
+    <div class="val up" style="font-size:19px;" data-page-node-id="6uduUuVnBD6KibnHq2Owen">产能去化 + 2027 缺口</div>
+    <div class="chg" data-page-node-id="urbNqmE4EUiaCFHqNQD2G9">
+      <ul style="padding-left:18px;margin:8px 0 0;" data-page-node-id="dDajlrGu13nNRznG6UCfqk">
+        <li data-page-node-id="UiwwCYMaC0tVExuixQlhkm">6 月末能繁母猪 3,780 万头，较高点 4,080 万头累计去化 <b data-page-node-id="3kMdWJENzbQV48v20RULiu">7.35%</b>；8 月环比再降约 2.94%</li>
+        <li data-page-node-id="8sKHAqxSSAlEYLzaaRw3AC">行业深度亏损，猪粮比约 <b data-page-node-id="BCM0DT8QIfVQs85K1TBfsr">4.6:1</b>（过度下跌预警区间）</li>
+        <li data-page-node-id="vSzLJsjA1cBlGF0BK5LPgL">LH2701 交易的是冬季腌腊尾声 + 春节前备货 + 2027 年初供给收缩</li>
+        <li data-page-node-id="DF4MKjcw0N9TAAyfOxMqcC">9/16 豆粕大涨 3.08% 创新高 → 成本抬升加速产能去化（利多远月）</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<h2 data-page-node-id="4pmdBWoFeo5uGgOcOi2gmA">七、空头最薄弱的假设（反向声音）</h2>
+
+<div class="bad" data-page-node-id="dBQ6GPdoP93d2CADQnolCH">
+  <b data-page-node-id="moHCGuzb5UisCNzkGoiuCD">空头这轮打压有一个硬约束：现货没跌。</b>
+  <br data-page-node-id="XtFUOe41RSOQFNXCGPmpPa">现货已经连续一周多在 10.7–10.8 元/公斤横盘，搜猪网监测 9/15、9/16 两日持平，卓创口径甚至微涨 0.02 元。
+  同期仔猪价格两日大涨 40 元/头、二元母猪单日大涨 75 元/头——<b data-page-node-id="7LWu5gFAWPKffFANcQqdah">产业端补栏在回暖，这是"逼多"逻辑最大的软肋</b>。
+  <br data-page-node-id="4POICZIjCSR6Ga5kGWflwD"><br data-page-node-id="B7zLcZYim8r7tG2U9auKlh"><b data-page-node-id="wdfzWWGlcH0xnlq5MiIwA3">关键测算：</b>LH2611 对现货升水已压缩到只剩约 350 元/吨（3.2%）。
+  再往下 350 点就是现货平水线（10,780）。一旦期货跌破现货进入贴水，
+  产业空头再继续卖就等价于"低价卖真猪"，回补动力会出现——<b data-page-node-id="a6oKGQsM8MWdpUe9JmPLou">空头的子弹快打完了</b>。
+</div>
+
+<div class="card" data-page-node-id="4ZrewSaRBuQIPKyJIa7MnG">
+  <h3 data-page-node-id="Cm74T03a4ingAiWHAvYxQG">五个需要盯防的转折信号</h3>
+  <div class="flow" data-page-node-id="LfRbfZKkyl9vdbkIRE8zcR">
+    <div class="step" data-page-node-id="uQ9L4DLbUPCcvFINdCM2GM"><div class="t" data-page-node-id="B14fVcRGnU89dQ7Soniy7k">信号 1</div><div class="v" data-page-node-id="uOpWQQXY2lMBRkIPdk9RtF">LH2611 升水归零</div></div>
+    <div class="step" data-page-node-id="t8fbTTzFYi2ygeYkrIyCaU"><div class="t" data-page-node-id="toCkZn00DF3GLqsE4OfEWE">信号 2</div><div class="v" data-page-node-id="Maw9zgDFMqqPAz3HZTjgDy">持仓转为减仓企稳</div></div>
+    <div class="step" data-page-node-id="md7ysHU3URhDdU4BBwHpiu"><div class="t" data-page-node-id="JoCNICSkUHlj5JVfmqqDQC">信号 3</div><div class="v" data-page-node-id="xrV98CBAGMx5FpNOo2rkPw">现货连续 3 日上涨</div></div>
+    <div class="step" data-page-node-id="PV9wnTGOvKuZuqtxT168WW"><div class="t" data-page-node-id="PR3tHfhB0XJCiGzTGGgCgy">信号 4</div><div class="v" data-page-node-id="LpGLEJSmIaI277G9CNZGxn">远月继续增仓抗跌</div></div>
+    <div class="step" data-page-node-id="3Hcj4pxi1qO0EnSP67s3sv"><div class="t" data-page-node-id="u8Y6IJANyQWnPAjfTyr83b">信号 5</div><div class="v" data-page-node-id="eITjxTMCcsLiKd9cB6yEcn">收储落地 / 冻品去库</div></div>
+  </div>
+  <div class="src" data-page-node-id="utGLlmKO3EJdMQtU0aSzXF">9/16 已经出现信号 2（持仓续减、远月收长下影）与信号 4（LH2701 仅跌 0.67% vs 近月 1.72%）的雏形。
+  但信号 1、3 尚未出现，因此<b data-page-node-id="RDABmCidMnh8TqNOBL3pnR">现在断言底部为时过早</b>。</div>
+</div>
+
+<h2 data-page-node-id="6pc6cRYMkiIpkT2k3rJqux">八、条件化判断</h2>
+
+<div class="card" data-page-node-id="svnbuA8zdR0dXi0L4CECVz">
+  <table data-page-node-id="BALbFDHgAH4gZM8A4CJBea">
+    <thead data-page-node-id="OEbYU8JShEN6oRkxYnKrv9"><tr data-page-node-id="i7E1DHYdhGGvIjW5IUkXEZ"><th data-page-node-id="goGiZVjDzBxnesiGB1cpG0">若出现</th><th data-page-node-id="BjKjjegvbT6PbK3R0GjQrP">则意味着</th><th data-page-node-id="G0J3uV9mML950XOK6bLsR2">对 LH2701 的方向含义</th></tr></thead>
+    <tbody data-page-node-id="JZFVfJNWCioqiK8U6ZnpS7">
+      <tr data-page-node-id="hL33FF9ERflrevMsEvlWiC"><td data-page-node-id="D4TkHYfxv2hznALDEMAkKx">LH2611 跌破 10,780（现货平水线）</td><td data-page-node-id="7EsaYH6VwajhKBmlh1M8sP">期货进入贴水，产业空头失去定价锚</td><td class="up" data-page-node-id="DFMWk8IZqnST2GySqki6z2">空头动能衰竭，反弹窗口临近</td></tr>
+      <tr data-page-node-id="LTYlM8eEfp25kpEAHEr3Sm"><td data-page-node-id="ZBFkrp0RolJyt5pqxAfAlx">现货跌破 10.5 元/公斤</td><td data-page-node-id="NI3aNFCNrE4xfawmigngTC">供给压力超预期，去化逻辑失效</td><td class="dn" data-page-node-id="32FKuGOL4TO5Fov6IBtuSs">LH2701 下看 11,400 强支撑</td></tr>
+      <tr data-page-node-id="PGQqK5jlmbJ5HYOgKlLbaB"><td data-page-node-id="7fsTwHCNFBy3ge71xlH4IF">9 月能繁母猪环比降幅 &gt; 3%</td><td data-page-node-id="4iE7sPa1bmVT3s7TPvhZet">产能去化加速，2027 缺口扩大</td><td class="up" data-page-node-id="ruf0JKn9sbkcusdFGSQt52">远月率先启动，LH2701 跟涨</td></tr>
+      <tr data-page-node-id="zRkyGDxG9yl60nOSedyoNv"><td data-page-node-id="HUigBsRmE3RHJT0qUGLrIc">出栏均重从 128.76 公斤明显回落</td><td data-page-node-id="je9V083MLm0NPY8zYvjV8l">大猪抛压释放完毕</td><td class="up" data-page-node-id="e6sPnnLUZBpgZw7PAmtxUy">近月止跌，期限结构修复</td></tr>
+      <tr data-page-node-id="VxNah4cjFzaDSJRCKihk1X"><td data-page-node-id="Cv741C5ha2O2rYJ6r8ZXZm">豆粕继续上涨</td><td data-page-node-id="S8oIcEuFv9qhuCCFLdLwYJ">短期加剧亏损出栏，中期加速去化</td><td class="flat" data-page-node-id="BY3FdUwpwuhFlZK98bmMXU">近空远多，正套（多远空近）占优</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 data-page-node-id="F56TUSgFhgk4kio7RGZAHo">九、数据来源与口径</h2>
+
+<div class="card" data-page-node-id="1aBrgTv6LV3QBlfGmAtuSx">
+  <table data-page-node-id="5lRerfa0QKSjqJUHG4hFL0">
+    <thead data-page-node-id="AspIR2lBtb7qBvxyHsEsqb"><tr data-page-node-id="Hg4UI1hyv1oyjc9KeA5kGi"><th data-page-node-id="IiTX0vC7jxblySPxPLbcHY">数据块</th><th data-page-node-id="bBfOnLONyBIIkuqKB9L3im">来源</th><th data-page-node-id="GA8N8NcaQwnTn7NrzwVzpM">时点</th><th data-page-node-id="fqrtAEf4MhS6jU2Kx2W77O">性质</th></tr></thead>
+    <tbody data-page-node-id="wd7X0Au9aiDsg2Kfkr97Fl">
+      <tr data-page-node-id="BmTA46EXmDORv2Rq1rTT8H"><td data-page-node-id="VPhkgrfRpVRML0sgyuAGkq">09-01 / 09-09 / 09-10 / 09-11 / 09-14 各合约开高低收、结算价、成交量、持仓量、持仓变化</td><td data-page-node-id="Kjehc2IEfERV8xzTPd2kaR">大连商品交易所每日行情（经中华粮网、生意社转载）</td><td data-page-node-id="mTr2oFQQ064J3cEYZ59WXQ">2026-09-01 ~ 09-14</td><td data-page-node-id="HH5dCTmycXhVsXT48nLq08"><span class="tag o" data-page-node-id="slgGa3YCooJJqE1lLdxObE">一手</span></td></tr>
+      <tr data-page-node-id="Y3k3xbNaS9tyiPCusBEze9"><td data-page-node-id="d7EhknabFahS7Mn641YUQp">09-07、09-15 各合约收盘价、涨跌幅、成交量、持仓量</td><td data-page-node-id="DAcrVB7QX3iC0kJAJojrdf">搜猪网《生猪期货观察》、金投网、18期货网</td><td data-page-node-id="cTTMz4Vr4hWUPtDt6RAdAY">2026-09-07 / 09-15</td><td data-page-node-id="h2PD9MlvddDfq57OWP6UJO"><span class="tag e" data-page-node-id="nEOpXuStpUUsCewTthYEzY">二手·需核实原文</span></td></tr>
+      <tr data-page-node-id="iPIzqPIENhgbhIPVcohGDN"><td data-page-node-id="Yjz7qHNl7Yx6b8vCNSl9AB">09-16 各合约收盘与涨跌幅</td><td data-page-node-id="y9IeFWJLJ7oOK8Zv2bfFf1">东方财富股吧盘后分析</td><td data-page-node-id="u9Cz0GzPngltnrGd9s1zbN">2026-09-16 收盘</td><td data-page-node-id="jG3667RgHnj2pbVjCDEx2g"><span class="tag e" data-page-node-id="EnKi7wTPowB4Ja9uAxBr0N">盘后分析口径·非结算数据</span></td></tr>
+      <tr data-page-node-id="wARIsSGJehg5P4kg4Fgvp6"><td data-page-node-id="WDiRP09oRLAGqVQT5ZuMBF">现货 10.78 元/公斤</td><td data-page-node-id="HpMcOICbUOGdyrrJ7Y2vj6">搜猪网日报</td><td data-page-node-id="e8tSxCHFDaTFJLFQOnFxS2">2026-09-15 ~ 09-16</td><td data-page-node-id="80WMvPiFCMAOoi6y4ya4qh"><span class="tag e" data-page-node-id="M41dKG2k2APZ2WlOva0RjN">二手</span></td></tr>
+      <tr data-page-node-id="yCad2zI10KhSux98IEHeee"><td data-page-node-id="NMAb5ywLnl4GfXP02hfYoD">现货全国均价 10.82、河南 10.9 元/公斤</td><td data-page-node-id="kn606Y5Y1iYDwrJaoB114Q">卓创资讯（经光大期货日报引用）</td><td data-page-node-id="c4oOYlrVYRpwN3da8lQYXT">2026-09-15</td><td data-page-node-id="f7A5vsewkBK9NwJr2C1tbF"><span class="tag e" data-page-node-id="eVivHCXxNDvwdQnKmca6wD">二手</span></td></tr>
+      <tr data-page-node-id="Wb9hvGVlUwBenC62BHoTov"><td data-page-node-id="wm7mcGWWHb2uCmCP6nh0PF">能繁母猪 3,780 万头、去化 7.35%、猪粮比 4.6:1、出栏均重 128.76 公斤</td><td data-page-node-id="4M2uoXsPqAtpJcE1QEMAMc">农业农村部 / Mysteel / 卓创（经媒体引用）</td><td data-page-node-id="opDGj22MzYF1OQ6Q8hM4eS">2026 年 6–8 月</td><td data-page-node-id="ZM5SqfbvPjKKOfU4luPFqU"><span class="tag e" data-page-node-id="4AkAMMBxYPCeOELLx5LFKs">二手·需核实原文</span></td></tr>
+    </tbody>
+  </table>
+  <div class="src" data-page-node-id="44O1CkErJj3pRffFnjEjcF">口径说明：① 持仓量单位为"手"，双边计算，交易所披露为期货公司经纪业务合计；
+  ② 09-16 持仓量为约数（约 12.5 万手，续减），交易所结算明细以大商所官方数据为准；
+  ③ 龙虎榜空头持仓数据（国泰君安 41,486 手等）疑为生猪全品种或跨合约合计，口径未确认，本报告未采用。</div>
+</div>
+
+<footer data-page-node-id="UQ31I5OXAB0BFKv3Ii9kpa">
+  <b data-page-node-id="yaFjh39kQQQ3vFkAOICrtA">免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</footer>
+
+</div>
+
+<script>
+function tab(btn, showId, hideId){
+  var bs = btn.parentNode.querySelectorAll('button');
+  for (var i=0;i<bs.length;i++){ bs[i].className = ''; }
+  btn.className = 'on';
+  document.getElementById(showId).classList.remove('hide');
+  document.getElementById(hideId).classList.add('hide');
+}
+
+echarts.init(document.getElementById('chartPrice')).setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['LH2611','LH2701','LH2703','LH2705','LH2707'], top: 4, textStyle:{fontSize:11} },
+  grid: { left: 62, right: 26, top: 48, bottom: 42 },
+  xAxis: { type: 'category', boundaryGap: false,
+    data: ['09-01','09-07','09-09','09-10','09-11','09-14','09-15','09-16'] },
+  yAxis: { type: 'value', name: '元/吨', min: 10800, max: 14200, nameTextStyle:{fontSize:11} },
+  series: [
+    { name:'LH2611', type:'line', smooth:true, data:[11685,11795,11730,11570,11415,11475,11235,11130], itemStyle:{color:'#2e7d32'}, lineStyle:{width:2.6} },
+    { name:'LH2701', type:'line', smooth:true, data:[12450,12555,12440,12285,12190,12105,11840,11865], itemStyle:{color:'#c62828'}, lineStyle:{width:3} },
+    { name:'LH2703', type:'line', smooth:true, data:[12290,12410,12285,12185,12130,11910,11680,11665], itemStyle:{color:'#e65100'}, lineStyle:{width:2} },
+    { name:'LH2705', type:'line', smooth:true, data:[13205,13425,13310,13230,13215,12975,12730,12690], itemStyle:{color:'#1d4ed8'}, lineStyle:{width:2} },
+    { name:'LH2707', type:'line', smooth:true, data:[13755,14040,13915,13890,13900,13695,13405,null], itemStyle:{color:'#7c3aed'}, lineStyle:{width:2} }
+  ]
+});
+
+echarts.init(document.getElementById('chartOi')).setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['LH2701 收盘价','LH2701 持仓量'], top: 4, textStyle:{fontSize:11} },
+  grid: { left: 62, right: 66, top: 48, bottom: 42 },
+  xAxis: { type: 'category', data: ['09-01','09-09','09-10','09-11','09-14','09-15'] },
+  yAxis: [
+    { type: 'value', name: '元/吨', min: 11600, max: 12800, nameTextStyle:{fontSize:11} },
+    { type: 'value', name: '持仓(手)', min: 110000, max: 136000, nameTextStyle:{fontSize:11} }
+  ],
+  series: [
+    { name:'LH2701 收盘价', type:'line', data:[12450,12440,12285,12190,12105,11840], itemStyle:{color:'#c62828'}, lineStyle:{width:3},
+      label:{show:true, position:'top', fontSize:11, formatter:'{c}'} },
+    { name:'LH2701 持仓量', type:'bar', yAxisIndex:1, barWidth:'42%',
+      data:[116756,123990,130053,127804,126925,129935], itemStyle:{color:'#93c5fd'} }
+  ]
+});
+
+echarts.init(document.getElementById('chartTerm')).setOption({
+  tooltip: { trigger: 'axis' },
+  grid: { left: 62, right: 26, top: 26, bottom: 44 },
+  xAxis: { type: 'category', data: ['LH2609','LH2611','LH2701','LH2703','LH2705','LH2707'] },
+  yAxis: { type: 'value', name: '元/吨', min: 9500, max: 14200, nameTextStyle:{fontSize:11} },
+  series: [{
+    type: 'bar', barWidth: '52%',
+    data: [
+      { value: 10300, itemStyle:{color:'#94a3b8'} },
+      { value: 11235, itemStyle:{color:'#60a5fa'} },
+      { value: 11840, itemStyle:{color:'#c62828'} },
+      { value: 11680, itemStyle:{color:'#e65100'} },
+      { value: 12730, itemStyle:{color:'#1d4ed8'} },
+      { value: 13405, itemStyle:{color:'#7c3aed'} }
+    ],
+    label: { show:true, position:'top', fontSize:11.5, fontWeight:600, color:'#1f2937', formatter:'{c}' },
+    markLine: { silent:true, symbol:'none',
+      data:[{ yAxis:10780, lineStyle:{color:'#2e7d32', width:1.6, type:'dashed'},
+              label:{ formatter:'现货 10,780', fontSize:10.5, color:'#2e7d32' } }] }
+  }]
+});
+
+echarts.init(document.getElementById('chartScore')).setOption({
+  tooltip: { trigger: 'axis', axisPointer:{type:'shadow'} },
+  grid: { left: 110, right: 40, top: 20, bottom: 40 },
+  xAxis: { type: 'value', min: -5, max: 5, name: '← 偏空　　　偏多 →', nameTextStyle:{fontSize:11} },
+  yAxis: { type: 'category',
+    data: ['现货端','远月持仓','期限结构','期现基差','成交配合','持仓变化','价格动量'] },
+  series: [{
+    type: 'bar', barWidth: '52%',
+    data: [
+      { value: 1,  itemStyle:{color:'#ef9a9a'} },
+      { value: 3,  itemStyle:{color:'#ef5350'} },
+      { value: 3,  itemStyle:{color:'#ef5350'} },
+      { value: -2, itemStyle:{color:'#81c784'} },
+      { value: -3, itemStyle:{color:'#4caf50'} },
+      { value: -3, itemStyle:{color:'#4caf50'} },
+      { value: -4, itemStyle:{color:'#388e3c'} }
+    ],
+    label: { show:true, position:'right', fontSize:11.5, fontWeight:600, color:'#1f2937',
+      formatter: function(p){ return p.value > 0 ? '+' + p.value : p.value; } }
+  }]
+});
+
+window.addEventListener('resize', function(){
+  var ids = ['chartPrice','chartOi','chartTerm','chartScore'];
+  for (var i=0;i<ids.length;i++){
+    var el = document.getElementById(ids[i]);
+    if (el) { var ins = echarts.getInstanceByDom(el); if (ins) { ins.resize(); } }
+  }
+});
+</script>
+</body>
+</html>

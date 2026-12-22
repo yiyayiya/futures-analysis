@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 万本金下的日赚 100 路径 · 技能变现 vs 任务变现（2026-09-20）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --ink:#1c2430; --ink2:#5a6675; --ink3:#8b96a5;
+    --line:#e4e8ee; --up:#c0392b; --down:#1e8e5a; --warn:#b8860b; --accent:#2c5f8a;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 72px;}
+  h1{font-size:27px;margin:0 0 6px;letter-spacing:-.3px;}
+  .sub{color:var(--ink3);font-size:13px;margin-bottom:26px;}
+  h2{font-size:20px;margin:44px 0 14px;padding-left:11px;border-left:4px solid var(--accent);}
+  h3{font-size:16px;margin:26px 0 10px;color:var(--ink);}
+  p{margin:10px 0;font-size:14.5px;color:var(--ink2);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:16px 0;}
+  .tldr{background:linear-gradient(180deg,#fff 0%,#fbfcfd 100%);border:1px solid var(--line);
+    border-left:4px solid var(--accent);border-radius:10px;padding:22px 24px;margin-bottom:8px;}
+  .tldr h2{margin:0 0 12px;border:none;padding:0;font-size:19px;}
+  ul{margin:10px 0;padding-left:22px;color:var(--ink2);font-size:14.5px;}
+  li{margin:7px 0;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0;background:#fff;}
+  th{background:#eef1f5;color:var(--ink);font-weight:600;text-align:left;padding:10px 12px;
+    border-bottom:2px solid var(--line);white-space:nowrap;}
+  td{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  .num{font-variant-numeric:tabular-nums;text-align:right;}
+  .tag{display:inline-block;padding:2px 9px;border-radius:4px;font-size:12px;font-weight:600;line-height:1.6;}
+  .t-go{background:#e8f5ee;color:#1e8e5a;}
+  .t-warn{background:#fdf4e3;color:#a06a00;}
+  .t-no{background:#fbeceb;color:#c0392b;}
+  .chart{width:100%;height:400px;}
+  .note{font-size:12.5px;color:var(--ink3);margin-top:8px;line-height:1.6;}
+  .hl{background:#fff6d6;padding:1px 4px;border-radius:3px;color:#7a5a00;font-weight:600;}
+  .kv{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0;}
+  .kv div{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;}
+  .kv .k{font-size:12px;color:var(--ink3);}
+  .kv .v{font-size:21px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px;}
+  .kv .u{font-size:12px;color:var(--ink3);font-weight:400;}
+  .danger{background:#fdf3f2;border:1px solid #f0d5d2;border-left:4px solid var(--up);
+    border-radius:8px;padding:16px 20px;margin:16px 0;}
+  .danger h3{margin-top:0;color:var(--up);}
+  .src{font-size:11.5px;color:var(--ink3);margin-top:6px;font-style:normal;}
+  .disc{background:#fbfbfc;border:1px dashed var(--line);border-radius:8px;padding:16px 18px;
+    margin-top:40px;font-size:12.5px;color:var(--ink3);line-height:1.75;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>10 万本金下的"日赚 100"：两条路的算术对比</h1>
+  <div class="sub">生成时间：2026-09-20（周日） · 数据源：Upwork 官方费率页、CSDN 技术社区报价实践、WebSearch 公开信息 · 关键数字均标注来源</div>
+
+  <div class="tldr">
+    <h2>TL;DR —— 直接回答你的问题</h2>
+    <p style="margin-top:0"><strong>能挖，但别挖错了层。</strong>互联网付费任务分三层：底层是数据标注、问卷、试玩，时薪 <span class="hl">20–40 元</span>，日赚 100 要每天干 3–5 小时；顶层是技术外包与咨询，时薪 <span class="hl">150–600 元</span>，日赚 100 只需 20–40 分钟。你问的是"能不能做任务赚钱"，我的答案是<strong>能做，但你不该做底层那种</strong>——你手上的技能是比 10 万本金值钱得多的资产。</p>
+    <p><strong>10 万本金这条路，算术上就走不通。</strong>日赚 100 = 年化 3.65 万，10 万本金需要年化 <span class="hl">36.5%</span>。这不是"努力一下"的问题，是这个收益率区间里没有低风险策略——能给出这个数的东西，同样能让你一年亏掉 30%。</p>
+    <p><strong>结论</strong>：把"每天挖任务"的自动化建起来，但过滤条件设成<strong>技术类需求</strong>，不是通用众包任务。同样是每天花时间，回报差 5–10 倍。</p>
+  </div>
+
+  <h2>一、先确认一件事：10 万本金的算术天花板</h2>
+
+  <p>把 10 万本金在不同年化下的日收益摊开看，目标线在哪、现实能到哪，一目了然。</p>
+
+  <div class="card">
+    <div id="chart1" class="chart"></div>
+    <div class="note">日收益 = 10 万 × 年化 ÷ 365。绿色虚线为"日赚 100"目标线。可以看到即使做到 <strong>20% 年化</strong>（这已是承担显著风险才能达到的水平），日收益也只有约 55 元，仍不足目标的一半；而要达到目标需 36.5%，该区间不存在低风险策略。</div>
+  </div>
+
+  <div class="kv">
+    <div><div class="k">10 万 × 2%（无风险理财）</div><div class="v">5.5<span class="u"> 元/天</span></div></div>
+    <div><div class="k">10 万 × 5%（稳健配置）</div><div class="v">13.7<span class="u"> 元/天</span></div></div>
+    <div><div class="k">10 万 × 10%（积极配置）</div><div class="v">27.4<span class="u"> 元/天</span></div></div>
+    <div><div class="k">10 万 × 20%（高风险）</div><div class="v">54.8<span class="u"> 元/天</span></div></div>
+  </div>
+  <div class="src">测算口径：年化收益 ÷ 365 天，未计税费与交易成本。收益率档位为示例刻度，非任何产品承诺。</div>
+
+  <p>所以上一版方案里的北交所打新路径，在 10 万本金下直接出局——它的生效门槛在 600 万。<strong>这不是方案不好，是资金体量不匹配。</strong></p>
+
+  <h2>二、"互联网付费任务"分三层，你要的是最上面那层</h2>
+
+  <table>
+    <tr><th style="width:14%">层级</th><th style="width:26%">典型任务</th><th class="num" style="width:14%">时薪</th><th class="num" style="width:16%">日赚 100 需工时</th><th>评价</th></tr>
+    <tr>
+      <td><strong>底层</strong><br><span class="tag t-no">不建议</span></td>
+      <td>AI 数据标注、语音转写、图片框选、问卷审核、App 试玩</td>
+      <td class="num">20–40 元</td>
+      <td class="num">2.6–5.0 小时</td>
+      <td>真能拿到钱，但是纯时间换钱，单价有刚性上限，且任务供给不稳定（有单才有钱）。自媒体常宣传"日入 100–160"，那是按每天 2 小时、时薪 50–80 的<strong>乐观口径</strong>，实际新手多在 18–25 元/时</td>
+    </tr>
+    <tr>
+      <td><strong>中层</strong><br><span class="tag t-warn">可补充</span></td>
+      <td>云客服、PPT/排版代做、AI 老照片修复、短文案撰写</td>
+      <td class="num">22–50 元</td>
+      <td class="num">2.0–4.5 小时</td>
+      <td>门槛低、结算稳，但仍受工时刚性约束，无法形成复利</td>
+    </tr>
+    <tr>
+      <td><strong>顶层</strong><br><span class="tag t-go">应主攻</span></td>
+      <td>技术外包（App / 小程序 / 硬件联调）、技术咨询、架构评审、代码审查</td>
+      <td class="num">150–600 元</td>
+      <td class="num">0.2–0.7 小时</td>
+      <td>单价高、可沉淀作品集与长期客户，后期能靠口碑被动接单。<strong>你有 Flutter / iOS / Android / BLE / 硬件协议 / Python 的完整栈，正好落在需求密集区</strong></td>
+    </tr>
+  </table>
+  <div class="src">时薪来源：底层/中层为 WebSearch 公开自媒体口径（2026 年"副业风向标"类文章，<strong>非一手来源、存在乐观偏差，需自行核实</strong>）；顶层国内报价参考 CSDN 技术社区报价实践（中级 150–300 元/时、高级 300–600 元/时，非一手来源）；Upwork 官方费率页（upwork.com，2026）给出的 Mobile developers 区间为 <strong>$18–39/小时</strong>，为一手来源。</div>
+
+  <div class="card">
+    <div id="chart2" class="chart" style="height:430px;"></div>
+    <div class="note">达成"日赚 100 元"所需<strong>每日投入工时</strong>（越短越好）。注意纵轴是小时不是元——左边那些条意味着你每天要献出整个晚上，右边那些条意味着你每周只需投入几个晚上。<strong>同样的目标，代价差 10 倍以上。</strong></div>
+  </div>
+
+  <h3>换个算法：一年 3.65 万，几种实现方式的代价</h3>
+  <table>
+    <tr><th>实现方式</th><th>年投入量</th><th>折算每天</th><th>可行性</th></tr>
+    <tr><td>10 万本金 @ 36.5% 年化</td><td>需找到年化 36.5% 的低风险策略</td><td>—</td><td><span class="tag t-no">不存在</span></td></tr>
+    <tr><td>AI 数据标注 @ 30 元/时</td><td>约 1,217 小时</td><td>3.3 小时/天</td><td><span class="tag t-warn">可行但极耗时间</span></td></tr>
+    <tr><td>技术接单 @ 200 元/时</td><td>约 183 小时</td><td>0.5 小时/天</td><td><span class="tag t-go">可行</span></td></tr>
+    <tr><td>技术接单 @ 400 元/时</td><td>约 91 小时</td><td>0.25 小时/天</td><td><span class="tag t-go">可行且轻松</span></td></tr>
+    <tr><td>接 4 个 9,000 元的外包项目</td><td>4 个项目（视复杂度）</td><td>平均每季 1 个</td><td><span class="tag t-go">最现实</span></td></tr>
+  </table>
+  <div class="src">测算：3.65 万元 ÷ 时薪 = 所需年工时，再 ÷ 365 折算日工时。技术接单时薪为 CSDN 社区实践口径，非保证值。</div>
+
+  <div class="danger">
+    <h3>⚠️ 挖任务时必须守住的红线</h3>
+    <ul style="margin-bottom:0">
+      <li><strong>凡是要求先交保证金、入驻费、激活费、培训费的，100% 是骗局</strong>，直接拉黑。正规平台（腾讯搜活帮、百度众测、阿里众包、程序员客栈、电鸭）注册与培训全程免费。</li>
+      <li><strong>"刷单返利""垫付任务"一律不碰。</strong>这是国内网赚领域最高发的诈骗形态：前期小额返利建立信任，随后大额垫付无法提现。</li>
+      <li><strong>拒绝无资金托管的私单。</strong>口头约定、先交源码后付款、要求脱离平台私下转账——这三种都是拖欠尾款的高发场景。</li>
+      <li><strong>黑产项目坚决不做</strong>：赌博、刷单、违法数据爬取、诈骗系统。报酬再高也触碰法律风险。</li>
+      <li><strong>核对主业劳动合同</strong>，确认无竞业或禁止副业条款，避免接竞品项目后被追责。</li>
+    </ul>
+  </div>
+  <div class="src">来源：CSDN《程序员接单 10 条避坑红线》等公开实践总结（非一手来源）。</div>
+
+  <h2>三、你的技能组合正好卡在需求密集区</h2>
+
+  <p>这不是客套。对照 Upwork 2026 年的需求报告，<strong>移动端开发、全栈开发属于需求稳定的核心品类</strong>；而 AI 相关技能同比增长最快（AI 集成 +178%、AI 数据标注 +154%、AI 聊天机器人开发 +71%）。你现有的能力可以直接对上：</p>
+
+  <table>
+    <tr><th>你已有的能力</th><th>可对接的任务类型</th><th>溢价理由</th></tr>
+    <tr><td>Flutter + GetX + 多语言（i18n）</td><td>跨平台 App 外包、老 App 迁移、出海 App 多语言改造</td><td>跨平台一套代码双端交付，客户省一半预算</td></tr>
+    <tr><td>BLE 协议（SRG / RTD / GLD）、设备连接、AutoConnect</td><td>智能硬件配套 App、蓝牙设备联调</td><td><strong>稀缺度高</strong>。能做低功耗蓝牙+硬件协议的开发者远少于做普通 App 的，议价能力强</td></tr>
+    <tr><td>iOS / Android 原生（Kotlin/GLXDemoScreen）、adb 调试</td><td>SDK 集成、Demo App 开发、设备联调支持</td><td>硬件厂商常需要给客户做 SDK Demo，是稳定需求源</td></tr>
+    <tr><td>Python 脚本、数据处理、自动化</td><td>数据清洗、爬虫（合规范围内）、办公自动化脚本</td><td>单价中等但交付快，适合填充空档期</td></tr>
+    <tr><td>高尔夫垂直领域积累（球场数据库、测距仪、AG1/S1 设备）</td><td>垂直行业 App / 数据服务咨询</td><td><strong>领域知识 + 技术 = 双重壁垒</strong>，同行难以替代</td></tr>
+  </table>
+
+  <h2>四、WorkBuddy 自动化该做什么</h2>
+
+  <p>自动化在这里的价值非常具体：<strong>好单子是有时效的</strong>。技术外包需求发布后，早期响应的投标者中标概率显著更高。人不可能一天刷八次平台，脚本可以。</p>
+
+  <table>
+    <tr><th style="width:22%">自动化任务</th><th style="width:16%">触发时间</th><th>动作</th></tr>
+    <tr>
+      <td><strong>① 技术需求挖掘</strong><br>（核心）</td>
+      <td>每日 09:00 / 15:00 两次</td>
+      <td>扫描电鸭社区、程序员客栈、V2EX 酷工作、码市，以及 Upwork / Fiverr 的公开需求列表；按关键词过滤（Flutter、BLE、蓝牙、Android、iOS、Python、硬件联调、i18n）；对每条需求输出：预算区间、技能匹配度、预估工时、<strong>建议报价</strong>（按"预估工时 × 期望时薪 × 风险系数"公式）、投标紧迫度。<strong>没有匹配项就明确说"本轮无匹配"，不要凑数。</strong></td>
+    </tr>
+    <tr>
+      <td><strong>② 投标提案草稿</strong></td>
+      <td>你指定需求时手动触发</td>
+      <td>读取需求描述，生成结构化投标提案：需求拆解、交付物清单、分阶段验收节点（建议 3:4:3 收款比例）、风险提示。你再人工润色后提交。</td>
+    </tr>
+    <tr>
+      <td><strong>③ 周度收益复盘</strong></td>
+      <td>周五 18:30</td>
+      <td>汇总本周接单/任务收入、有效工时、实际时薪，与"日赚 100"目标对照，并标注低于 100 元/时的低效项目以便后续筛掉。</td>
+    </tr>
+  </table>
+
+  <h3>关于"通用众包任务"要不要自动化</h3>
+  <p>不建议。原因有二：一是时薪太低，自动化省下的时间价值远小于直接去做技术单；二是这类平台的任务池变化快、多数需登录才能看到真实任务，脚本抓取的稳定性差，投入产出不成比例。<strong>把自动化的算力用在高单价需求的发现上。</strong></p>
+
+  <h2>五、建议的起步动作</h2>
+  <ul>
+    <li><strong>先攒作品集，再谈报价。</strong>脱敏后的 App 截图、功能说明、技术难点描述——这是国内外平台中标率的第一决定因素。</li>
+    <li><strong>从小额短期单起步攒信用。</strong>评分与评价上来后，平台会自动推送更高预算的需求。不要一上来就冲大单。</li>
+    <li><strong>报价公式直接用</strong>：项目报价 =（预估工时 × 期望时薪）× 风险系数 + 固定成本。风险系数取 1.2（需求清晰）到 1.5（需求模糊）。</li>
+    <li><strong>收款按里程碑拆</strong>，建议 3:4:3 或 3:3:4，不要一次性全包大额项目。</li>
+    <li><strong>每天控制在 2 小时以内</strong>，不能影响主业与健康——这个约束比多赚一点更重要。</li>
+  </ul>
+
+  <div class="disc">
+    <strong>免责声明</strong>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。<br><br>
+    <strong>数据说明</strong>：本报告中底层/中层任务的时薪数据来自 WebSearch 检索到的自媒体文章（2026 年），<strong>属非一手来源且普遍存在乐观偏差</strong>，实际收益请以平台官方规则与个人实测为准；技术接单报价区间来自 CSDN 等技术社区的实践总结，同样为非一手来源，不代表成交价。Upwork 费率区间引自 upwork.com 官方页面（2026），为一手来源。接单前务必自行核实平台规则、结算方式与税务合规要求。
+  </div>
+
+</div>
+
+<script>
+var C1 = echarts.init(document.getElementById('chart1'));
+C1.setOption({
+  title: { text: '10 万本金在不同年化下的日收益（元/天）', left: 'center', textStyle: { fontSize: 15, fontWeight: 600, color: '#1c2430' } },
+  tooltip: { trigger: 'axis' },
+  grid: { left: 70, right: 40, top: 55, bottom: 45 },
+  xAxis: { type: 'category', data: ['2%\n无风险', '5%\n稳健', '10%\n积极', '20%\n高风险', '36.5%\n目标所需'], axisLabel: { fontSize: 12, lineHeight: 15 } },
+  yAxis: { type: 'value', name: '元/天', axisLabel: { fontSize: 12 } },
+  series: [{
+    name: '日收益', type: 'bar', barWidth: '48%',
+    data: [
+      { value: 5.5, itemStyle: { color: '#8b96a5' } },
+      { value: 13.7, itemStyle: { color: '#8b96a5' } },
+      { value: 27.4, itemStyle: { color: '#b8860b' } },
+      { value: 54.8, itemStyle: { color: '#c0392b' } },
+      { value: 100, itemStyle: { color: '#7a2f26' } }
+    ],
+    label: { show: true, position: 'top', formatter: '{c} 元', fontSize: 11, fontWeight: 600 },
+    markLine: { silent: true, symbol: 'none',
+      data: [{ yAxis: 100, lineStyle: { color: '#1e8e5a', type: 'dashed', width: 2 },
+               label: { formatter: '目标 100 元/天', fontSize: 12, color: '#1e8e5a', position: 'insideEndTop' } }] }
+  }]
+});
+
+var C2 = echarts.init(document.getElementById('chart2'));
+C2.setOption({
+  title: { text: '达成"日赚 100 元"所需的每日投入工时（小时，越短越好）', left: 'center', textStyle: { fontSize: 15, fontWeight: 600, color: '#1c2430' } },
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  grid: { left: 175, right: 70, top: 55, bottom: 40 },
+  xAxis: { type: 'value', name: '小时/天', axisLabel: { fontSize: 12 } },
+  yAxis: { type: 'category', axisLabel: { fontSize: 12 },
+    data: ['技术接单 高级 400元/时', '技术接单 中级 200元/时', 'AI标注 熟练 38元/时', '云客服 27元/时', 'AI标注 新手 25元/时'] },
+  series: [{
+    type: 'bar', barWidth: '58%',
+    data: [
+      { value: 0.25, itemStyle: { color: '#1e8e5a' } },
+      { value: 0.50, itemStyle: { color: '#1e8e5a' } },
+      { value: 2.60, itemStyle: { color: '#b8860b' } },
+      { value: 3.70, itemStyle: { color: '#c0392b' } },
+      { value: 4.00, itemStyle: { color: '#c0392b' } }
+    ],
+    label: { show: true, position: 'right', formatter: '{c} 小时', fontSize: 11, fontWeight: 600 }
+  }]
+});
+
+window.addEventListener('resize', function () {
+  C1.resize(); C2.resize();
+});
+</script>
+</body>
+</html>

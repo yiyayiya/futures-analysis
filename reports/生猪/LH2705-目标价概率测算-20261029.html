@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LH2705 涨到 12000 / 13000 / 14000 的概率测算（2026-10-29）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --line:#e6e8ec; --ink:#1a1d21; --ink2:#5a626c; --ink3:#8b939e;
+    --up:#d9382b; --down:#0f9d58; --accent:#1f5fd0; --warn:#c77700;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7;font-size:15px;}
+  .wrap{max-width:1080px;margin:0 auto;padding:36px 22px 70px;}
+  h1{font-size:25px;line-height:1.35;margin:0 0 8px;font-weight:700;letter-spacing:-.2px;}
+  .sub{color:var(--ink3);font-size:13px;margin-bottom:26px;}
+  h2{font-size:18px;margin:38px 0 14px;padding-left:11px;border-left:4px solid var(--accent);font-weight:700;}
+  h3{font-size:15px;margin:22px 0 8px;color:var(--ink);font-weight:600;}
+  p{margin:9px 0;color:#2c3138;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);}
+  .tldr{background:linear-gradient(180deg,#fff 0%,#fbfcfe 100%);}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 6px;}
+  .kpi{border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px;background:#fff;}
+  .kpi .lab{font-size:12.5px;color:var(--ink3);}
+  .kpi .val{font-size:30px;font-weight:700;letter-spacing:-1px;margin:2px 0 0;color:var(--up);}
+  .kpi .note{font-size:12px;color:var(--ink2);margin-top:4px;}
+  .kpi.alt .val{color:var(--accent);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0;background:#fff;}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;}
+  th:first-child,td:first-child{text-align:left;}
+  thead th{background:#f2f4f7;color:var(--ink2);font-weight:600;font-size:12.5px;border-bottom:1px solid #dfe3e8;}
+  tbody tr:hover{background:#fafbfc;}
+  .up{color:var(--up);} .down{color:var(--down);} .mut{color:var(--ink3);}
+  .tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:20px;background:#eef2f9;color:var(--accent);margin-left:6px;}
+  .box{border-left:3px solid var(--warn);background:#fffaf0;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px;}
+  .box.blue{border-left-color:var(--accent);background:#f4f8ff;}
+  .box.red{border-left-color:var(--up);background:#fdf6f5;}
+  ul,ol{margin:8px 0 8px 20px;padding:0;} li{margin:5px 0;color:#2c3138;}
+  .chart{width:100%;height:360px;margin:6px 0 4px;}
+  .cap{font-size:12px;color:var(--ink3);margin:2px 0 10px;}
+  .src{font-size:11.5px;color:var(--ink3);margin-top:8px;}
+  .foot{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);line-height:1.75;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:760px){.kpis{grid-template-columns:1fr;}.two{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>LH2705 涨到 12000 / 13000 / 14000 元/吨的概率有多大？</h1>
+  <div class="sub">基于大商所 2026-10-29 收盘数据与 lh2705-C-10400 期权隐含波动率反推 · 测算截至期权到期日 2027-04-20（剩余 173 天）</div>
+
+  <div class="card tldr">
+    <div style="font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.5px;">结论先行</div>
+    <p style="margin-top:6px;">LH2705 当前 10,420 元/吨，期权隐含波动率 <b>26.3%</b>。按期权市场定价的<b>风险中性概率</b>：<b>12,000 约 19%、13,000 约 9.5%、14,000 约 4.2%</b>。若把"全行业亏损 9 个月以上 → 现金流断裂式出清 + 冬季疫病"作为 25% 权重的尾部情景纳入（见第八节），概率上修为 <b>21% / 12% / 6.8%</b>。</p>
+    <div class="kpis">
+      <div class="kpi">
+        <div class="lab">到期 ≥ 12,000（+15.2%）</div>
+        <div class="val">21.0%</div>
+        <div class="note">纯期权定价 19.2%</div>
+      </div>
+      <div class="kpi">
+        <div class="lab">到期 ≥ 13,000（+24.8%）</div>
+        <div class="val">12.1%</div>
+        <div class="note">纯期权定价 9.5%</div>
+      </div>
+      <div class="kpi">
+        <div class="lab">到期 ≥ 14,000（+34.4%）</div>
+        <div class="val">6.8%</div>
+        <div class="note">纯期权定价 4.2%</div>
+      </div>
+    </div>
+    <div class="src">概率为对数正态模型下 P(S<sub>T</sub> ≥ K)；"纯期权定价"为风险中性（σ=26.3%、μ=0）；KPI 数值为第八节双情景混合模型（75% 基准 σ26.3%/μ−4% + 25% 出清加速 σ40%/μ+15%）。数据：大商所收盘价（2026-10-29）、期权权利金 755 元/吨（用户持仓截图）。</div>
+  </div>
+
+  <h2>一、测算起点：三个数字定住概率</h2>
+  <table>
+    <thead><tr><th>参数</th><th>数值</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>LH2705 收盘价 F</td><td>10,420 元/吨</td><td>2026-10-29 收盘，当日 −2.21%</td></tr>
+      <tr><td>期权行权价 K</td><td>10,400 元/吨</td><td>lh2705-C-10400，基本平值</td></tr>
+      <tr><td>权利金</td><td>755 元/吨</td><td>用户持仓截图现价</td></tr>
+      <tr><td><b>隐含波动率 σ</b></td><td><b>26.3%</b></td><td>Black-76 反解，模型价 755.00 = 市场价 755.00</td></tr>
+      <tr><td>剩余期限 T</td><td>173 天（0.474 年）</td><td>到期日 2027-04-20</td></tr>
+      <tr><td>1σ 波动区间</td><td>8,695 ~ 12,487</td><td>68% 概率落在此区间</td></tr>
+    </tbody>
+  </table>
+  <p>换句话说：<b>12,000 只是 1σ 上沿附近，13,000 已经越过 1.7σ，14,000 接近 2σ。</b> 期权市场给出的定价是"能碰到 12,000，但 13,000 以上属于尾部事件"。</p>
+
+  <h2>二、终值分布：概率到底长什么样</h2>
+  <div id="chart1" class="chart"></div>
+  <div class="cap">LH2705 到期价格概率密度（对数正态，σ=26.3%，F=10,420）。红色竖线为三条目标价，灰色虚线为当前价。</div>
+
+  <h2>三、概率矩阵：波动率与漂移的敏感性</h2>
+  <h3>3.1 只改波动率（风险中性，μ=0）</h3>
+  <table>
+    <thead><tr><th>隐含波动率</th><th>≥11,188（10手成本平衡点）</th><th>≥12,000</th><th>≥13,000</th><th>≥14,000</th></tr></thead>
+    <tbody>
+      <tr><td>21.3%（−5 vol）</td><td>28.8%</td><td>15.0%</td><td>5.7%</td><td>1.8%</td></tr>
+      <tr style="background:#f4f8ff;"><td><b>26.3%（当前 IV）</b></td><td><b>31.4%</b></td><td><b>19.2%</b></td><td><b>9.5%</b></td><td><b>4.2%</b></td></tr>
+      <tr><td>31.3%（+5 vol）</td><td>33.1%</td><td>22.3%</td><td>12.8%</td><td>7.0%</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 只改漂移（σ 固定 26.3%）</h3>
+  <table>
+    <thead><tr><th>年化漂移假设</th><th>≥12,000</th><th>≥13,000</th><th>≥14,000</th><th>对应情景</th></tr></thead>
+    <tbody>
+      <tr><td>−8%</td><td>14.0%</td><td>6.4%</td><td>2.7%</td><td>供给压制、二季度未反转</td></tr>
+      <tr><td>−5%</td><td>15.8%</td><td>7.4%</td><td>3.2%</td><td>温和去化但旺季不旺</td></tr>
+      <tr style="background:#f4f8ff;"><td><b>0%（风险中性）</b></td><td><b>19.2%</b></td><td><b>9.5%</b></td><td><b>4.2%</b></td><td>期权市场定价</td></tr>
+      <tr><td>+5%</td><td>23.0%</td><td>11.9%</td><td>5.6%</td><td>去化加速 + 疫病扰动</td></tr>
+      <tr><td>+8%</td><td>25.4%</td><td>13.5%</td><td>6.5%</td><td>周期反转提前兑现</td></tr>
+    </tbody>
+  </table>
+  <div id="chart2" class="chart"></div>
+  <div class="cap">不同波动率假设下三个目标价的达标概率。曲线越平坦说明概率对波动率越不敏感——13,000/14,000 更依赖"漂移"（即基本面），而不是"波动"。</div>
+
+  <h2>四、用期货曲线做交叉验证：13,000 意味着什么</h2>
+  <div id="chart3" class="chart"></div>
+  <div class="cap">大商所生猪期货各月合约 2026-10-29 收盘价（元/吨）。红/橙/紫虚线为 14,000 / 13,000 / 12,000 三个目标。</div>
+  <p>这是最关键的一条反驳证据：<b>当前整条曲线最看涨的一端——LH2709（2027 年 9 月）也只有 12,790 元/吨</b>。要让 5 月交割的 LH2705 涨到 13,000，等于要求"远月更近的合约比 9 月合约还贵 210 元"，即整条曲线必须在 173 天里整体上移约 10% 以上，而不只是 2705 单点上冲。</p>
+  <ul>
+    <li>LH2705 相对现货（9,290–9,330 元/吨）已有 <b>约 1,100–1,130 元/吨升水</b>，这部分升水本身就是"2027 二季度产能收缩"的预付款。</li>
+    <li>而 2027 年 5 月恰是猪肉消费淡季（春节后 + 腌腊结束），历史上 5 月现货季节性弱于 9 月，因此 2705 要跑赢 2709 需要额外的基本面超预期。</li>
+    <li>结论：<b>12,000 ≈ 曲线自然延伸可及；13,000 需要曲线整体重估；14,000 需要一轮真正的周期反转。</b></li>
+  </ul>
+
+  <h2>五、基本面核对：概率该往上修还是往下修</h2>
+  <div class="two">
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--up);">支持上修（利多）</h3>
+      <ul>
+        <li>2026Q3 末能繁母猪 <b>3,602 万头</b>，同比 −10.7%、环比 −4.71%，首次跌破 3,750 万头正常保有量红线（96.0%）<span class="tag">国家统计局</span></li>
+        <li>Q3 淘母屠宰量同比 <b>+115.5%</b>，产能收缩有实物验证<span class="tag">钢联</span></li>
+        <li>行业现金流亏损已超 9 个月，刷新历史最长纪录，被动出清在加速<span class="tag">21世纪经济报道 10-29</span></li>
+        <li>能繁→出栏传导 10–12 个月，2026Q3 加速去化对应 <b>2027Q2 出栏收缩</b>，正好落在 2705 交割窗口</li>
+        <li>冬季疫病高发，若出现区域性疫情会放大短期减量</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;color:var(--down);">支持下修（利空）</h3>
+      <ul>
+        <li>PSY 已升至 <b>约 28 头</b>（2015 年 17 头），"减母猪不减肉"，去化被效率对冲<span class="tag">行业数据</span></li>
+        <li>出栏均重 <b>129.64 公斤</b>且连续三周回升，同等头数下猪肉更多<span class="tag">卓创 10-22</span></li>
+        <li>冻品库容率 <b>31.9%–32.2%</b>，同比高约 14 个百分点，猪价一涨就面临出库压制</li>
+        <li>9 月能繁环比去化已放缓至 <b>−0.52%~−0.86%</b>，去化斜率在衰减</li>
+        <li>多数机构（中信、华泰、国都）判断 <b>2027H1 供给仍难明显收紧</b>，改善更可能在 2027H2；而 2705 交割在 H1</li>
+      </ul>
+    </div>
+  </div>
+  <div class="box">
+    <b>我的判断：</b>把上面两组证据按权重折算，单纯用平滑漂移的话，μ ≈ −4%~−6% 比风险中性的 μ=0 更贴合，对应 <b>12,000 约 16%、13,000 约 7.5%、14,000 约 3.2%</b>。
+    但这个线性处理<b>低估了"长期亏损 → 现金流断裂式出清 + 冬季疫病"的右尾</b>，第八节会用双情景混合模型把它修正回 21% / 12% / 6.8%。<b>以第八节为最终结论。</b>
+  </div>
+
+  <h2>六、这个概率对你 10 手持仓意味着什么</h2>
+  <table>
+    <thead><tr><th>项目</th><th>数值</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>10 手成本平衡点</td><td>11,188 元/吨</td><td>到期站上此价才不亏</td></tr>
+      <tr><td>盈利概率（≥11,188）</td><td>31.4%</td><td>风险中性；现实漂移（μ=−5%）下约 26.9%</td></tr>
+      <tr><td>到期归零概率（≤10,400）</td><td>53.2%</td><td>d2 = −0.080 → 1−N(d2)</td></tr>
+      <tr><td>组合当前市值</td><td>120,800 元</td><td>755 × 160 吨</td></tr>
+      <tr><td>组合期望值</td><td>−5,280 元</td><td>市值 − 成本，等于当前浮亏（无套利恒等）</td></tr>
+      <tr><td>Delta 敞口</td><td>0.536 × 160 ≈ 85.8 吨</td><td>约等于 5.4 手期货多头</td></tr>
+      <tr><td>Theta 损耗</td><td>约 −344 元/天</td><td>约 −1.03 万元/月（10 手）</td></tr>
+      <tr><td>Vega</td><td>约 28.3 元/吨/1%vol</td><td>IV 每降 1 个点，10 手浮亏约 4,500 元</td></tr>
+    </tbody>
+  </table>
+  <div class="box blue">
+    <b>一个容易被忽略的点：</b>按市场价 755 加仓，组合的数学期望就是当前浮亏 −5,280 元——期权是零和定价，市价买入不产生正期望。真正决定盈亏的不是"概率多高"，而是<b>你对 2027 年二季度供给的判断是否比市场更准</b>。如果只是"觉得便宜、摊薄成本"，那是把方向赌注换成了概率赌注。
+  </div>
+  <div class="box red">
+    <b>反向声音：</b>现在加仓到 10 手，实质上是在 IV 26%（平值期权）的位置买入一张 173 天的看涨期权，<b>成本并不便宜</b>——每天 −344 元的时间损耗，40 天后光 theta 就吃掉约 1.4 万元，相当于权利金的 11%。如果 11 月腌腊行情证伪、盘面继续向 9,000 靠，这 10 手会在"方向对、时点错"的典型情形下被磨掉大半。
+  </div>
+
+  <h2>七、跟踪清单：概率会怎么变</h2>
+  <table>
+    <thead><tr><th>观察指标</th><th>当前值 / 时点</th><th>概率上修触发</th><th>概率下修触发</th></tr></thead>
+    <tbody>
+      <tr><td>7kg 断奶仔猪价</td><td>约 100–103 元/头（10-22）</td><td>企稳回升至 150 元以上</td><td>继续跌向 80 元</td></tr>
+      <tr><td>出栏均重</td><td>129.64 公斤（10-22）</td><td>拐头降至 125 公斤以下</td><td>继续升至 132 公斤以上</td></tr>
+      <tr><td>能繁月度环比去化</td><td>−0.52%~−0.86%（9 月）</td><td>重回 −1% 以上</td><td>收窄至 −0.3% 以内</td></tr>
+      <tr><td>LH2707 / LH2709 曲线</td><td>11,640 / 12,790</td><td>2709 突破 13,500</td><td>2709 跌破 12,000</td></tr>
+      <tr><td>期权 IV</td><td>26.3%</td><td>IV 抬升 + 曲线同步上移</td><td>IV 回落但价格未涨（纯减仓）</td></tr>
+    </tbody>
+  </table>
+
+  <h2>八、正面回应："全行业亏损 9 个月了"，为什么我没把概率给到 20%+</h2>
+  <p>这是最值得较真的反驳，我把它拆成三个层次回答，并且<b>承认其中一层我上一版给低了</b>。</p>
+
+  <h3>8.1 第一层：这件事市场早就知道，它已经在价格里</h3>
+  <p>行业现金流亏损超 9 个月、刷新历史最长纪录（温氏前三季度亏 49.61 亿元、牧原 9 月售价 10.36 元/公斤低于 11.5 元完全成本）——这不是内幕。它恰好解释了为什么 LH2705 相对现货有 <b>1,100 元/吨升水</b>、为什么曲线从 9,190（2611）一路抬到 12,790（2709）、为什么平值期权 IV 有 26%。<b>亏损越久 → 升水越高，这是同一个事实的两面。</b>你的持仓成本 755 元/吨里，已经为"去化兑现"付过钱了。</p>
+
+  <h3>8.2 第二层：本轮"亏损→减产"的传导，被三件事削平了（这是硬证据）</h3>
+  <div class="box red">
+    <b>决定性的一组数字：</b>行业已经亏了 9 个多月，但 2026 年前三季度全国出栏 <b>53,739 万头、同比 +1.4%</b>，猪肉产量 <b>4,508 万吨、同比 +3.2%</b>——<b>亏得最久的一年，产量还在增</b>。这就是"亏损→减产"链条在本轮失效的直接证据。
+  </div>
+  <ul>
+    <li><b>PSY 从 2015 年 17 头升至约 28 头（+65%）</b>：能繁 −10.7%，但国都期货明确说"新生仔猪数量仍在偏高位"。母猪少了、仔猪没少，这是去化被抵消的核心机制。</li>
+    <li><b>规模化率抬升改变了亏损的行为反应</b>：集团场有银行授信和股东输血，亏现金也不停产，反而靠规模摊成本抢份额；真正退出的散户占比已远低于 2018 年。</li>
+    <li><b>出栏均重 129.64 公斤、连续三周回升</b>：头数减了，肉没减——压栏把减量又补回来一部分。</li>
+  </ul>
+  <p>所以"亏损久 = 减产大"这个历史经验，在 PSY 28 + 高规模化 + 压栏的组合下，折算系数要打折。历史上 2019 年那轮猪价从 12 元/公斤干到 35 元以上，靠的是<b>非洲猪瘟的物理去产能</b>，不是"亏损时间够长"。</p>
+
+  <h3>8.3 第三层：13,000 到底要求供给收缩多少？（反推）</h3>
+  <p>13,000 元/吨 = 13 元/公斤，相对当前现货 9,300 <b>要涨 39.8%</b>。按猪肉需求价格弹性 −0.5~−0.8 反推，需要供给端收缩：</p>
+  <table>
+    <thead><tr><th>目标价</th><th>相对现货涨幅</th><th>弹性 −0.5 需减产</th><th>弹性 −0.6 需减产</th><th>弹性 −0.8 需减产</th></tr></thead>
+    <tbody>
+      <tr><td>12,000</td><td>+29.0%</td><td>14.5%</td><td>17.4%</td><td>23.2%</td></tr>
+      <tr><td><b>13,000</b></td><td><b>+39.8%</b></td><td><b>19.9%</b></td><td><b>23.9%</b></td><td><b>31.8%</b></td></tr>
+    </tbody>
+  </table>
+  <p>能繁 −10.7% 经过 PSY 与均重对冲，落到猪肉产量的减量大概只有 <b>5%–8%</b>。要 13,000，需要 <b>20%–30% 的产量缺口</b>——这个量级历史上只出现在疫情年。这是我不给 20%+ 的算术原因。<span class="mut">（弹性取值为经验估计，非实测，需核实）</span></p>
+
+  <h3>8.4 但你的质疑成立一半：我上一版的漂移假设确实偏机械</h3>
+  <p>"亏损越久 → 现金流断裂的主体越多 → 被动去化 + 冬季疫病"是一个<b>跳跃型尾部风险</b>，用平滑的 μ=−4% 漂移去描述它会系统性低估右尾。改用<b>双情景混合模型</b>（75% 基准：σ26.3%/μ−4%；25% 出清加速+疫病情景：σ40%/μ+15%）：</p>
+  <div id="chart4" class="chart"></div>
+  <div class="cap">基准情景、尾部上行情景与加权混合后的达标概率对比。</div>
+  <table>
+    <thead><tr><th>目标价</th><th>基准情景(75%)</th><th>出清/疫病情景(25%)</th><th><b>混合加权</b></th></tr></thead>
+    <tbody>
+      <tr><td>≥ 12,000</td><td>16.5%</td><td>34.7%</td><td class="up"><b>21.0%</b></td></tr>
+      <tr><td>≥ 13,000</td><td>7.8%</td><td>24.7%</td><td class="up"><b>12.1%</b></td></tr>
+      <tr><td>≥ 14,000</td><td>3.4%</td><td>17.1%</td><td class="up"><b>6.8%</b></td></tr>
+    </tbody>
+  </table>
+  <div class="box">
+    <b>修正后的答案：</b>12,000 <b>约 21%</b>、13,000 <b>约 12%</b>、14,000 <b>约 6.8%</b>——比我上一版（16% / 7.5% / 3.2%）各上修 4–5 个百分点。你说的"亏损久"应该体现在<b>右尾变厚</b>，而不是<b>中枢上移</b>：它提高的是"出现一轮暴力反弹"的概率，而不是"价格缓慢爬到 13,000"的概率。
+  </div>
+  <div class="box blue">
+    <b>顺你的逻辑往下推，会想到"换到远月"——但用真实报价验证后，这条建议要修正（详见附录 A）。</b>2707 / 2709 的权利金绝对值并不便宜，而且赔率明显更差：涨到 14,000 时，2705-C-10400 净赚 2,845 元/吨（4.8 倍），而 2709-C-13200 只净赚 175 元/吨（1.28 倍）。<b>离目标越近 ≠ 赔率越好，恰恰相反——标的价格已经把距离吃掉了。</b>远月真正的优势只有一条：隐含波动率便宜（2709 仅 18.2%，2705 是 26.3%）。
+  </div>
+
+  <h2>附录 A：跨月对比——为什么"换远月"不能简单换，附真实报价（2026-10-28 收盘）</h2>
+  <table>
+    <thead><tr><th>合约</th><th>标的价</th><th>权利金</th><th>IV</th><th>到 14,000 赔付</th><th>净利/吨</th><th>赔率</th><th>到期概率(≥14,000)</th></tr></thead>
+    <tbody>
+      <tr style="background:#fdf6f5;"><td><b>LH2705-C-10400</b></td><td>10,420</td><td>755</td><td>26.3%</td><td>3,600</td><td class="up"><b>+2,845</b></td><td><b>4.77×</b></td><td>4.3%</td></tr>
+      <tr><td>LH2707-C-13200</td><td>11,640</td><td>317.5</td><td>21.1%</td><td>800</td><td>+482.5</td><td>2.52×</td><td>11.8%</td></tr>
+      <tr><td>LH2709-C-13200</td><td>12,790</td><td>625</td><td>18.2%</td><td>800</td><td>+175</td><td>1.28×</td><td>26.2%</td></tr>
+      <tr><td>LH2709-C-15600（深度虚值）</td><td>12,790</td><td>120</td><td>18.6%</td><td>0（需 16,000 才赔 400）</td><td>—</td><td>3.3×（@16,000）</td><td>0.5%</td></tr>
+    </tbody>
+  </table>
+  <p><b>结论反转：</b>对"涨到 13,000–14,000"这个具体目标，<b>2705 是赔率最优的载体，你的选择没错</b>。远月要在同等赔率下注，必须把目标提到 15,600 以上（2709-C-15600 成本 120 元/吨、赔率 3.3 倍，但要求现货 16 元/公斤）。2709 的真实价值不是赔率，而是<b>IV 比 2705 低 8.1 个点</b>——同样的看多观点，在远月买波动率的成本低约 30%，适合做"胜率优先"或波动率相对价值，不适合做"小成本博大反弹"。</p>
+  <p class="mut" style="font-size:13px;">IV 期限结构 26.3%（2705）→ 21.1%（2707）→ 18.2%（2709）单调下行，说明近月恐慌溢价高、远月定价平静。你为 2705 的高赔率付的代价，正是这 8 个点的波动率溢价。<b>数据缺口：</b>2707/2709 的其余执行价（含 12,000/12,400/12,800）当日未取到报价，表中仅列为已取到的档位；10-29 期权日报尚未出全，故用 10-28 收盘口径。</p>
+
+  <h2>九、一句话总结</h2>
+  <p style="font-size:16px;"><b>12,000 有两成机会，13,000 约一成出头（12%），14,000 是尾部（约 7%）</b>。全行业亏损 9 个月确实把右尾做厚了——这是我把概率上修的原因；但它同时被 PSY 28、均重回升和高规模化率削平，"亏损最久的一年产量还增了 3.2%"就是证据。13,000 要求 20%–30% 的产量缺口，只有疫情年级别的去化才够。若想换到 2707/2709 表达同一个观点，注意赔率会大幅下降（附录 A），远月只占"IV 便宜"这一条便宜。</p>
+
+  <div class="foot">
+    <b>数据来源与口径：</b>大商所生猪期货 2026-10-29 收盘价（LH2705 10,420；LH2701 9,550；LH2703 9,350；LH2707 11,640；LH2709 12,790），经搜猪网/证券之星行情页交叉核对；现货全国外三元均价 9.10–9.33 元/公斤（农业农村部监测、同花顺 iFinD，2026-10-28/29）；能繁母猪存栏 3,602 万头（国家统计局 2026Q3）；出栏均重、自繁自养利润、冻品库容率（卓创资讯、开源证券周报 2026-10-22/25）；机构观点引自中信期货、华泰期货、国都期货、长江证券公开周报与媒体转载（<b>非一手来源，需核实原文</b>）。<br>
+    期权隐含波动率 26.28% 由 Black-76 模型以 F=10,420、K=10,400、T=173/365、r=1.5% 反解得出，模型价与市场价 755 元/吨完全吻合。概率为对数正态风险中性测度下 P(S<sub>T</sub>≥K)=N(d<sub>2</sub>)，未考虑波动率微笑、跳跃与季节性漂移修正。<br><br>
+    <b>免责声明：</b>以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+  </div>
+
+</div>
+
+<script>
+var F = 10420, K = 10400, T = 173 / 365, SIG = 0.2628, R = 0.015;
+
+function ndist(x) {
+  return 0.5 * (1 + erf(x / Math.sqrt(2)));
+}
+function erf(x) {
+  var s = x < 0 ? -1 : 1;
+  var ax = Math.abs(x);
+  var t = 1 / (1 + 0.3275911 * ax);
+  var y = 1 - ((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-ax * ax);
+  return s * y;
+}
+function nPdf(x) {
+  return Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI);
+}
+function probAbove(Kt, sig, mu) {
+  var d2 = (Math.log(F / Kt) + (mu - 0.5 * sig * sig) * T) / (sig * Math.sqrt(T));
+  return ndist(d2);
+}
+
+// 图1：终值概率密度
+var xs = [], ys = [];
+for (var p = 6000; p <= 17000; p += 100) {
+  var d = 1 / (p * SIG * Math.sqrt(T)) * nPdf((Math.log(p / F) + 0.5 * SIG * SIG * T) / (SIG * Math.sqrt(T)));
+  xs.push(p);
+  ys.push(+(d * 10000).toFixed(2));
+}
+echarts.init(document.getElementById('chart1')).setOption({
+  backgroundColor: '#ffffff',
+  grid: { left: 58, right: 26, top: 34, bottom: 46 },
+  tooltip: { trigger: 'axis', formatter: function (ps) { return ps[0].axisValue + ' 元/吨<br/>密度: ' + ps[0].data; } },
+  xAxis: {
+    type: 'category', data: xs, boundaryGap: false, name: 'LH2705 到期价格(元/吨)',
+    nameLocation: 'middle', nameGap: 30, axisLabel: { interval: 19 }
+  },
+  yAxis: { type: 'value', name: '概率密度(×1e-4)', splitLine: { lineStyle: { color: '#eef0f3' } } },
+  series: [{
+    type: 'line', data: ys, smooth: true, symbol: 'none',
+    lineStyle: { color: '#1f5fd0', width: 2 },
+    areaStyle: {
+      color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+        { offset: 0, color: 'rgba(31,95,208,0.28)' },
+        { offset: 1, color: 'rgba(31,95,208,0.02)' }
+      ])
+    },
+    markLine: {
+      symbol: 'none', silent: true,
+      label: { fontSize: 11, formatter: function (it) { return it.name; } },
+      data: [
+        { xAxis: '10400', name: '现价 10420', lineStyle: { color: '#8b939e', type: 'dashed', width: 1 } },
+        { xAxis: '12000', name: '12000', lineStyle: { color: '#c77700', width: 1.4 } },
+        { xAxis: '13000', name: '13000', lineStyle: { color: '#d9382b', width: 1.8 } },
+        { xAxis: '14000', name: '14000', lineStyle: { color: '#7a3bbf', width: 1.4 } }
+      ]
+    }
+  }]
+});
+
+// 图2：不同波动率下三档概率
+var sigs = [], p12 = [], p13 = [], p14 = [];
+for (var s2 = 0.14; s2 <= 0.4201; s2 += 0.02) {
+  sigs.push((s2 * 100).toFixed(0) + '%');
+  p12.push(+(probAbove(12000, s2, 0) * 100).toFixed(1));
+  p13.push(+(probAbove(13000, s2, 0) * 100).toFixed(1));
+  p14.push(+(probAbove(14000, s2, 0) * 100).toFixed(1));
+}
+echarts.init(document.getElementById('chart2')).setOption({
+  backgroundColor: '#ffffff',
+  tooltip: { trigger: 'axis', valueFormatter: function (v) { return v + '%'; } },
+  legend: { data: ['≥12,000', '≥13,000', '≥14,000'], top: 6 },
+  grid: { left: 54, right: 26, top: 48, bottom: 46 },
+  xAxis: {
+    type: 'category', data: sigs, name: '隐含波动率', nameLocation: 'middle', nameGap: 30,
+    boundaryGap: false
+  },
+  yAxis: { type: 'value', name: '概率(%)', splitLine: { lineStyle: { color: '#eef0f3' } } },
+  series: [
+    { name: '≥12,000', type: 'line', smooth: true, data: p12, symbolSize: 5, lineStyle: { width: 2.4, color: '#c77700' }, itemStyle: { color: '#c77700' } },
+    { name: '≥13,000', type: 'line', smooth: true, data: p13, symbolSize: 5, lineStyle: { width: 2.4, color: '#d9382b' }, itemStyle: { color: '#d9382b' } },
+    { name: '≥14,000', type: 'line', smooth: true, data: p14, symbolSize: 5, lineStyle: { width: 2.4, color: '#7a3bbf' }, itemStyle: { color: '#7a3bbf' } }
+  ]
+});
+
+// 图3：期货曲线
+var months = ['LH2611', 'LH2701', 'LH2703', 'LH2705', 'LH2707', 'LH2709'];
+var prices = [9005, 9550, 9350, 10420, 11640, 12790];
+echarts.init(document.getElementById('chart3')).setOption({
+  backgroundColor: '#ffffff',
+  tooltip: { trigger: 'axis', valueFormatter: function (v) { return v + ' 元/吨'; } },
+  grid: { left: 62, right: 26, top: 34, bottom: 44 },
+  xAxis: { type: 'category', data: months, axisLabel: { fontSize: 12 } },
+  yAxis: { type: 'value', name: '元/吨', min: 8000, splitLine: { lineStyle: { color: '#eef0f3' } } },
+  series: [{
+    type: 'bar', data: prices.map(function (v, i) {
+      return { value: v, itemStyle: { color: i === 3 ? '#d9382b' : '#9fb3d1', borderRadius: [4, 4, 0, 0] } };
+    }),
+    barWidth: '52%',
+    label: { show: true, position: 'top', fontSize: 11.5, color: '#33404f' },
+    markLine: {
+      symbol: 'none', silent: true,
+      label: { fontSize: 11, position: 'insideEndTop' },
+      data: [
+        { yAxis: 12000, name: '12,000', lineStyle: { color: '#c77700', type: 'dashed', width: 1.4 } },
+        { yAxis: 13000, name: '13,000', lineStyle: { color: '#d9382b', type: 'dashed', width: 1.8 } },
+        { yAxis: 14000, name: '14,000', lineStyle: { color: '#7a3bbf', type: 'dashed', width: 1.4 } }
+      ]
+    }
+  }]
+});
+
+// 图4：情景对比
+echarts.init(document.getElementById('chart4')).setOption({
+  backgroundColor: '#ffffff',
+  tooltip: { trigger: 'axis', valueFormatter: function (v) { return v + '%'; } },
+  legend: { data: ['基准情景 (75%)', '出清/疫病情景 (25%)', '混合加权'], top: 4 },
+  grid: { left: 56, right: 24, top: 48, bottom: 42 },
+  xAxis: { type: 'category', data: ['≥ 12,000', '≥ 13,000', '≥ 14,000'] },
+  yAxis: { type: 'value', name: '概率(%)', splitLine: { lineStyle: { color: '#eef0f3' } } },
+  series: [
+    { name: '基准情景 (75%)', type: 'bar', data: [16.5, 7.8, 3.4], barWidth: '20%', itemStyle: { color: '#9fb3d1', borderRadius: [4, 4, 0, 0] }, label: { show: true, position: 'top', fontSize: 11, color: '#5a626c' } },
+    { name: '出清/疫病情景 (25%)', type: 'bar', data: [34.7, 24.7, 17.1], barWidth: '20%', itemStyle: { color: '#c77700', borderRadius: [4, 4, 0, 0] }, label: { show: true, position: 'top', fontSize: 11, color: '#c77700' } },
+    { name: '混合加权', type: 'bar', data: [21.0, 12.1, 6.8], barWidth: '20%', itemStyle: { color: '#d9382b', borderRadius: [4, 4, 0, 0] }, label: { show: true, position: 'top', fontSize: 11.5, color: '#d9382b', fontWeight: 'bold' } }
+  ]
+});
+
+window.addEventListener('resize', function () {
+  ['chart1', 'chart2', 'chart3', 'chart4'].forEach(function (id) {
+    var inst = echarts.getInstanceByDom(document.getElementById(id));
+    if (inst) { inst.resize(); }
+  });
+});
+</script>
+</body>
+</html>

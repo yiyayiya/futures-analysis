@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生猪期货 LH2701 持仓结构分析 · 企业 vs 散户 · 2026-09-17</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+:root{
+  --up:#c62828; --down:#2e7d32; --main:#1a4d8f; --bg:#f5f7fa; --card:#fff;
+  --tx:#1f2430; --tx2:#5f6672; --bd:#e3e6ec; --warn:#b26a00; --warn-bg:#fff7e6;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--tx);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.75;}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 18px 60px;}
+header.top{border-bottom:3px solid var(--main);padding-bottom:14px;margin-bottom:22px;}
+header.top h1{margin:0 0 6px;font-size:25px;}
+.meta{color:var(--tx2);font-size:13px;}
+h2{font-size:19px;margin:34px 0 14px;padding-left:11px;border-left:4px solid var(--main);}
+h3{font-size:15.5px;margin:20px 0 10px;color:var(--main);}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px 20px;margin-bottom:16px;}
+.tldr{border-left:5px solid var(--main);border-color:#cfdcf0;background:linear-gradient(180deg,#fff,#f9fbfe);}
+.up{color:var(--up);} .down{color:var(--down);} .neu{color:var(--warn);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr;}}
+table{width:100%;border-collapse:collapse;font-size:13.5px;}
+th,td{border:1px solid var(--bd);padding:7px 9px;text-align:center;}
+th{background:#eef2f7;font-weight:600;}
+td.l,th.l{text-align:left;}
+tbody tr:nth-child(even){background:#fafbfd;}
+.src{font-size:12px;color:var(--tx2);margin-top:8px;line-height:1.65;}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:4px;margin-right:4px;}
+.t1{background:#e6f4ea;color:#1e6b33;border:1px solid #b7dfc4;}
+.t2{background:#fff4e5;color:#8a5300;border:1px solid #f2d7a8;}
+.t3{background:#e8eef7;color:#1a4d8f;border:1px solid #c3d3e8;}
+.stat{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px;}
+.sbox{flex:1 1 200px;background:#fff;border:1px solid var(--bd);border-radius:9px;padding:13px 15px;}
+.sbox .k{font-size:12.5px;color:var(--tx2);}
+.sbox .v{font-size:24px;font-weight:700;line-height:1.25;}
+.sbox .s{font-size:12px;color:var(--tx2);margin-top:3px;}
+.note{background:var(--warn-bg);border:1px solid #f0dca8;border-left:4px solid var(--warn);
+  border-radius:8px;padding:13px 16px;font-size:14px;margin:14px 0;}
+.note b{color:var(--warn);}
+.key{border-left:4px solid var(--main);background:#fff;border:1px solid var(--bd);border-radius:8px;padding:13px 16px;margin-bottom:11px;}
+.hl{background:linear-gradient(transparent 62%,#ffe9a8 62%);font-weight:600;}
+.chart{width:100%;height:400px;}
+.layer{display:grid;grid-template-columns:1fr;gap:12px;}
+.lrow{display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;
+  border:1px solid var(--bd);border-radius:8px;padding:12px 14px;background:#fff;}
+@media(max-width:640px){.lrow{grid-template-columns:1fr;}}
+.lbadge{font-size:12.5px;font-weight:600;padding:5px 8px;border-radius:6px;text-align:center;line-height:1.35;}
+.eq{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:#f4f6f9;
+  border:1px dashed #c9cfd9;border-radius:6px;padding:9px 12px;margin:8px 0;}
+ul{padding-left:20px;margin:8px 0;} li{margin:5px 0;}
+.disc{background:#f0f2f5;border:1px solid #d9dde3;border-radius:8px;padding:15px 18px;
+  font-size:13px;color:#4b5261;margin-top:26px;line-height:1.8;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>生猪期货 LH2701 · 企业与散户持仓占比分析</h1>
+  <div class="meta">
+    大连商品交易所 LH2701 合约（合约内码 2063165）· <b>持仓基准日 2026-09-16</b> · 分析生成 <b>2026-09-17</b><br>
+    合约单边持仓 127,730 手 ｜ 16 吨/手 ｜ 前 20 名期货公司会员席位口径
+  </div>
+</header>
+
+<!-- 一 -->
+<h2>一、核心结论（先看这里）</h2>
+<div class="card tldr">
+  <div class="stat">
+    <div class="sbox"><div class="k">品种官方口径 · 法人/单位客户</div><div class="v">≈ 50%</div>
+      <div class="s">大商所披露，2026 年初；上市初 23% → 翻了一倍多</div></div>
+    <div class="sbox"><div class="k">其中真正"养猪/屠宰企业"</div><div class="v neu">≈ 30%</div>
+      <div class="s">大商所业务负责人口径，2025-12</div></div>
+    <div class="sbox"><div class="k">倒推品种整体散户</div><div class="v">≈ 50%</div>
+      <div class="s">剩余约 20% 为私募/CTA/贸易商等金融类法人</div></div>
+    <div class="sbox"><div class="k">LH2701 的结构性偏差</div><div class="v down">企业做空 · 散户做多</div>
+      <div class="s">空侧 CR20 73.6% vs 多侧 55.4%</div></div>
+  </div>
+
+  <p style="margin:0 0 10px;font-size:15.5px;">
+    <b>一句话：</b>LH2701 的持仓不是"企业和散户各占一半各打一边"，而是
+    <span class="hl">企业（产业套保盘 + 金融法人）高度集中在空头一侧，散户与投机资金高度分散在多头一侧</span>。
+    这不是巧合——全行业深度亏损、期货对现货仍升水 410~1,150 元/吨，正是养殖企业卖出锁定价格的窗口。
+  </p>
+  <p style="margin:0;font-size:15.5px;">
+    <b>但必须提醒：</b>这<b>不是</b>"机构看空、散户接盘被套"的简单故事。
+    在生猪这类上游生产品种里，<b>生产商天然站在空头套保的一侧是健康市场的常态</b>，散户提供的是对手流动性。
+    真正确定的结论只有一条：<b>当前的拥挤方向在空侧，空头是少数几家大席位集中持有</b>——这决定了后续行情一旦反转，
+    回补动能会非常集中（参见第六节）。
+  </p>
+</div>
+
+<!-- 二 -->
+<h2>二、先厘清概念：法人客户 ≠ 产业客户 ≠ 企业</h2>
+<div class="card">
+  <p style="margin-top:0;">这个问题最容易混淆的地方在于"企业"到底指谁。大商所官方口径其实有两层，差别很大：</p>
+  <div class="grid3">
+    <div class="card" style="margin:0;border-left:4px solid #8e24aa;">
+      <div style="font-weight:600;margin-bottom:6px;">单位客户 / 法人客户</div>
+      <div style="font-size:13.5px;color:var(--tx2);">所有<b>非自然人</b>账户：含养殖企业、屠宰厂、贸易商、私募、CTA、资管、期现公司。</div>
+      <div style="font-size:22px;font-weight:700;margin-top:8px;">≈ 50%</div>
+      <div class="src" style="margin-top:2px;">口径含义最宽</div>
+    </div>
+    <div class="card" style="margin:0;border-left:4px solid var(--down);">
+      <div style="font-weight:600;margin-bottom:6px;">产业客户（实体养殖链）</div>
+      <div style="font-size:13.5px;color:var(--tx2);">真正养猪、屠宰、做猪肉食品的企业。这才是用户通常理解的"企业"。</div>
+      <div style="font-size:22px;font-weight:700;margin-top:8px;">≈ 30%</div>
+      <div class="src" style="margin-top:2px;">大商所业务负责人口径</div>
+    </div>
+    <div class="card" style="margin:0;border-left:4px solid var(--up);">
+      <div style="font-weight:600;margin-bottom:6px;">自然人客户（散户）</div>
+      <div style="font-size:13.5px;color:var(--tx2);">个人投机资金。<b>不得持有进入交割月</b>，临交割前会被强制离场。</div>
+      <div style="font-size:22px;font-weight:700;margin-top:8px;">≈ 50%</div>
+      <div class="src" style="margin-top:2px;">由上表倒推</div>
+    </div>
+  </div>
+  <div class="note">
+    <b>关键等式：</b>法人 ≈ 50% = 产业企业 30% + 金融类法人 ≈ 20%；散户 ≈ 50%。
+    <b>把"法人持仓占比 50%"读成"一半是养猪企业"是最常见的误读</b>——那 50% 里有相当一部分是私募、CTA 和期现贸易商。
+  </div>
+  <p style="margin-bottom:0;"><b>官方背景数据：</b>2025 年以来近 <b>4,000 家</b>企业参与生猪期货交易；出栏量百万头以上的 32 家猪企中
+  <b>24 家</b>参与过交易、交割或成为交割库；<b>500 余家</b>产业链企业申请套保资格。法人占比从 2021 年上市初的 23% → 2023 年 54% → 2026 年初稳定在 5 成。</p>
+  <div class="src">
+    来源与时点：<span class="tag t1">一手</span>中国期货市场监控中心《生猪期货上市五周年》(2026-02-12)；大连商品交易所官网转载《中国证券报》报道；
+    <span class="tag t2">二手·需核实原文</span>《中国经济周刊》(人民网，2025-12-30) 引大商所相关业务负责人"产业客户持仓占比约为三成"。
+  </div>
+</div>
+
+<!-- 三 -->
+<h2>三、LH2701 席位集中度：答案藏在"不均衡"里</h2>
+<div class="card">
+  <div class="note" style="margin-top:0;">
+    <b>口径先验证：</b>若持仓量按<b>双边</b>计，单边多头总量只有 127,730 ÷ 2 = 63,865 手，
+    但前 20 名多头已达 <b>70,736 手 &gt; 63,865</b>，自相矛盾。
+    <span class="hl">故大商所生猪持仓量为单边口径</span>，下文占比均以此为分母。
+  </div>
+
+  <div class="grid2">
+    <div><div id="c1" class="chart" style="height:340px;"></div></div>
+    <div>
+      <table>
+        <thead><tr><th class="l">集中度指标</th><th>多头侧</th><th>空头侧</th><th class="l">差异</th></tr></thead>
+        <tbody>
+          <tr><td class="l">前 20 名合计</td><td>70,736 手</td><td>93,985 手</td><td class="l">空侧多 23,249 手</td></tr>
+          <tr><td class="l"><b>CR20 占总持仓</b></td><td class="up"><b>55.38%</b></td><td class="down"><b>73.58%</b></td><td class="l">空侧 1.33 倍</td></tr>
+          <tr><td class="l"><b>CR5 占总持仓</b></td><td class="up"><b>23.36%</b></td><td class="down"><b>37.82%</b></td><td class="l">空侧 1.62 倍</td></tr>
+          <tr><td class="l"><b>20 名之后（长尾）</b></td><td class="up"><b>56,994 手</b><br>44.62%</td><td class="down"><b>33,745 手</b><br>26.42%</td><td class="l">多头长尾是空头的 <b>1.69 倍</b></td></tr>
+          <tr><td class="l">榜首占本侧前 20</td><td>中信期货 13.6%</td><td>国泰君安 16.5%</td><td class="l">—</td></tr>
+        </tbody>
+      </table>
+      <div class="src">按大商所前 20 名会员持仓排名（LH2701.DCE，截止日 2026-09-16）逐项加总计算。
+      注：检索工具返回的合计值分别为 69,440 / 112,395 手，与逐项复核结果不符，<b>本报告采用自行复核值 70,736 / 93,985 手</b>。</div>
+    </div>
+  </div>
+
+  <div class="key" style="margin-top:16px;">
+    <b>这张表说了什么：</b>空头的 <b>73.6%</b> 压在前 20 家席位里，前 5 家就吃掉 37.8%；
+    而多头有 <b>44.6%</b> 散落在 20 名之外的小席位里。
+    <b>"少数几家集中持有" = 机构/企业账户的典型形态（单笔规模大、户数少）；
+    "大量小席位分散持有" = 散户/投机资金的典型形态（单笔规模小、户数多）。</b>
+    这是在不掌握客户明细的情况下，能从公开数据里拿到的最强证据。
+  </div>
+
+  <div id="c2" class="chart" style="height:600px;margin-top:10px;"></div>
+  <div class="src">红色＝持买（多头）持仓量，绿色＝持卖（空头）持仓量，单位为手。
+  仅出现在单侧榜单的席位，另一侧实际值未知（多头榜第 20 名 1,823 手、空头榜第 20 名 1,583 手即为该席位另一侧持仓的上界），图中该侧留空，不按 0 计。</div>
+</div>
+
+<!-- 四 -->
+<h2>四、席位属性推演：有农业背景的席位清一色净空</h2>
+<div class="card">
+  <p style="margin-top:0;">席位名称 ≠ 客户属性，一个期货公司席位是旗下<b>所有客户</b>的合集。
+  但股东背景强的席位确实存在客户结构倾向。下面把 25 个席位（两侧榜单并集）的<b>净头寸</b>算出来：</p>
+
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0;">净空 TOP（有明显产业/机构色彩）</h3>
+      <table>
+        <thead><tr><th class="l">席位</th><th>多头</th><th>空头</th><th>净头寸</th></tr></thead>
+        <tbody>
+          <tr><td class="l"><b>国泰君安</b></td><td>5,621</td><td>15,525</td><td class="down"><b>−9,904</b></td></tr>
+          <tr><td class="l"><b>永安期货</b></td><td>3,943</td><td>10,662</td><td class="down"><b>−6,719</b></td></tr>
+          <tr><td class="l">格林大华 <span class="tag t3">农业</span></td><td>未上榜</td><td>6,859</td><td class="down">≤ −5,036</td></tr>
+          <tr><td class="l">东证期货</td><td>3,644</td><td>6,262</td><td class="down">−2,618</td></tr>
+          <tr><td class="l">国投期货 <span class="tag t3">国资</span></td><td>未上榜</td><td>4,138</td><td class="down">≤ −2,315</td></tr>
+          <tr><td class="l"><b>中粮期货</b> <span class="tag t3">农业</span></td><td>3,593</td><td>5,659</td><td class="down"><b>−2,066</b></td></tr>
+          <tr><td class="l">中信建投</td><td>5,982</td><td>6,892</td><td class="down">−910</td></tr>
+          <tr><td class="l">中泰期货</td><td>4,046</td><td>4,861</td><td class="down">−815</td></tr>
+          <tr><td class="l">国海良时以外其余</td><td colspan="2" style="color:var(--tx2);">东吴 −508 / 南华 −418 / 华泰 −53</td><td class="down">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:0;">净多 TOP（偏机构资管 / 零售）</h3>
+      <table>
+        <thead><tr><th class="l">席位</th><th>多头</th><th>空头</th><th>净头寸</th></tr></thead>
+        <tbody>
+          <tr><td class="l">方正中期</td><td>3,450</td><td>未上榜</td><td class="up">≥ +1,867</td></tr>
+          <tr><td class="l"><b>光大期货</b></td><td>3,011</td><td>1,739</td><td class="up"><b>+1,272</b></td></tr>
+          <tr><td class="l"><b>中信期货</b></td><td>9,634</td><td>8,369</td><td class="up"><b>+1,265</b></td></tr>
+          <tr><td class="l">徽商期货</td><td>2,564</td><td>未上榜</td><td class="up">≥ +981</td></tr>
+          <tr><td class="l">广发期货</td><td>2,710</td><td>1,812</td><td class="up">+898</td></tr>
+          <tr><td class="l"><b>东方财富</b> <span class="tag t3">互联网零售</span></td><td>2,415</td><td>未上榜</td><td class="up"><b>≥ +832</b></td></tr>
+          <tr><td class="l">银河期货</td><td>4,554</td><td>3,772</td><td class="up">+782</td></tr>
+          <tr><td class="l">国信期货</td><td>2,295</td><td>1,683</td><td class="up">+612</td></tr>
+          <tr><td class="l">平安期货 <span class="tag t3">零售</span></td><td>1,823</td><td>未上榜</td><td class="up">≥ +240</td></tr>
+        </tbody>
+      </table>
+      <div class="src">"未上榜"＝未进入该侧前 20 名，故净头寸以该侧第 20 名数值为<b>下界</b>（多头榜界限 1,823 手，空头榜界限 1,583 手）。</div>
+    </div>
+  </div>
+
+  <div class="key" style="margin-top:14px;">
+    <b>最值得注意的一条：</b>三家有明显<b>农业/粮食产业链股东背景</b>的席位——
+    <b>格林大华、国投期货、中粮期货</b>——<span class="hl">全部站在空头一侧，合计净空 ≥ 9,417 手</span>，
+    折合生猪 <b>≥ 15.07 万吨 ≈ 117.7 万头</b>。
+    其中<b>中粮期货</b>信号最强：它是唯一一家两边都进榜的纯农业背景席位，
+    多头 3,593 手对空头 5,659 手，<b>净空 2,066 手（≈ 25.8 万头猪）</b>——
+    中粮家佳康本身就是大商所生猪产融基地，这个席位上的产业套保属性远高于随机席位。
+  </div>
+  <div class="src">
+    <b>席位属性分类为本报告基于公开股东背景的推断，非交易所披露口径，仅作辅助线索使用。</b>
+    产业背景席位推测：中粮期货（中粮集团）、国投期货（国投集团）、格林大华（粮食/农产品贸易背景）。
+    零售属性席位推测：东方财富（东方财富证券旗下，互联网流量入口）、平安期货（平安系零售客户基数大）。
+    其余席位客户结构混合度高，本报告不强行归类。
+  </div>
+</div>
+
+<!-- 五 -->
+<h2>五、"企业 vs 散户"的三层推演</h2>
+<div class="card">
+  <p style="margin-top:0;">交易所<b>不按合约</b>披露"企业/散户"分持仓位，所以下面三层是<b>确定性递减</b>的推演，每层都标了性质。</p>
+
+  <div class="layer">
+    <div class="lrow">
+      <div class="lbadge" style="background:#e6f4ea;color:#1e6b33;">第 1 层 · 硬数据<br>品种官方口径</div>
+      <div>
+        <div><b>法人/单位客户 ≈ 50%（其中产业企业 ≈ 30%、金融类法人 ≈ 20%）；自然人散户 ≈ 50%</b></div>
+        <div style="font-size:13.5px;color:var(--tx2);">来源：中国期货市场监控中心 2026-02-12；大商所业务负责人 2025-12。</div>
+      </div>
+    </div>
+    <div class="lrow">
+      <div class="lbadge" style="background:#fff4e5;color:#8a5300;">第 2 层 · 合约修正<br>（推断）</div>
+      <div>
+        <div><b>LH2701 散户占比大概率 ≥ 品种均值，推 50%–60%；产业企业 25%–30%；金融类法人 15%–20%</b></div>
+        <div style="font-size:13.5px;color:var(--tx2);">
+          理由：自然人<b>不得持有进入交割月</b>，所以越临近交割的合约法人占比越高（被动抬升）。
+          LH2701 交割在 2027 年 1 月，当前<b>距交割还有约 4 个月</b>，无任何强制离场效应，
+          散户可自由建仓 → 其散户占比应高于含近月合约的品种均值。
+        </div>
+      </div>
+    </div>
+    <div class="lrow">
+      <div class="lbadge" style="background:#e8eef7;color:#1a4d8f;">第 3 层 · 多空侧分离<br>（推断·核心结论）</div>
+      <div>
+        <div><b>空头侧：企业/法人 65%–75%，散户 25%–35%</b>　｜　<b>多头侧：散户 60%–70%，企业/法人 30%–40%</b></div>
+        <div style="font-size:13.5px;color:var(--tx2);">
+          依据：① 空侧 CR20 73.6% vs 多侧 55.4%，空侧 CR5 是多侧 1.62 倍；
+          ② <b>多头长尾 44.6% 是空头长尾 26.4% 的 1.69 倍</b>——大量小资金聚集在多头一侧；
+          ③ 三家农业背景席位全部净空；④ 两家零售属性席位全部净多；
+          ⑤ 基本面情境吻合：全行业深度亏损 + 期货对现货升水 410~1,150 元/吨，企业卖出套保窗口打开，散户在交易"产能去化 + 2027 反转"。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="c3" class="chart" style="height:380px;margin-top:16px;"></div>
+
+  <div class="note">
+    <b>规模佐证：</b>LH2701 单边持仓 127,730 手 × 16 吨/手 = <b>204.4 万吨</b>活猪，
+    按出栏均重 128 公斤折 <b>≈ 1,597 万头</b>——相当于 9 月全国规模场出栏计划（1,494.77 万头）的 <b>1.07 倍</b>。
+    再看单个席位：国泰君安净空 9,904 手 ≈ <b>123.8 万头猪</b>。
+    <span class="hl">这种单笔规模，绝非散户集合所能形成，必然是 few large accounts（产业套保 + 机构资金）</span>，
+    反过来说，能做出几十万头当量头寸的资金，通常也不会走零售席位。
+  </div>
+</div>
+
+<!-- 六 -->
+<h2>六、别读错了：这不是"机构围猎散户"</h2>
+<div class="card">
+  <p style="margin-top:0;">看到"企业在空、散户在多"，第一反应往往是"散户要被割"。这个推论在生猪品种上是<b>错的</b>，有三条反驳：</p>
+
+  <h3>① 生产商卖保是市场的<b>正常态</b>，不是看空信号</h3>
+  <p>生猪是上游生产品种。养殖企业的现货 <b>天然是多头</b>（栏里养着猪），
+  要在期货上做空才能对冲。所以<b>产业净空 ≠ 企业看空</b>——
+  牧原、德康、中粮家佳康这类企业把套保做成"常态化经营手段"，行情好坏都要保，
+  它反映的是<b>生产规模</b>而不是<b>价格判断</b>。</p>
+
+  <h3>② 反过来，空头的产业属性是<b>未来的燃料</b></h3>
+  <p>产业空头最终只有两条出路：<b>到期交割</b> 或 <b>买入平仓回补</b>。
+  截至 2026 年初，生猪交割库仅 58 家、覆盖 22 省，实物交割容量对一个 12.8 万手持仓的合约而言非常有限。
+  <span class="hl">绝大多数产业空单最终必须回补</span>。一旦现货企稳或升水归零，
+  这些集中在少数几家席位上的空单同时回补，会放大涨幅——这正是 9/16 开始出现的信号（全合约总持仓真减 2,294 手）。</p>
+
+  <h3>③ 真正该警惕的不是"谁在多"，而是"拥挤在哪"</h3>
+  <p>结论应该表述为：<b>拥挤度在空侧</b>（CR5 37.8%、单席位净空近 10,000 手）。
+  拥挤方向的交易语言中，风险不是"亏损"，而是<b>回补踩踏</b>。
+  这与昨日《生猪期货日报-20260917》的判断一致——空头动能衰竭 ≠ 多头即将获胜，
+  而是<b>双向都变得危险</b>：继续做空的空间只剩最后 410 点升水，抄底则要扛住滑点风险。</p>
+</div>
+
+<!-- 七 -->
+<h2>七、对交易的实际含义</h2>
+<div class="card">
+  <ul style="margin-top:0;">
+    <li><b>观察指标升级：</b>别再只看总持仓，盯<b>前 5 空头席位的合计持仓变化</b>（当前 48,307 手）。
+      这一项单日减少 3%以上（−1,400 手以上），才是空头真正松动的信号，比总持仓灵敏得多。</li>
+    <li><b>中粮期货是最值得跟的单一席位。</b>它兼具"纯农业背景 + 双边都进榜（数据完整）"两个特性，
+      净空 2,066 手。若其净空收敛甚至翻多，是产业端套保意愿变化的<b>高信噪比指标</b>（但仍需连续 3 日确认）。</li>
+    <li><b>时间效应：</b>LH2701 最后交易日约在 2027-01 下旬。<b>自然人必须在交割月前一个月最后一个交易日收盘前平仓</b>，
+      意味着 2026 年 12 月下旬会有一波<b>散户被动离场</b>。届时若多头侧仍有大量散户，
+      会出现集中的多头平仓压力——这是 12 月需要提前防范的结构性时点。</li>
+    <li><b>不要据此反手。</b>本报告给的是结构描述，不是方向信号。"企业做空"在深度亏损 + 升水环境下是理性的，
+      不构成"跟着做多"的理由。方向判断请以期限结构、基差、现货为准（参见日报第七章打分）。</li>
+  </ul>
+</div>
+
+<!-- 八 -->
+<h2>八、数据来源、口径与局限</h2>
+<div class="card">
+  <table>
+    <thead><tr><th class="l">数据块</th><th class="l">来源</th><th>时点</th><th>性质</th></tr></thead>
+    <tbody>
+      <tr><td class="l">LH2701 前 20 名会员持买/持卖仓量及增减</td><td class="l">大连商品交易所会员持仓排名（NeoData 结构化接口，LH2701.DCE，合约内码 2063165）</td><td>2026-09-16</td><td><span class="tag t1">一手</span></td></tr>
+      <tr><td class="l">LH2701 单边持仓 127,730 手、成交量 45,992 手</td><td class="l">大商所每日行情（经博亚和讯转载）</td><td>2026-09-16</td><td><span class="tag t1">一手</span></td></tr>
+      <tr><td class="l">单位客户/法人持仓占比 23%→54%→约 5 成</td><td class="l">中国期货市场监控中心《生猪期货上市五周年》</td><td>2026-02-12</td><td><span class="tag t1">一手</span></td></tr>
+      <tr><td class="l">2023 年单位客户持仓占比 54%、32 家猪企中 24 家参与</td><td class="l">大商所官网（转载《中国证券报》）</td><td>2023 年数据</td><td><span class="tag t1">一手</span></td></tr>
+      <tr><td class="l">产业客户持仓占比约三成、3,000 余家产业客户参与</td><td class="l">大商所相关业务负责人（《中国经济周刊》/人民网）</td><td>2025-12-30</td><td><span class="tag t2">二手·需核实原文</span></td></tr>
+      <tr><td class="l">9 月规模场出栏计划 1,494.77 万头</td><td class="l">Mysteel（经多家期货公司研报引用）</td><td>2026-09</td><td><span class="tag t2">二手</span></td></tr>
+      <tr><td class="l">席位股东/客户结构属性</td><td class="l"><b>本报告推断</b>（基于公开股东背景，非交易所披露）</td><td>2026-09-17</td><td><span class="tag t3">推断</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="src" style="margin-top:14px;">
+    <b>四条必须知道的局限：</b><br>
+    ① <b>交易所不按合约披露"企业 vs 散户"占比</b>。第五节第 2、3 层的百分比区间为本报告推断，
+    第 1 层的约 50% / 30% 才是官方口径（且是<b>品种整体</b>而非 LH2701 单合约）。任何声称精确知道某合约企业持仓占比的说法都应存疑。<br>
+    ② <b>持仓排名仅覆盖期货公司会员</b>。非期货公司会员（直接以交易所会员身份做的自营盘，多为大型企业自有资金）未纳入前 20 排名，
+    这部分恰好是纯产业自营所在，本报告无法覆盖。<br>
+    ③ <b>席位 ≠ 客户属性</b>。一个期货公司席位是旗下全部客户的合集，同一席位上可能同时有养殖企业、私募和散户。
+    第四节的席归因仅为概率性线索，不能当作事实。<br>
+    ④ <b>排名数据是截面快照</b>，不含当日高频进出，也不区分套保单与投保单。交易所不公开套保/投机持仓的分法。
+  </div>
+</div>
+
+<div class="disc">
+  免责声明：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</div>
+
+</div>
+
+<script>
+var CH = [];
+function mk(id, opt) {
+  var el = document.getElementById(id);
+  if (!el) { return; }
+  var ins = echarts.init(el);
+  ins.setOption(opt);
+  CH.push(ins);
+}
+
+var RED = '#c62828';
+var GREEN = '#2e7d32';
+var BLUE = '#1a4d8f';
+var ORANGE = '#e08b00';
+var PURPLE = '#7b5ea7';
+var GRAY = '#9aa4b2';
+
+function build() {
+  // ---- c1 集中度对比
+  mk('c1', {
+    title: { text: 'LH2701 多 vs 空：集中度严重不对称', left: 'center', textStyle: { fontSize: 15, color: '#1f2430' } },
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    legend: { data: ['多头侧', '空头侧'], bottom: 0, textStyle: { fontSize: 12 } },
+    grid: { left: 72, right: 24, top: 52, bottom: 46 },
+    xAxis: { type: 'category', data: ['CR5\n前5名占比', 'CR20\n前20名占比', '长尾\n20名之后占比'], axisLabel: { fontSize: 11.5, lineHeight: 15 } },
+    yAxis: { type: 'value', name: '占总持仓 %', max: 80, nameTextStyle: { fontSize: 11 } },
+    series: [
+      {
+        name: '多头侧', type: 'bar', barWidth: '30%',
+        data: [
+          { value: 23.36, itemStyle: { color: '#ef9a9a' } },
+          { value: 55.38, itemStyle: { color: RED } },
+          { value: 44.62, itemStyle: { color: '#ff8a80' } }
+        ],
+        label: { show: true, position: 'top', formatter: '{c}%', fontSize: 12, fontWeight: 'bold' }
+      },
+      {
+        name: '空头侧', type: 'bar', barWidth: '30%',
+        data: [
+          { value: 37.82, itemStyle: { color: '#66bb6a' } },
+          { value: 73.58, itemStyle: { color: GREEN } },
+          { value: 26.42, itemStyle: { color: '#a5d6a7' } }
+        ],
+        label: { show: true, position: 'top', formatter: '{c}%', fontSize: 12, fontWeight: 'bold' }
+      }
+    ]
+  });
+
+  // ---- c2 Top席位双向持仓
+  var members = ['五矿期货', '中州期货', '平安期货', '中财期货', '宝城期货', '国海良时', '国信期货',
+    '东方财富', '南华期货', '徽商期货', '东吴期货', '广发期货', '光大期货', '华泰期货', '方正中期',
+    '国投期货', '银河期货', '中泰期货', '中粮期货', '东证期货', '格林大华', '中信建投', '中信期货',
+    '永安期货', '国泰君安'];
+  var longVals = [0, 0, 1823, 1843, 0, 2093, 2295, 2415, 2141, 2564, 2135, 2710, 3011, 3239, 3450,
+    0, 4554, 4046, 3593, 3644, 0, 5982, 9634, 3943, 5621];
+  var shortVals = [-1583, -1663, 0, 0, -2077, -1935, -1683, 0, -2559, 0, -2643, -1812, -1739, -3292, 0,
+    -4138, -3772, -4861, -5659, -6262, -6859, -6892, -8369, -10662, -15525];
+
+  mk('c2', {
+    title: { text: 'LH2701 前 20 席位双向持仓（左=多头 / 右=空头，单位：手）', left: 'center', textStyle: { fontSize: 15, color: '#1f2430' } },
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: function (p) {
+      var s = p[0].name + '<br/>';
+      for (var i = 0; i < p.length; i++) { s += p[i].marker + p[i].seriesName + '：' + Math.abs(p[i].value) + ' 手<br/>'; }
+      return s;
+    } },
+    legend: { data: ['持买（多头）', '持卖（空头）'], bottom: 0, textStyle: { fontSize: 12 } },
+    grid: { left: 86, right: 46, top: 52, bottom: 46 },
+    xAxis: { type: 'value', name: '← 多头（手）', nameLocation: 'middle', nameGap: 26, nameTextStyle: { fontSize: 11 }, axisLabel: { fontSize: 11, formatter: function (v) { return Math.abs(v); } } },
+    yAxis: { type: 'category', data: members, axisLabel: { fontSize: 11.5 } },
+    series: [
+      { name: '持买（多头）', type: 'bar', stack: 'x', data: longVals, itemStyle: { color: RED }, barWidth: '68%' },
+      { name: '持卖（空头）', type: 'bar', stack: 'x', data: shortVals, itemStyle: { color: GREEN }, barWidth: '68%' }
+    ]
+  });
+
+  // ---- c3 三层推演堆叠
+  var cats = ['第1层 品种官方口径', '第2层 LH2701 合约修正', '第3层 空头侧', '第3层 多头侧'];
+  mk('c3', {
+    title: { text: '企业 vs 散户：三层推演（占总持仓 %，红=散户 / 蓝=金融法人 / 绿=产业企业）', left: 'center', textStyle: { fontSize: 14, color: '#1f2430' } },
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    legend: { data: ['产业企业', '金融类法人', '自然人散户'], bottom: 0, textStyle: { fontSize: 12 } },
+    grid: { left: 52, right: 24, top: 52, bottom: 46 },
+    xAxis: { type: 'category', data: cats, axisLabel: { fontSize: 11.5, interval: 0, width: 90, overflow: 'break', lineHeight: 15 } },
+    yAxis: { type: 'value', name: '%', max: 100, nameTextStyle: { fontSize: 11 } },
+    series: [
+      { name: '产业企业', type: 'bar', stack: 'a', barWidth: '46%', itemStyle: { color: GREEN },
+        data: [30, 27.5, 45, 22.5], label: { show: true, formatter: '{c}%', fontSize: 11, color: '#fff' } },
+      { name: '金融类法人', type: 'bar', stack: 'a', itemStyle: { color: BLUE },
+        data: [20, 17.5, 22.5, 12.5], label: { show: true, formatter: '{c}%', fontSize: 11, color: '#fff' } },
+      { name: '自然人散户', type: 'bar', stack: 'a', itemStyle: { color: RED },
+        data: [50, 55, 32.5, 65], label: { show: true, formatter: '{c}%', fontSize: 11, fontWeight: 'bold', color: '#fff' } }
+    ]
+  });
+}
+
+if (document.readyState === 'complete' || document.readyState === 'interactive') {
+  build();
+} else {
+  window.addEventListener('DOMContentLoaded', build);
+}
+
+window.addEventListener('resize', function () {
+  for (var i = 0; i < CH.length; i++) { CH[i].resize(); }
+});
+</script>
+
+</body>
+</html>

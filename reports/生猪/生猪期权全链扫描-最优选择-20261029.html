@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生猪期权全链扫描：买哪个最优（2026-10-28 收盘口径）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --line:#e6e8ec; --ink:#1a1d21; --ink2:#5a626c; --ink3:#8b939e;
+    --up:#d9382b; --down:#0f9d58; --accent:#1f5fd0; --warn:#c77700; --purple:#7a3bbf;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.7;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;}
+  .wrap{max-width:1120px;margin:0 auto;padding:36px 22px 70px;}
+  h1{font-size:25px;margin:0 0 8px;font-weight:700;letter-spacing:-.2px;line-height:1.35;}
+  .sub{color:var(--ink3);font-size:13px;margin-bottom:26px;}
+  h2{font-size:18px;margin:38px 0 14px;padding-left:11px;border-left:4px solid var(--accent);font-weight:700;}
+  h3{font-size:15px;margin:22px 0 8px;font-weight:600;}
+  p{margin:9px 0;color:#2c3138;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);}
+  .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 8px;}
+  .pick{border:1px solid var(--line);border-radius:10px;padding:16px;background:#fff;}
+  .pick.best{border-color:#d9382b;box-shadow:0 0 0 1px #f3d3cf inset;background:#fffbfa;}
+  .pick .tag{font-size:11.5px;color:var(--ink3);letter-spacing:.4px;}
+  .pick .name{font-size:16px;font-weight:700;margin:3px 0 6px;}
+  .pick .big{font-size:26px;font-weight:700;color:var(--up);letter-spacing:-.5px;}
+  .pick .meta{font-size:12.5px;color:var(--ink2);margin-top:5px;line-height:1.6;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0;background:#fff;}
+  th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;}
+  th:first-child,td:first-child{text-align:left;}
+  thead th{background:#f2f4f7;color:var(--ink2);font-weight:600;font-size:12.5px;}
+  tbody tr:hover{background:#fafbfc;}
+  .up{color:var(--up);} .down{color:var(--down);} .mut{color:var(--ink3);}
+  .box{border-left:3px solid var(--warn);background:#fffaf0;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px;}
+  .box.blue{border-left-color:var(--accent);background:#f4f8ff;}
+  .box.red{border-left-color:var(--up);background:#fdf6f5;}
+  .box.green{border-left-color:var(--down);background:#f4fbf6;}
+  ul,ol{margin:8px 0 8px 20px;padding:0;} li{margin:5px 0;}
+  .chart{width:100%;height:340px;}
+  .cap{font-size:12px;color:var(--ink3);margin:2px 0 10px;}
+  .src{font-size:11.5px;color:var(--ink3);margin-top:8px;line-height:1.7;}
+  .foot{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3);line-height:1.75;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:820px){.picks{grid-template-columns:1fr;}.two{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>生猪期权全链扫描：买哪个最优</h1>
+<div class="sub">样本：大商所生猪期权 LH2705 / LH2707 / LH2709 共 35 个有报价合约（2026-10-28 收盘，最新完整期权日报）｜标的同日收盘 10,580 / 11,645 / 12,790 元/吨｜一手 16 吨</div>
+
+<div class="card">
+  <div style="font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.5px;">结论先行</div>
+  <p style="margin-top:6px;">先把话说透：<b>期权没有"绝对最优"，因为每个合约都被市场按 IV 定价，期望值都约等于 0。</b>能分出高下的只有三件事——<b>赔率、达标概率、你为波动率付了多少钱</b>。按这三条扫完 35 个合约，答案很集中：</p>
+  <div class="picks">
+    <div class="pick best">
+      <div class="tag">资金效率最优 · 首选</div>
+      <div class="name">LH2705-C-12000</div>
+      <div class="big">7.41 倍</div>
+      <div class="meta">权利金 270 元/吨，每手仅 4,320 元<br>IV 24.5%（2705 系列最低档）<br>涨到 14,000 净赚 1,730 元/吨</div>
+    </div>
+    <div class="pick">
+      <div class="tag">胜率优先 · 稳健</div>
+      <div class="name">LH2707-C-12000</div>
+      <div class="big">39.5%</div>
+      <div class="meta">权利金 615 元/吨，每手 9,840 元<br>IV 20.2%，Δ0.47，平衡点 12,615<br>到 14,000 赔 3.25 倍</div>
+    </div>
+    <div class="pick">
+      <div class="tag">小钱买极端 · 彩票</div>
+      <div class="name">LH2709-C-15600</div>
+      <div class="big">1,920 元</div>
+      <div class="meta">权利金 120 元/吨，每手仅 1,920 元<br>IV 18.6%（全链最低）<br>但要现货到 15,600 才赔</div>
+    </div>
+  </div>
+  <div class="box red" style="margin-bottom:0;">
+    <b>唯一要避开的：LH2705-C-16000（27.5 元，IV 30.81%）。</b>它是全链最贵的波动率，却又是散户持仓最集中的合约（持仓 2,876 张、日成交 665 手）。<b>流动性最好≠价值最好</b>——成交活跃恰恰是因为大家在用最贵的价格买最远的彩票。
+  </div>
+</div>
+
+<h2>一、全链 IV 图谱：贵和便宜一眼可见</h2>
+<div id="chart1" class="chart"></div>
+<div class="cap">三个到期月的看涨期权隐含波动率曲线（横轴为行权价，元/吨）。2705 从 24.5% 一路抬到 30.8%，2707 在 20.2%–22.7%，2709 几乎平在 18.2%–18.6%。</div>
+<p>这张图是全篇最重要的一张：<b>同为生猪看涨期权，最贵与最便宜之间差了 12.6 个波动率点</b>（30.8% vs 18.2%）。买 2705 深虚 vs 买 2709，你为同样的看多观点多付了一倍多的波动率成本。</p>
+<table>
+  <thead><tr><th>IV 结构</th><th>LH2705（174 天）</th><th>LH2707（231 天）</th><th>LH2709（293 天）</th></tr></thead>
+  <tbody>
+    <tr><td>近虚值档 IV</td><td>24.5%（C-12000）</td><td>20.2%（C-12000）</td><td>18.2%（C-13200）</td></tr>
+    <tr><td>最虚档 IV</td><td class="up"><b>30.8%</b>（C-16000）</td><td>22.7%（C-15600）</td><td class="down"><b>18.6%</b>（C-15600）</td></tr>
+    <tr><td>微笑斜率</td><td class="up">陡峭（+6.3pt）</td><td>温和（+2.5pt）</td><td class="down">几乎水平（+0.4pt）</td></tr>
+    <tr><td>曲线质量</td><td>虚值端报价离散，跳档大</td><td>干净、单调</td><td>最平整</td></tr>
+  </tbody>
+</table>
+<div class="box blue">
+  <b>为什么 2705 的虚值这么贵？</b>两个原因：① 近月到期，Gamma 大，做市商对冲成本高；② <b>散户在买"2027 年二季度猪价暴涨"的彩票</b>，C-16000 一个合约就压了 2,876 张持仓。需求推高了虚值端 IV。<b>这一段是全链最不该买的地方。</b>
+</div>
+
+<h2>二、赔率 × 概率：钱花在哪最有效率</h2>
+<div id="chart2" class="chart"></div>
+  <div class="cap">横轴 = 到 15,000 元/吨的实现概率（按该月 IV 计算），纵轴 = 到 15,000 的赔付倍数，气泡大小 = 每手权利金成本。左上角（高赔率低概率）= 彩票，右下角（低赔率高概率）= 替代正股。</div>
+  <p>看图能读出三个"档位"：</p>
+  <ul>
+    <li><b>2705 家族在左上</b>：赔率 11–12.5 倍，但达标概率只有 3.2%。你的 C-10400 也在这里。</li>
+    <li><b>2707 家族在中间</b>：赔率 3.9–5.7 倍，概率 6.6%，是全链最均衡的一段。</li>
+    <li><b>2709 家族在右下</b>：概率 14.9%，但赔率只剩 1.8–2.9 倍——它更像"带杠杆的期货"，而不是期权彩票。</li>
+  </ul>
+  <p><b>关键判断：三档的"概率 × 赔率"乘积几乎一样（0.36–0.43）。</b>这说明市场定价是有效的，不存在"白捡"的一档。选哪一档，取决于你要的是<b>弹性</b>还是<b>确定性</b>，而不是"哪个更划算"。</p>
+
+<h2>三、全链看涨期权明细（16 个有报价合约）</h2>
+<table>
+  <thead><tr>
+    <th>合约</th><th>权利金</th><th>每手成本</th><th>IV</th><th>Delta</th><th>盈亏平衡</th>
+    <th>到 13,000 赔率</th><th>到 14,000 赔率</th><th>到 15,000 赔率</th><th>成交/持仓</th>
+  </tr></thead>
+  <tbody>
+    <tr style="background:#fffbfa;"><td><b>LH2705-C-12000</b></td><td>270.0</td><td>4,320</td><td>24.5%</td><td>0.27</td><td>12,270</td><td class="up"><b>3.70×</b></td><td class="up"><b>7.41×</b></td><td class="up"><b>11.11×</b></td><td>109 / 612</td></tr>
+    <tr><td>LH2705-C-14000</td><td>80.0</td><td>1,280</td><td>28.0%</td><td>0.09</td><td>14,080</td><td>—</td><td>—</td><td>12.50×</td><td>101 / 922</td></tr>
+    <tr><td>LH2705-C-15200</td><td>40.0</td><td>640</td><td>29.7%</td><td>0.05</td><td>15,240</td><td>—</td><td>—</td><td>—</td><td>8 / 691</td></tr>
+    <tr><td>LH2705-C-16000</td><td>27.5</td><td>440</td><td class="up">30.8%</td><td>0.03</td><td>16,028</td><td>—</td><td>—</td><td>—</td><td>665 / 2,876</td></tr>
+    <tr style="background:#f7fbf8;"><td><b>LH2707-C-12000</b></td><td>615.0</td><td>9,840</td><td>20.2%</td><td>0.47</td><td>12,615</td><td>1.63×</td><td class="up"><b>3.25×</b></td><td>4.88×</td><td>16 / 219</td></tr>
+    <tr><td>LH2707-C-12400</td><td>487.5</td><td>7,800</td><td>20.5%</td><td>0.39</td><td>12,888</td><td>1.23×</td><td>3.28×</td><td>5.33×</td><td>9 / 97</td></tr>
+    <tr><td>LH2707-C-12800</td><td>387.5</td><td>6,200</td><td>20.8%</td><td>0.32</td><td>13,188</td><td>0.52×</td><td>3.10×</td><td>5.68×</td><td>16 / 112</td></tr>
+    <tr><td>LH2707-C-13200</td><td>317.5</td><td>5,080</td><td>21.1%</td><td>0.26</td><td>13,518</td><td>—</td><td>2.52×</td><td>5.67×</td><td>16 / 376</td></tr>
+    <tr><td>LH2707-C-14400</td><td>152.5</td><td>2,440</td><td>22.0%</td><td>0.13</td><td>14,552</td><td>—</td><td>—</td><td>3.93×</td><td>19 / 184</td></tr>
+    <tr><td>LH2707-C-15600</td><td>57.5</td><td>920</td><td>22.7%</td><td>0.07</td><td>15,658</td><td>—</td><td>—</td><td>—</td><td>164 / 3,336</td></tr>
+    <tr><td>LH2709-C-13200</td><td>625.0</td><td>10,000</td><td>18.2%</td><td>0.45</td><td>13,825</td><td>—</td><td>1.28×</td><td>2.88×</td><td>11 / 97</td></tr>
+    <tr><td>LH2709-C-14000</td><td>395.0</td><td>6,320</td><td>18.3%</td><td>0.32</td><td>14,395</td><td>—</td><td>—</td><td>2.53×</td><td>0 / 259</td></tr>
+    <tr><td>LH2709-C-14400</td><td>340.0</td><td>5,440</td><td>18.4%</td><td>0.26</td><td>14,740</td><td>—</td><td>—</td><td>1.76×</td><td>26 / 123</td></tr>
+    <tr><td>LH2709-C-14800</td><td>215.0</td><td>3,440</td><td>18.5%</td><td>0.21</td><td>15,015</td><td>—</td><td>—</td><td>0.93×</td><td>31 / 112</td></tr>
+    <tr><td>LH2709-C-15200</td><td>160.0</td><td>2,560</td><td>18.6%</td><td>0.17</td><td>15,360</td><td>—</td><td>—</td><td>—</td><td>11 / 387</td></tr>
+    <tr style="background:#f7fbf8;"><td>LH2709-C-15600</td><td>120.0</td><td>1,920</td><td class="down">18.6%</td><td>0.13</td><td>15,720</td><td>—</td><td>—</td><td>—</td><td>246 / 3,307</td></tr>
+  </tbody>
+</table>
+<div class="src">"赔率"= 目标价赔付 ÷ 权利金，未计手续费与滑点；"—"表示目标价未超过行权价，赔付为 0。每手成本 = 权利金 × 16 吨。</div>
+
+<h3>各月达标概率（按该月 IV 计算）</h3>
+<table>
+  <thead><tr><th>合约月</th><th>现价</th><th>P(到期 ≥ 13,000)</th><th>P(≥ 14,000)</th><th>P(≥ 15,000)</th><th>含盈亏平衡的盈利概率</th></tr></thead>
+  <tbody>
+    <tr><td>LH2705</td><td>10,580</td><td>10.3%</td><td>6.1%</td><td>3.2%</td><td>20.4%（C-12000）</td></tr>
+    <tr><td>LH2707</td><td>11,645</td><td>22.9%</td><td>12.5%</td><td>6.6%</td><td>39.5%（C-12000）</td></tr>
+    <tr><td>LH2709</td><td>12,790</td><td>42.8%</td><td>26.4%</td><td>14.9%</td><td>39.2%（C-13200）</td></tr>
+  </tbody>
+</table>
+
+<h2>四、按你的目的选：四条路径</h2>
+<div class="two">
+  <div class="card">
+    <h3 style="margin-top:0;color:var(--up);">① 想用小钱博暴力反弹 → LH2705-C-12000</h3>
+    <ul>
+      <li>每手 4,320 元，是你现有 C-10400 的 <b>1/3 成本</b>，但赔率从 3.44 倍升到 <b>7.41 倍</b>（@14,000）</li>
+      <li>IV 24.5%，是 2705 全系列里最低的一档——比 14,000 / 15,200 / 16,000 三档便宜 3.5–6.3 个点</li>
+      <li>10 手仅 4.32 万元，能覆盖到 15,000 的 11 倍赔率</li>
+      <li><b>代价：</b>Δ 只有 0.27，需要价格真涨起来才有感觉；成交 109 手，10 手进出要分批</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0;color:var(--accent);">② 想兼顾胜率 → LH2707-C-12000</h3>
+    <ul>
+      <li>IV 20.2%，比 2705 便宜 4–10 个点，是"看多但不赌极端"的最优点</li>
+      <li>Δ 0.47，盈利概率 39.5%，到 14,000 赔 3.25 倍</li>
+      <li>到期 2027-06-16，正好覆盖"能繁去化传导到 2027Q2 出栏收缩"这个基本面窗口</li>
+      <li><b>代价：</b>每手 9,840 元，10 手近 10 万；成交仅 16 手，必须用限价单</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0;color:var(--purple);">③ 想赌疫情级尾部 → LH2709-C-15600</h3>
+    <ul>
+      <li>IV 18.6% 全链最低，每手 1,920 元，10 手 1.92 万</li>
+      <li>持仓 3,307 张、日成交 246 手，是远月里流动性最好的档</li>
+      <li>涨到 16,000 赔 3.3 倍，20,000 赔 36 倍</li>
+      <li><b>代价：</b>需要现货 15.6 元/公斤（当前 9.3），概率仅 0.5%——纯彩票</li>
+    </ul>
+  </div>
+  <div class="card" style="border-color:#f3d3cf;">
+    <h3 style="margin-top:0;color:var(--up);">④ 最差的选择：LH2705 深虚（14,000 以上）</h3>
+    <ul>
+      <li>C-16000 的 IV <b>30.81%</b>，是全链最贵；C-15200 的 29.73%、C-14000 的 28.0% 同样偏高</li>
+      <li>越虚越贵 = 你在为"散户情绪"付溢价，而不是为"基本面"付钱</li>
+      <li>成交 665 手看似活跃，实则是拥挤交易，平仓时同样拥挤</li>
+      <li><b>唯一合理用途：</b>已有 10 手期货多头时，卖出 C-16000 做 covered call 收这 30.8% 的溢价</li>
+    </ul>
+  </div>
+</div>
+
+<h2>五、三张必须先看的"劝退牌"</h2>
+<div class="box red">
+  <b>1. 现在买期权整体不便宜。</b>生猪隐波已升至<b>年内高分位</b>，且"近月升波大于远月"（同花顺商品期权周报，2026-10-24）。这意味着 2705 那 26% 的平值 IV 里，有相当一部分是恐慌溢价，而不是可持续的波动率水平。历史上在 IV 高分位买平值期权，多数情况下 Vega 和 Theta 双杀。
+</div>
+<div class="box">
+  <b>2. 流动性和报价是两件事。</b>35 个合约里，日成交个位数的有 9 个（如 LH2709-C-14000 当日 0 成交）。这些档位的 IV 看着便宜，但你按盘口买进去，买卖价差可能就吃掉 5%–10% 的权利金——比 IV 差出来的那点便宜大得多。
+</div>
+<div class="box blue">
+  <b>3. "最优"的前提是你对时间和价格都有判断。</b>如果只是"觉得 13,000 有可能"，那任何一档都是赌；如果判断是"2027 年二季度出栏才真正收窄"，那 2707-C-12000 的到期月与逻辑窗口最贴合；如果你信的是"下半年才反转"，那就该买 2709。期限错配是期权买方最常见的亏钱方式——方向对了，时间没到，权利金归零。
+</div>
+
+<h2>六、给你的具体建议（承接你当前 10 手 C-10400 的计划）</h2>
+<ol>
+  <li><b>不建议在 755 元继续把 C-10400 加满 10 手。</b>它的 IV 是 26.3%，在 2705 系列里属于中等偏贵的一档；同样看多，用 C-12000 的 270 元能买到 3 倍于它的赔率。</li>
+  <li><b>更优替换：把"加仓的 6 手"换成 2705-C-12000。</b>成本从 72,480 元降到 25,920 元，节省 4.6 万现金，而到 14,000 的潜在收益反而更高（6 手 × 16 × 1,730 = 16.6 万 vs 原方案 6 手 × 16 × 2,845 = 27.3 万——若你更看重"绝对金额"则原方案仍有优势，但资金效率只有 1/4）。</li>
+  <li><b>或者把加仓部分挪到 2707-C-12000 做"时间对冲"。</b>2705 的到期是 4 月 20 日，而基本面改善窗口在 6 月以后；用 2707 承接"晚到的反转"，能避免"方向对、月份错"的最坏情况。</li>
+  <li><b>无论选哪个，单笔权利金不超过总资金的 5%。</b>期权买方最大损失是 100%，10 手 2705-C-12000 的 4.32 万属于"可承受的赌注"，10 手 C-10400 的 12.08 万已经接近"押注"。</li>
+</ol>
+
+<div class="foot">
+<b>数据来源与口径：</b>大商所生猪期权 2026-10-28 收盘行情（权利金、结算价、隐含波动率、Delta、成交量、持仓量），标的期货同日收盘 LH2705 10,580 / LH2707 11,645 / LH2709 12,790 元/吨；合约乘数 16 吨/手、美式行权、到期日分别为 2027-04-20 / 2027-06-16 / 2027-08-17（大商所合约细则）。10-29 收盘 LH2705 已跌至 10,420（−1.51%）、LH2707 11,640、LH2709 12,825，期权市值将同步下移；本报告为保持"权利金—标的"同口径自洽，统一采用 10-28 收盘面板。<br>
+概率为对数正态风险中性测度下的 P(S<sub>T> ≥ K)，按各月对应行权价档位的 IV 计算；赔率未计手续费、滑点与保证金占用。IV 高分位判断引自同花顺《商品期权：新一轮波动抬升？》（2026-10-24，<b>非一手来源，需核实原文</b>）。<br>
+<b>数据缺口：</b>① LH2705 的 C-10400 / C-10800 / C-11200 / C-11600 四档当日未取到报价，故未纳入横评；② LH2709 的 C-11200–C-12800 六档为 9 月底至 10 月底新挂合约，当日无成交、无 IV 读数；③ LH2707 的 10,800 以下看跌档位未取全。以上缺口未做估算填补。<br><br>
+<b>免责声明：</b>以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</div>
+
+</div>
+
+<script>
+var iv2705 = [[12000,24.53],[14000,27.95],[15200,29.73],[16000,30.81]];
+var iv2707 = [[12000,20.15],[12400,20.50],[12800,20.82],[13200,21.13],[14400,21.99],[15600,22.74]];
+var iv2709 = [[13200,18.18],[14000,18.34],[14400,18.42],[14800,18.49],[15200,18.57],[15600,18.64]];
+
+echarts.init(document.getElementById('chart1')).setOption({
+  backgroundColor: '#ffffff',
+  tooltip: { trigger: 'axis', formatter: function (ps) {
+    var s = ps[0].axisValue + ' 元/吨';
+    for (var i = 0; i < ps.length; i++) { s += '<br/>' + ps[i].seriesName + ': ' + ps[i].data[1] + '%'; }
+    return s;
+  } },
+  legend: { data: ['LH2705', 'LH2707', 'LH2709'], top: 4 },
+  grid: { left: 58, right: 26, top: 44, bottom: 46 },
+  xAxis: { type: 'value', name: '行权价(元/吨)', nameLocation: 'middle', nameGap: 30, min: 11800, max: 16200,
+    splitLine: { lineStyle: { color: '#eef0f3' } } },
+  yAxis: { type: 'value', name: '隐含波动率(%)', min: 16, max: 33, splitLine: { lineStyle: { color: '#eef0f3' } } },
+  series: [
+    { name: 'LH2705', type: 'line', data: iv2705, smooth: true, symbolSize: 7, lineStyle: { width: 2.6, color: '#d9382b' }, itemStyle: { color: '#d9382b' }, label: { show: true, position: 'top', fontSize: 11, formatter: '{c}' } },
+    { name: 'LH2707', type: 'line', data: iv2707, smooth: true, symbolSize: 6, lineStyle: { width: 2.2, color: '#c77700' }, itemStyle: { color: '#c77700' } },
+    { name: 'LH2709', type: 'line', data: iv2709, smooth: true, symbolSize: 6, lineStyle: { width: 2.2, color: '#0f9d58' }, itemStyle: { color: '#0f9d58' } }
+  ]
+});
+
+var bubble = [
+  { name: '2705-C-12000', p: 3.2, r: 11.11, cost: 4320, c: '#d9382b' },
+  { name: '2705-C-14000', p: 3.2, r: 12.50, cost: 1280, c: '#d9382b' },
+  { name: '2707-C-12000', p: 6.6, r: 4.88, cost: 9840, c: '#c77700' },
+  { name: '2707-C-12400', p: 6.6, r: 5.33, cost: 7800, c: '#c77700' },
+  { name: '2707-C-12800', p: 6.6, r: 5.68, cost: 6200, c: '#c77700' },
+  { name: '2707-C-13200', p: 6.6, r: 5.67, cost: 5080, c: '#c77700' },
+  { name: '2707-C-14400', p: 6.6, r: 3.93, cost: 2440, c: '#c77700' },
+  { name: '2709-C-13200', p: 14.9, r: 2.88, cost: 10000, c: '#0f9d58' },
+  { name: '2709-C-14000', p: 14.9, r: 2.53, cost: 6320, c: '#0f9d58' },
+  { name: '2709-C-14400', p: 14.9, r: 1.76, cost: 5440, c: '#0f9d58' }
+];
+var bdata = bubble.map(function (b) {
+  return { value: [b.p, b.r, b.cost], name: b.name, itemStyle: { color: b.c, opacity: 0.78 } };
+});
+echarts.init(document.getElementById('chart2')).setOption({
+  backgroundColor: '#ffffff',
+  tooltip: { formatter: function (p) {
+    return p.data.name + '<br/>到15,000概率: ' + p.data.value[0] + '%<br/>赔率: ' + p.data.value[1] + '倍<br/>每手成本: ' + p.data.value[2] + '元';
+  } },
+  grid: { left: 66, right: 46, top: 40, bottom: 52 },
+  xAxis: { type: 'value', name: 'P(到期≥15,000) %', nameLocation: 'middle', nameGap: 30, min: 0, max: 18,
+    splitLine: { lineStyle: { color: '#eef0f3' } } },
+  yAxis: { type: 'value', name: '到15,000赔率(倍)', min: 0, max: 15, splitLine: { lineStyle: { color: '#eef0f3' } } },
+  series: [{
+    type: 'scatter',
+    data: bdata,
+    symbolSize: function (v) { return Math.max(14, Math.sqrt(v[2] / 60)); },
+    label: { show: true, position: 'right', fontSize: 11, color: '#33404f', formatter: function (p) { return p.data.name; } }
+  }]
+});
+
+window.addEventListener('resize', function () {
+  ['chart1', 'chart2'].forEach(function (id) {
+    var inst = echarts.getInstanceByDom(document.getElementById(id));
+    if (inst) { inst.resize(); }
+  });
+});
+</script>
+</body>
+</html>

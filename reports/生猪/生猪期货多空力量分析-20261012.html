@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生猪期货多空力量分析（2026-10-12 · LH2701/LH2703/LH2705）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --line:#e3e6ea; --txt:#1c2024; --sub:#5b6570;
+    --red:#c8342f; --green:#1f8a4c; --blue:#2f6fb0; --amber:#b07d18;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 60px;}
+  h1{font-size:25px;line-height:1.4;margin:0 0 6px;letter-spacing:-.2px;}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:22px;}
+  h2{font-size:18px;margin:38px 0 12px;padding-left:10px;border-left:4px solid var(--blue);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0;
+    box-shadow:0 1px 2px rgba(20,30,40,.04);}
+  .tldr{background:#fff;border:1px solid var(--line);border-left:5px solid var(--red);border-radius:10px;padding:18px 20px;}
+  .row{display:flex;gap:12px;flex-wrap:wrap;}
+  .pill{flex:1 1 200px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:12px 14px;}
+  .pill .k{font-size:12px;color:var(--sub);letter-spacing:.4px;}
+  .pill .v{font-size:20px;font-weight:700;margin-top:3px;line-height:1.3;}
+  .pill .v small{font-size:12px;font-weight:400;color:var(--sub);}
+  .pill.bl{border-left:4px solid var(--blue);}
+  .pill.rd{border-left:4px solid var(--red);}
+  .pill.gr{border-left:4px solid var(--green);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0;}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;}
+  th{background:#f3f5f8;font-weight:600;color:#39424c;font-size:12.5px;}
+  th:first-child,td:first-child{text-align:left;}
+  td.l,th.l{text-align:left;white-space:normal;}
+  tbody tr:hover{background:#fafbfc;}
+  .red{color:var(--red);font-weight:600;}
+  .green{color:var(--green);font-weight:600;}
+  .muted{color:var(--sub);}
+  .code{display:inline-block;background:#eef1f5;color:#4a545e;border-radius:4px;padding:0 5px;font-size:11.5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+  .note{background:#fffaf0;border:1px solid #f0e0bd;border-radius:8px;padding:12px 15px;font-size:13.5px;color:#5a4718;}
+  .warn{background:#fdf3f2;border:1px solid #f0cfcb;border-radius:8px;padding:12px 15px;font-size:13.5px;color:#6b2b27;}
+  .ok{background:#f1f8f3;border:1px solid #cbe4d3;border-radius:8px;padding:12px 15px;font-size:13.5px;color:#1d5c37;}
+  ul,ol{margin:8px 0 8px 20px;padding:0;}
+  li{margin:6px 0;}
+  .chartbox{width:100%;height:380px;}
+  .caption{font-size:12px;color:var(--sub);text-align:center;margin-top:-2px;line-height:1.6;}
+  footer{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--sub);}
+  .disc{margin-top:12px;font-size:12px;color:#7a838d;line-height:1.7;}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;background:#eef1f5;color:#5b6570;}
+  .tag.one{background:#e9f3ec;color:#1f7a48;}
+  .tag.two{background:#fdf1e5;color:#9a6413;}
+  .force{display:inline-block;font-weight:700;padding:2px 9px;border-radius:6px;font-size:12.5px;}
+  .force.strong{background:#fde4e4;color:#c8342f;}
+  .force.mid{background:#fff4d6;color:#a06400;}
+  .force.weak{background:#eef4fb;color:#2f6fb0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>生猪期货多空力量分析 <span style="font-size:15px;color:#5b6570;font-weight:400">· 2026-10-12 收盘</span></h1>
+  <div class="meta">
+    标的：LH2701（2027-01 交割·新主力）/ LH2703（2027-03）/ LH2705（2027-05）｜ 数据基准：大连商品交易所 2026-10-12 收盘 + 同花顺期货通持仓龙虎榜
+  </div>
+
+  <!-- ===================== 结论 ===================== -->
+  <div class="tldr">
+    <div class="row">
+      <div class="pill rd">
+        <div class="k">总体定调</div>
+        <div class="v">增仓下跌</div>
+        <div class="muted" style="font-size:12.5px">空头主动加仓，非多头止损<br>三合约空强多弱</div>
+      </div>
+      <div class="pill bl">
+        <div class="k">三合约合计增仓</div>
+        <div class="v">+2.55 <small>万手</small></div>
+        <div class="muted" style="font-size:12.5px">LH2701 +1.48 / 2703 +0.66 / 2705 +0.41</div>
+      </div>
+      <div class="pill rd">
+        <div class="k">主力席位动作</div>
+        <div class="v">国君 +3353 <small>手空单</small></div>
+        <div class="muted" style="font-size:12.5px">至 19,361 手；中信加空、永安减空</div>
+      </div>
+      <div class="pill gr">
+        <div class="k">对手盘</div>
+        <div class="v">散户加多</div>
+        <div class="muted" style="font-size:12.5px">中小投资者三席位逆势加多</div>
+      </div>
+    </div>
+
+    <div style="margin-top:14px;font-size:13.8px;color:#333b44;">
+      <b>一句话判断：</b>2026-10-12 生猪三合约<b>全线增仓下跌</b>——价格跌而持仓增，是<b>空头主动开仓打压</b>的典型信号（若多头砍仓应是减仓下跌）。空头火力<b>高度集中在近端的 LH2701</b>（新主力，增仓 1.48 万手、跌幅 −3.24% 领跌），对远月 LH2705 介入最温和（仅 +0.41 万手、跌幅 −2.54% 最浅），说明空头主要交易"<b>10—12 月出栏高峰的近端供给压力</b>"，并未否定"2027 去化"的中长期逻辑。席位上，<b>国泰君安单日加空 3,353 手至 19,361 手</b>（当日最显著单边动作）、中信加空、产业套保（格林大华）跟进，构成"机构空头 + 产业套保"合力；而<b>中小投资者三席位逆势加多</b>，形成"散户博反弹、机构顺势压"的分歧格局。当前多空力量：<b>LH2701 空强 &gt; LH2703 空占优 &gt; LH2705 多空拉锯</b>。
+    </div>
+  </div>
+
+  <!-- ===================== 一 ===================== -->
+  <h2>一、盘面数据：三合约收盘与持仓变化（10/9 → 10/12）</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th class="l">合约</th><th>收盘价(元/吨)</th><th>涨跌幅</th><th>成交量(手)</th><th>10/12持仓(万手)</th><th>较10/9持仓变化</th><th class="l">资金性质</th></tr></thead>
+      <tbody>
+        <tr><td class="l"><b>LH2701</b>（新主力）</td><td>10,885</td><td class="green">−3.24%</td><td>89,700</td><td>16.15</td><td class="red">+1.48 万</td><td class="l">空头主动加仓（火力集中）</td></tr>
+        <tr><td class="l"><b>LH2703</b></td><td>10,750</td><td class="green">−3.24%</td><td>40,900</td><td>12.81</td><td class="red">+0.66 万</td><td class="l">空头加仓（规模居中）</td></tr>
+        <tr><td class="l"><b>LH2705</b></td><td>11,875</td><td class="green">−2.54%</td><td>15,400</td><td>5.13</td><td class="red">+0.41 万</td><td class="l">空头小幅加仓（远月最浅）</td></tr>
+        <tr><td class="l">LH2707（参照）</td><td>12,825</td><td class="green">−1.72%</td><td>7,256</td><td>3.45</td><td class="red">+0.17 万</td><td class="l">空头小幅加仓</td></tr>
+        <tr><td class="l">LH2611（原主力·临近交割）</td><td>10,310</td><td class="green">−3.06%</td><td>102,600</td><td>11.57</td><td class="green">−0.29 万</td><td class="l">移仓离场（减仓）</td></tr>
+        <tr style="background:#f7f9fb"><td class="l"><b>生猪加权</b></td><td>11,028</td><td class="green">−2.78%</td><td>260,000</td><td>—</td><td>—</td><td class="l">全天成交 26.0 万手 / 453 亿</td></tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:10px">
+      <b>量价配合读图：</b>除临近交割的 LH2611 因移仓减仓外，<b>所有中远月合约持仓全部增加</b>。价格下跌 + 持仓增加 = 新资金主要在空方 —— 这是判定"空头主动进攻"而非"多头止损踩踏"的核心依据。LH2701 与 LH2703 跌幅同为 −3.24%，但 2701 增仓是 2703 的 <b>2.2 倍</b>，说明空头火力更集中于新主力 2701。
+    </div>
+  </div>
+
+  <!-- ===================== 二 ===================== -->
+  <h2>二、持仓变化与量价信号</h2>
+  <div class="card">
+    <div id="chart1" class="chartbox"></div>
+    <div class="caption">单位：万手 ｜ 2026-10-09 → 2026-10-12 持仓变动 ｜ 正值＝增仓（空方主动），负值＝减仓</div>
+    <div class="ok" style="margin-top:10px">
+      <b>四种量价配合的判定：</b>① <b>增仓下跌</b>（今日期货三合约）→ 空头主动开仓，空方占优；② 增仓上涨 → 多头主动；③ 减仓上涨 → 空头回补；④ 减仓下跌 → 多头砍仓。今日三合约全部落在①，且 LH2701 增仓幅度最大，<b>空头主导程度：LH2701 &gt; LH2703 &gt; LH2705</b>。
+    </div>
+  </div>
+
+  <!-- ===================== 三 ===================== -->
+  <h2>三、跌幅梯度 vs 增仓梯度：空头集中打近端</h2>
+  <div class="card">
+    <div id="chart2" class="chartbox" style="height:360px"></div>
+    <div class="caption">左轴：收盘涨跌幅（%）；右轴：持仓增量（万手）｜ 三目标合约 LH2701 / LH2703 / LH2705</div>
+    <div class="note" style="margin-top:10px">
+      <b>关键洞察：</b>跌幅自近月向远月递减（−3.24% → −3.24% → −2.54%），增仓量同步递减（1.48 → 0.66 → 0.41 万手）。这种"<b>近月深、远月浅</b>"的结构，印证空头主要交易<b>短期（Q4）供给压力</b>，而对 LH2705 代表的"2027 去化兑现"逻辑仍留有余地——远月跌幅最浅、增仓最少，多空仍在拉锯。
+    </div>
+  </div>
+
+  <!-- ===================== 四 ===================== -->
+  <h2>四、席位多空博弈（龙虎榜 · 同花顺期货通）</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th class="l">参与方</th><th class="l">10-12 当日动作</th><th class="l">性质 / 解读</th></tr></thead>
+      <tbody>
+        <tr><td class="l"><b>国泰君安期货</b></td><td class="l"><b>加空 3,353 手</b>，空单增至 19,361 手</td><td class="l">当日最显著单边空头动作，新空主动进攻</td></tr>
+        <tr><td class="l">中信期货</td><td class="l">加空</td><td class="l">头部券商系席位顺势做空</td></tr>
+        <tr><td class="l">永安期货</td><td class="l">减空</td><td class="l">老空头部分获利了结（前期低位已有盈利）</td></tr>
+        <tr><td class="l">格林大华（产业）</td><td class="l">套保加空（10-09 已 +410 手）</td><td class="l">产业套保盘压价，与机构空头形成合力</td></tr>
+        <tr><td class="l">中泰期货</td><td class="l">新空进场（10-09 已 +1,473 手）</td><td class="l">10-09 起新空发起的第一波攻势，今日延续</td></tr>
+        <tr><td class="l"><b>中小投资者</b></td><td class="l">生猪三席位加多</td><td class="l">低位逆向博反弹，与机构方向相反（对手盘）</td></tr>
+        <tr><td class="l">外资机构</td><td class="l">暂无数据</td><td class="l">—</td></tr>
+      </tbody>
+    </table>
+    <div class="warn" style="margin-top:10px">
+      <b>席位脉络（10-09 → 10-12）：</b>10-09 前二十空头席位合计 <b>+2,585 手</b>，为两个月来首次净增，性质已从"旧空头撤退的出清行情"转为"<b>新空头主动进攻</b>"；10-12 国君单家再加空 3,353 手，确认这批新空发动了第二波。结论：盘面性质已变——空头从"回补"切换为"开仓打压"，而散户在低位承接，构成经典分歧格局。
+    </div>
+  </div>
+
+  <!-- ===================== 五 ===================== -->
+  <h2>五、三合约多空力量定性评分</h2>
+  <div class="card">
+    <table>
+      <thead><tr><th class="l">合约</th><th class="l">量价信号</th><th class="l">席位特征</th><th class="l">基本面锚</th><th class="l">多空定性</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="l"><b>LH2701</b></td>
+          <td class="l">增仓 −3.24%（火力最集中）</td>
+          <td class="l">国君/中信加空、新空主攻</td>
+          <td class="l">对应 Q4 供给高峰，节前反弹前先承压</td>
+          <td class="l"><span class="force strong">空头主导（强）</span></td>
+        </tr>
+        <tr>
+          <td class="l"><b>LH2703</b></td>
+          <td class="l">增仓 −3.24%（增仓量居中）</td>
+          <td class="l">跟随 2701 空方加仓</td>
+          <td class="l">节后淡季 + 供给拐点临近，方向不明</td>
+          <td class="l"><span class="force mid">空头占优（中）</span></td>
+        </tr>
+        <tr>
+          <td class="l"><b>LH2705</b></td>
+          <td class="l">增仓 −2.54%（最浅、增仓最小）</td>
+          <td class="l">空头介入温和，多空拉锯</td>
+          <td class="l">Q2 供给收缩定价，去化逻辑支撑</td>
+          <td class="l"><span class="force weak">空弱多守（弱）</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note" style="margin-top:10px">
+      <b>读分：</b>远月（LH2705）相对抗跌，正因它定价的是"2027 产能去化"，空头不愿在远月重仓压。近月（LH2701）被砸最深，因它直接面对"10—12 月出栏高峰 + 冻品抛压 + 节后需求回落"的近端现实。三合约的多空分化，本质是<b>同一空头逻辑只敢打近端、不敢打远端</b>。
+    </div>
+  </div>
+
+  <!-- ===================== 六 ===================== -->
+  <h2>六、为何空头敢于主动进攻（基本面支撑）</h2>
+  <div class="card">
+    <ul>
+      <li><b>供给真实承压：</b>10 月规模场出栏计划环比 +1.91%，出栏均重 129.18 公斤（同比 +0.70 公斤）；截至 10-11 重点省份出栏完成度仅 <b>32.19%</b>，中下旬销售压力仍大。</li>
+      <li><b>需求节后回落：</b>节后日均屠宰量 16.5 万头（环比 −2.19%），开工率降至 34.9%；10-12 猪肉批发均价 15.98 元/公斤，较前一日 −0.7%。</li>
+      <li><b>现货偏弱：</b>10-12 全国生猪现货约 10,120 元/吨，对主力贴水约 190 元/吨；盘面已"抢跑"反映近端悲观。</li>
+      <li><b>政策预期落空：</b>两部委座谈会"只开会未收储"；轮换储备持续流标，净收储未启动。</li>
+      <li><b>卖方共识偏空：</b>首创"继续偏空看待"、银河"建议逢高抛空"、申万"供给宽松、震荡调整"——与当日空头主导盘面一致。</li>
+    </ul>
+  </div>
+
+  <!-- ===================== 七 ===================== -->
+  <h2>七、反向信号与风险（不可忽视的多头支点）</h2>
+  <div class="card">
+    <ul>
+      <li><b>散户逆势加多：</b>中小投资者三席位低位加多，若后续现货企稳，易形成"空头回补 + 多头跟进"的逼空反弹。</li>
+      <li><b>远月抗跌：</b>LH2705/LH2707 跌幅远小于近月，去化逻辑未被证伪，限制近月下空间（曲线远月升水仍在）。</li>
+      <li><b>深度亏损倒逼去化：</b>自繁自养 −252 元/头（连续约 1 年亏损），猪粮比 4.55:1 一级预警，一旦净收储落地或亏损加速出清，空头逻辑面临反转。</li>
+      <li><b>技术超跌：</b>LH2701 收光脚阴线、破 10-08 下影线，短期已"跌透"，反弹随时可能由空头回补触发（非趋势反转）。</li>
+    </ul>
+    <div class="warn" style="margin-top:10px">
+      <b>关键阈值：</b>近月 LH2611 下看 10,245（9-29 低点）→ 10,000 整数关；若现货企稳 + 净收储落地，空头需警惕回补踩踏。LH2701 作为新主力，个人客户须在 2026-12 月底前完成移仓（交割月限仓 0 手）。
+    </div>
+  </div>
+
+  <!-- ===================== 八 ===================== -->
+  <h2>八、数据来源与缺口</h2>
+  <div class="card">
+    <h3 style="margin-top:0">一手来源</h3>
+    <ul>
+      <li><span class="tag one">一手</span> <b>大连商品交易所 2026-10-12 收盘数据</b>：LH2701 10,885（−3.24%，持仓 16.15 万）、LH2703 10,750（−3.24%，12.81 万）、LH2705 11,875（−2.54%，5.13 万）、LH2611 10,310（−3.06%，11.57 万）、LH2707 12,825（−1.72%，3.45 万）。</li>
+      <li><span class="tag one">一手</span> <b>大商所 2026-10-09 持仓快照</b>：用于计算 10/9→10/12 持仓变动（LH2701 14.67→16.15 万等）。</li>
+    </ul>
+    <h3>非一手来源（需核实原文）</h3>
+    <ul>
+      <li><span class="tag two">非一手</span> <b>同花顺期货通持仓龙虎榜（2026-10-12 17:20）</b>：国君加空 3,353 至 19,361、中信加空、永安减空、中小三席位加多；主力合约资金流出 1.59 亿，全商品净流出 170.67 亿。</li>
+      <li><span class="tag two">非一手</span> <b>搜猪网 / 东方财富 / 新浪财经 / 金投网</b>：10-12 盘面点评（增仓下跌定性）、现货 10,120、机构观点。</li>
+      <li><span class="tag two">非一手</span> <b>东方财富转载分析（10-09 龙虎榜对照）</b>：前二十空头 +2,585 手，中泰 +1,473、君安 −772、中信 −292、格林大华 +410。</li>
+    </ul>
+    <h3>数据缺口</h3>
+    <ul>
+      <li><b>LH2703 / LH2705 逐合约前 20 名席位完整多空明细（多单量/空单量/增减）</b>公开源未提供当日完整表；DCE 官网展示为 10-09 快照。国君 19,361 手为品种/主合约口径，非单合约，精确值请以大商所每日"会员成交持仓排名"官方文件为准。</li>
+      <li><b>外资机构持仓</b>当日暂无数据。</li>
+      <li>龙虎榜"生猪"口径（国君 19,361）与单合约（LH2701/2703/2705）口径不完全对应，文中已逐处标注。</li>
+    </ul>
+  </div>
+
+  <footer>
+    <div><b>生猪期货多空力量分析 · 2026-10-12 收盘</b>　｜　报告生成时点：2026-10-12 收盘后（北京时间）　｜　覆盖合约：LH2701 / LH2703 / LH2705</div>
+    <div class="disc">
+      <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。期货交易因杠杆机制存在放大亏损的可能。
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var c1 = document.getElementById('chart1');
+  if (c1) {
+    echarts.init(c1).setOption({
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: function (v) { return (v > 0 ? '+' : '') + v + ' 万手'; } },
+      grid: { left: 70, right: 30, top: 30, bottom: 40 },
+      xAxis: { type: 'category', data: ['LH2611', 'LH2701', 'LH2703', 'LH2705', 'LH2707'] },
+      yAxis: { type: 'value', name: '持仓变动(万手)' },
+      series: [{
+        type: 'bar', barWidth: '52%',
+        data: [
+          { value: -0.29, itemStyle: { color: '#1f8a4c' } },
+          { value: 1.48, itemStyle: { color: '#c8342f' } },
+          { value: 0.66, itemStyle: { color: '#c8342f' } },
+          { value: 0.41, itemStyle: { color: '#c8342f' } },
+          { value: 0.17, itemStyle: { color: '#c8342f' } }
+        ],
+        label: { show: true, position: 'top', fontSize: 11, color: '#3d454e', formatter: function (p) { return (p.value > 0 ? '+' : '') + p.value; } }
+      }]
+    });
+  }
+
+  var c2 = document.getElementById('chart2');
+  if (c2) {
+    echarts.init(c2).setOption({
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' },
+        formatter: function (p) {
+          var s = p[0].name + '<br/>';
+          for (var i = 0; i < p.length; i++) {
+            var unit = p[i].seriesName.indexOf('跌幅') >= 0 ? '%' : ' 万手';
+            s += p[i].marker + p[i].seriesName + '：' + p[i].value + unit + '<br/>';
+          }
+          return s;
+        }
+      },
+      legend: { data: ['收盘涨跌幅(%)', '持仓增量(万手)'], top: 0 },
+      grid: { left: 60, right: 60, top: 50, bottom: 40 },
+      xAxis: { type: 'category', data: ['LH2701', 'LH2703', 'LH2705'] },
+      yAxis: [
+        { type: 'value', name: '涨跌幅%', axisLabel: { formatter: '{value}' } },
+        { type: 'value', name: '增仓(万手)', axisLabel: { formatter: '{value}' } }
+      ],
+      series: [
+        { name: '收盘涨跌幅(%)', type: 'bar', yAxisIndex: 0, barWidth: '38%', itemStyle: { color: '#c8342f' },
+          data: [-3.24, -3.24, -2.54],
+          label: { show: true, position: 'top', fontSize: 11, color: '#c8342f', formatter: function (p) { return p.value + '%'; } } },
+        { name: '持仓增量(万手)', type: 'line', yAxisIndex: 1, symbolSize: 9, lineStyle: { width: 3, color: '#2f6fb0' }, itemStyle: { color: '#2f6fb0' },
+          data: [1.48, 0.66, 0.41],
+          label: { show: true, position: 'bottom', fontSize: 11, color: '#2f6fb0', formatter: function (p) { return '+' + p.value; } } }
+      ]
+    });
+  }
+})();
+</script>
+</body>
+</html>

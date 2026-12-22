@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国内 vs 美国生猪养殖成本分析：约 2.9 元/公斤的差距，有多少能靠"努力"补回来</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 20px 60px;
+    background: #f5f6f8; color: #1f2329;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 15px; line-height: 1.75;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; padding: 26px 30px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(16,24,40,.06); }
+  h1 { font-size: 24px; line-height: 1.42; margin: 0 0 10px; letter-spacing: -.3px; }
+  h2 { font-size: 18px; margin: 0 0 16px; padding-left: 11px; border-left: 4px solid #3b74b8; line-height: 1.3; }
+  h3 { font-size: 15px; margin: 22px 0 8px; color: #333a45; }
+  .meta { color: #8a919e; font-size: 13px; margin-bottom: 18px; }
+  .kicker { display: inline-block; background: #3b74b8; color: #fff; font-size: 12px; padding: 3px 10px; border-radius: 20px; letter-spacing: .5px; }
+  .verdict { background: linear-gradient(180deg,#f2f7fd 0%,#fff 100%); border: 1px solid #d6e3f3; border-radius: 10px; padding: 20px 22px; margin-top: 14px; }
+  .verdict .big { font-size: 19px; font-weight: 700; color: #1c3350; margin-bottom: 10px; line-height: 1.5; }
+  .verdict p { margin: 8px 0; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 4px; }
+  .kpi { background: #f7f9fc; border: 1px solid #e3eaf3; border-radius: 9px; padding: 13px 14px; }
+  .kpi .v { font-size: 21px; font-weight: 700; color: #1c3350; font-variant-numeric: tabular-nums; line-height: 1.25; }
+  .kpi .v small { font-size: 12.5px; font-weight: 500; color: #5a6675; }
+  .kpi .l { font-size: 12px; color: #78808e; margin-top: 5px; line-height: 1.45; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 6px 0 10px; }
+  th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid #ecedf0; vertical-align: top; }
+  th { background: #f7f8fa; color: #4b5563; font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .red { color: #c9463c; font-weight: 600; }
+  .grn { color: #3f8f7f; font-weight: 600; }
+  .blu { color: #2f6bb0; font-weight: 600; }
+  .org { color: #c9762f; font-weight: 600; }
+  .src { color: #9aa1ad; font-size: 12px; }
+  .chart { width: 100%; height: 360px; }
+  ul { margin: 8px 0; padding-left: 22px; }
+  li { margin: 6px 0; }
+  .note { background: #fffbf0; border: 1px solid #f2e3c0; border-radius: 8px; padding: 15px 18px; font-size: 13.5px; color: #6b5a2c; }
+  .note b { color: #8a6d24; }
+  .warn { background: #fdf3f1; border: 1px solid #f0d3ce; border-radius: 8px; padding: 15px 18px; font-size: 13.5px; color: #7d4a43; }
+  .warn b { color: #8c2f26; }
+  .tabs { display: flex; gap: 6px; margin: 4px 0 10px; }
+  .tabs button {
+    font: inherit; font-size: 12.5px; padding: 4px 13px; cursor: pointer;
+    border: 1px solid #d5dbe4; background: #fff; color: #4b5563; border-radius: 6px;
+  }
+  .tabs button.on { background: #3b74b8; border-color: #3b74b8; color: #fff; }
+  .hide { display: none; }
+  ol.refs { font-size: 13px; color: #566070; padding-left: 22px; }
+  ol.refs li { margin: 5px 0; }
+  ol.refs a { color: #3b74b8; text-decoration: none; word-break: break-all; }
+  .disclaimer { background: #f3f4f6; border-radius: 8px; padding: 16px 20px; font-size: 13px; color: #5b6472; }
+  .chain { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin: 10px 0 4px; }
+  .chain .box { flex: 1 1 150px; background: #f7f9fc; border: 1px solid #e3eaf3; border-radius: 8px; padding: 11px 13px; font-size: 13px; }
+  .chain .box b { display: block; color: #1c3350; margin-bottom: 4px; font-size: 13.5px; }
+  .chain .box span { color: #5a6675; }
+  .chain .arw { align-self: center; color: #b3bac4; font-size: 17px; }
+  @media (max-width: 720px) {
+    .card { padding: 20px 16px; }
+    table { font-size: 12.5px; }
+    th, td { padding: 7px 6px; }
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .chain .arw { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card">
+    <span class="kicker">中美生猪成本对照 ｜ 含进口到岸成本测算</span>
+    <h1>国内 vs 美国生猪养殖成本：约 2.9 元/公斤的差距里，有多少能靠"努力"补回来<br><span style="font-size:18.5px;color:#3b74b8;font-weight:600;">附：把美国猪肉运到中国，成本反而更高了 —— 到岸完税成本 vs 国产白条成本</span></h1>
+    <div class="meta">数据截至 2026-10-15｜美元兑人民币统一按 1 : 7.1 折算（2026 年 7 月区间 7.1–7.2，属本文假设）｜口径分层见文末"口径与缺口"</div>
+
+    <div class="verdict">
+      <div class="big">一句话结论：中美成本差已从高峰期的近 3–4 元/公斤收窄到约 2.9 元/公斤（行业对行业），但其中 2/3 是"资源禀赋差"——靠企业努力补不回来；只有约 1/3 是"效率差"，可以补。</div>
+      <p><b>现状</b>：2026 年 8 月美国典型自繁自养场成本约 <b class="org">176.37 美元/头</b>（约 9.77 元/公斤活重，爱荷华州立大学 ISU 模型）；同期中国行业平均完全成本约 <b class="blu">12.7 元/公斤</b>（2026 年 6 月监测口径），头部标杆企业 <b class="blu">11.5 元/公斤</b>。行业差约 2.9 元/公斤，头部对头部约 1.7–1.8 元/公斤。</p>
+      <p><b>成因</b>：差距集中在三处——<b>饲料</b>（美国玉米价约中国一半，单此一项就形成 2–3 元/公斤隐性差）、<b>人工</b>（中国规模场约 0.9–1.0 元/公斤，美国约 0.3 元/公斤，差 3 倍）、<b>育繁效率</b>（仔猪环节差 0.2–0.5 元/公斤）。</p>
+      <p><b>判断</b>：中国行业平均的真实"可挖潜"空间约 <b class="grn">0.6–0.8 元/公斤</b>（PSY 24→27-28 贡献 0.32–0.40，料肉比改善贡献 0.26–0.29）；资源型差距在可见周期内无法消除。因此中美行业成本差的中期下限大概率落在 <b>1.5–2 元/公斤</b>，而非零。</p>
+      <p style="border-top:1px dashed #cddcee;padding-top:10px;margin-top:12px;"><b>附加问题：那为什么不直接进口美国的便宜猪肉？</b>答案在 2026 年已经反转。美国猪肉对华当前有效关税 <b class="red">47%</b>（MFN 12% + 232 报复 25% + 互惠 10%，301 排除期内暂免），叠加 9% 进口环节增值税后，到岸完税成本约 <b class="red">22–28 元/公斤（中枢约 25）</b>；而国产白条肉的完全成本约 <b class="blu">18.6–19.1 元/公斤</b>（行业平均养殖成本 12.7 元/公斤活重 ÷ 72% 屠宰率 + 屠宰加工费）。<b>进口不仅没有价格优势，反而比国产高约 6 元/公斤（区间 +3 ~ +9）。</b>2026 年 4 月国产白条价与进口冻猪肉价甚至出现"倒挂"；直接后果是 2026 年 1–5 月中国猪肉进口量同比 <b class="red">−29.92%</b>。</p>
+      <p><b>唯一的例外是猪副产品（杂碎）</b>：猪蹄、猪耳、猪舌、猪肠在美国本土是"负资产"（要付钱无害化处理），出口报价接近零机会成本，因此即使 47%–87% 关税仍能进得来——2026 年上半年猪副产品进口 59.95 万吨，仅同比 −1.66%，而降幅远小于猪肉的 −28.99%。</p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="v">9.77<small> 元/kg</small></div><div class="l">美国典型自繁自养场<br>2026-08，ISU</div></div>
+      <div class="kpi"><div class="v">12.7<small> 元/kg</small></div><div class="l">中国行业平均完全成本<br>2026-06 监测</div></div>
+      <div class="kpi"><div class="v">2.9<small> 元/kg</small></div><div class="l">行业对行业成本差<br>≈ 360 元/头</div></div>
+      <div class="kpi"><div class="v">1.7<small> 元/kg</small></div><div class="l">中国头部 vs 美国典型场<br>≈ 220 元/头</div></div>
+      <div class="kpi"><div class="v">13.49<small> 元/kg</small></div><div class="l">中国猪产品进口单价（CIF）<br>2026 上半年，海关</div></div>
+      <div class="kpi"><div class="v">47<small>%–87%</small></div><div class="l">美国猪肉对华关税<br>当前 47%／排除失效后 87%</div></div>
+      <div class="kpi"><div class="v">−29.9<small>%</small></div><div class="l">2026 年 1–5 月猪肉进口同比<br>美国猪肉已无价格优势</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>一、成本水平：差距还在，但已经收窄了近一半</h2>
+    <p>先明确一个前提：<b>生猪是典型的"价格接受者"行业</b>——产品高度同质化，单个养殖主体没有定价权，售价由行业周期决定。在"头均盈利 =（猪价 − 完全成本）× 出栏体重"的框架下，企业之间的盈利分化几乎全部来自成本端。这也是为什么中美成本对比是本轮猪周期研究的核心抓手。</p>
+
+    <div class="tabs">
+      <button class="on" data-t="c1" data-v="chart">看图</button>
+      <button data-t="c1" data-v="table">看表</button>
+    </div>
+    <div id="c1" class="chart"></div>
+    <div id="c1t" class="hide">
+      <table>
+        <thead><tr><th>口径</th><th class="num">成本（元/公斤，活重）</th><th class="num">折单头（元，128kg）</th><th>时点</th></tr></thead>
+        <tbody>
+          <tr><td>美国 · 典型自繁自养场（ISU 模型）</td><td class="num org">9.77</td><td class="num">1,251</td><td>2026-08</td></tr>
+          <tr><td>中国 · 头部标杆（牧原，公司口径完全成本）</td><td class="num blu">11.5</td><td class="num">1,472</td><td>2026-09</td></tr>
+          <tr><td>中国 · 规模场（500 头以上）</td><td class="num blu">12.5</td><td class="num">1,600</td><td>2026-06</td></tr>
+          <tr><td>中国 · 行业平均（监测口径）</td><td class="num blu">12.7</td><td class="num">1,626</td><td>2026-06</td></tr>
+          <tr><td>中国 · 散户（500 头以下）</td><td class="num blu">13.2</td><td class="num">1,690</td><td>2026-06</td></tr>
+          <tr><td>中国 · 发改委全成本口径（含家庭用工折价、土地机会成本）</td><td class="num">16.43</td><td class="num">2,182</td><td>2024</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">来源：ISU 成本数据经申万宏源农业《他山之石》转引（2026-08 为 176.37 美元/头）；中国监测口径见中国养殖网 2026-06 数据；发改委口径见申万宏源同一报告。汇率假设 7.1。</p>
+
+    <div class="note">
+      <b>⚠ 最容易踩的坑：三个"完全成本"不是一回事。</b>中国上市公司说的"完全成本 11.5 元/公斤"（公司口径，通常不含总部费用、财务费用的完整分摊）、发改委调查的"每头总成本 2182 元 / 16.43 元/公斤"（全要素口径，把家庭用工折算成工资、土地折算成机会成本，散户占比越高该口径越高）、以及美国 ISU 的"活动成本"（含饲料、非饲料现金支出与折旧、利息，不含资本回报要求）——三者相差可达 4.9 元/公斤。<b>直接把牧原的 11.5 和美国 ISU 的 9.77 相减（得 1.7），在"头部对典型场"的意义上成立，但绝不能拿它去代表"中美两国行业差距"。</b>
+    </div>
+
+    <h3>成本中枢的演变：中国在降，美国在涨</h3>
+    <div class="tabs">
+      <button class="on" data-t="c2" data-v="chart">看图</button>
+      <button data-t="c2" data-v="table">看表</button>
+    </div>
+    <div id="c2" class="chart"></div>
+    <div id="c2t" class="hide">
+      <table>
+        <thead><tr><th>年份</th><th class="num">中国（元/公斤）</th><th class="num">美国（元/公斤）</th><th class="num">差距</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>2023</td><td class="num">15.58</td><td class="num">11.34</td><td class="num red">4.24</td><td>中美成本同步冲高（饲料涨价）</td></tr>
+          <tr><td>2024</td><td class="num">14.5</td><td class="num">10.09</td><td class="num red">4.41</td><td>中国取 14–15 区间中值；美国为推算值</td></tr>
+          <tr><td>2025</td><td class="num">13.5</td><td class="num">9.84</td><td class="num red">3.66</td><td>中国取 13–14 区间中值；美国 4.92 元/斤</td></tr>
+          <tr><td>2026</td><td class="num">12.7</td><td class="num">9.77</td><td class="num grn">2.93</td><td>中国为 2026-06 实测监测值</td></tr>
+        </tbody>
+      </table>
+      <p class="src">来源：中国 2023 年值见猪 e 网（2023 年约 15.58 元/公斤）；2024–2025 年为中国市场化口径区间中值（申万宏源）；2026 年为 2026-06 行业监测。美国 2023–2025 年为新猪派调研（2023 年 5.67 元/斤、2025 年 4.92 元/斤，2024 年按同比 −2.48% 反推），2026 年为 ISU 2026-08。不同来源存在口径差，仅用于看趋势方向。</p>
+    </div>
+    <p>值得注意的<b>双向运动</b>：中国成本中枢靠效率提升和原料价格低位在下移；而美国 2026 年成本在<b>上行</b>——8 月单头饲料成本 88.90 美元，为 2026 年以来最高，1–8 月均值 86.65 美元/头；同时相较 2020 年，燃料动力成本上涨 54%、资本利息成本涨逾 15 倍、人工与税费保险等间接费用整体涨约 38%。<b>差距收窄不全是中国的功劳，也有一部分是美国的成本在往上走。</b></p>
+  </div>
+
+  <div class="card">
+    <h2>二、成本结构：钱都花在哪了</h2>
+    <p>中美两边都是"饲料 + 仔猪"吃掉七到八成，但配比差别很大。下图为<b>同源、同年份</b>的口径对照（2009–2019 年美国生猪养殖平均成本的逐项拆解），这是目前能找到的中美分项最完整的可比切片。</p>
+
+    <div class="tabs">
+      <button class="on" data-t="c3" data-v="chart">看图</button>
+      <button data-t="c3" data-v="table">看表</button>
+    </div>
+    <div id="c3" class="chart"></div>
+    <div id="c3t" class="hide">
+      <table>
+        <thead><tr><th>成本项</th><th class="num">美国（元/公斤）</th><th class="num">中国行业平均（元/公斤）</th><th class="num">中国 − 美国</th></tr></thead>
+        <tbody>
+          <tr><td>饲料</td><td class="num">4.90</td><td class="num">7.20</td><td class="num red">+2.30</td></tr>
+          <tr><td>仔畜（仔猪）</td><td class="num">3.31</td><td class="num">3.91</td><td class="num red">+0.60</td></tr>
+          <tr><td>人工</td><td class="num">0.60</td><td class="num">2.40</td><td class="num red">+1.80</td></tr>
+          <tr><td>折旧</td><td class="num">1.32</td><td class="num">1.24</td><td class="num grn">−0.08</td></tr>
+          <tr><td>防疫</td><td class="num">0.30</td><td class="num">0.30</td><td class="num">0.00</td></tr>
+          <tr><td>其他费用</td><td class="num">0.73</td><td class="num">0.54</td><td class="num grn">−0.19</td></tr>
+        </tbody>
+      </table>
+      <p class="src">来源：2009–2019 年美国生猪养殖成本拆解（华泰研究，经南阳市农业农村局网站转载，属非一手来源，需核实原文）。分项加总值与文中总量存在少量口径出入，仅作逐项对照使用。</p>
+    </div>
+
+    <p>三个要点：</p>
+    <ul>
+      <li><b class="red">饲料是最大单一缺口</b>：一项就贡献 2.3 元/公斤，占全部差距的大头。美国"机器换人"下折旧与其他费用反而<b>高于</b>中国，抵消了部分优势。</li>
+      <li><b class="red">人工差 1.8 元/公斤</b>，但这里有大口径问题：中国散户的自有人工长期不进成本核算（剔除人工后饲料占比升至 66%、仔猪近 30%），一旦按机会成本折算，人工就变成第三大成本项。</li>
+      <li><b class="blu">中国结构正在向美国靠拢</b>：农业部口径的养猪生产成本中，人工占比已从 2014 年的不足 10% 升到 2023 年的 16.44%（美国约 5%–8%），意味着中国的成本结构在"会计上"变得更重——不是人工变贵，而是家庭用工开始被计入。</li>
+    </ul>
+
+    <h3>当下（2026）成本结构速查</h3>
+    <table>
+      <thead><tr><th>项目</th><th>中国</th><th>美国</th></tr></thead>
+      <tbody>
+        <tr><td>饲料占比</td><td>55%–60%（发改委 2024：饲料费约 1200 元/头，占 55%）</td><td>约 50%（ISU 2026-08：88.90 / 176.37 美元）</td></tr>
+        <tr><td>仔猪/仔畜占比</td><td>20%–24%（发改委 2024：约 500 元/头）</td><td>口径不同：ISU 自繁自养模型把育繁成本并入饲料与非饲料，不单列</td></tr>
+        <tr><td>人工占比</td><td>公司口径 6%–16%；发改委全要素口径达 17%（373 元/头，含家庭用工折价）</td><td>自动化场约 5%；历史均值约 0.3–0.6 元/公斤</td></tr>
+        <tr><td>动保</td><td>行业头均约 70 元，优秀场可压到 30 多元</td><td>约 0.3 元/公斤（每头 2–3 美元量级）</td></tr>
+        <tr><td>折旧</td><td>自繁自养模式约 1.5 元/公斤；"公司+农户"轻资产仅 0.3–0.5 元/公斤</td><td>约 1.32 元/公斤（2009–2019 均值），重资产特征明显</td></tr>
+        <tr><td>环保</td><td>中小场约 60–110 元/头，大型规模场 215–270 元/头</td><td>历史其他费用约 0.73 元/公斤，环保合规成本逐年上升</td></tr>
+      </tbody>
+    </table>
+    <p class="src">来源：中国数据见中国养殖网、猪好多网（2026）、发改委 2024 年成本调查；美国数据见 ISU 2026-08、Decision Innovation Solutions、历史研报拆解。不同口径混列，仅作结构参考。</p>
+  </div>
+
+  <div class="card">
+    <h2>三、差距归因：哪些是"命"，哪些是"本事"</h2>
+    <p>把差距拆成两块，是这份分析最实用的部分。</p>
+
+    <div class="chain">
+      <div class="box"><b>A. 资源禀赋型</b><span>玉米、大豆的土地与技术差异 → 饲料原料价差 → 2–3 元/公斤隐性成本差<br><b>企业无法消除</b></span></div>
+      <div class="arw">＋</div>
+      <div class="box"><b>B. 效率型</b><span>PSY / 料肉比 / 人均饲养量 / 繁育体系 → 仔猪成本与人工成本差<br><b>可挖潜，但边际递减</b></span></div>
+      <div class="arw">＋</div>
+      <div class="box"><b>C. 制度成本型</b><span>土地、环保、疫病防控、金融成本 → 中国部分更高、部分更低<br><b>方向相反，互相抵消</b></span></div>
+    </div>
+
+    <h3>A 类：资源禀赋差——硬差距</h3>
+    <p>2025 年美国玉米均价约 <b class="org">1.17 元/公斤</b>、豆粕约 <b class="org">2.36 元/公斤</b>；同期中国玉米约 <b class="blu">2.39 元/公斤</b>（2388 元/吨）、豆粕约 <b class="blu">2.96 元/公斤</b>（2957 元/吨）。玉米价差接近一倍，豆粕差约 25%。玉米和豆粕合计占猪配合饲料配方 80% 以上，中国饲料原料中两者占比超 70%——上游粮价的这层差距会近乎 1:1 传导到养殖成本。</p>
+
+    <div class="tabs">
+      <button class="on" data-t="c4" data-v="chart">看图</button>
+      <button data-t="c4" data-v="table">看表</button>
+    </div>
+    <div id="c4" class="chart"></div>
+    <div id="c4t" class="hide">
+      <table>
+        <thead><tr><th>指标</th><th class="num">中国</th><th class="num">美国</th><th class="num">中国 ÷ 美国</th><th>性质</th></tr></thead>
+        <tbody>
+          <tr><td>玉米价格（2025 均价）</td><td class="num">2.39 元/kg</td><td class="num">1.17 元/kg</td><td class="num red">2.04×</td><td>资源禀赋型</td></tr>
+          <tr><td>豆粕价格（2025 均价）</td><td class="num">2.96 元/kg</td><td class="num">2.36 元/kg</td><td class="num red">1.25×</td><td>资源禀赋型</td></tr>
+          <tr><td>人工成本（规模场）</td><td class="num">0.9–1.0 元/kg</td><td class="num">约 0.3 元/kg</td><td class="num red">约 3.2×</td><td>效率型</td></tr>
+          <tr><td>料肉比</td><td class="num">2.7–3.0</td><td class="num">2.55–2.71</td><td class="num">约 1.08×</td><td>效率型</td></tr>
+          <tr><td>行业平均 PSY</td><td class="num">24.03–24.5 头</td><td class="num">27.73 头</td><td class="num grn">0.87×</td><td>效率型（中国更低）</td></tr>
+          <tr><td>头部 PSY</td><td class="num">28–31 头</td><td class="num">前 10% 达 32.45 头</td><td class="num">约 0.9×</td><td>中国头部已接近</td></tr>
+          <tr><td>户均养殖规模</td><td class="num">基准</td><td class="num">约 52×</td><td class="num grn">—</td><td>结构性差距</td></tr>
+        </tbody>
+      </table>
+      <p class="src">来源：原料价格与 PSY 见新猪派（2026-10-14 发布）援引 2025 年美国数据；人工成本见猪好多网（2026-05）及申万宏源；料肉比见申万宏源与猪好多网；户均规模见华泰研报。</p>
+    </div>
+
+    <h3>B 类：效率型差距——可挖潜的部分</h3>
+    <ul>
+      <li><b>育繁效率</b>：中国行业平均 PSY 已从 2016 年的 17.56 头提升到 2025 年的 24–24.5 头，美国 2025 年为 27.73 头，差 3–4 头。但中国头部企业的 PSY（牧原 29+、神农约 31、巨星 31+）已经反超美国均值——<b>差距不在"最好的一批"，在"平均那一层"</b>。</li>
+      <li><b>育肥效率</b>：料肉比中国约 2.7–3.0，美国 2.55–2.71。美国饲料转化率从 1992 年的 383 磅/百磅降到 2020 年的 207 磅/百磅。</li>
+      <li><b>人工效率</b>：美国人力投入从 1992 年的 0.89 小时/百磅降到 2021 年的 0.12 小时/百磅（降幅约 87%），这是"机器换人"的直接结果，代价是折旧和其他费用更高。</li>
+    </ul>
+
+    <h3>量化一下：还能挖出多少</h3>
+    <div class="tabs">
+      <button class="on" data-t="c5" data-v="chart">看图</button>
+      <button data-t="c5" data-v="table">看表</button>
+    </div>
+    <div id="c5" class="chart"></div>
+    <div id="c5t" class="hide">
+      <table>
+        <thead><tr><th>挖潜路径</th><th class="num">弹性</th><th class="num">折合元/公斤</th></tr></thead>
+        <tbody>
+          <tr><td>PSY 从 24 提升至 27–28 头（仔猪端）</td><td class="num">仔猪成本降 40–50 元/头</td><td class="num grn">−0.32 ~ −0.40</td></tr>
+          <tr><td>料肉比每下降 0.1</td><td class="num">头均省 29–40 元</td><td class="num grn">−0.24 ~ −0.29</td></tr>
+          <tr><td>料肉比下降 0.2（累计）</td><td class="num">—</td><td class="num grn">−0.48 ~ −0.58</td></tr>
+          <tr><td>低蛋白日粮 / 精准饲喂</td><td class="num">豆粕用量已降至约 6.9%</td><td class="num">结构优化，弹性递减</td></tr>
+        </tbody>
+      </table>
+      <p class="src">来源：PSY 弹性与仔猪成本挖潜见申万宏源农业；料肉比弹性见华泰研报（饲料综合价 3.5 元/公斤时，料肉比每降 0.1，头均成本降约 40 元）与申万宏源（降 0.26–0.29 元/公斤）。两处弹性口径不同，已并列标注。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>四、把美国的猪运到中国：到岸成本算完，比国内还贵</h2>
+
+    <div class="warn">
+      <b>先纠正一个前提：中国不进口美国的商品活猪。</b>中国没有商品活猪的进口安排——活体跨境要先在美国农场接受 20 天现场检疫、走滚装船专舱（配独立动物舱、饲料补给、粪便处理、专职兽医随行），全程 12–15 天，还要承担应激掉重与疫病风险，经济上完全不成立。活体进口只发生在<b>种猪</b>层面（每年数万头级，因周期太长只能全货机空运，行业报价单头全程物流成本 1,200–1,800 元）。所以"美国生猪进口到国内"在实务上等于<b>"美国猪肉及副产品进口"</b>，本章以下全部按猪肉/副产品口径测算。
+    </div>
+
+    <h3>4.1 成本链条：从美国猪场到中国加工厂，中间加了六道价</h3>
+    <p>完整链条是：<b>美国养殖 → 屠宰分割与冷冻包装 → 港口装船（FOB）→ 跨太平洋冷藏海运＋保险（CIF）→ 关税 → 进口环节增值税 → 港杂／检验检疫／冷链仓储／内陆配送 → 中国加工厂</b>。每一道都加价，其中<b class="red">关税这一道最狠</b>。</p>
+
+    <div class="tabs">
+      <button class="on" data-t="c6" data-v="chart">看图</button>
+      <button data-t="c6" data-v="table">看表</button>
+    </div>
+    <div id="c6" class="chart"></div>
+    <div id="c6t" class="hide">
+      <table>
+        <thead><tr><th>环节</th><th class="num">累加成本（元/公斤）</th><th>依据 / 说明</th></tr></thead>
+        <tbody>
+          <tr><td>美国养殖成本（活重口径）</td><td class="num">9.77</td><td>ISU 2026-08：176.37 美元/头，汇率 7.1</td></tr>
+          <tr><td>＋ 屠宰分割、冷冻包装、美国内陆运费</td><td class="num">11.8 ~ 12.8</td><td>美国屠宰加工费约 0.3–0.4 美元/公斤胴体，折活重口径上浮（估算）</td></tr>
+          <tr><td>＝ <b>FOB 离岸价</b></td><td class="num">12.8 ~ 15.0</td><td>美国对华出口以副产品为主：杂碎 FOB 约 1,200–1,800 美元/吨（8.5–12.8 元/kg），精肉 2,000–2,500 美元/吨（14.2–17.8 元/kg）；高位受 2026 年美国猪价处于盈利周期高位支撑</td></tr>
+          <tr><td>＋ 冷藏海运与保险</td><td class="num">13.8 ~ 16.0</td><td>美西→中国 40 尺冷藏柜（载 27 吨）$3,800–4,500/TEU；洛杉矶→上海 20 尺冷柜 $2,100–2,400</td></tr>
+          <tr><td>＝ <b>CIF 到岸价</b></td><td class="num">约 13.0 ~ 16.0</td><td>交叉验证：海关 2026 上半年全部来源国猪产品进口均价 13.49 元/公斤（CIF 口径）</td></tr>
+          <tr><td>× 关税（美国来源，当前有效 47%）</td><td class="num">19.1 ~ 23.5</td><td>MFN 12% ＋ 232 报复 25% ＋ 互惠 10%；301 部分在排除期内暂免</td></tr>
+          <tr><td>× 进口环节增值税 9%</td><td class="num">20.8 ~ 25.6</td><td>农产品进口环节增值税 9%（非 13%，自媒体常写错）</td></tr>
+          <tr><td>＋ 港杂、检验检疫、冷链仓储、内陆配送、损耗</td><td class="num">22.1 ~ 27.9</td><td>检验检疫处理费约 800 元/吨；冷库与内陆运输、账期资金占用按行业经验估算</td></tr>
+          <tr><td><b>＝ 到达中国加工厂（美国货）</b></td><td class="num red">约 22 ~ 28</td><td>中枢约 25 元/公斤，比国产白条中枢（约 18.9）高约 6 元/公斤</td></tr>
+        </tbody>
+      </table>
+      <p class="src">注：括注"估算"的环节为行业经验值，非官方披露数据，已在表中标注。关税按 USMEF 给出的当前有效税率 47% 计算，若按 USDA 报告的 47%–85% 上限口径，结果会更高。<b>图 c6 中"养殖成本"节点：美国取 ISU 爱荷华典型自繁自养场、中国取全国行业平均，前者统计口径偏优、后者为全国均值，两者不完全对等，仅用于示意量级。</b>"分割肉出厂"节点：美国用 FOB 中值 13.9 元/公斤近似，中国为 12.7 ÷ 72% = 17.64 元/公斤。</p>
+    </div>
+
+    <h3>4.2 对照国产：统一到白条口径，进口的价格优势已经归零</h3>
+    <p>要跟养殖成本比，必须先把口径统一。<b>进口猪肉是胴体/分割肉口径，国内养殖成本是活重口径</b>，中间差一个屠宰率。按 72% 屠宰率折算：</p>
+    <table>
+      <thead><tr><th>环节</th><th class="num">国产（元/公斤）</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>中国行业平均养殖成本（活重）</td><td class="num blu">12.70</td><td>2026-06 行业监测</td></tr>
+        <tr><td>折白条（÷ 72% 屠宰率）</td><td class="num blu">17.64</td><td>该折算未扣副产品收益，可能略高于实际白条出厂价</td></tr>
+        <tr><td>＋ 屠宰加工费（分割、包装、冷链）</td><td class="num blu">18.6 ~ 19.1</td><td>约 100–150 元/头</td></tr>
+        <tr><td><b>国产白条到加工厂</b></td><td class="num blu">18.6 ~ 19.1</td><td>头部企业按 11.5 元/公斤算则约 17.0 ~ 17.5</td></tr>
+        <tr><td><b>美国猪肉到加工厂（当前 47% 关税）</b></td><td class="num red">22 ~ 28</td><td>见 4.1 测算</td></tr>
+        <tr><td><b>美国猪肉到加工厂（87% 关税情景）</b></td><td class="num red">28 ~ 35</td><td>301 排除若在 2026-12-31 后失效</td></tr>
+        <tr><td>美国猪肉到加工厂（回到 12% 关税情景）</td><td class="num">17 ~ 22</td><td>关税回到争端前水平，与国产白条重新正面竞争</td></tr>
+      </tbody>
+    </table>
+    <p><b class="red">结论：在 47% 关税的当前情形下，美国猪肉到岸完税成本已经高于国产白条成本约 3–9 元/公斤（中枢约 6 元），价格优势归零；若关税回到 87%，差额扩大到约 9–16 元/公斤，主流进口通道基本会被关闭。</b>这不是理论推演——2026 年 4 月国产白条价与进口冻猪肉价已经开始"倒挂"，直接后果是 2026 年 1–5 月猪肉进口量同比 <b>−29.92%</b>。</p>
+
+    <div class="tabs">
+      <button class="on" data-t="c8" data-v="chart">看图</button>
+      <button data-t="c8" data-v="table">看表</button>
+    </div>
+    <div id="c8" class="chart"></div>
+    <div id="c8t" class="hide">
+      <table>
+        <thead><tr><th>2026 年</th><th class="num">进口冷鲜冻猪肉 CIF 单价</th><th class="num">国产白条推算价</th><th class="num">国产 − 进口</th></tr></thead>
+        <tbody>
+          <tr><td>1 月</td><td class="num">13.90</td><td class="num">17.46</td><td class="num grn">+3.56</td></tr>
+          <tr><td>2 月</td><td class="num">13.23</td><td class="num">16.10</td><td class="num grn">+2.87</td></tr>
+          <tr><td>3 月</td><td class="num">13.55</td><td class="num">13.76</td><td class="num">+0.21</td></tr>
+          <tr><td>4 月</td><td class="num">13.52</td><td class="num">13.13</td><td class="num red">−0.39（倒挂）</td></tr>
+        </tbody>
+      </table>
+      <p class="src">进口单价来源：海关总署月度数据（经博亚和讯按税号统计），为 CIF 口径、未含关税与增值税。国产白条推算价 = 当月生猪均价 ÷ 0.72 屠宰率；生猪均价为 2026 年逐月商品猪销售均价（牧原销售简报口径：12.57 / 11.59 / 9.91 / 9.45 元/公斤）。该折算未扣副产品收益，属简化推算，与贸易商口径的"白条批发价"可能存在偏差。</p>
+    </div>
+
+    <h3>4.3 关税才是决定性变量：美国 47%，巴西只有 12%</h3>
+    <p>同样是卖猪肉给中国，不同来源国的税率差了两到七倍。这直接解释了为什么美国份额在缩水、而西班牙和巴西在填补缺口。</p>
+
+    <div class="tabs">
+      <button class="on" data-t="c7" data-v="chart">看图</button>
+      <button data-t="c7" data-v="table">看表</button>
+    </div>
+    <div id="c7" class="chart"></div>
+    <div id="c7t" class="hide">
+      <table>
+        <thead><tr><th>来源</th><th class="num">对华猪肉综合关税</th><th>构成</th></tr></thead>
+        <tbody>
+          <tr><td>巴西</td><td class="num grn">12%</td><td>仅 MFN。是唯一不受中国猪肉报复性关税影响的主要供应国</td></tr>
+          <tr><td>西班牙 / 丹麦 / 荷兰等欧盟</td><td class="num">16.9% ~ 31.8%</td><td>MFN 12% ＋ 反倾销税 4.9%–19.8%（2025-12-17 起，期限 5 年）</td></tr>
+          <tr><td>加拿大</td><td class="num">约 37%</td><td>MFN 12% ＋ 25% 报复性关税</td></tr>
+          <tr><td>美国（当前有效）</td><td class="num red">47%</td><td>MFN 12% ＋ 232 报复 25% ＋ 互惠 10%；301 排除期内暂免 301 部分</td></tr>
+          <tr><td>美国（301 排除失效后）</td><td class="num red">87%</td><td>再加 301 报复性关税（USDA 报告口径为 47%–85%）</td></tr>
+          <tr><td>美国 · 冷冻猪肉（USDA 报告口径）</td><td class="num red">82%（排除后 57%）</td><td>USDA《2026 中国畜禽及产品市场年度报告》，与 USMEF 口径存在分歧</td></tr>
+        </tbody>
+      </table>
+      <p class="src">来源：USMEF（2025-11 协议后有效税率 47%）、USDA《2026 中国畜禽及产品市场年度报告》（总关税 47%–85%）、商务部 2025 年第 80 号公告（欧盟猪肉反倾销终裁）。<b>两个机构口径不一致（47% vs 57%/82%/87%），本文并列呈现，不取单一值。</b></p>
+    </div>
+
+    <h3>4.4 那为什么进口既不消失、也不归零？</h3>
+    <ul>
+      <li><b class="blu">副产品是"负成本"生意。</b>美国人不吃猪蹄、猪耳、猪肚、猪肠，这些东西在美国本土要么做成宠物食品，要么花钱无害化处理（环保费＋处置费是净支出）。出口到中国等于把一项成本变成收入，所以即便面对 47%–87% 的关税，美国出口商仍能报价——因为它的机会成本接近零，甚至为负。USMEF 测算：若失去中国市场，美国每头猪损失 8–10 美元，全行业年损失 10.4–13 亿美元。中国占美国冻猪蹄出口的 <b>90% 以上</b>、冻猪舌的 <b>74%</b>、肠/膀胱/胃的 <b>51%</b>——这个结构说明，在副产品这一块，<b>议价权在中方</b>。</li>
+      <li><b class="blu">加工渠道的刚需与技术性依赖。</b>进口冻肉走的是另一条通路——不进菜场鲜肉柜台（国产热鲜肉"早上屠宰、中午上摊"的时效优势进口货打不进去），而是进入火腿肠、速冻水饺馅、午餐肉、连锁快餐中央厨房。这条通路需要标准化的规格、稳定的供应和低价格，恰好是冻品的强项。</li>
+      <li><b class="blu">结构性需求降幅远小于猪肉。</b>2026 上半年进口猪肉 38.19 万吨，同比 <b class="red">−28.99%</b>；而猪副产品进口 59.95 万吨，同比仅 <b>−1.66%</b>。美国在猪杂碎进口中占 25% 份额，稳居第一。</li>
+      <li><b>进口还是政策工具。</b>猪价高时放量平抑、猪价低时通过关税与反倾销"托底"——2026 年欧盟猪肉反倾销税延期至 2030 年 12 月，就是这一逻辑的体现。</li>
+    </ul>
+
+    <h3>4.5 最新变量：2026 年 10 月，关税出现松动迹象</h3>
+    <div class="note">
+      <p><b>这是本报告时效性最强的一段。</b>2026 年 9–10 月，中美在新成立的"美中贸易委员会"（U.S.-China Board of Trade）框架下，同意把部分非敏感商品单独划分处理，<b>美国猪肉（含猪杂碎）与牛肉被列入"考虑给予更优惠待遇"的产品清单</b>。美中贸易委员会下属的技术农业工作组定于 2026 年底前开会，讨论解除工厂暂停、统一检测标准与关税调整。</p>
+      <p>对成本链条的含义很直接：<b>关税每下调 10 个百分点，美国猪肉到岸成本下降约 1.3–1.7 元/公斤</b>（以 CIF 13–16 元/公斤为基数）。若美国猪肉关税从 47% 回到争端前的 12% 左右，到岸成本可降至约 17–22 元/公斤——重新回到与国产白条正面竞争的位置。反之，若 301 排除在 2026 年 12 月 31 日到期后失效、税率升至 87%，则进口通道基本关闭。</p>
+      <p><b>另一个需要盯住的时间点：贸易休战延长至 2027 年 1 月 10 日，以及双方 300 亿美元对等降税安排的清单细节。</b>这两项决定了 2027 年美国猪肉对华出口是恢复还是继续萎缩。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>五、历史脉络：差距是怎么形成，又怎么收窄的</h2>
+    <table>
+      <thead><tr><th>时期</th><th>关键事实</th><th>判断</th></tr></thead>
+      <tbody>
+        <tr><td>2000–2021</td><td>中国生猪生产成本从 5.60 元/千克升至 17.62 元/千克；美国稳定在 8–10 元/千克</td><td class="red">2007 年起中美成本优势发生翻转，差距逐步拉大；中国成本上升对差距扩大的贡献份额达 79.63%</td></tr>
+        <tr><td>2009–2019</td><td>美国平均成本约 11.21 元/公斤，领先中国行业平均 2.9 元/公斤、领先中国规模养殖约 2.1 元/公斤</td><td>差距主要来自饲料（2.3）与人工（1.8）</td></tr>
+        <tr><td>2022</td><td>中国行业平均完成成本约 17–18 元/公斤（历史高位）</td><td class="red">差距处于峰值区间</td></tr>
+        <tr><td>2023</td><td>中国行业平均约 15.58 元/公斤；美国成本冲至 5.67 元/斤（近 20 年新高）</td><td>两边同步冲高</td></tr>
+        <tr><td>2024–2025</td><td>中国降至 14–15 → 13–14 元/公斤；美国回落至 4.92 元/斤</td><td class="grn">差距开始收敛</td></tr>
+        <tr><td>2026</td><td>中国行业平均约 12.7 元/公斤，头部 11.5；美国典型场 9.77 元/公斤</td><td class="grn">差距约 2.9 元/公斤，中美头部差收窄至约 2 元/公斤</td></tr>
+      </tbody>
+    </table>
+    <p class="src">来源：中国农业科学院《中国生猪生产成本变动及动因分解——基于中美比较》（2000–2021 数据）；华泰研报（2009–2019）；申万宏源农业（2022–2025）；新猪派（2023–2025 美国）；ISU（2026）。</p>
+
+    <p>美国自己也走过一遍这条路：养殖场户从 1982 年的超 30 万家减到 2022 年的约 6 万家（"减种群不减肉"），育肥猪实际成本从 1992 年的 146.00 美元/百磅降到 2021 年的 95.45 美元/百磅（降幅 34.62%），其中人工成本降 71.32%、饲料成本降 46.65%、仔猪成本降约 45%。<b>关键信息是：2006 年后美国实际成本就基本不再下降了</b>，稳定在 70–80 美元/百磅区间波动——规模化红利是一次性的，吃完就没有了。</p>
+    <p>中国现在正处在美国 1990 年代的位置：规模化率已接近 70%，前 20 强市占率从 2018 年前的不足 10% 升至 2025 年的 36%。<b>这意味着中国未来 5 年的降本斜率，大概率会像美国 2006 年后一样放缓。</b></p>
+  </div>
+
+  <div class="card">
+    <h2>六、同一时点，两国养殖户的日子完全不同</h2>
+    <table>
+      <thead><tr><th>对比项</th><th>中国（2026-10 上旬）</th><th>美国（2026-08）</th></tr></thead>
+      <tbody>
+        <tr><td>售价</td><td>全国均价 10.13 元/公斤（10-08，创 8 年新低）</td><td>94.03 美元/百磅（约合 14.7 元/公斤胴体口径）</td></tr>
+        <tr><td>成本线</td><td>行业平均 12.7；头部 11.5；散户 13–14.5</td><td>盈亏平衡售价 87.10 美元/百磅</td></tr>
+        <tr><td>头均损益</td><td class="red">头部亏约 100–150 元；散户亏 300–500 元；全行业连续亏损超 13 个月</td><td class="grn">头均盈利 20.63 美元（约 146 元），连续第 29 个月盈利</td></tr>
+        <tr><td>2026 年内表现</td><td>Q1 19 家上市猪企 18 家亏损，合计超 76 亿元</td><td>1–8 月头均盈利均值 19.52 美元；7 月达 27.21 美元为年内最高</td></tr>
+      </tbody>
+    </table>
+    <p class="src">来源：中国 10-08 均价与头均亏损见新浪新闻（2026-10-09）、广西扬翔集团及央视网报道综合；美国数据见 ISU 月度估算（经 Meatingplace 的 Daily Livestock Report 转引）。中美价格口径不同（中国为活重出栏价，美国为胴体基准价），<b>不可直接相减</b>，仅示意周期位置差异。</p>
+    <p><b>这组对照的含义</b>：美国养殖端正处在 29 个月的持续盈利期，而中国处在连续 13 个月的深度亏损期。但美国的成本也在反弹（饲料创年内新高、利息成本飙升），且 ISU 判断若 10 月、12 月合约维持在 80 与 70 美元/百磅附近，<b>年内美国自繁自养可能重新转亏</b>。换句话说，中美两边的周期位置在 2026 年末可能出现阶段性收敛。</p>
+  </div>
+
+  <div class="card">
+    <h2>七、反向声音：四个容易被忽略的修正项</h2>
+    <div class="warn">
+      <p><b>修正一：12 元/公斤可能是阶段性低点，不是新常态。</b>中国成本中枢的下移，一半靠效率提升、一半靠原料价格低位红利。申万宏源明确指出"随着原料价格上行与效率提升速率边际放缓，成本优化的速度放缓或是不争的事实"。若玉米、豆粕重回升势，仅饲料项就能推高完全成本 0.5–1 元/公斤（极端天气情景下 2027 年 3 月可达约 12.25 元/公斤）。<b>把当前成本当永久锚点去推算长期盈利，会系统性高估。</b></p>
+      <p><b>修正二：头部成本 ≠ 行业成本。</b>市场常拿牧原 11.5 元/公斤说"中国成本已追平美国"，但 11.5 是十几家头部公司的水平，行业平均在 12.7、散户在 13.2。用头部代表全国，等于用深圳人均 GDP 代表中国。券商自己也在提示："不能把头部成本当成全行业标准"。</p>
+      <p><b>修正三：效率提升可能被"减母不减肉"抵消。</b>当前 MSY 稳定在 22–24 头，有机构测算满足全国需求理论上只需约 3485 万头能繁母猪（当前约 3780 万头）。<b>效率提升会让同样数量的母猪产出更多猪肉，从而拖慢产能去化、延长猪价磨底</b>——成本下降对单个企业是好事，对行业整体却可能通过延长亏损周期来消化。</p>
+      <p><b>修正四：进口不是洪水猛兽，且当前正在自动退潮。</b>常被忽略的两个事实：一是量级，2016–2023 年进口量占国内猪肉产量的比例长期维持在 <b>2%–4%</b>，进口从来不是国内猪价的定价者，而是"削峰填谷"的调节器；二是结构，进口的主力是<b>副产品</b>（2026 上半年 59.95 万吨 vs 猪肉 38.19 万吨），而这些品类国产供应本来就存在屠宰与加工环节的结构性短板。<b>当前真正值得关注的不是"进口冲击"，而是进口同比降三成之后——一旦国内猪价反弹，进口窗口重新打开，会以多快的速度回补</b>（历史上猪价上涨必然引发进口激增）。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>八、最该跟踪的六个变量</h2>
+    <ol>
+      <li><b>中国行业平均完全成本是否跌破 12 元/公斤并站稳</b>——这是判断"降本是否可持续"的核心。若长期停在 12–12.7 区间不破 12，说明效率红利进入平台期。</li>
+      <li><b>中国头部企业的 PSY 与料肉比披露值</b>——这两项决定效率型挖潜的剩余空间。PSY 接近 30、料肉比接近 2.6 时，可挖潜空间基本用尽。</li>
+      <li><b>美国 ISU 月度成本与盈亏平衡价</b>——2026 年 8 月为 176.37 美元/头、盈亏平衡 87.10 美元/百磅。若 2026Q4 美国重新转亏，中美成本差会因美方成本上行而进一步收窄。</li>
+      <li><b>玉米、豆粕价格与中美价差的绝对值</b>——资源型差距的大小随粮价同向放大或收缩。粮价上行期中美成本差会扩大，下行期会收窄，这会让"中国降本"看起来时快时慢。</li>
+      <li><b>美国猪肉对华关税的两个时间点</b>——① 301 关税排除是否在 <b>2026-12-31</b> 后延续（不延续则税率从 47% 跳升至 87%，进口通道关闭）；② 美中贸易委员会技术农业工作组的降税清单能否落地（猪肉与猪杂碎已被列入"考虑给予更优惠待遇"清单）。关税每降 10 个百分点，到岸成本降约 1.3–1.7 元/公斤。</li>
+      <li><b>进口量与进口单价的月度变化</b>——2026 上半年进口单价 13.49 元/公斤（同比 −10.73%），1–5 月猪肉进口量同比 −29.92%。若进口单价与国产白条的"倒挂"持续，进口会继续退潮；反之，价差一旦重新打开，进口会快速回补，对国内猪价形成二次压制。</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>口径与数据缺口声明</h2>
+    <ul>
+      <li><b>汇率</b>：全文按 1 美元 = 7.1 元人民币折算，系本文假设（2026 年 7 月区间约 7.1–7.2）。若汇率变动，以人民币计价的中美差距会同向变动。</li>
+      <li><b>"完全成本"三口径不可混用</b>：中国上市公司口径（约 11.5）、发改委全要素口径（16.43，2024）、美国 ISU 活动成本口径（9.77）。本文分别标注，不做跨口径直接相减。</li>
+      <li><b>美国分项结构</b>：近年（2026）只取得饲料与非饲料两分项（ISU）。更细的分项拆解（饲料/仔畜/人工/防疫/折旧）最近可得的完整数据为 2009–2019 年区间，文中已标注年份。</li>
+      <li><b>数据缺口</b>：① 未取得 USDA ERS "全经济成本调查"的最新分项美元/公斤原始值，仅通过第三方平台（TESEO/CLAL）间接引用；② 美国 2024 年成本为按同比 −2.48% 反推值，非直接披露值；③ 中国 2026 年 7 月后的行业平均完全成本无公开监测值，本文以 2026-06 数据为最新锚点。</li>
+      <li><b>进口成本为测算模型，不是官方数字</b>：第四章的到岸成本链条中，"屠宰分割与冷冻包装""港杂、检验检疫、冷链仓储、内陆配送、损耗"两项为行业经验估算值，已在表中标注；FOB 价、海运运费、关税、增值税、CIF 锚点均有来源。请把它当作"量级测算"而非精确成本单。</li>
+      <li><b>进口单价口径</b>：海关统计的进口单价为 CIF 口径（到岸价，含运费保险，<b>不含</b>关税与进口环节增值税）；国产白条价在本文为"生猪均价 ÷ 72% 屠宰率"的简化推算，未扣副产品收益，可能与贸易商口径的白条批发价存在偏差。两者相减得到的"价差"因此带有口径误差。</li>
+      <li><b>关税口径存在机构分歧</b>：USMEF 称 2025-11 协议后美国猪肉对华有效税率为 47%，USDA《2026 年度报告》则给出 47%–85% 的区间、冻猪肉 82%、冻猪杂碎 87%、301 排除后 57%。本文并列呈现，不取单一值。关税政策时点敏感，引用前请核对最新公告。</li>
+      <li><b>来源分级</b>：交易所公告 / 发改委 / 海关总署 / ISU / USDA 等为一手；券商研报（申万宏源、华泰）与行业媒体（新猪派、中国养殖网、猪好多网、博亚和讯、卓创资讯）为二手，表述为"某报告称"，需核实原文；自媒体关于"美国猪肉 4 元/斤"的说法经核对为<b>美国港口离岸裸价</b>（且对应的是最低价杂碎品类），不含海运、关税、增值税与冷链分销，不可等同于到岸成本。</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>来源清单</h2>
+    <ol class="refs">
+      <li>申万宏源农业《他山之石：从海外经验看中国生猪养殖成本未来趋势》（第三方研报平台转载，需核实原文）<a href="https://www.fxbaogao.com/detail/5708485" target="_blank" rel="noopener">链接</a></li>
+      <li>新浪财经《生猪养殖行业新周期系列深度之三：以美为石 攻中国成本之玉》（华泰研究，2026）<a href="https://stock.finance.sina.com.cn/stock/view/paper.php?reportid=843910260232" target="_blank" rel="noopener">链接</a></li>
+      <li>新猪派／网易《肉猪成本 4.92 元/斤，头均饲料费用 611 元！2025 年美国平均 PSY 为 27.73》（2026-10-14）<a href="https://www.163.com/dy/article/L96EAJ8A0519EHE9.html" target="_blank" rel="noopener">链接</a></li>
+      <li>中国养殖网《猪业｜全国平均成本结构（2024 年，发改委数据）》（2026）<a href="https://www.chinabreed.com/content/details_911_38853.html" target="_blank" rel="noopener">链接</a></li>
+      <li>中国报告大厅《2026 年中国生猪养殖成本结构分析：饲料占生产成本比重超 56%》<a href="https://m.chinabgao.com/info/1300578.html" target="_blank" rel="noopener">链接</a></li>
+      <li>南阳市农业农村局转载《养殖企业成本改善的空间和难点在哪?》（含 2009–2019 中美分项拆解）<a href="https://nyj.nanyang.gov.cn/2022/01-24/74659.html" target="_blank" rel="noopener">链接</a></li>
+      <li>中国农业科学院《中国生猪生产成本变动及动因分解——基于中美比较》（2000–2021）<a href="https://caas.agriir.cn/resources/detail/1/ad749032-48a9-4596-83e8-767cbff14aee.html" target="_blank" rel="noopener">链接</a></li>
+      <li>Meatingplace / Daily Livestock Report（爱荷华州立大学 2026 年 8 月自繁自养成本与回报）<a href="https://meatingplace.com/daily-livestock-report-farrow-to-finish-farms-on-29-month-profitability-run/" target="_blank" rel="noopener">链接</a></li>
+      <li>National Hog Farmer（ISU 2026 年 5 月成本 64.04 美元/百磅活重）<a href="https://www.nationalhogfarmer.com/market-news/june-hogs-and-pigs-expectations" target="_blank" rel="noopener">链接</a></li>
+      <li>Decision Innovation Solutions《Impact of Corn, Soybean Meal, and DDGs on Hog Feed Costs》<a href="https://www.decision-innovation.com/news/impact-of-corn-soybean-meal-and-ddgs-on-hog-feed-costs" target="_blank" rel="noopener">链接</a></li>
+      <li>TESEO / CLAL《Costs and Income of U.S. Swine Farms》（USDA ERS 数据处理）<a href="https://teseo.clal.it/en/index.php?section=ricavi_usa_suini" target="_blank" rel="noopener">链接</a></li>
+      <li>雪球《美国活猪养殖成本约 9.5–9.7/公斤活重》（非一手，需核实）<a href="https://xueqiu.com/1785441490/402520213" target="_blank" rel="noopener">链接</a></li>
+      <li>正大猪博士《2026 年下半年肥猪价格走势分析报告》<a href="https://www.cpcti.com/hangqing/161129.html" target="_blank" rel="noopener">链接</a></li>
+      <li>饲料市场信息网《13 家猪企最新成本大比拼》<a href="https://www.chinafeedm.com/h-nd-32508.html" target="_blank" rel="noopener">链接</a></li>
+      <li>新浪新闻《新鲜猪肉价格见底了吗?》（2026-09，含分主体成本线）<a href="https://k.sina.com.cn/article_7879776549_1d5abd92506801j5za.html" target="_blank" rel="noopener">链接</a></li>
+      <li>新华网《猪肉卖出"姜蒜价" 产业链期待突围》（2026-03，含山东自繁自育盈亏成本线 13.39 元/公斤）<a href="https://app.xinhuanet.com/news/article.html?articleId=20260331cf71703560564fa7883348255e47d259" target="_blank" rel="noopener">链接</a></li>
+      <li>猪好多网《同样养猪，为啥你亏 400、别人还能赚?核心就在 6 大成本里》（2026-05）<a href="https://m.yangzhu360.com/jisuzl/20260506/901388.html" target="_blank" rel="noopener">链接</a></li>
+      <li>猪 e 网《从"拼规模"到"拼市场"：养猪赚钱的逻辑变了》（2026-09-15）<a href="https://cj.zhue.com.cn/zhushixingqing/2026/0915/405010.html" target="_blank" rel="noopener">链接</a></li>
+      <li>USDA《2026 中国畜禽及产品市场年度报告》（美国猪肉对华总关税 47%–85%，经第三方平台转引，需核实原文）<a href="https://www.sgpjbg.com/labelsyh/zhongguozhuroujinkouguanshuizhengce/1/7123268.html" target="_blank" rel="noopener">链接</a></li>
+      <li>USDA FAS《2026 中国畜禽及产品半年度报告》（中美畜牧贸易政策格局，关税三层结构）<a href="https://www.sgpjbg.com/labels/zhongmeixumumaoyizhengcegeju/1/7097643.html" target="_blank" rel="noopener">链接</a></li>
+      <li>USMEF《The Importance of the China Market》（美国猪肉对华有效税率 47%、杂碎出口依赖度）<a href="https://teamlinq.usmef.org/asset/files/784E763A-6547-43E1-9092-89E7C0A3666F" target="_blank" rel="noopener">链接</a></li>
+      <li>Meat Institute 致 USTR 的 2026 年贸易壁垒评论意见（关税情景与产业损失测算）<a href="https://www.meatinstitute.org/sites/default/files/documents/US%20meat%20and%20poultry%20trade%20china.pdf" target="_blank" rel="noopener">链接</a></li>
+      <li>博亚和讯《2026 年上半年猪肉产品进口同比下降 14.8%》（海关数据，新浪财经转载）<a href="https://finance.sina.com.cn/wm/2026-07-23/doc-iniiufvk4557765.shtml" target="_blank" rel="noopener">链接</a></li>
+      <li>博亚和讯《1-2 月猪肉进口量同比下降 19.4%》（含月度进口单价与白条价差，同花顺转载）<a href="https://goodsfu.10jqka.com.cn/20260320/c675445855.shtml" target="_blank" rel="noopener">链接</a></li>
+      <li>博亚和讯《2026 年 4 月猪肉产品进口数据》（冷鲜冻猪肉进口单价 13.52 元/公斤，新浪财经转载）<a href="https://finance.sina.com.cn/wm/2026-05-21/doc-inhysnxi8146766.shtml" target="_blank" rel="noopener">链接</a></li>
+      <li>猪好多网《2026 上半年进口猪肉价格持续下探，港口库存高企》（卓创资讯进口分割品成交价）<a href="https://m.yangzhu360.com/dianping/20260710/904260.html" target="_blank" rel="noopener">链接</a></li>
+      <li>冷链多多《1-4 月猪肉进口降 15.2%》（海关总署数据，分国别与品类结构）<a href="https://www.lldoodoo.com/article-3636.html" target="_blank" rel="noopener">链接</a></li>
+      <li>对外经济贸易大学《中国畜禽肉产品贸易月度监测报告（2026 年 1-4 月）》（猪肉与猪杂碎分国别进口量）<a href="https://delab.uibe.edu.cn/docs/2026-06/986b1ef1d8954659af090bd6fbfd4925.pdf" target="_blank" rel="noopener">链接</a></li>
+      <li>肉类工业 / USMEF《中美贸易谈判释放积极信号，美国猪肉牛肉对华准入有望迎来转机》（2026-10）<a href="http://www.china-meat.cn/HYDT/79883.jhtml" target="_blank" rel="noopener">链接</a></li>
+      <li>搜狐《300 亿降税落定、休战延至明年 1 月：美国农产品"大举入华"，养殖户的账怎么算?》（2026-09）<a href="https://www.sohu.com/a/1081305719_122995537" target="_blank" rel="noopener">链接</a></li>
+      <li>航逸国际物流《2026 美国把猪运到中国怎么运：跨境冷链／活畜物流全链路指南》（商业机构内容，物流成本需核实）<a href="https://www.52jpg.com/global-lanes/2026mgbzydzgzmykjllhcwqllbkzn.html" target="_blank" rel="noopener">链接</a></li>
+      <li>大数跨境《美国猪肉 FOB 价格与出口到岸成本解析》（<b>口径存疑</b>：文中将猪肉最惠国税率记为 9%、增值税记为 13%，与现行税则不符，仅作参考不作采信）<a href="https://m.10100.com/encyclopedia/explain/48557890" target="_blank" rel="noopener">链接</a></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="disclaimer">
+      <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  // ---------- c1 : 成本水平对照 ----------
+  (function () {
+    var el = document.getElementById('c1');
+    if (!el || typeof echarts === 'undefined') { return; }
+    var chart = echarts.init(el);
+    var names = [
+      '美国·典型自繁自养场(2026-08)',
+      '中国·头部标杆 牧原(2026-09)',
+      '中国·规模场500头以上(2026-06)',
+      '中国·行业平均(2026-06)',
+      '中国·散户500头以下(2026-06)',
+      '中国·发改委全成本口径(2024)'
+    ];
+    var vals = [9.77, 11.5, 12.5, 12.7, 13.2, 16.43];
+    var cols = ['#c9762f', '#3b74b8', '#3b74b8', '#3b74b8', '#3b74b8', '#8a94a6'];
+    chart.setOption({
+      grid: { left: 220, right: 80, top: 26, bottom: 46 },
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: function (v) { return v + ' 元/公斤'; } },
+      xAxis: {
+        type: 'value', max: 18,
+        name: '元/公斤（活重口径）', nameLocation: 'middle', nameGap: 30,
+        nameTextStyle: { color: '#78808e', fontSize: 12 },
+        axisLabel: { color: '#78808e', fontSize: 12 },
+        splitLine: { lineStyle: { color: '#eef1f5' } }
+      },
+      yAxis: {
+        type: 'category', data: names, inverse: true,
+        axisLine: { lineStyle: { color: '#c9ced6' } },
+        axisTick: { show: false },
+        axisLabel: { color: '#4b5563', fontSize: 12 }
+      },
+      series: [{
+        type: 'bar', barWidth: '54%',
+        data: vals.map(function (v, i) { return { value: v, itemStyle: { color: cols[i], borderRadius: [0, 4, 4, 0] } }; }),
+        label: { show: true, position: 'right', formatter: '{c}', color: '#4b5563', fontSize: 12, fontWeight: 'bold' },
+        markLine: {
+          silent: true, symbol: 'none',
+          lineStyle: { color: '#c9762f', type: 'dashed' },
+          data: [{ xAxis: 9.77, label: { formatter: '美国典型场 9.77', color: '#a05f22', fontSize: 11, position: 'insideStartTop' } }]
+        }
+      }]
+    });
+    window.addEventListener('resize', function () { chart.resize(); });
+  })();
+
+  // ---------- c2 : 成本差距演变 ----------
+  (function () {
+    var el = document.getElementById('c2');
+    if (!el || typeof echarts === 'undefined') { return; }
+    var chart = echarts.init(el);
+    var years = ['2023', '2024', '2025', '2026'];
+    var cn = [15.58, 14.5, 13.5, 12.7];
+    var us = [11.34, 10.09, 9.84, 9.77];
+    var gap = [4.24, 4.41, 3.66, 2.93];
+    chart.setOption({
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+      legend: { data: ['中国·行业完全成本', '美国·养殖成本', '成本差'], top: 0 },
+      grid: { left: 60, right: 60, top: 46, bottom: 40 },
+      xAxis: {
+        type: 'category', data: years,
+        axisLine: { lineStyle: { color: '#c9ced6' } },
+        axisTick: { show: false },
+        axisLabel: { color: '#4b5563', fontSize: 12 }
+      },
+      yAxis: [
+        {
+          type: 'value', name: '元/公斤', min: 6, max: 18,
+          nameTextStyle: { color: '#78808e', fontSize: 12 },
+          axisLabel: { color: '#78808e', fontSize: 12 },
+          splitLine: { lineStyle: { color: '#eef1f5' } }
+        },
+        {
+          type: 'value', name: '成本差(元/公斤)', min: 0, max: 8,
+          nameTextStyle: { color: '#78808e', fontSize: 12 },
+          axisLabel: { color: '#78808e', fontSize: 12 },
+          splitLine: { show: false }
+        }
+      ],
+      series: [
+        { name: '中国·行业完全成本', type: 'bar', barWidth: '26%', itemStyle: { color: '#3b74b8', borderRadius: [4, 4, 0, 0] }, data: cn },
+        { name: '美国·养殖成本', type: 'bar', barWidth: '26%', itemStyle: { color: '#c9762f', borderRadius: [4, 4, 0, 0] }, data: us },
+        { name: '成本差', type: 'line', yAxisIndex: 1, symbolSize: 8, lineStyle: { color: '#c9463c', width: 2 }, itemStyle: { color: '#c9463c' }, label: { show: true, formatter: '{c}', color: '#c9463c', fontSize: 11 }, data: gap }
+      ]
+    });
+    window.addEventListener('resize', function () { chart.resize(); });
+  })();
+
+  // ---------- c3 : 成本结构对照 ----------
+  (function () {
+    var el = document.getElementById('c3');
+    if (!el || typeof echarts === 'undefined') { return; }
+    var chart = echarts.init(el);
+    chart.setOption({
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: function (v) { return v + ' 元/公斤'; } },
+      legend: { data: ['美国（2009-2019 均值）', '中国行业平均（2009-2019 均值）'], top: 0 },
+      grid: { left: 60, right: 30, top: 46, bottom: 40 },
+      xAxis: {
+        type: 'category',
+        data: ['饲料', '仔畜(仔猪)', '人工', '折旧', '防疫', '其他费用'],
+        axisLine: { lineStyle: { color: '#c9ced6' } },
+        axisTick: { show: false },
+        axisLabel: { color: '#4b5563', fontSize: 12 }
+      },
+      yAxis: {
+        type: 'value', name: '元/公斤',
+        nameTextStyle: { color: '#78808e', fontSize: 12 },
+        axisLabel: { color: '#78808e', fontSize: 12 },
+        splitLine: { lineStyle: { color: '#eef1f5' } }
+      },
+      series: [
+        {
+          name: '美国（2009-2019 均值）', type: 'bar', barWidth: '30%',
+          itemStyle: { color: '#c9762f', borderRadius: [4, 4, 0, 0] },
+          label: { show: true, position: 'top', formatter: '{c}', color: '#a05f22', fontSize: 11 },
+          data: [4.9, 3.31, 0.6, 1.32, 0.3, 0.73]
+        },
+        {
+          name: '中国行业平均（2009-2019 均值）', type: 'bar', barWidth: '30%',
+          itemStyle: { color: '#3b74b8', borderRadius: [4, 4, 0, 0] },
+          label: { show: true, position: 'top', formatter: '{c}', color: '#2f6bb0', fontSize: 11 },
+          data: [7.2, 3.91, 2.4, 1.24, 0.3, 0.54]
+        }
+      ]
+    });
+    window.addEventListener('resize', function () { chart.resize(); });
+  })();
+
+  // ---------- c4 : 关键指标相对倍数 ----------
+  (function () {
+    var el = document.getElementById('c4');
+    if (!el || typeof echarts === 'undefined') { return; }
+    var chart = echarts.init(el);
+    var names = [
+      '人工成本（中国/美国）',
+      '玉米价格（中国/美国）',
+      '豆粕价格（中国/美国）',
+      '料肉比（中国/美国）',
+      '行业平均 PSY（中国/美国）'
+    ];
+    var vals = [3.2, 2.04, 1.25, 1.08, 0.87];
+    var cols = ['#c9463c', '#c9762f', '#d9a24a', '#5b8fc0', '#3f8f7f'];
+    chart.setOption({
+      grid: { left: 200, right: 90, top: 26, bottom: 46 },
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: function (v) { return v + ' 倍'; } },
+      xAxis: {
+        type: 'value', max: 3.6,
+        name: '中国 ÷ 美国（1.0 为持平）', nameLocation: 'middle', nameGap: 30,
+        nameTextStyle: { color: '#78808e', fontSize: 12 },
+        axisLabel: { color: '#78808e', fontSize: 12, formatter: '{value}×' },
+        splitLine: { lineStyle: { color: '#eef1f5' } }
+      },
+      yAxis: {
+        type: 'category', data: names, inverse: true,
+        axisLine: { lineStyle: { color: '#c9ced6' } },
+        axisTick: { show: false },
+        axisLabel: { color: '#4b5563', fontSize: 12 }
+      },
+      series: [{
+        type: 'bar', barWidth: '52%',
+        data: vals.map(function (v, i) { return { value: v, itemStyle: { color: cols[i], borderRadius: [0, 4, 4, 0] } }; }),
+        label: { show: true, position: 'right', formatter: '{c}×', color: '#4b5563', fontSize: 12, fontWeight: 'bold' },
+        markLine: {
+          silent: true, symbol: 'none',
+          lineStyle: { color: '#b9bfc9', type: 'dashed' },
+          data: [{ xAxis: 1, label: { formatter: '持平线 1.0×', color: '#8a919e', fontSize: 11, position: 'insideEndTop' } }]
+        }
+      }]
+    });
+    window.addEventListener('resize', function () { chart.resize(); });
+  })();
+
+  // ---------- c5 : 中国降本弹性 ----------
+  (function () {
+    var el = document.getElementById('c5');
+    if (!el || typeof echarts === 'undefined') { return; }
+    var chart = echarts.init(el);
+    var names = ['PSY 24 → 27-28 头（仔猪端）', '料肉比每下降 0.1', '料肉比累计下降 0.2'];
+    // 区间条：用堆叠实现 [低值, 高值-低值]
+    var lo = [-0.40, -0.29, -0.58];
+    var hi = [-0.32, -0.24, -0.48];
+    var base = lo.map(function (v) { return Math.abs(v); });
+    var span = lo.map(function (v, i) { return Math.abs(v) - Math.abs(hi[i]); });
+    chart.setOption({
+      tooltip: {
+        trigger: 'axis', axisPointer: { type: 'shadow' },
+        formatter: function (p) {
+          var i = p[0].dataIndex;
+          return names[i] + '<br/>可降本区间：' + lo[i].toFixed(2) + ' ~ ' + hi[i].toFixed(2) + ' 元/公斤';
+        }
+      },
+      grid: { left: 210, right: 90, top: 26, bottom: 46 },
+      xAxis: {
+        type: 'value', max: 0.7,
+        name: '每公斤成本可下降幅度', nameLocation: 'middle', nameGap: 30,
+        nameTextStyle: { color: '#78808e', fontSize: 12 },
+        axisLabel: { color: '#78808e', fontSize: 12, formatter: '{value}' },
+        splitLine: { lineStyle: { color: '#eef1f5' } }
+      },
+      yAxis: {
+        type: 'category', data: names, inverse: true,
+        axisLine: { lineStyle: { color: '#c9ced6' } },
+        axisTick: { show: false },
+        axisLabel: { color: '#4b5563', fontSize: 12 }
+      },
+      series: [{
+        type: 'bar', stack: 'g', barWidth: '46%', silent: true,
+        itemStyle: { color: 'rgba(0,0,0,0)' },
+        data: span.map(function (v, i) { return { value: Math.abs(hi[i]) }; })
+      }, {
+        type: 'bar', stack: 'g', barWidth: '46%',
+        itemStyle: { color: '#3f8f7f', borderRadius: [0, 4, 4, 0] },
+        data: span.map(function (v, i) { return { value: v }; }),
+        label: {
+          show: true, position: 'right', color: '#2f6b60', fontSize: 11, fontWeight: 'bold',
+          formatter: function (p) { var i = p.dataIndex; return lo[i].toFixed(2) + ' ~ ' + hi[i].toFixed(2); }
+        }
+      }]
+    });
+    window.addEventListener('resize', function () { chart.resize(); });
+  })();
+
+  // ---------- c6 : 两条成本链对比 ----------
+  (function () {
+    var el = document.getElementById('c6');
+    if (!el || typeof echarts === 'undefined') { return; }
+    var chart = echarts.init(el);
+    chart.setOption({
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: function (v) { return v + ' 元/公斤'; } },
+      legend: { data: ['美国猪肉（进口链）', '中国自产（国产链）'], top: 0 },
+      grid: { left: 70, right: 30, top: 52, bottom: 52 },
+      xAxis: {
+        type: 'category',
+        data: ['养殖成本\n(活重口径)', '分割肉出厂\n(胴体口径)', '到中国加工厂\n(完税+冷链)'],
+        axisLine: { lineStyle: { color: '#c9ced6' } },
+        axisTick: { show: false },
+        axisLabel: { color: '#4b5563', fontSize: 12, lineHeight: 16 }
+      },
+      yAxis: {
+        type: 'value', name: '元/公斤', max: 30,
+        nameTextStyle: { color: '#78808e', fontSize: 12 },
+        axisLabel: { color: '#78808e', fontSize: 12 },
+        splitLine: { lineStyle: { color: '#eef1f5' } }
+      },
+      series: [
+        {
+          name: '美国猪肉（进口链）', type: 'bar', barWidth: '28%',
+          itemStyle: { color: '#c9762f', borderRadius: [4, 4, 0, 0] },
+          label: { show: true, position: 'top', formatter: '{c}', color: '#a05f22', fontSize: 11, fontWeight: 'bold' },
+          data: [9.77, 13.9, 25.0]
+        },
+        {
+          name: '中国自产（国产链）', type: 'bar', barWidth: '28%',
+          itemStyle: { color: '#3b74b8', borderRadius: [4, 4, 0, 0] },
+          label: { show: true, position: 'top', formatter: '{c}', color: '#2f6bb0', fontSize: 11, fontWeight: 'bold' },
+          data: [12.7, 17.64, 18.9]
+        }
+      ]
+    });
+    window.addEventListener('resize', function () { chart.resize(); });
+  })();
+
+  // ---------- c7 : 各来源国对华猪肉关税 ----------
+  (function () {
+    var el = document.getElementById('c7');
+    if (!el || typeof echarts === 'undefined') { return; }
+    var chart = echarts.init(el);
+    var names = [
+      '巴西（仅 MFN）',
+      '欧盟·下限（MFN＋反倾销 4.9%）',
+      '欧盟·上限（MFN＋反倾销 19.8%）',
+      '加拿大（MFN＋25% 报复）',
+      '美国·当前有效（301 排除期内）',
+      '美国·冻猪肉（USDA 报告口径）',
+      '美国·301 排除失效后'
+    ];
+    var vals = [12, 16.9, 31.8, 37, 47, 82, 87];
+    var cols = ['#3f8f7f', '#8fb3d4', '#5b8fc0', '#8fa3b8', '#d9793f', '#c9762f', '#c9463c'];
+    chart.setOption({
+      grid: { left: 230, right: 80, top: 26, bottom: 48 },
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: function (v) { return v + '%'; } },
+      xAxis: {
+        type: 'value', max: 100,
+        name: '对华猪肉综合关税（%）', nameLocation: 'middle', nameGap: 30,
+        nameTextStyle: { color: '#78808e', fontSize: 12 },
+        axisLabel: { color: '#78808e', fontSize: 12, formatter: '{value}%' },
+        splitLine: { lineStyle: { color: '#eef1f5' } }
+      },
+      yAxis: {
+        type: 'category', data: names, inverse: true,
+        axisLine: { lineStyle: { color: '#c9ced6' } },
+        axisTick: { show: false },
+        axisLabel: { color: '#4b5563', fontSize: 12 }
+      },
+      series: [{
+        type: 'bar', barWidth: '54%',
+        data: vals.map(function (v, i) { return { value: v, itemStyle: { color: cols[i], borderRadius: [0, 4, 4, 0] } }; }),
+        label: { show: true, position: 'right', formatter: '{c}%', color: '#4b5563', fontSize: 12, fontWeight: 'bold' }
+      }]
+    });
+    window.addEventListener('resize', function () { chart.resize(); });
+  })();
+
+  // ---------- c8 : 进口单价 vs 国产白条价 ----------
+  (function () {
+    var el = document.getElementById('c8');
+    if (!el || typeof echarts === 'undefined') { return; }
+    var chart = echarts.init(el);
+    var months = ['2026-01', '2026-02', '2026-03', '2026-04'];
+    var imp = [13.90, 13.23, 13.55, 13.52];
+    var dom = [17.46, 16.10, 13.76, 13.13];
+    chart.setOption({
+      tooltip: { trigger: 'axis', valueFormatter: function (v) { return v + ' 元/公斤'; } },
+      legend: { data: ['进口冷鲜冻猪肉 CIF 单价', '国产白条推算价'], top: 0 },
+      grid: { left: 62, right: 42, top: 52, bottom: 46 },
+      xAxis: {
+        type: 'category', data: months, boundaryGap: false,
+        axisLine: { lineStyle: { color: '#c9ced6' } },
+        axisTick: { show: false },
+        axisLabel: { color: '#4b5563', fontSize: 12 }
+      },
+      yAxis: {
+        type: 'value', name: '元/公斤', min: 12, max: 18,
+        nameTextStyle: { color: '#78808e', fontSize: 12 },
+        axisLabel: { color: '#78808e', fontSize: 12 },
+        splitLine: { lineStyle: { color: '#eef1f5' } }
+      },
+      series: [
+        {
+          name: '进口冷鲜冻猪肉 CIF 单价', type: 'line', smooth: true, symbolSize: 7,
+          lineStyle: { color: '#c9762f', width: 2.5 }, itemStyle: { color: '#c9762f' },
+          label: { show: true, position: 'bottom', color: '#a05f22', fontSize: 11 },
+          data: imp
+        },
+        {
+          name: '国产白条推算价', type: 'line', smooth: true, symbolSize: 7,
+          lineStyle: { color: '#3b74b8', width: 2.5 }, itemStyle: { color: '#3b74b8' },
+          label: { show: true, position: 'top', color: '#2f6bb0', fontSize: 11 },
+          markPoint: {
+            symbol: 'pin', symbolSize: 46,
+            itemStyle: { color: '#c9463c' },
+            label: { color: '#fff', fontSize: 10, formatter: '倒挂' },
+            data: [{ coord: ['2026-04', 13.13] }]
+          },
+          data: dom
+        }
+      ]
+    });
+    window.addEventListener('resize', function () { chart.resize(); });
+  })();
+
+  // ---------- 图/表切换 ----------
+  var btns = document.querySelectorAll('.tabs button');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', function () {
+      var key = this.getAttribute('data-t');
+      var view = this.getAttribute('data-v');
+      var grp = document.querySelectorAll('.tabs button[data-t="' + key + '"]');
+      for (var j = 0; j < grp.length; j++) { grp[j].classList.remove('on'); }
+      this.classList.add('on');
+      var chartEl = document.getElementById(key);
+      var tableEl = document.getElementById(key + 't');
+      if (view === 'chart') {
+        if (chartEl) { chartEl.classList.remove('hide'); }
+        if (tableEl) { tableEl.classList.add('hide'); }
+        var inst = echarts.getInstanceByDom(chartEl);
+        if (inst) { inst.resize(); }
+      } else {
+        if (chartEl) { chartEl.classList.add('hide'); }
+        if (tableEl) { tableEl.classList.remove('hide'); }
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

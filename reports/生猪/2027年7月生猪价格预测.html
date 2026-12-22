@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 年 7 月生猪价格预测</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f7fa; --card:#ffffff; --line:#e3e8ef;
+    --tx:#1f2937; --tx2:#5b6574; --tx3:#8c97a6;
+    --blue:#1d4ed8; --blue-l:#eef3ff;
+    --up:#c62828; --up-l:#fdecec;
+    --dn:#2e7d32; --dn-l:#eaf5ec;
+    --warn:#e65100; --warn-l:#fff4e8;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--tx);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7;font-size:15px;}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px;}
+  header{background:linear-gradient(135deg,#134e4a 0%,#0f766e 60%,#0d9488 100%);
+    color:#fff;border-radius:14px;padding:30px 32px;margin-bottom:22px;}
+  header h1{margin:0 0 8px;font-size:27px;letter-spacing:.5px;}
+  header .sub{opacity:.92;font-size:14px;}
+  header .meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;}
+  header .meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+    padding:4px 12px;border-radius:20px;font-size:12.5px;}
+  h2{font-size:20px;margin:34px 0 14px;padding-left:12px;border-left:5px solid #0f766e;}
+  h3{font-size:16px;margin:22px 0 10px;color:#111827;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:16px;}
+  .grid{display:grid;gap:14px;}
+  .g2{grid-template-columns:repeat(2,1fr);}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  .g4{grid-template-columns:repeat(4,1fr);}
+  @media(max-width:900px){.g2,.g3,.g4{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr;}}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;}
+  .kpi .lab{font-size:12.5px;color:var(--tx3);margin-bottom:6px;}
+  .kpi .val{font-size:25px;font-weight:700;line-height:1.2;}
+  .kpi .chg{font-size:13px;margin-top:5px;}
+  .up{color:var(--up);} .dn{color:var(--dn);} .flat{color:var(--tx2);}
+  .kpi.red{border-left:4px solid var(--up);} .kpi.green{border-left:4px solid var(--dn);}
+  .kpi.blue{border-left:4px solid var(--blue);} .kpi.orange{border-left:4px solid var(--warn);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 4px;}
+  th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:right;}
+  th{background:#f1f5f9;color:#334155;font-weight:600;text-align:right;white-space:nowrap;}
+  th:first-child,td:first-child{text-align:left;}
+  tbody tr:hover{background:#fafcff;}
+  .src{font-size:11.5px;color:var(--tx3);margin-top:8px;line-height:1.6;}
+  .note{background:var(--blue-l);border-left:4px solid var(--blue);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;}
+  .warn{background:var(--warn-l);border-left:4px solid var(--warn);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;}
+  .good{background:var(--dn-l);border-left:4px solid var(--dn);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;}
+  .bad{background:var(--up-l);border-left:4px solid var(--up);padding:12px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;}
+  .tag{display:inline-block;padding:2px 8px;border-radius:5px;font-size:11.5px;font-weight:600;margin-right:4px;}
+  .tag.o{background:#e0f2f1;color:#0f766e;}
+  .tag.e{background:#fff4e8;color:#e65100;}
+  .tag.g{background:#f1f5f9;color:#475569;}
+  .tag.r{background:#fdecec;color:#c62828;}
+  .chart{width:100%;height:340px;}
+  .tabs{display:flex;gap:8px;margin-bottom:10px;}
+  .tabs button{border:1px solid var(--line);background:#fff;color:var(--tx2);
+    padding:5px 14px;border-radius:6px;cursor:pointer;font-size:13px;}
+  .tabs button.on{background:#0f766e;color:#fff;border-color:#0f766e;}
+  .hide{display:none;}
+  ul{padding-left:20px;margin:8px 0;} li{margin:5px 0;}
+  .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:14px 0;}
+  .flow .step{flex:1;min-width:150px;background:#f8fafc;border:1px solid var(--line);
+    border-radius:10px;padding:12px 14px;position:relative;margin-right:26px;}
+  .flow .step:last-child{margin-right:0;}
+  .flow .step:after{content:"→";position:absolute;right:-22px;top:50%;transform:translateY(-50%);
+    font-size:20px;color:#0f766e;font-weight:700;}
+  .flow .step:last-child:after{content:"";}
+  .flow .t{font-size:12px;color:var(--tx3);} .flow .v{font-size:14.5px;font-weight:600;margin-top:3px;}
+  footer{margin-top:34px;padding:18px 20px;background:#fffbeb;border:1px solid #fde68a;
+    border-radius:10px;font-size:12.8px;color:#78350f;}
+  .legend{font-size:12px;color:var(--tx3);margin-top:6px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>2027 年 7 月生猪价格预测</h1>
+  <div class="sub">基于 2026 年 9 月能繁母猪存栏的 10 个月传导推演 · 含 LH2707 定价评估</div>
+  <div class="meta">
+    <span>数据截至 2026-09-16 收盘</span>
+    <span>现货基准：10.71 元/公斤（搜猪网瘦肉型出栏均价）</span>
+    <span>传导窗口：2026-09 能繁 → 2027-07 出栏</span>
+    <span>LH2707：13,320 元/吨</span>
+  </div>
+</header>
+
+<h2>一、核心结论</h2>
+
+<div class="grid g4">
+  <div class="kpi red">
+    <div class="lab">2027年7月 现货预测（概率加权）</div>
+    <div class="val up">13.5<span style="font-size:14px;font-weight:500;"> 元/公斤</span></div>
+    <div class="chg up">较当前现货 10.71 → +26%</div>
+  </div>
+  <div class="kpi blue">
+    <div class="lab">基准情景区间</div>
+    <div class="val">13.0 ~ 14.5</div>
+    <div class="chg">概率 40%，中枢 13.7</div>
+  </div>
+  <div class="kpi orange">
+    <div class="lab">LH2707 当前价</div>
+    <div class="val">13.32</div>
+    <div class="chg">元/公斤（13,320 元/吨）</div>
+  </div>
+  <div class="kpi green">
+    <div class="lab">LH2707 定价评估</div>
+    <div class="val dn">基本合理</div>
+    <div class="chg">但已 price in 反转预期，赔率不占优</div>
+  </div>
+</div>
+
+<div class="warn" style="margin-top:16px;">
+  <b>一句话判断：</b>2027 年 7 月是本轮去化传导<b>兑现最充分的月份之一</b>——它对应 2026 年 9 月的能繁母猪存栏，
+  而 2026 年三季度正是产能主动去化最猛、单月降幅创年内新高的窗口。
+  概率加权现货预测 <b>13.5 元/公斤</b>，较当前上涨约 26%。
+  <br><br><b>但 LH2707 当前 13.32 元/公斤基本等于这个中枢</b>，意味着周期反转已被充分定价。
+  按交割成本反推，LH2707 在交割月的合理区间为 <b>12.75 ~ 13.70</b>，当前价处于区间中部偏上——
+  <b>不是不能涨，而是继续上行需要"去化超预期"来兑现，赔率已经不占优。</b>
+</div>
+
+<h2>二、传导链：2027 年 7 月由谁决定</h2>
+
+<div class="card">
+  <div class="flow">
+    <div class="step"><div class="t">2026-09</div><div class="v">能繁母猪配种</div></div>
+    <div class="step"><div class="t">+3.8 个月</div><div class="v">妊娠期 114 天</div></div>
+    <div class="step"><div class="t">2026-12 ~ 2027-01</div><div class="v">冬季分娩仔猪</div></div>
+    <div class="step"><div class="t">+6 个月</div><div class="v">育肥</div></div>
+    <div class="step"><div class="t">2027-07</div><div class="v">商品猪出栏</div></div>
+  </div>
+  <div class="src">生猪产能传导约 10 个月：能繁母猪存栏 → 商品猪出栏。
+  <b>2027 年 7 月的供给，由 2026 年 9 月的能繁母猪存栏决定</b>（该数据约在 2026 年 10 月中旬公布，
+  本报告基于月度样本环比推算，属<b>推算值</b>）。</div>
+</div>
+
+<div class="note">
+  <b>为什么这个窗口特殊？</b>2026 年 7—9 月是产能去化从"被动"转向"主动"的转折点：
+  <br>① 7 月降幅 0.6%~1.48%（受台风洪涝、夏季猪病影响，偏被动）；
+  <br>② <b>8 月 Mysteel 208 家样本环比 −2.94%，创 2026 年单月最大降幅</b>——政策落地 + 头部猪企主动淘汰低效母猪 + 怀孕母猪外销受限；
+  <br>③ 8 月钢联样本淘汰母猪 22.2 万头，<b>环比 +27%、同比 +95%</b>。
+  <br>这三步恰好落在 2027 年 7 月的传导窗口内，是本轮预测最坚实的支撑。
+</div>
+
+<h2>三、能繁母猪：从官方数据到 9 月推算</h2>
+
+<div class="card">
+  <div class="tabs">
+    <button class="on" onclick="tab(this,'sChart','sTable')">图</button>
+    <button onclick="tab(this,'sTable','sChart')">表</button>
+  </div>
+  <div id="sChart"><div id="chartSow" class="chart" style="height:360px;"></div></div>
+  <div id="sTable" class="hide">
+    <table>
+      <thead><tr><th>时点</th><th>能繁母猪存栏</th><th>环比</th><th>同比</th><th>性质</th></tr></thead>
+      <tbody>
+        <tr><td>2026 年高点</td><td>4,080 万头</td><td>—</td><td>—</td><td>本轮周期顶点</td></tr>
+        <tr><td>2025 年末</td><td>3,961 万头</td><td>—</td><td>—</td><td><span class="tag g">官方</span></td></tr>
+        <tr><td>2026 Q1 末</td><td>3,904 万头</td><td class="dn">−1.44%</td><td class="dn">−3.3%</td><td><span class="tag g">官方</span></td></tr>
+        <tr><td>2026 Q2 末</td><td><b>3,780 万头</b></td><td class="dn"><b>−3.18%</b></td><td class="dn"><b>−6.5%</b></td><td><span class="tag g">官方</span></td></tr>
+        <tr><td>2026-07（样本）</td><td>—</td><td class="dn">−0.6% ~ −1.48%</td><td>—</td><td><span class="tag e">样本推算</span></td></tr>
+        <tr><td>2026-08（样本）</td><td>482.87 万头(208家)</td><td class="dn"><b>−1.61% ~ −2.94%</b></td><td class="dn">−3.8% ~ −7.1%</td><td><span class="tag e">样本推算</span></td></tr>
+        <tr><td>2026-09（推算）</td><td><b>约 3,600 万头</b></td><td class="dn">约 −1.5%</td><td class="dn"><b>约 −10%</b></td><td><span class="tag r">本报告推算</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="src">官方数据：国家统计局 / 农业农村部（二季度末 3,780 万头，2026-07-24 国新办发布会）。
+  样本数据：Mysteel 208 家、卓创 196 家、涌益（口径不同，幅度有差异，已列区间）。
+  <b>2026 年 9 月为本报告推算值</b>：Q2 末 3,780 万头 × 7/8/9 三月累计约 −4.6%，区间 3,500~3,670 万头。</div>
+</div>
+
+<div class="card">
+  <h3>政策保有量：目标已三次下调</h3>
+  <table>
+    <thead><tr><th>年份</th><th>能繁母猪正常保有量</th><th>与 2026 Q2 末实际对比</th></tr></thead>
+    <tbody>
+      <tr><td>2021 年</td><td>4,100 万头</td><td>—</td></tr>
+      <tr><td>2024 年修订</td><td>3,900 万头</td><td>—</td></tr>
+      <tr><td>2026 年最新</td><td><b>3,750 万头</b></td><td class="up">3,780 万头，仅高 30 万头（+0.8%）</td></tr>
+    </tbody>
+  </table>
+  <div class="src">农业农村部《生猪产能综合调控实施方案（2026 年修订）》：保有量锁定 3,750 万头左右，
+  <b>产能调减任务完成时限提前至三季度末</b>。这意味着 2026 年 9 月末是政策考核的关键节点——
+  去化大概率"超额完成"，对 2027 年 7 月供给构成实质约束。</div>
+</div>
+
+<h2>四、供给推算：PSY 对冲了多少？</h2>
+
+<div class="card">
+  <table>
+    <thead><tr><th>环节</th><th>数值</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>2026-09 能繁存栏（推算）</td><td><b>约 3,600 万头</b></td><td>较 2025 年同期约 −10%</td></tr>
+      <tr><td>PSY / MSY 提升</td><td class="up">PSY 23+，规模场 25~30；MSY 22~24</td><td>行业均值较 5 年前大幅提升</td></tr>
+      <tr><td>效率对冲后实际供给收缩</td><td class="dn"><b>约 −5% ~ −6%</b></td><td>经验值：能繁 −10% → 供给仅 −5~6%</td></tr>
+      <tr><td>2027-07 出栏量同比</td><td class="dn"><b>约 −6%</b></td><td>对应 2026 年 7 月基数</td></tr>
+    </tbody>
+  </table>
+  <div class="warn" style="margin-top:12px;">
+    <b>这是本轮周期最大的不同：减母不减肉。</b>
+    能繁母猪减少 10%，实际供给可能只收缩 5%~6%。
+    加上规模场抗亏损能力强（25 家上市猪企负债总额 4,228 亿元、平均负债率超 64%，但融资能力仍在）、
+    出清速度慢，<b>本轮周期弹性被系统性压缩</b>——这就是为什么猪价回暖如此"温和"。
+  </div>
+</div>
+
+<h2>五、需求与季节性：淡季，但有"断档"支撑</h2>
+
+<div class="grid g2">
+  <div class="kpi green">
+    <div class="lab">利空 · 季节性消费</div>
+    <div class="val dn" style="font-size:19px;">7 月为夏季淡季</div>
+    <div class="chg">高温、居民饮食清淡、替代品分流明显；开学季与中秋备货尚未启动，需求承接力弱。</div>
+  </div>
+  <div class="kpi red">
+    <div class="lab">利多 · 供给断档期</div>
+    <div class="val up" style="font-size:19px;">冬季仔猪成活率效应</div>
+    <div class="chg">2027 年 7 月出栏的猪，对应 <b>2026 年 12 月—2027 年 1 月</b>冬季出生的仔猪。
+    冬季疫病高发、仔猪成活率偏低，历史上 7—8 月常出现供给"断档"，推动价格季节性反弹。</div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:14px;">
+  <h3>其他需求端变量</h3>
+  <ul>
+    <li><b>冻品库存高位</b>：库容率约 <b>32.56%</b>，同比高 15 个百分点。这是隐性供给，价格反弹时会集中出库压制高度。</li>
+    <li><b>猪肉需求总量趋稳</b>：近年消费结构稳态，替代品（禽肉、牛羊肉）分流，需求端缺乏增量亮点。</li>
+    <li><b>宏观与政策</b>：2026 年 7 月政治局会议强调"稳定生猪等农畜产品生产和价格"；收储常态化，<b>托底不抬顶</b>。</li>
+  </ul>
+</div>
+
+<h2>六、价格预测：四情景</h2>
+
+<div class="card">
+  <div id="chartScene" class="chart" style="height:360px;"></div>
+</div>
+
+<div class="card">
+  <table>
+    <thead><tr><th>情景</th><th>概率</th><th>7月现货区间（元/公斤）</th><th>中枢</th><th>触发条件</th></tr></thead>
+    <tbody>
+      <tr><td><b>基准</b></td><td>40%</td><td><b>13.0 ~ 14.5</b></td><td>13.7</td><td>去化按政策节奏推进，9 月末能繁约 3,600 万头；冬季断档兑现；冻品小幅去库</td></tr>
+      <tr><td><b>乐观</b></td><td>25%</td><td><b>15.0 ~ 16.5</b></td><td>15.7</td><td>能繁跌破 3,500 万头 + 冬季疫病扰动 + 需求超预期复苏</td></tr>
+      <tr><td><b>谨慎</b></td><td>25%</td><td><b>11.5 ~ 13.0</b></td><td>12.2</td><td>PSY 继续提升、三季度末后去化停滞、冻品持续压库</td></tr>
+      <tr><td><b>悲观</b></td><td>10%</td><td><b>10.3 ~ 11.5</b></td><td>10.9</td><td>二次育肥集中出栏、二次探底、宏观系统性风险</td></tr>
+      <tr style="background:#f1f5f9;font-weight:700;"><td>概率加权</td><td>100%</td><td class="up"><b>13.5</b></td><td>13.5</td><td>13.7×40% + 15.7×25% + 12.2×25% + 10.9×10%</td></tr>
+    </tbody>
+  </table>
+  <div class="src">测算逻辑：供给同比约 −6%，猪肉需求价格弹性约 −3 ~ −5（历史上供给每收缩 1%，价格弹性约 3%~5%），
+  对应价格中枢上移约 18%~30%；再以 2026 年 7—9 月现货基数（约 10.9 元/公斤）为锚，
+  并考虑周期位置（2027 年 7 月处于上行中段）与季节性断档，得出中枢区间。</div>
+</div>
+
+<h2>七、LH2707 定价评估</h2>
+
+<div class="card">
+  <div id="chartLH" class="chart" style="height:330px;"></div>
+  <div class="legend">LH2707 收盘价（元/吨），2026-09-01 至 2026-09-16。9 月累计下跌约 720 元/吨（−5.1%），远月补跌后升水已明显收敛。</div>
+</div>
+
+<div class="card">
+  <table>
+    <thead><tr><th>评估维度</th><th>数值</th><th>判读</th></tr></thead>
+    <tbody>
+      <tr><td>LH2707 当前价</td><td><b>13,320 元/吨</b>（13.32 元/公斤）</td><td>2026-09-16 收盘，−1.44%</td></tr>
+      <tr><td>2027-07 现货预测中枢</td><td><b>13.5 元/公斤</b></td><td>期货较预测现货<b>贴水约 1.3%</b></td></tr>
+      <tr><td>对当前现货升水</td><td class="up">+2,610 元/吨（+24.4%）</td><td>年化约 30%，隐含较强反转预期</td></tr>
+      <tr><td>买方接货临界（短途）</td><td class="dn">13.5 − 0.75 = <b>12.75</b></td><td>低于此价多头接货有净利</td></tr>
+      <tr><td>卖方交货临界</td><td class="up">13.5 + 0.20 = <b>13.70</b></td><td>高于此价空头主动交货</td></tr>
+      <tr style="background:#f1f5f9;font-weight:600;"><td>交割月合理区间</td><td><b>12.75 ~ 13.70</b></td><td>当前 13.32 位于<b>区间中部偏上</b></td></tr>
+    </tbody>
+  </table>
+  <div class="src">交割成本口径沿用《2027 年 1 月生猪价格预测》第八章：买方显性成本 0.453（短途）/ 0.785（长途）元/公斤
+  + 0.30 风险溢价 → 需贴水 0.75 / 1.09；卖方成本约 0.20 元/公斤。</div>
+</div>
+
+<div class="note">
+  <b>结论：LH2707 定价基本合理，但赔率已不占优。</b>
+  <br>· <b>上行空间</b>：若现货兑现乐观情景 15.7，LH2707 可上看 15,000+（约 +13%），但概率仅 25%。
+  <br>· <b>下行风险</b>：若现货落在谨慎情景 12.2，LH2707 或回落至 11,500~12,000（约 −10%~−14%），谨慎 + 悲观合计概率 35%。
+  <br>上行幅度与下行幅度接近，但<b>下行概率更大</b>——这是典型的"赔率不占优"结构。
+</div>
+
+<h2>八、与 2027 年 1 月预测的对比</h2>
+
+<div class="card">
+  <table>
+    <thead><tr><th>对比项</th><th>2027 年 1 月</th><th>2027 年 7 月</th><th>差异含义</th></tr></thead>
+    <tbody>
+      <tr><td>对应能繁存栏</td><td>2026-03：3,904 万头（同比 −3.3%）</td><td><b>2026-09：约 3,600 万头（同比约 −10%）</b></td><td class="up">7 月承接的去化幅度远大于 1 月</td></tr>
+      <tr><td>现货预测中枢</td><td>12.9 元/公斤</td><td><b>13.5 元/公斤</b></td><td class="up">周期在上行，半年 +0.6 元</td></tr>
+      <tr><td>期货当前价</td><td>LH2701：11.87 元/公斤</td><td>LH2707：13.32 元/公斤</td><td>—</td></tr>
+      <tr><td>期货 vs 预测现货</td><td class="dn">贴水 8.0%</td><td class="dn">贴水 1.3%</td><td class="up">1 月贴水更深，性价比优于 7 月</td></tr>
+      <tr><td>对当前现货升水</td><td>+9.8%</td><td class="up">+24.4%</td><td class="dn">7 月升水显著更高，需兑现的预期更多</td></tr>
+    </tbody>
+  </table>
+  <div class="src">参照《2027 年 1 月生猪价格预测》（本工作区，2026-09-16 版）。
+  <b>关键差异</b>：2027 年 1 月只承接了约一半的年度去化（对应 2026-03 能繁，同比仅 −3.3%），
+  而 2027 年 7 月承接的是去化最猛的三季度（同比约 −10%）。
+  <b>基本面 7 月更强，但从盘面看 LH2701 的贴水更深、性价比反而更好。</b></div>
+</div>
+
+<h2>九、验证信号与风险</h2>
+
+<div class="card">
+  <h3>六个必须跟踪的验证信号</h3>
+  <table>
+    <thead><tr><th>信号</th><th>观察时点</th><th>看多含义</th><th>看空含义</th></tr></thead>
+    <tbody>
+      <tr><td>2026-09 官方能繁存栏</td><td>2026 年 10 月中旬</td><td class="up">跌破 3,700 万头</td><td class="dn">仍在 3,750 万头上方</td></tr>
+      <tr><td>政策目标完成度</td><td>2026 年三季度末</td><td class="up">超额完成、继续下行</td><td class="dn">达标后停止去化</td></tr>
+      <tr><td>仔猪出生量</td><td>月度</td><td class="up">连续下降</td><td class="dn">重新回升</td></tr>
+      <tr><td>淘汰母猪折价率</td><td>周度</td><td class="up">维持低位（淘汰量大）</td><td class="dn">快速回升（淘汰减少）</td></tr>
+      <tr><td>冻品库容率</td><td>周度</td><td class="up">从 32.56% 有效去化</td><td class="dn">继续累库</td></tr>
+      <tr><td>PSY / MSY 变化</td><td>季度</td><td class="up">提升停滞</td><td class="dn">继续提升，抵消去化</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="bad">
+  <b>本报告最可能错在哪里（反向声音）：</b>
+  如果 <b>PSY 继续以每年 3%~5% 的速度提升</b>，那么即便能繁母猪跌到 3,500 万头，
+  实际供给收缩也可能只有 3%~4%，远不足以推动价格到 13.5 元/公斤——
+  届时 2027 年 7 月现货可能停留在 12 元/公斤附近，LH2707 将从 13.32 向 12 以下收敛，跌幅超 10%。
+  <br><b>"减母不减肉"是这份预测最大的单一风险来源。</b>
+</div>
+
+<h2>十、数据来源与口径</h2>
+
+<div class="card">
+  <table>
+    <thead><tr><th>数据块</th><th>来源</th><th>时点</th><th>性质</th></tr></thead>
+    <tbody>
+      <tr><td>LH2707 及全合约行情（开高低收、结算、成交、持仓）</td><td>大连商品交易所（经生意社、金投网、搜猪网转载）</td><td>2026-09-14 ~ 09-16</td><td><span class="tag o">一手</span></td></tr>
+      <tr><td>能繁母猪 3,780 万头（Q2 末）、同比 −6.5%</td><td>国家统计局 / 农业农村部（国新办发布会）</td><td>2026-07-24</td><td><span class="tag o">一手</span></td></tr>
+      <tr><td>能繁母猪正常保有量 3,750 万头、三季度末时限</td><td>农业农村部《生猪产能综合调控实施方案（2026 修订）》</td><td>2026 年</td><td><span class="tag o">一手</span></td></tr>
+      <tr><td>现货 10.71 元/公斤、猪粮比 4.5:1</td><td>搜猪网日报</td><td>2026-09-16</td><td><span class="tag e">二手</span></td></tr>
+      <tr><td>8 月样本能繁环比 −2.94%（208 家）/ −1.61%（196 家）/ −1.7%（涌益）</td><td>Mysteel、卓创、涌益</td><td>2026-09-08</td><td><span class="tag e">二手·需核实原文</span></td></tr>
+      <tr><td>PSY 23+、MSY 22~24、头均亏损 153.71 元、冻品库容率 32.56%</td><td>卓创、Mysteel、东财、南华（研报引用）</td><td>2026 年 8—9 月</td><td><span class="tag e">二手·需核实原文</span></td></tr>
+      <tr><td>2026-09 能繁存栏约 3,600 万头</td><td><b>本报告推算</b>（Q2 末 3,780 × 7/8/9 月累计约 −4.6%）</td><td>—</td><td><span class="tag r">推算值</span></td></tr>
+    </tbody>
+  </table>
+  <div class="src">口径说明：① 现货价格存在机构间差异（搜猪网瘦肉型出栏均价 10.71、行情宝 10.78、Mysteel 10.72、
+  农业农村部 500 县集贸市场活猪 11.55），本报告统一采用<b>搜猪网瘦肉型出栏均价</b>口径以保持前后一致；
+  ② 能繁存栏官方为季度末数据，样本机构为月度环比，两者不可直接相加，本报告已分别标注；
+  ③ 2026 年 9 月数据为推算，待 10 月中旬官方公布后需复核。</div>
+</div>
+
+<footer>
+  <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</footer>
+
+</div>
+
+<script>
+function tab(btn, showId, hideId){
+  var bs = btn.parentNode.querySelectorAll('button');
+  for (var i=0;i<bs.length;i++){ bs[i].className = ''; }
+  btn.className = 'on';
+  document.getElementById(showId).classList.remove('hide');
+  document.getElementById(hideId).classList.add('hide');
+}
+
+echarts.init(document.getElementById('chartSow')).setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['能繁母猪存栏(万头)'], top: 4, textStyle:{fontSize:11} },
+  grid: { left: 62, right: 30, top: 48, bottom: 46 },
+  xAxis: { type: 'category', data: ['2025年末','2026Q1末','2026Q2末','2026-09推算','保有量目标'] },
+  yAxis: { type: 'value', name: '万头', min: 3400, max: 4200, nameTextStyle:{fontSize:11} },
+  series: [{
+    name: '能繁母猪存栏(万头)', type: 'bar', barWidth: '46%',
+    data: [
+      { value: 3961, itemStyle:{color:'#94a3b8'} },
+      { value: 3904, itemStyle:{color:'#7dd3fc'} },
+      { value: 3780, itemStyle:{color:'#0d9488'} },
+      { value: 3600, itemStyle:{color:'#c62828'} },
+      { value: 3750, itemStyle:{color:'#f59e0b'} }
+    ],
+    label: { show:true, position:'top', fontSize:11.5, fontWeight:600, color:'#1f2937', formatter:'{c}' },
+    markLine: { silent:true, symbol:'none',
+      data:[{ yAxis:3750, lineStyle:{color:'#e65100', width:1.4, type:'dashed'},
+              label:{ formatter:'政策目标 3,750', fontSize:10.5, color:'#e65100' } }] }
+  }]
+});
+
+var bLow  = [13.0, 15.0, 11.5, 10.3];
+var bSpan = [1.5, 1.5, 1.5, 1.2];
+var bMid  = [13.7, 15.7, 12.2, 10.9];
+var bProb = [40, 25, 25, 10];
+echarts.init(document.getElementById('chartScene')).setOption({
+  tooltip: { trigger: 'axis', axisPointer:{type:'shadow'},
+    formatter:function(ps){
+      var i = ps[0].dataIndex;
+      return ps[0].name + '<br/>区间：<b>' + bLow[i].toFixed(1) + ' ~ ' + (bLow[i]+bSpan[i]).toFixed(1) +
+             ' 元/公斤</b><br/>中枢：' + bMid[i].toFixed(1) + ' 元/公斤<br/>概率：' + bProb[i] + '%';
+    } },
+  legend: { data: ['价格区间','情景中枢(元/公斤)','发生概率'], top: 4, textStyle:{fontSize:11} },
+  grid: { left: 62, right: 58, top: 52, bottom: 46 },
+  xAxis: { type: 'category', data: ['基准情景','乐观情景','谨慎情景','悲观情景'], axisLabel:{fontSize:12} },
+  yAxis: [
+    { type: 'value', name: '元/公斤', min: 9.5, max: 17.5, nameTextStyle:{fontSize:11} },
+    { type: 'value', name: '概率 %', min: 0, max: 60, nameTextStyle:{fontSize:11} }
+  ],
+  series: [
+    { name:'价格区间', type:'bar', stack:'b', barGap:'-100%', barCategoryGap:'42%',
+      itemStyle:{color:'transparent'}, data:bLow, silent:true },
+    { name:'价格区间', type:'bar', stack:'b', barWidth:'44%',
+      itemStyle:{color:'#99f6e4', borderColor:'#14b8a6', borderWidth:1}, data:bSpan },
+    { name:'情景中枢(元/公斤)', type:'line', z:5, symbol:'circle', symbolSize:9,
+      itemStyle:{color:'#0f766e'}, lineStyle:{width:2.5, color:'#0f766e'},
+      data:bMid, label:{ show:true, position:'top', fontSize:11.5, fontWeight:600, color:'#0f766e',
+        formatter:function(p){ return p.value.toFixed(1); } } },
+    { name:'发生概率', type:'line', yAxisIndex:1, symbol:'rect', symbolSize:8,
+      itemStyle:{color:'#e65100'}, lineStyle:{width:2, type:'dashed', color:'#e65100'},
+      data:bProb, label:{ show:true, position:'bottom', fontSize:11, color:'#e65100',
+        formatter:function(p){ return p.value + '%'; } } }
+  ]
+});
+
+echarts.init(document.getElementById('chartLH')).setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['LH2707 收盘价'], top: 4, textStyle:{fontSize:11} },
+  grid: { left: 66, right: 30, top: 48, bottom: 46 },
+  xAxis: { type: 'category', boundaryGap: false,
+    data: ['09-01','09-07','09-09','09-10','09-11','09-14','09-15','09-16'] },
+  yAxis: { type: 'value', name: '元/吨', min: 13000, max: 14200, nameTextStyle:{fontSize:11} },
+  series: [{
+    name: 'LH2707 收盘价', type: 'line', smooth: true,
+    data: [13755, 14040, 13915, 13890, 13900, 13695, 13405, 13320],
+    itemStyle:{color:'#0f766e'}, lineStyle:{width:3},
+    areaStyle:{color:'#ccfbf1'},
+    label:{ show:true, position:'top', fontSize:11, formatter:'{c}' }
+  }]
+});
+
+window.addEventListener('resize', function(){
+  var ids = ['chartSow','chartScene','chartLH'];
+  for (var i=0;i<ids.length;i++){
+    var el = document.getElementById(ids[i]);
+    if (el) { var ins = echarts.getInstanceByDom(el); if (ins) { ins.resize(); } }
+  }
+});
+</script>
+</body>
+</html>

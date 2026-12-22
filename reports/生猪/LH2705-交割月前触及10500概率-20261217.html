@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LH2705 交割月前摸到 10500 的概率 · 2026-12-17</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  body { margin:0; background:#f6f7f9; color:#1f2430; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; line-height:1.65; }
+  .wrap { max-width:1080px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:19px; margin:30px 0 12px; padding-left:10px; border-left:4px solid #c0392b; }
+  h3 { font-size:16px; margin:20px 0 8px; }
+  p { margin:8px 0; }
+  .sub { color:#6b7280; font-size:13px; }
+  .card { background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:18px 20px; margin:16px 0; box-shadow:0 1px 3px rgba(0,0,0,.04); }
+  .hero { border-left:5px solid #c0392b; }
+  .kpis { display:flex; flex-wrap:wrap; gap:12px; margin:14px 0 4px; }
+  .kpi { flex:1 1 160px; background:#fff; border:1px solid #e5e7eb; border-radius:8px; padding:12px 14px; }
+  .kpi .lab { font-size:12px; color:#6b7280; }
+  .kpi .val { font-size:24px; font-weight:700; color:#c0392b; }
+  .kpi .val.blue { color:#2563eb; }
+  .kpi .val.green { color:#16803c; }
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:14px; background:#fff; }
+  th,td { border:1px solid #e5e7eb; padding:9px 10px; text-align:left; vertical-align:top; }
+  th { background:#f3f4f6; font-weight:600; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .src { color:#6b7280; font-size:12px; margin-top:6px; }
+  .note { background:#fffbeb; border:1px solid #fde68a; padding:10px 12px; border-radius:6px; font-size:13px; }
+  .red { color:#c0392b; font-weight:600; }
+  .green { color:#16803c; }
+  .blue { color:#2563eb; }
+  .chart { width:100%; height:360px; }
+  .disc { font-size:12px; color:#6b7280; border-top:1px solid #e5e7eb; margin-top:34px; padding-top:14px; }
+  ul { margin:8px 0 8px 20px; padding:0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>LH2705 在交割月前摸到 10,500 元/吨的概率</h1>
+  <div class="sub">测算起点：2026-12-17 大商所收盘（LH2705 = 9,795 元/吨） · 终点：2027-04-30（5 月交割月前最后一个自然日；期权到期 2027-04-20） · 剩余 134 个自然日 / 约 92 个交易日 · 生成时间：2026-12-17</div>
+
+  <div class="card hero">
+    <b>结论先行：</b>从今天收盘算起，LH2705 在 2027 年 4 月底之前<b>盘中摸到 10,500</b> 的概率，基准估计 <span class="red">约 64%</span>，合理区间 <b>58%–73%</b>；若只认<b>日线收盘价站上 10,500</b>，基准约 <b>59%</b>（区间 54%–70%）。<br>
+    这个数字远高于“到期日收盘 ≥10,500”的约 30%——因为<b>“中途摸到”是路径概率</b>，接近“到期站上”的两倍。当前价距目标仅 +7.2%，在生猪这种年化波动 22%–31% 的品种上，4 个多月内触及并不难，真正的问题是<b>摸到之后能不能站住</b>。
+    <div class="src">口径说明：若把“摸到”理解为自合约上市以来曾触及，则答案是 100%——LH2705 自 2026-05-27 上市以来最高 14,445（2026-06-29），有 123 个交易日盘中 ≥10,500（新浪日 K，2026-12-17）。本报告回答的是<b>从现在到交割月前</b>的前瞻概率。</div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="lab">当前标的价</div><div class="val">9,795</div><div class="sub">元/吨 · 2026-12-17 收盘</div></div>
+    <div class="kpi"><div class="lab">目标价距离</div><div class="val blue">+7.2%</div><div class="sub">10,500 / 9,795 − 1</div></div>
+    <div class="kpi"><div class="lab">基准触及概率（盘中）</div><div class="val">63.6%</div><div class="sub">σ=26%，零漂移，连续监控</div></div>
+    <div class="kpi"><div class="lab">基准触及概率（收盘）</div><div class="val green">59.4%</div><div class="sub">σ=26%，日线离散监控</div></div>
+  </div>
+
+  <h2>一、输入参数与数据来源</h2>
+  <table>
+    <thead><tr><th>参数</th><th class="num">取值</th><th>来源 / 时点 / 口径</th></tr></thead>
+    <tbody>
+      <tr><td>标的收盘 S<sub>0</sub></td><td class="num">9,795 元/吨</td><td>新浪期货日 K，2026-12-17；经收盘快照与生意社/搜猪网收盘列表交叉核对</td></tr>
+      <tr><td>目标价 H</td><td class="num">10,500 元/吨</td><td>用户设定；较 S<sub>0</sub> 高 7.2%</td></tr>
+      <tr><td>剩余时间 T</td><td class="num">134 天（0.367 年）</td><td>2026-12-17 → 2027-04-30；LH2705 期权到期日 2027-04-20（124 天）</td></tr>
+      <tr><td>历史波动率 HV20 / HV60 / HV120</td><td class="num">22.3% / 25.7% / 20.3%</td><td>由新浪 LH2705 日 K 收盘价对数收益年化（√252）计算，截至 2026-12-17</td></tr>
+      <tr><td>期权隐含波动率 IV</td><td class="num">31.06% / 37.53%</td><td>国泰君安商品期权日报 2026-12-11 平值 IV；五矿期货农副期权早报 2026-12-07 LH 隐波。<b>均为二手研报、且为当时主力月（LH2703 系列）口径，非 LH2705 直接报价，需核实原文</b>；LH2705 因隐波期限结构 back，实际应低于此值</td></tr>
+      <tr><td>漂移 μ</td><td class="num">0（基准）</td><td>期货风险中性定价惯例；另做 −10% / +10% 敏感性，不预设方向</td></tr>
+    </tbody>
+  </table>
+  <div class="src">一手数据：新浪财经期货日 K 与收盘快照（2026-12-17）；大商所生猪期权合约规则（到期日 = 交割月前一月第 12 个交易日，美式）。二手数据：上述期货公司研报，均标注原发布日期，未取得 LH2705 分合约逐执行价 IV，故不把 IV 当作唯一输入。</div>
+
+  <h2>二、为什么“摸到”≈ 2 ×“到期站上”</h2>
+  <p>模型采用几何布朗运动：ln(S<sub>t</sub>/S<sub>0</sub>) = (μ−σ²/2)t + σW<sub>t</sub>。首次触及上边界 H 的概率为反射原理解析解：</p>
+  <div class="card" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px;">
+    P(max S<sub>t</sub> ≥ H) = Φ((νT − b)/(σ√T)) + (H/S<sub>0</sub>)<sup>2ν/σ²</sup> · Φ((−νT − b)/(σ√T))<br>
+    其中 b = ln(H/S<sub>0</sub>) = 0.0695，ν = μ − σ²/2。
+  </div>
+  <p>以 σ=26%、μ=0 计：到期日收盘 ≥10,500 的概率仅 <b>30.2%</b>，但期间<b>盘中触及</b>概率达 <b>63.6%</b>。差额来自“上去又跌回来”的路径——这正是把“到期价概率”误当成“摸到概率”最容易踩的坑。</p>
+
+  <h2>三、波动率假设决定落在区间的哪一段</h2>
+  <div id="chart1" class="chart"></div>
+  <div class="src">图中“盘中触及”为连续监控解析解；“收盘触及”为 92 个交易日步长的蒙特卡洛（4 万条路径，零漂移）。离散监控天然漏掉日内插针，因此收盘口径系统性低约 3–5 个百分点。数据：本报告计算，输入见表一。</div>
+
+  <table>
+    <thead><tr><th>波动率情景</th><th class="num">σ</th><th class="num">盘中触及</th><th class="num">收盘触及</th><th>判断</th></tr></thead>
+    <tbody>
+      <tr><td>HV120 偏低波动</td><td class="num">20%</td><td class="num">54.7%</td><td class="num">50.8%</td><td>若产能去化证伪、远月升水继续压缩</td></tr>
+      <tr><td>HV20（近一月）</td><td class="num">22%</td><td class="num">58.1%</td><td class="num">54.2%</td><td>12 月放量下跌后的实际波动水平</td></tr>
+      <tr><td>HV60（基准）</td><td class="num">26%</td><td class="num"><b>63.6%</b></td><td class="num"><b>59.4%</b></td><td><b>采纳为基准</b></td></tr>
+      <tr><td>主力期权平值 IV</td><td class="num">31%</td><td class="num">68.6%</td><td class="num">64.3%</td><td>研报口径；LH2705 实际 IV 很可能更低</td></tr>
+      <tr><td>近月隐波高位</td><td class="num">37%</td><td class="num">73.0%</td><td class="num">68.2%</td><td>恐慌溢价维持，属上沿情景</td></tr>
+    </tbody>
+  </table>
+  <div class="src">注：LH2705 精确 IV 因缺少分合约报价未取得，属数据缺口，未编造；表中 IV 仅作情景上沿参考。</div>
+
+  <h2>四、时间分布：概率主要积累在春节后</h2>
+  <div id="chart2" class="chart"></div>
+  <div class="src">累计首次触及概率，零漂移、盘中口径。数据：本报告计算。关键节点：到 2027-01-29 仅 42.1%（σ=26%），到 2027-03-31 升至 59.5%，到期权到期 2027-04-20 为 62.4%。</div>
+
+  <h2>五、漂移与基本面：为什么不给到 70% 以上</h2>
+  <table>
+    <thead><tr><th>年化漂移 μ</th><th class="num">−10%</th><th class="num">−5%</th><th class="num">0</th><th class="num">+5%</th><th class="num">+10%</th></tr></thead>
+    <tbody>
+      <tr><td>触及概率（σ=26%）</td><td class="num">56.6%</td><td class="num">60.1%</td><td class="num"><b>63.6%</b></td><td class="num">67.0%</td><td class="num">70.3%</td></tr>
+    </tbody>
+  </table>
+  <p><b>压制概率的证据：</b>12-17 LH2705 收 9,795，连续 5 日阴线，当日成交 6.77 万手放大至 105 亿元，远月同步补跌；现货全国外三元约 9.69 元/kg，旺季不旺，冬至前后出栏压力仍在；农业农村部/机构口径显示能繁去化缓慢，方正中期 12-10 建议 2705 在 10,000–10,200 成本下方逢低轻仓买入，而非追高（二手，需核实原文）。这些都不支持短期内出现 +7% 的持续上攻。</p>
+  <p><b>推高概率的证据：</b>生猪期权隐波处年度高分位（多份研报），隐含市场认为大幅波动未结束；LH2705 对河南现货升水约 405 元/吨，远月仍保留周期反转预期；13,000/14,000 的尾部概率此前已被机构上修，说明右尾并未被完全定价。</p>
+  <p><b>反向声音：</b>本报告最可能错在把“高波动”直接等同于“向上触及”。生猪隐波 back 结构意味着近月恐慌远大于远月，而 LH2705 的 HV120 仅 20.3%——若 2027 年春节后现货反弹落空，远月升水继续被挤出，σ 可能滑向 20% 一档，概率将回落到 55% 附近。另一个风险是模型假设无跳跃，而猪周期/疫病恰恰是跳跃风险来源，这会低估极端路径。</p>
+
+  <h2>六、条件化观察清单（不构成买卖指令）</h2>
+  <ul>
+    <li><b>概率上修触发：</b>LH2705 日线重新站上 10,200 且持仓由增转减；河南现货连续两周回升至 10 元/kg 以上；LH2705 期权 IV 回落而标的上行（量价健康）。</li>
+    <li><b>概率下修触发：</b>跌破 9,600（近 120 日低位区）并伴随继续增仓；春节后现货不涨反跌；主力期权 PCR 继续低位但标的阴跌（认购单边堆积落空）。</li>
+    <li><b>关键日期：</b>2027-01-29、2027-03-31、2027-04-20（期权到期）、2027-04-30（交割月前最后一日）。</li>
+  </ul>
+
+  <div class="disc">
+    <p><b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</p>
+    <p>方法局限：几何布朗运动假设恒定波动率、无跳跃、无季节性漂移；未纳入涨跌停板、保证金与流动性约束；IV 为二手研报口径且非 LH2705 分合约报价。文中“触及”指价格达到 10,500 元/吨，不含成交或持仓可行性。</p>
+  </div>
+</div>
+<script>
+var sigLabels = ['20%','22%','25%','26%','28%','31%','35%','37%','40%'];
+var touchCont = [54.7,58.1,62.4,63.6,65.8,68.6,71.7,73.0,74.7];
+var touchClose = [50.8,54.2,58.3,59.4,61.6,64.3,67.0,68.2,69.9];
+echarts.init(document.getElementById('chart1')).setOption({
+  tooltip: { trigger: 'axis', valueFormatter: function (v) { return v + '%'; } },
+  legend: { data: ['盘中触及(连续)', '收盘触及(日线)'], bottom: 0 },
+  grid: { left: 50, right: 20, top: 30, bottom: 50 },
+  xAxis: { type: 'category', data: sigLabels, name: '年化波动率 σ' },
+  yAxis: { type: 'value', name: '触及概率(%)', min: 40, max: 80, splitLine: { lineStyle: { color: '#eef0f3' } } },
+  series: [
+    { name: '盘中触及(连续)', type: 'line', smooth: true, symbolSize: 7, data: touchCont, lineStyle: { width: 3, color: '#c0392b' }, itemStyle: { color: '#c0392b' } },
+    { name: '收盘触及(日线)', type: 'line', smooth: true, symbolSize: 7, data: touchClose, lineStyle: { width: 2, color: '#2563eb' }, itemStyle: { color: '#2563eb' } }
+  ]
+});
+var timeLabels = ['1月底\n43天','2月底\n73天','3月底\n104天','4/20期权到期\n124天','4/30交割月前\n134天'];
+var t22 = [34.5,46.3,53.5,56.7,58.1];
+var t26 = [42.1,53.1,59.5,62.4,63.6];
+var t31 = [49.6,59.5,65.1,67.6,68.6];
+var t37 = [56.4,65.1,69.9,72.1,73.0];
+echarts.init(document.getElementById('chart2')).setOption({
+  tooltip: { trigger: 'axis', valueFormatter: function (v) { return v + '%'; } },
+  legend: { data: ['σ=22%','σ=26%','σ=31%','σ=37%'], bottom: 0 },
+  grid: { left: 50, right: 20, top: 30, bottom: 60 },
+  xAxis: { type: 'category', data: timeLabels, axisLabel: { interval: 0, fontSize: 11 } },
+  yAxis: { type: 'value', name: '累计触及概率(%)', min: 20, max: 80, splitLine: { lineStyle: { color: '#eef0f3' } } },
+  series: [
+    { name: 'σ=22%', type: 'line', smooth: true, data: t22, lineStyle: { color: '#16803c' }, itemStyle: { color: '#16803c' } },
+    { name: 'σ=26%', type: 'line', smooth: true, data: t26, lineStyle: { width: 3, color: '#c0392b' }, itemStyle: { color: '#c0392b' } },
+    { name: 'σ=31%', type: 'line', smooth: true, data: t31, lineStyle: { color: '#2563eb' }, itemStyle: { color: '#2563eb' } },
+    { name: 'σ=37%', type: 'line', smooth: true, data: t37, lineStyle: { color: '#7c3aed' }, itemStyle: { color: '#7c3aed' } }
+  ]
+});
+</script>
+</body>
+</html>

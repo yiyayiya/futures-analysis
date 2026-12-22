@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自动化赚钱方案 · 日赚 100 元可行性体检（2026-09-20）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --ink:#1c2430; --ink2:#5a6675; --ink3:#8b96a5;
+    --line:#e4e8ee; --up:#c0392b; --down:#1e8e5a; --warn:#b8860b; --accent:#2c5f8a;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 72px;}
+  h1{font-size:27px;margin:0 0 6px;letter-spacing:-.3px;}
+  .sub{color:var(--ink3);font-size:13px;margin-bottom:26px;}
+  h2{font-size:20px;margin:44px 0 14px;padding-left:11px;border-left:4px solid var(--accent);}
+  h3{font-size:16px;margin:26px 0 10px;color:var(--ink);}
+  p{margin:10px 0;font-size:14.5px;color:var(--ink2);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:16px 0;}
+  .tldr{background:linear-gradient(180deg,#fff 0%,#fbfcfd 100%);border:1px solid var(--line);
+    border-left:4px solid var(--up);border-radius:10px;padding:22px 24px;margin-bottom:8px;}
+  .tldr h2{margin:0 0 12px;border:none;padding:0;font-size:19px;}
+  .verdict{font-size:15px;color:var(--ink);font-weight:600;margin:14px 0 8px;}
+  ul{margin:10px 0;padding-left:22px;color:var(--ink2);font-size:14.5px;}
+  li{margin:7px 0;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0;background:#fff;}
+  th{background:#eef1f5;color:var(--ink);font-weight:600;text-align:left;padding:10px 12px;
+    border-bottom:2px solid var(--line);white-space:nowrap;}
+  td{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  .num{font-variant-numeric:tabular-nums;text-align:right;}
+  .tag{display:inline-block;padding:2px 9px;border-radius:4px;font-size:12px;font-weight:600;line-height:1.6;}
+  .t-go{background:#e8f5ee;color:#1e8e5a;}
+  .t-warn{background:#fdf4e3;color:#a06a00;}
+  .t-no{background:#fbeceb;color:#c0392b;}
+  .chart{width:100%;height:380px;}
+  .note{font-size:12.5px;color:var(--ink3);margin-top:8px;line-height:1.6;}
+  .hl{background:#fff6d6;padding:1px 4px;border-radius:3px;color:#7a5a00;font-weight:600;}
+  .kv{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0;}
+  .kv div{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;}
+  .kv .k{font-size:12px;color:var(--ink3);}
+  .kv .v{font-size:21px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px;}
+  .kv .u{font-size:12px;color:var(--ink3);font-weight:400;}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:14px 0;}
+  .step{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);
+    border-radius:8px;padding:12px 14px;}
+  .step .n{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.5px;}
+  .step .t{font-size:13.5px;font-weight:600;color:var(--ink);margin:3px 0;}
+  .step .d{font-size:12px;color:var(--ink3);line-height:1.55;}
+  .src{font-size:11.5px;color:var(--ink3);margin-top:6px;font-style:normal;}
+  .disc{background:#fbfbfc;border:1px dashed var(--line);border-radius:8px;padding:16px 18px;
+    margin-top:40px;font-size:12.5px;color:var(--ink3);line-height:1.75;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>自动化赚钱方案：日赚 100 元的可行性体检</h1>
+  <div class="sub">生成时间：2026-09-20（周日，A 股休市） · 数据源：agentic_search 多源检索 + westock 行情 · 所有关键数字均标注来源时点</div>
+
+  <div class="tldr">
+    <h2>TL;DR —— 三句话结论</h2>
+    <p style="margin-top:0"><strong>1. "每天赚 100" 本质是本金问题，不是自动化问题。</strong>日赚 100 元 = 年化 3.65 万元。若本金 10 万，需要年化 <span class="hl">36.5%</span>——没有任何套利策略能提供；若本金 600 万，只需年化 <span class="hl">0.61%</span>，北交所打新给到约 3.6%，日均可赚约 592 元。</p>
+    <p><strong>2. 你点名的两条路，一条正在被制度关闭，一条已被机构挤掉。</strong>LOF 溢价套利：2026-08-07 沪深交易所新规把商品期货 LOF 与 QDII LOF 纳入终止上市通道（最晚 2027-12-31），此后八成 QDII LOF 溢价率回落至 1% 以内。可转债折价套利：散户手工版"已被明确判定失效"，机构用 QMT 实时扫描，尾盘折价瞬间被抹平。</p>
+    <p><strong>3. 自动化的真正价值不是"自动下单"，而是"防漏损 + 抢时点 + 保纪律"。</strong>抢权配债忘了缴款 = 白买正股；北交所弃购 3 次 = 禁赛 6 个月；新股首日最佳卖点只有 9:30–9:45 这 15 分钟。这些漏损靠人肉记不住，靠脚本最划算。</p>
+  </div>
+
+  <h2>一、先把账算清楚：日赚 100 倒推需要多少本金</h2>
+
+  <p>年化 3.65 万元这个目标本身不大，难点在于<strong>用多少本金、以什么收益率去实现它</strong>。下表把"所需年化"和"套利路径能给到的年化"放在同一张图里对比，结论会非常直观。</p>
+
+  <div class="card">
+    <div id="chart1" class="chart"></div>
+    <div class="note">所需年化 = 3.65 万元 ÷ 该档本金。北交所打新实际年化取开源证券《2026 年春季北交所新股投资策略》中性预期口径：600 万 / 1000 万 / 1500 万 / 2000 万分别为 3.60% / 3.60% / 3.24% / 2.43%（2026 年春季，预测值）。<strong>300 万及以下档位无可用收益率数据</strong>——因为该档位在比例配售下基本无法稳定获配，属"陪跑区"，故图中不填。</div>
+  </div>
+
+  <div class="card">
+    <div id="chart2" class="chart"></div>
+    <div class="note">日收益 = 本金 × 该档年化 ÷ 365。可以看到 1500 万与 2000 万的年化绝对收益同为约 48.6 万元——资金超过获配门槛后边际效率递减，业内测算单户最优规模约 <strong>1200 万元</strong>（开源证券，2026 年春季）。</div>
+  </div>
+
+  <h3>本金悖论：收益率和本金门槛是错配的</h3>
+  <p>这是整份方案最需要正视的一点。<strong>北交所打新 3.6% 左右的年化，只存在于 600 万以上的资金档位</strong>；而 100 万本金若想日赚 100，需要年化 3.65%——恰好是这个数字的边缘，但 100 万在北交所比例配售机制下根本抢不到完整 100 股，只能去拼"碎股二次分配"，实际收益率远低于此。</p>
+
+  <table>
+    <tr><th>本金</th><th class="num">达成日赚 100 所需年化</th><th>套利路径能否达到</th><th>结论</th></tr>
+    <tr><td>10 万元</td><td class="num">36.5%</td><td>不可能</td><td><span class="tag t-no">不可行</span></td></tr>
+    <tr><td>50 万元</td><td class="num">7.30%</td><td>无套利策略能提供</td><td><span class="tag t-no">不可行</span></td></tr>
+    <tr><td>100 万元</td><td class="num">3.65%</td><td>边缘。北交所打新 100 万档属陪跑区（100 股门槛均值 586–626 万元）</td><td><span class="tag t-warn">勉强 / 不稳</span></td></tr>
+    <tr><td>300 万元</td><td class="num">1.22%</td><td>有机会，但仍低于获配门槛，需靠碎股</td><td><span class="tag t-warn">有机会</span></td></tr>
+    <tr><td>600 万元</td><td class="num">0.61%</td><td>可以。北交所打新约 3.6%，为所需值的 6 倍</td><td><span class="tag t-go">稳</span></td></tr>
+    <tr><td>1000 万元</td><td class="num">0.37%</td><td>可以。约 3.6%–4.2%</td><td><span class="tag t-go">很稳</span></td></tr>
+  </table>
+  <div class="src">来源：所需年化为本文测算；100 股资金门槛均值 586.07 万元（Wind / 21 世纪经济报道，2026-06-15）、625.80 万元（2026H1，开源证券）。</div>
+
+  <h2>二、四条路径逐一体检</h2>
+
+  <h3>路径 A：自动签到 / 刷积分 &nbsp;<span class="tag t-no">建议放弃</span></h3>
+  <p>从机制上判断：积分兑换率决定了单平台日收益通常在 1 元量级以下，即使叠加十几个平台并全自动化，日收益也很难突破 30 元，<strong>结构上到不了 100 元</strong>。更关键的是风险不对称——绝大多数 App 的用户协议明文禁止自动化脚本与外挂，一旦被判定为机器行为，后果是封号、积分清零；而这些账号往往实名且与支付、资产绑定。</p>
+  <p>用一个可能损失实名主账号的东西，去换每天几块钱，赔率不成立。<strong>这条我明确建议不做。</strong></p>
+
+  <h3>路径 B：LOF 溢价套利 &nbsp;<span class="tag t-warn">窗口正在关闭</span></h3>
+  <p>原理二十年没变：场外按净值申购 → 场内按市价卖出。但 2026 年的制度环境已经变了。</p>
+  <ul>
+    <li><strong>退市新规</strong>：2026-08-07 沪深交易所同步发布《关于完善上市开放式基金相关安排的通知（征求意见稿）》，商品期货 LOF 与 QDII LOF 被纳入终止上市，设置一年以上过渡期、最晚 2027-12-31 前终止；涉及约 125 只、场内规模约 260 亿元。截至 2026-09 仍为征求意见稿，尚未正式落地。</li>
+    <li><strong>溢价已被系统性抹平</strong>：新规后八成 QDII LOF 溢价率回落至 1% 以内，不少转为折价；国投白银 LOF（161226.SZ）溢价率从 8 月 7 日的 27.12% 收敛至 2% 左右。</li>
+    <li><strong>散户尺寸的天花板</strong>：暂停申购或暂停大额申购的 LOF 规模约 344 亿元，占全市场 LOF 总规模的 62.8%；热门品种限购 10 元–1000 元/日，且主流口径按身份证合并统计，多账户"一拖六"无效。单笔绝对收益普遍在 20–180 元区间。</li>
+    <li><strong>不是稳赚</strong>：有投资者 2026 年 3 月 LOF 套利月报显示当月收益率 −4.3%、亏损 11,654.81 元（本金约 25 万元）。</li>
+  </ul>
+  <p>截至 2026-09-18 仍有溢价的标的，多数是"看得见吃不到"——高溢价品种要么处于定开封闭期无法场外申购，要么已暂停申购，套利机制天然失效。</p>
+
+  <div class="card">
+    <div id="chart3" class="chart" style="height:420px;"></div>
+    <div class="note">数据来源：westock 行情，2026-09-18 收盘。注意：榜首 501046（财通福鑫定开混合）处于定开封闭期、场外无法申购，套利机制失效；161226（国投白银 LOF）已定性为退市品种、长期半暂停申购。<strong>溢价高 ≠ 可套利</strong>，能否场外申购才是前提。</div>
+  </div>
+
+  <h3>路径 C：可转债套利 &nbsp;<span class="tag t-warn">散户版基本失效</span></h3>
+  <p>当前转债市场位置偏高：价格中位数 130.96 元（2017 年以来 89.6% 分位），百元平价转股溢价率 38.87%（95.8% 分位），平价中位数约 88 元（中信证券，2026-09-11）。安全垫变薄，套利窗口收窄。</p>
+  <table>
+    <tr><th>子策略</th><th>收益空间</th><th>当前状态</th></tr>
+    <tr><td>折价转股套利</td><td>折价 ≥1.5% 才覆盖成本，&gt;2% 为优质区间；净收益约 1.5%–2%</td><td>散户手工版已失效。机构用 QMT 实时扫描数百只转债，尾盘折价瞬间被抹平；T+1 隔夜波动下实际成功率不足三成</td></tr>
+    <tr><td>下修博弈</td><td>最优为 T-10 买入、T+10 卖出，平均 2.48%、胜率 63.16%（2003-03 至 2026-06，477 次事件）</td><td>Alpha 持续衰减，<strong>2026 年已回落至不足 1%</strong>；T 日追入胜率跌破 50%</td></tr>
+    <tr><td>抢权配债</td><td>T-10 买入正股 + X+10 卖出转债为最优组合，正股端约 5.8%、转债端约 1.5%</td><td>收益逐年收窄，2025 年降至 2.12%；股权登记日后一交易日正股平均跌幅可达 4.78%</td></tr>
+  </table>
+  <div class="src">来源：下修博弈数据为 477 次事件事件研究（截至 2026-06）；抢权配售为国海证券回溯 2020–2025 年 30 种策略组合。转债估值数据为中信证券《转债市场估值定价再思考》2026-09-16、光大证券转债周报 2026-09-04。</div>
+  <p><strong>共性门槛</strong>：可转债交易权限需前 20 个交易日日均资产 ≥10 万元 + 24 个月交易经验。公募基金持有转债规模占比已达 47.90%（2026-08），散户在折价套利和日内博弈上的空间被系统性压缩。</p>
+
+  <h3>路径 D：北交所打新 &nbsp;<span class="tag t-go">相对最扎实，你已在做</span></h3>
+  <p>这是四条路径里数据最硬、收益率最可验证的一条，也是唯一能靠"纪律 + 提醒"稳定兑现的。</p>
+  <div class="kv">
+    <div><div class="k">网上中签率（2026-08）</div><div class="v">0.026<span class="u">%</span></div></div>
+    <div><div class="k">稳获 100 股门槛均值</div><div class="v">586–626<span class="u">万元</span></div></div>
+    <div><div class="k">首日涨幅（2026H1 均值）</div><div class="v">229.45<span class="u">%</span></div></div>
+    <div><div class="k">1000 万档 1–8 月网上收益</div><div class="v">4.01<span class="u">%</span></div></div>
+  </div>
+  <div class="src">来源：申万宏源（1–8 月理论累计收益率 5.32%，网上 4.01%）、开源证券（2026H1 首日涨幅 229.45%、100 股门槛 625.80 万元）、证券时报（8 月中签率 0.026%）。</div>
+
+  <p><strong>三条必须守住的纪律</strong>：</p>
+  <ul>
+    <li><strong>首日必须卖</strong>。研究明确给出 9:30–9:45 开盘前 15 分钟为最佳卖点。反例：乔路铭首日 +30.99%、次日 −15.95%；益坤电气首日 +258%，8 月中旬已跌破发行价。上市后持有 1 个月平均收益 −13.06%。</li>
+    <li><strong>资金冻结成本要计入</strong>。T 日全额冻结、T+2 解冻，<strong>冻结期间利息不归投资者</strong>（划入证券投资者保护基金）。周四申购要到下周一解冻，实际占用近 4 个自然日。</li>
+    <li><strong>弃购惩罚很重</strong>。12 个月内累计 3 次中签未足额缴款，限制 6 个月参与沪深北全市场新股、可转债申购，且三市场合并计算、换账户无法规避。</li>
+  </ul>
+
+  <h3>路径 E：现金管理底仓 &nbsp;<span class="tag t-go">必配</span></h3>
+  <p>打新资金在冻结间隙必然闲置。这部分应默认趴在国债逆回购 / 货币基金里，而不是活期。它不贡献主要收益，但决定了整套方案的资金效率下限，也是自动化最容易、最安全的一块。</p>
+
+  <h2>三、四条路径横向评分</h2>
+  <div class="card">
+    <div id="chart4" class="chart" style="height:440px;"></div>
+    <div class="note"><strong>说明：本图为本文作者对四个维度（1–5 分）的主观评分，非量化指标、非回测结果</strong>，仅用于横向定位各策略的结构性特征。"资金门槛友好度"指达成日赚 100 所需本金的高低，越高代表所需本金越低。</div>
+  </div>
+
+  <h2>四、WorkBuddy 自动化落地架构</h2>
+
+  <p>先说清楚边界：<strong>不建议、也不在本方案中设计"自动下单"</strong>。自动交易需要 QMT / PTrade 这类量化终端另行申请，且一旦程序误判，损失不可撤销。自动化应该做它最擅长的事——<strong>扫描、提醒、生成决策清单、守住时点</strong>——最后那一次点击留给人。</p>
+
+  <div class="flow">
+    <div class="step"><div class="n">STEP 1</div><div class="t">盘前扫描</div><div class="d">每个交易日 08:40 拉取 LOF 折溢价、可转债负溢价、北交所新股日历，生成当日候选清单</div></div>
+    <div class="step"><div class="n">STEP 2</div><div class="t">时点提醒</div><div class="d">申购日提醒顶格金额与建议申购额；上市日提醒 9:30–9:45 卖出窗口；配债缴款日提醒手动缴款</div></div>
+    <div class="step"><div class="n">STEP 3</div><div class="t">人工决策</div><div class="d">你看清单，做判断，手动下单。自动化不下单</div></div>
+    <div class="step"><div class="n">STEP 4</div><div class="t">收盘记账</div><div class="d">记录每笔套利/打新的收益、资金占用天数、失败归因</div></div>
+    <div class="step"><div class="n">STEP 5</div><div class="t">周度复盘</div><div class="d">周五收盘后汇总周收益、胜率，核对是否跑赢目标</div></div>
+  </div>
+
+  <h3>建议创建的 5 个自动化任务</h3>
+  <table>
+    <tr><th style="width:22%">任务</th><th style="width:16%">触发时间</th><th>动作与产出</th></tr>
+    <tr>
+      <td><strong>① 盘前套利扫描</strong></td>
+      <td>周一至周五 08:40</td>
+      <td>拉取三张表：LOF 溢价率 TOP10（须带申购状态，剔除暂停申购与退市清单）、可转债负溢价标的（须已进入转股期、日成交额 ≥5000 万）、当日北交所新股申购信息。产出一份"今日可做清单"，含每项的预估收益与风险标记。<strong>没有合格标的就明确说"今日无机会"，不要为了凑数硬推。</strong></td>
+    </tr>
+    <tr>
+      <td><strong>② 打新申购提醒</strong></td>
+      <td>周一至周五 08:30</td>
+      <td>若当日有北交所新股申购，输出：发行价、顶格申购金额、预估稳获 100 股门槛、按你的资金量建议的申购金额、需预留的现金。特别提示碎股靠"申购数量优先、时间优先"，券商 8:30 后开放、9:15 统一报送。</td>
+    </tr>
+    <tr>
+      <td><strong>③ 首日卖出提醒</strong></td>
+      <td>新股上市日 09:20</td>
+      <td>提醒当天 9:30–9:45 为研究给出的最佳卖出窗口，并附该股发行价与首日涨幅参考区间。强调"不格局、不恋战"。</td>
+    </tr>
+    <tr>
+      <td><strong>④ 条款与事件监控</strong></td>
+      <td>每日 18:00</td>
+      <td>监控关注池内转债的强赎公告、下修提议、回售触发；监控 LOF 的暂停申购与溢价风险提示公告。命中即告警——强赎未及时处理会按 100 元出头被赎回。</td>
+    </tr>
+    <tr>
+      <td><strong>⑤ 周度收益复盘</strong></td>
+      <td>周五 18:30</td>
+      <td>汇总本周每笔操作的收益、资金占用天数、胜率，与"日赚 100"目标对照，并标注失败归因（溢价收敛 / 隔夜低开 / 流动性 / 操作失误）。</td>
+    </tr>
+  </table>
+
+  <h2>五、红线与执行纪律</h2>
+  <ul>
+    <li><strong>不做自动签到 / 刷积分。</strong>收益量级够不上 100 元/天，且违反多数平台用户协议，实名账号的封禁风险与收益严重不对称。</li>
+    <li><strong>不做自动下单。</strong>本方案所有自动化只到"提醒 + 决策清单"为止。</li>
+    <li><strong>套利仓位不超过总资产 10%。</strong>新手先用 100 元级小额跑通全流程，确认份额到账与卖出链路无误再放大。</li>
+    <li><strong>费率是生命线。</strong>LOF 溢价套利必须谈下"申购费 1 折（0.12%–0.15%）+ 佣金万 0.5–万 1 + 极低最低收费"。若限额 10 元而佣金最低 5 元，费率倒算高达 50%，套利直接归零。</li>
+    <li><strong>打新资金冻结期不计利息</strong>（归投资者保护基金），跨周末实际占用可达 4 个自然日，测算收益时必须扣除机会成本。</li>
+    <li><strong>弃购 3 次禁赛 6 个月</strong>，沪深北合并计算。申购前先确认账户现金足额。</li>
+  </ul>
+
+  <h2>六、下一步需要你确认的</h2>
+  <p>方案里有两处取决于你的实际情况，确认后我可以把自动化任务直接建起来：</p>
+  <ul>
+    <li><strong>可投入本金规模</strong>——这是决定走哪条路的唯一关键变量。600 万以下与 600 万以上，策略组合完全不同。</li>
+    <li><strong>账户权限现状</strong>——北交所权限（50 万资产 + 2 年经验）、可转债权限（10 万资产 + 2 年经验）、科创板/两融是否已开通，决定哪些路径可执行。</li>
+  </ul>
+
+  <div class="disc">
+    <strong>免责声明</strong>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。<br><br>
+    <strong>数据说明</strong>：本报告收益率多为券商研报的<strong>预测值或历史回测值</strong>（已标注机构与发布时点），不代表未来实际收益。LOF 退市新规截至 2026-09-20 仍为征求意见稿，正式稿可能与征求意见稿存在差异，请以交易所最终公告为准。行情数据截至 2026-09-18 收盘，2026-09-20 为周日、A 股休市。
+  </div>
+
+</div>
+
+<script>
+var C1 = echarts.init(document.getElementById('chart1'));
+C1.setOption({
+  title: { text: '达成"日赚 100 元"所需年化 vs 北交所打新实际年化', left: 'center', textStyle: { fontSize: 15, fontWeight: 600, color: '#1c2430' } },
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['达成目标所需年化', '北交所打新实际年化（预测）'], bottom: 0, textStyle: { fontSize: 12 } },
+  grid: { left: 60, right: 40, top: 55, bottom: 55 },
+  xAxis: { type: 'category', data: ['600 万', '1000 万', '1500 万', '2000 万'], axisLabel: { fontSize: 13 } },
+  yAxis: { type: 'value', name: '年化 %', axisLabel: { formatter: '{value}%', fontSize: 12 } },
+  series: [
+    { name: '达成目标所需年化', type: 'bar', data: [0.61, 0.37, 0.24, 0.18], itemStyle: { color: '#8b96a5' }, label: { show: true, position: 'top', formatter: '{c}%', fontSize: 11 } },
+    { name: '北交所打新实际年化（预测）', type: 'bar', data: [3.60, 3.60, 3.24, 2.43], itemStyle: { color: '#2c5f8a' }, label: { show: true, position: 'top', formatter: '{c}%', fontSize: 11 } }
+  ]
+});
+
+var C2 = echarts.init(document.getElementById('chart2'));
+C2.setOption({
+  title: { text: '各本金档位在北交所打新下的日均收益（元/天）', left: 'center', textStyle: { fontSize: 15, fontWeight: 600, color: '#1c2430' } },
+  tooltip: { trigger: 'axis' },
+  grid: { left: 70, right: 40, top: 55, bottom: 45 },
+  xAxis: { type: 'category', data: ['600 万', '1000 万', '1500 万', '2000 万'], axisLabel: { fontSize: 13 } },
+  yAxis: { type: 'value', name: '元/天', axisLabel: { fontSize: 12 } },
+  series: [
+    { name: '日均收益', type: 'bar', barWidth: '45%',
+      data: [
+        { value: 592, itemStyle: { color: '#c0392b' } },
+        { value: 986, itemStyle: { color: '#c0392b' } },
+        { value: 1332, itemStyle: { color: '#c0392b' } },
+        { value: 1332, itemStyle: { color: '#c0392b' } }
+      ],
+      label: { show: true, position: 'top', formatter: '{c} 元/天', fontSize: 12, fontWeight: 600 },
+      markLine: { silent: true, symbol: 'none',
+        data: [{ yAxis: 100, lineStyle: { color: '#1e8e5a', type: 'dashed', width: 2 },
+                 label: { formatter: '目标线 100 元/天', fontSize: 12, color: '#1e8e5a', position: 'insideEndTop' } }] }
+    }
+  ]
+});
+
+var C3 = echarts.init(document.getElementById('chart3'));
+C3.setOption({
+  title: { text: '场内 LOF 溢价率 TOP10（2026-09-18 收盘）', left: 'center', textStyle: { fontSize: 15, fontWeight: 600, color: '#1c2430' } },
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+  grid: { left: 150, right: 60, top: 55, bottom: 40 },
+  xAxis: { type: 'value', name: '溢价率 %', axisLabel: { formatter: '{value}%', fontSize: 12 } },
+  yAxis: { type: 'category', axisLabel: { fontSize: 12 },
+    data: ['501085 财通科创LOF', '160218 房地产LOF', '160324 华夏磐晟LOF', '162703 广发小盘LOF', '161834 银华鑫锐LOF', '501015 财通升级混合LOF', '501096 国联安科创LOF', '160628 地产LOF', '161226 国投白银LOF', '501046 财通福鑫定开混合'] },
+  series: [{
+    type: 'bar', barWidth: '62%',
+    data: [
+      { value: 2.83, itemStyle: { color: '#c0392b' } },
+      { value: 3.05, itemStyle: { color: '#c0392b' } },
+      { value: 3.12, itemStyle: { color: '#c0392b' } },
+      { value: 3.25, itemStyle: { color: '#c0392b' } },
+      { value: 3.26, itemStyle: { color: '#c0392b' } },
+      { value: 3.43, itemStyle: { color: '#c0392b' } },
+      { value: 3.66, itemStyle: { color: '#c0392b' } },
+      { value: 4.64, itemStyle: { color: '#c0392b' } },
+      { value: 8.87, itemStyle: { color: '#a04a3a' } },
+      { value: 17.52, itemStyle: { color: '#8b96a5' } }
+    ],
+    label: { show: true, position: 'right', formatter: '{c}%', fontSize: 11 }
+  }]
+});
+
+var C4 = echarts.init(document.getElementById('chart4'));
+C4.setOption({
+  title: { text: '四条路径四维评分（1–5 分，主观评分）', left: 'center', textStyle: { fontSize: 15, fontWeight: 600, color: '#1c2430' } },
+  tooltip: { trigger: 'item' },
+  legend: { data: ['北交所打新', 'LOF 溢价套利', '可转债套利', '现金管理底仓'], bottom: 0, textStyle: { fontSize: 12 } },
+  radar: {
+    center: ['50%', '54%'], radius: '62%',
+    indicator: [
+      { name: '收益确定性', max: 5 },
+      { name: '资金门槛友好度', max: 5 },
+      { name: '自动化可提升度', max: 5 },
+      { name: '可持续性', max: 5 },
+      { name: '执行复杂度低', max: 5 }
+    ],
+    axisName: { fontSize: 12, color: '#5a6675' }
+  },
+  series: [{
+    type: 'radar',
+    data: [
+      { name: '北交所打新', value: [4, 1, 3, 3, 4], itemStyle: { color: '#2c5f8a' }, areaStyle: { opacity: 0.12 } },
+      { name: 'LOF 溢价套利', value: [2, 4, 4, 1, 2], itemStyle: { color: '#c0392b' }, areaStyle: { opacity: 0.08 } },
+      { name: '可转债套利', value: [2, 3, 2, 2, 2], itemStyle: { color: '#b8860b' }, areaStyle: { opacity: 0.08 } },
+      { name: '现金管理底仓', value: [5, 4, 2, 4, 5], itemStyle: { color: '#1e8e5a' }, areaStyle: { opacity: 0.08 } }
+    ]
+  }]
+});
+
+window.addEventListener('resize', function () {
+  C1.resize(); C2.resize(); C3.resize(); C4.resize();
+});
+</script>
+</body>
+</html>

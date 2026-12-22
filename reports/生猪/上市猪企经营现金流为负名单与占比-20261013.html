@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上市猪企经营现金流为负名单与占比（2026中报）</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;padding:0;background:#f5f6f8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#1f2328;line-height:1.7;}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 60px;}
+  header{border-bottom:2px solid #1f2328;padding-bottom:18px;margin-bottom:26px;}
+  h1{font-size:25px;font-weight:600;margin:0 0 10px;letter-spacing:-.3px;}
+  .meta{font-size:13px;color:#6b7280;}
+  .meta b{color:#1f2328;font-weight:600;}
+  h2{font-size:18px;font-weight:600;margin:38px 0 14px;padding-left:11px;border-left:4px solid #1f2328;}
+  h3{font-size:15px;font-weight:600;margin:24px 0 10px;color:#374151;}
+  p{font-size:14px;margin:10px 0;}
+  .card{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px 22px;margin:16px 0;}
+  .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0;}
+  .kpi .item{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px 18px;}
+  .kpi .lab{font-size:12px;color:#6b7280;margin-bottom:6px;}
+  .kpi .num{font-size:24px;font-weight:600;letter-spacing:-.5px;}
+  .kpi .sub{font-size:12px;color:#9ca3af;margin-top:4px;}
+  .neg{color:#c0392b;}
+  .pos{color:#1d7a4d;}
+  .chartbox{width:100%;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px;margin:14px 0;}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0;background:#fff;}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #eceef1;}
+  th{background:#f0f1f3;font-weight:600;font-size:12.5px;color:#374151;white-space:nowrap;}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;}
+  tr:hover td{background:#fafbfc;}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;background:#eef0f3;color:#4b5563;white-space:nowrap;}
+  .tag.danger{background:#fdecea;color:#b03a34;}
+  .tag.warn{background:#fdf3e3;color:#97600f;}
+  .tag.ok{background:#e8f5ee;color:#1d7a4d;}
+  .note{background:#fffbf0;border-left:4px solid #e0a83a;padding:14px 18px;border-radius:6px;font-size:13.5px;margin:16px 0;}
+  .danger-note{background:#fdf1f0;border-left:4px solid #c0392b;padding:14px 18px;border-radius:6px;font-size:13.5px;margin:16px 0;}
+  .ok-note{background:#f0f8f4;border-left:4px solid #1d7a4d;padding:14px 18px;border-radius:6px;font-size:13.5px;margin:16px 0;}
+  .src{font-size:11.5px;color:#9ca3af;margin:6px 0 18px;}
+  ul{padding-left:20px;font-size:14px;}
+  li{margin:7px 0;}
+  footer{margin-top:46px;padding-top:20px;border-top:1px solid #e5e7eb;font-size:12.5px;color:#6b7280;}
+  .disc{background:#f0f1f3;border-radius:8px;padding:16px 18px;font-size:12.5px;color:#4b5563;line-height:1.75;}
+  .hl{background:#fff6cc;padding:0 3px;border-radius:3px;}
+  .flex2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:720px){.flex2{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>上市猪企经营现金流为负名单与占比</h1>
+  <div class="meta">数据截止：<b>2026 年 6 月 30 日（2026 年中报）</b>　|　编制日期：2026-10-13　|　货币单位：人民币</div>
+</header>
+
+<div class="card">
+  <h3 style="margin-top:0">一句话结论</h3>
+  <p style="font-size:15px;margin:0">2026 年上半年，<span class="hl">超过一半、主流口径约六成（57.1%～68.2%）的 A 股上市猪企经营活动现金流为负</span>——新猪派统计 22 家猪企中 <b class="neg">14 家告负（63.6%）</b>，猪场动力网统计 25 家中 <b class="neg">15 家告负（60.0%）</b>，行业上半年经营现金流合计净流出约 <b class="neg">12.25 亿元</b>。本报告以一手现金流量表独立核验：生猪养殖相关度高的 <b>22 家中 15 家为负（68.2%）</b>；纳入饲料、屠宰、肉制品的泛猪肉概念 <b>35 家中 20 家为负（57.1%）</b>。</p>
+</div>
+
+<div class="kpi">
+  <div class="item"><div class="lab">为负企业（22 家口径）</div><div class="num neg">14 家</div><div class="sub">占 63.6%（新猪派）</div></div>
+  <div class="item"><div class="lab">为负企业（25 家口径）</div><div class="num neg">15 家</div><div class="sub">占 60.0%（猪场动力网）</div></div>
+  <div class="item"><div class="lab">本报告一手核验</div><div class="num neg">20 / 35</div><div class="sub">泛猪肉概念口径，占 57.1%</div></div>
+  <div class="item"><div class="lab">由正转负最大落差</div><div class="num neg">−195.75 亿</div><div class="sub">牧原：+173.51 → −22.24 亿</div></div>
+</div>
+
+<div class="note">
+  <b>口径提示（读前必看）</b>：市场对"谁算猪企"存在两个并存口径，结论一致但分母不同——<b>22 家口径</b>（时代周报／新猪派，以生猪养殖主业公司为主）与 <b>25 家口径</b>（猪场动力网，另纳入部分饲料、动保、屠宰类"泛猪肉"标的）。同一批半年报被切出"14/22"与"15/25"，差异来自样本范围，不是数据打架。本报告为保证<b>不遗漏任何一家告负企业</b>，名单采用<b>最广口径（35 家，含饲料、屠宰、肉制品、禽类）</b>，共核到 20 家为负，并同时给出分档占比。
+</div>
+
+<h2>一、经营现金流为负的企业全名单</h2>
+
+<p>下表为按公司官方半年报（现金流量表"经营活动产生的现金流量净额"科目）逐一核对的一手结果，按净流出规模从大到小排列。<b>在最广口径（泛猪肉概念 35 家）中共计 20 家为负</b>，覆盖全部已确认告负的标的；其中<b>生猪养殖相关度高的 15 家</b>构成主名单（构成详见下一节）。</p>
+
+<table>
+  <thead>
+    <tr><th>排序</th><th>公司</th><th>代码</th><th style="text-align:right">2026H1 经营现金流净额</th><th>业务结构</th><th>定性</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td><b>牧原股份</b></td><td>002714.SZ</td><td class="n neg">−22.24 亿</td><td>生猪养殖（占营收 88%+）</td><td><span class="tag warn">行业最大净流出</span></td></tr>
+    <tr><td>2</td><td><b>大北农</b></td><td>002385.SZ</td><td class="n neg">−12.25 亿</td><td>饲料 + 生猪养殖</td><td><span class="tag danger">同比 −5181%</span></td></tr>
+    <tr><td>3</td><td><b>顺鑫农业</b></td><td>000860.SZ</td><td class="n neg">−6.35 亿</td><td>白酒（占 73%）+ 猪肉</td><td><span class="tag">白酒压舱</span></td></tr>
+    <tr><td>4</td><td><b>正邦科技</b></td><td>002157.SZ</td><td class="n neg">−4.07 亿</td><td>生猪养殖（重整后）</td><td><span class="tag">现金储备尚可</span></td></tr>
+    <tr><td>5</td><td><b>神农集团</b></td><td>605296.SH</td><td class="n neg">−3.75 亿</td><td>生猪养殖（一体化）</td><td><span class="tag danger">由 +5.57 转负</span></td></tr>
+    <tr><td>6</td><td><b>禾丰股份</b></td><td>603609.SH</td><td class="n neg">−3.51 亿</td><td>饲料 + 肉禽</td><td><span class="tag">饲料占比高</span></td></tr>
+    <tr><td>7</td><td><b>新五丰</b></td><td>600975.SH</td><td class="n neg">−3.46 亿</td><td>生猪养殖</td><td><span class="tag danger">由 +6.06 转负</span></td></tr>
+    <tr><td>8</td><td><b>傲农生物</b></td><td>603363.SH</td><td class="n neg">−3.29 亿</td><td>饲料 + 生猪养殖</td><td><span class="tag">重整后</span></td></tr>
+    <tr><td>9</td><td><b>巨星农牧</b></td><td>603477.SH</td><td class="n neg">−2.86 亿</td><td>生猪养殖</td><td><span class="tag danger">叠加质押风险</span></td></tr>
+    <tr><td>10</td><td>播恩集团</td><td>001366.SZ</td><td class="n neg">−1.39 亿</td><td>饲料</td><td><span class="tag">非养殖主业</span></td></tr>
+    <tr><td>11</td><td>罗牛山</td><td>000735.SZ</td><td class="n neg">−1.38 亿</td><td>生猪养殖 + 综合</td><td><span class="tag">海南区域</span></td></tr>
+    <tr><td>12</td><td>东瑞股份</td><td>001201.SZ</td><td class="n neg">−1.38 亿</td><td>生猪养殖（供港）</td><td><span class="tag danger">2026H1 亏 4.25 亿</span></td></tr>
+    <tr><td>13</td><td>广弘控股</td><td>000529.SZ</td><td class="n neg">−0.96 亿</td><td>食品 + 养殖 + 地产</td><td><span class="tag">靠非经常收益盈利</span></td></tr>
+    <tr><td>14</td><td>华统股份</td><td>002840.SZ</td><td class="n neg">−0.90 亿</td><td>屠宰及肉类加工（89%）</td><td><span class="tag">实为屠宰食品</span></td></tr>
+    <tr><td>15</td><td>唐人神</td><td>002567.SZ</td><td class="n neg">−0.66 亿</td><td>饲料 + 生猪养殖</td><td><span class="tag danger">叠加实控权风险</span></td></tr>
+    <tr><td>16</td><td>光明肉业</td><td>600073.SH</td><td class="n neg">−0.63 亿</td><td>肉制品</td><td><span class="tag">非养殖主业</span></td></tr>
+    <tr><td>17</td><td>正虹科技</td><td>000702.SZ</td><td class="n neg">−0.63 亿</td><td>饲料（占 89.8%）</td><td><span class="tag">净资产反而最安全</span></td></tr>
+    <tr><td>18</td><td>美农生物</td><td>301156.SZ</td><td class="n neg">−0.07 亿</td><td>饲料添加剂</td><td><span class="tag">非养殖主业</span></td></tr>
+    <tr><td>19</td><td><b>天域生物</b></td><td>603717.SH</td><td class="n neg">−0.05 亿</td><td>生猪养殖</td><td><span class="tag danger">净资产仅 3.39 亿</span></td></tr>
+    <tr><td>20</td><td>得利斯</td><td>002330.SZ</td><td class="n neg">−0.01 亿</td><td>肉制品</td><td><span class="tag">非养殖主业</span></td></tr>
+  </tbody>
+</table>
+<p class="src">来源：各公司 2026 年半年度报告现金流量表；经 westock-data 与 neodata 财务接口交叉核对，并与时代周报、新猪派、猪场动力网报道互验。</p>
+
+<h2>二、为负企业的结构分布</h2>
+
+<div class="chartbox"><div id="c1" style="width:100%;height:430px;"></div></div>
+<p class="src">图 1：2026H1 经营活动现金流净额排名前 15 的净流出企业（亿元）。</p>
+
+<div class="flex2">
+  <div class="card" style="margin:0">
+    <h3 style="margin-top:0">为负 20 家的构成</h3>
+    <ul style="margin-bottom:0">
+      <li><b>生猪养殖为绝对主业：8 家</b>——牧原、正邦、神农、新五丰、巨星农牧、罗牛山、东瑞、天域生物</li>
+      <li><b>饲料（含养殖）：6 家</b>——大北农、禾丰、傲农、唐人神、播恩、正虹科技</li>
+      <li><b>屠宰／肉制品／食品：4 家</b>——华统、广弘控股、光明肉业、得利斯</li>
+      <li><b>白酒＋猪肉：1 家</b>——顺鑫农业；<b>饲料添加剂：1 家</b>——美农生物</li>
+    </ul>
+    <p style="font-size:12.5px;color:#6b7280;margin:10px 0 0">说明："养殖相关"（纯养殖 8 家 + 饲料含养殖 6 家 + 顺鑫 1 家）= 15 家，即严格口径下的主名单。</p>
+  </div>
+  <div class="card" style="margin:0">
+    <h3 style="margin-top:0">占比的四种算法</h3>
+    <ul style="margin-bottom:0">
+      <li>新猪派 22 家口径：<b class="neg">14/22 = 63.6%</b></li>
+      <li>猪场动力网 25 家口径：<b class="neg">15/25 = 60.0%</b></li>
+      <li>本报告"养殖相关"22 家：<b class="neg">15/22 = 68.2%</b></li>
+      <li>本报告泛猪肉概念 35 家：<b class="neg">20/35 = 57.1%</b></li>
+      <li style="color:#6b7280">分母越大（越宽松），占比越低——但四种算法<b>全部高于 57%</b>，即"过半"是确定性结论</li>
+    </ul>
+  </div>
+</div>
+
+<h2>三、经营现金流为正的企业（对照组）</h2>
+
+<p>15 家为正的公司里，<b>只有 5 家是"养殖属性明显"的</b>，其余全部是饲料、屠宰、肉制品或畜禽（鸡）企业。这构成本轮周期最关键的规律——</p>
+
+<table>
+  <thead>
+    <tr><th>公司</th><th>代码</th><th style="text-align:right">2026H1 经营现金流净额</th><th>现金流为何仍为正</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>海大集团</td><td>002311.SZ</td><td class="n pos">+39.24 亿</td><td>饲料龙头，行业唯一同比正增长</td></tr>
+    <tr><td>新希望</td><td>000876.SZ</td><td class="n pos">+16.46 亿</td><td>饲料收入占营收 74%+，猪产业仅约 23%</td></tr>
+    <tr><td>双汇发展</td><td>000895.SZ</td><td class="n pos">+16.17 亿</td><td>屠宰肉制品，与猪价负相关受益</td></tr>
+    <tr><td>天康生物</td><td>002100.SZ</td><td class="n pos">+14.96 亿</td><td>饲料 + 动保托底（同比仅 −7.6%）</td></tr>
+    <tr><td>立华股份</td><td>300761.SZ</td><td class="n pos">+5.21 亿</td><td>黄羽鸡 + 猪双主业，鸡板块盈利</td></tr>
+    <tr><td>益生股份</td><td>002458.SZ</td><td class="n pos">+4.61 亿</td><td>白羽鸡种苗，景气上行（净利 +4897%）</td></tr>
+    <tr><td><b>温氏股份</b></td><td>300498.SZ</td><td class="n pos">+4.22 亿</td><td><b>养鸡业务（约占收入 30%+）对冲</b>，同比仍降 93.48%</td></tr>
+    <tr><td><b>天邦食品</b></td><td>002124.SZ</td><td class="n pos">+2.71 亿</td><td>大额减值系非付现成本 + 预重整期间债务展期</td></tr>
+    <tr><td>邦基科技</td><td>603151.SH</td><td class="n pos">+1.44 亿</td><td>饲料</td></tr>
+    <tr><td>湘佳股份</td><td>002982.SZ</td><td class="n pos">+0.84 亿</td><td>黄羽鸡</td></tr>
+    <tr><td>克明食品</td><td>002661.SZ</td><td class="n pos">+0.72 亿</td><td>挂面主业 + 猪</td></tr>
+    <tr><td><b>ST 龙大</b></td><td>002726.SZ</td><td class="n pos">+0.61 亿</td><td>屠宰 + 养殖，净资产 +6.91 亿（正）</td></tr>
+    <tr><td>金新农</td><td>002548.SZ</td><td class="n pos">+0.50 亿</td><td>饲料 + 养殖，<b>但未分配利润 −20.59 亿</b></td></tr>
+    <tr><td>京基智农</td><td>000048.SZ</td><td class="n pos">+0.41 亿</td><td>饲料 + 地产 + 养殖</td></tr>
+    <tr><td>金字火腿</td><td>002515.SZ</td><td class="n pos">+0.16 亿</td><td>肉制品</td></tr>
+  </tbody>
+</table>
+<p class="src">来源：各公司 2026 年半年报现金流量表。媒体口径中的东方财富"<b>海大 +39.24 亿、新希望 +16.46 亿、天康 +14.96 亿、双汇 +16.17 亿、益生 +4.61 亿、温氏 +4.22 亿、立华 +5.21 亿、天邦 +2.71 亿</b>"与一手数据完全一致。</p>
+
+<h2>四、四个关键判读</h2>
+
+<h3>判读 1：震中在龙头，且是"主动"的</h3>
+<div class="card">
+  <p style="margin-top:0">牧原股份 2025H1 经营现金流为 <b class="pos">+173.51 亿元</b>，2026H1 转为 <b class="neg">−22.24 亿元</b>，同比 <b>−112.82%</b>，为其<b>上市以来首次中报经营现金流告负</b>。分季度看，Q1 −9.20 亿、Q2 −13.04 亿，二季度失血速度加快。</p>
+  <p>但公司口径明确归因于"<b>主动加大原材料战略储备力度、优化供应链管理</b>"，而非被动经营恶化。旁证是：同期筹资活动现金流净额 <b>+111.60 亿元</b>（同比 +241.93%），账上货币资金 <b>165.47 亿元</b>，资产负债率仅 <b>54.18%</b>——这三项在全部样本中均属最优。它把融资拿到的钱去囤了原料、补了流动性。</p>
+</div>
+
+<h3>判读 2：能造血的都不是"纯养猪"</h3>
+<div class="ok-note">
+  15 家现金流为正的公司中，饲料、屠宰、肉制品、鸡类占了 10 家。唯一靠养殖实现正流入的温氏，靠的是<b>占收入约三成的养鸡业务</b>；天邦、金新农、京基智农、ST 龙大四家各有特殊情况（详见判读 3）。<b>结论：在 2026H1 的价格体系下，单一生猪养殖主业已无法自我盈亏平衡——这是"单一商业模式失效"的直接财务证据。</b>
+</div>
+
+<h3>判读 3：经营现金流为负，不等于最危险（本报告最重要的一点）</h3>
+<div class="danger-note">
+  <b>天邦食品经营现金流是正的（+2.71 亿），却是名单里最危险的一家。</b><br>
+  它的资产负债率高达 <b>91.22%</b>，短期债务 77.67 亿元而货币资金仅 1.55 亿元（<b>短债是现金的 50.11 倍</b>）。现金流为正的原因是大额资产减值属于<b>非付现成本</b>，加上预重整期间部分债务停止计息或展期。<b>它是名单中唯一"利润表、资产负债表双杀、但现金流量表看起来正常"的公司。</b>
+</div>
+<div class="danger-note">
+  <b>ST 龙大经营现金流也是正的（+0.61 亿），但它已被实施风险警示并进入预重整。</b><span style="color:#2f6bab">【勘误】其净资产实为 <b>+6.91 亿元（正）</b>，ST 系"其他风险警示"而非因净资产为负触发的 *ST——详见同系列报告《生猪上市公司生存风险总表与生死线排序》。</span>同类的金新农（+0.50 亿）净资产仅 8.47 亿元、未分配利润 −20.59 亿元，是净资产的 2.4 倍。
+</div>
+<div class="ok-note">
+  <b>反向看，牧原 −22.24 亿是全名单最差的现金流数字，但它最不危险</b>：货币资金 165.47 亿元、负债率 54.18%、半年内融资净流入 111.60 亿元。它的风险是<b>周期问题</b>，不是<b>生存问题</b>。
+</div>
+<p>因此，判断谁能熬过周期，不能只看经营现金流的符号，要看 <b>"经营现金流 + 货币资金 + 融资能力"的组合</b>。真正危险的是<b>现金流为负且融资渠道不畅</b>的那一批。</p>
+
+<h3>判读 4：行业"合计净流出 12.25 亿"被严重低估了压力</h3>
+<div class="note">
+  25 家猪企上半年经营现金流合计净流出仅 12.25 亿元，这个数字看起来"不严重"，但它其实是<b>正负相抵后的残值</b>：海大一家就贡献 +39.24 亿，牧原一家就抽走 −22.24 亿。<b>净额小 ≠ 压力小，而是分化极大</b>——39.24 + (−69.84) ≈ 净流出。用"行业合计"来评估风险会严重失真，必须逐家看。
+</div>
+
+<h2>五、交叉矩阵：现金流 × 资产负债表</h2>
+
+<div class="chartbox"><div id="c2" style="width:100%;height:470px;"></div></div>
+<p class="src">图 2：横轴为 2026-06-30 资产负债率，纵轴为 2026H1 经营活动现金流净额（亿元），气泡大小为归母净资产规模。四象限含义见下表。</p>
+
+<table>
+  <thead>
+    <tr><th>象限</th><th>特征</th><th>代表公司</th><th>性质</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>右下</b></td><td>现金流为负 + 高负债</td><td>新五丰（−3.46 亿／84.17%）、天域生物（−0.05 亿／约 81%）、巨星农牧（−2.86 亿／69.42%）、唐人神（−0.66 亿／71.10%）</td><td><span class="tag danger">最危险：双杀</span></td></tr>
+    <tr><td><b>右上</b></td><td>现金流为正 + 高负债</td><td>天邦食品（+2.71 亿／91.22%）、金新农（+0.50 亿／81.50%）、ST 龙大（+0.61 亿／81.99%）</td><td><span class="tag danger">最危险：资本枯竭</span><br><span style="font-size:11px;color:#2f6bab">ST 龙大注：净资产仍为正，风险在流动性与预重整</span></td></tr>
+    <tr><td><b>左下</b></td><td>现金流为负 + 低负债</td><td>神农集团（−3.75 亿／40.75%）、顺鑫农业（−6.35 亿／45.85%）、正邦（−4.07 亿／53.46%）、罗牛山（−1.38 亿／52.33%）、东瑞（−1.38 亿／52.88%）</td><td><span class="tag warn">周期问题</span></td></tr>
+    <tr><td><b>左上</b></td><td>现金流为正 + 低负债</td><td>海大集团（+39.24 亿／54.62%）、天康生物（+14.96 亿／55.56%）、立华股份（+5.21 亿／43.80%）、温氏股份（+4.22 亿／58.94%）</td><td><span class="tag ok">稳健</span></td></tr>
+  </tbody>
+</table>
+
+<div class="danger-note">
+  <b>把两张表叠在一起看，会得到一个反直觉的结论</b>：市场最担心的"经营现金流为负名单"（牧原、大北农、神农等），大多落在<b>左下象限</b>——它们的共同点是负债率不高、账上现金还在，属于"能熬"的一类；而真正的生死线在<b>右上象限</b>——<b>天邦食品、金新农</b>这两家现金流看着正常，但资产负债表已经先撑不住了（<b>ST 龙大</b>同属此象限，但其净资产仍为正，风险性质是<b>流动性 + 预重整</b>而非资本枯竭）。
+</div>
+
+<h2>六、必须标注的数据缺口</h2>
+<div class="note">
+  <b>1. 样本边界不唯一。</b>"22 家"与"25 家"两个口径并存，且各机构对"谁算猪企"的界定不同（华统股份屠宰占营收 89.12%、正虹科技饲料占 89.84%，是否计入猪企存在争议）。本文给出三种占比算法，不单独采信某一个数字。<br>
+  <b>2. 部分净额取自财务数据接口。</b>除牧原（半年报原文 −2,223,668,382.68 元）等少数已核对公告原文外，其余公司净额来自结构化财务数据接口（westock-data／neodata），已与多家媒体报道交叉比对一致，但未逐份调取半年报 PDF 原文。<br>
+  <b>3. 一处口径冲突（已解决）。</b>此前 ST 龙大被媒体同时描述为"2025 年末净资产为负"与"2026H1 归母权益 6.91 亿元"，二者矛盾。<b>已调取该公司 2026 年半年度报告原文确认：归母净资产为 +6.91 亿元（正）</b>，2025 年末为 +6.03 亿元，其 ST 属"其他风险警示"，<b>非因净资产为负</b>。同系列报告《生猪上市公司生存风险总表与生死线排序》已作完整更正。<br>
+  <b>4. 极小值处理。</b>得利斯净额仅 −0.01 亿元（−650,570.74 元），位列第 20，是否计入对"过半"结论无实质影响。<b>5. 未覆盖标的。</b>港股上市的中粮家佳康、德康农牧未纳入本报告 A 股样本，若纳入分母进一步扩大、占比可能小幅下降。
+</div>
+
+<footer>
+  <div class="disc">
+    <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+  </div>
+  <p style="margin-top:14px;color:#9ca3af;font-size:11.5px;">数据来源：各公司 2026 年半年度报告（现金流量表）；westock-data、neodata 财务数据接口；时代周报、新猪派、猪场动力网、新浪财经、凤凰网、腾讯新闻等公开报道。全部数据截止 2026-06-30，编制于 2026-10-13。</p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  if (typeof echarts === 'undefined') { return; }
+
+  var negColor = '#c0392b';
+  var posColor = '#1d7a4d';
+
+  var c1 = echarts.init(document.getElementById('c1'));
+  c1.setOption({
+    title: { text: '经营现金流为负的 15 家（亿元）', left: 0, top: 0, textStyle: { fontSize: 14, fontWeight: 600 } },
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: function (p) { return p[0].name + '：' + p[0].value.toFixed(2) + ' 亿元'; } },
+    grid: { left: 96, right: 60, top: 42, bottom: 24 },
+    xAxis: { type: 'value', axisLine: { show: false }, splitLine: { lineStyle: { color: '#eceef1' } }, axisLabel: { fontSize: 11 } },
+    yAxis: {
+      type: 'category', inverse: true,
+      data: ['牧原股份', '大北农', '顺鑫农业', '正邦科技', '神农集团', '新五丰', '禾丰股份', '傲农生物', '巨星农牧', '播恩集团', '罗牛山', '东瑞股份', '广弘控股', '华统股份', '唐人神'],
+      axisLine: { show: false }, axisTick: { show: false }, axisLabel: { fontSize: 12 }
+    },
+    series: [{
+      type: 'bar', barWidth: '58%',
+      data: [
+        { value: -22.24, itemStyle: { color: negColor } },
+        { value: -12.25, itemStyle: { color: negColor } },
+        { value: -6.35, itemStyle: { color: negColor } },
+        { value: -4.07, itemStyle: { color: negColor } },
+        { value: -3.75, itemStyle: { color: '#d05a4e' } },
+        { value: -3.46, itemStyle: { color: '#d05a4e' } },
+        { value: -3.51, itemStyle: { color: '#d05a4e' } },
+        { value: -3.29, itemStyle: { color: '#d05a4e' } },
+        { value: -2.86, itemStyle: { color: '#d05a4e' } },
+        { value: -1.39, itemStyle: { color: '#e08b80' } },
+        { value: -1.38, itemStyle: { color: '#e08b80' } },
+        { value: -1.38, itemStyle: { color: '#e08b80' } },
+        { value: -0.96, itemStyle: { color: '#e08b80' } },
+        { value: -0.90, itemStyle: { color: '#e08b80' } },
+        { value: -0.66, itemStyle: { color: '#e08b80' } }
+      ],
+      label: { show: true, position: 'left', fontSize: 11, color: '#4b5563', formatter: function (p) { return p.value.toFixed(2); } }
+    }]
+  });
+
+  var c2 = echarts.init(document.getElementById('c2'));
+  var pts = [
+    { n: '牧原股份', dr: 54.18, cf: -22.24, size: 802 },
+    { n: '大北农', dr: 69.89, cf: -12.25, size: 69 },
+    { n: '顺鑫农业', dr: 45.85, cf: -6.35, size: 68 },
+    { n: '正邦科技', dr: 53.46, cf: -4.07, size: 101 },
+    { n: '神农集团', dr: 40.75, cf: -3.75, size: 41 },
+    { n: '新五丰', dr: 84.17, cf: -3.46, size: 14.3 },
+    { n: '傲农生物', dr: 62.08, cf: -3.29, size: 30 },
+    { n: '巨星农牧', dr: 69.42, cf: -2.86, size: 27 },
+    { n: '罗牛山', dr: 52.33, cf: -1.38, size: 39.8 },
+    { n: '东瑞股份', dr: 52.88, cf: -1.38, size: 27.6 },
+    { n: '广弘控股', dr: 53.67, cf: -0.96, size: 31.8 },
+    { n: '唐人神', dr: 71.1, cf: -0.66, size: 37.3 },
+    { n: '天域生物', dr: 81.0, cf: -0.05, size: 3.4 },
+    { n: '新希望', dr: 70.7, cf: 16.46, size: 210 },
+    { n: '立华股份', dr: 43.8, cf: 5.21, size: 91.8 },
+    { n: '温氏股份', dr: 58.94, cf: 4.22, size: 358 },
+    { n: '天邦食品', dr: 91.22, cf: 2.71, size: 8.2 },
+    { n: 'ST龙大', dr: 81.57, cf: 0.61, size: 6.9 },
+    { n: '金新农', dr: 81.5, cf: 0.5, size: 8.5 },
+    { n: '京基智农', dr: 63.65, cf: 0.41, size: 34.8 },
+    { n: '海大集团', dr: 54.62, cf: 39.24, size: 237 },
+    { n: '天康生物', dr: 55.56, cf: 14.96, size: 63.4 }
+  ];
+  var negData = pts.filter(function (p) { return p.cf < 0; }).map(function (p) { return [p.dr, p.cf, p.size, p.n]; });
+  var posData = pts.filter(function (p) { return p.cf >= 0; }).map(function (p) { return [p.dr, p.cf, p.size, p.n]; });
+  c2.setOption({
+    title: { text: '经营现金流净额 vs 资产负债率（2026-06-30）', left: 0, top: 0, textStyle: { fontSize: 14, fontWeight: 600 } },
+    tooltip: {
+      formatter: function (p) {
+        return p.data[3] + '<br>资产负债率：' + p.data[0].toFixed(2) + '%<br>经营现金流：' + p.data[1].toFixed(2) + ' 亿元<br>归母净资产：' + p.data[2].toFixed(1) + ' 亿元';
+      }
+    },
+    legend: { top: 0, right: 0, data: ['现金流为负', '现金流为正'], textStyle: { fontSize: 12 } },
+    grid: { left: 64, right: 40, top: 46, bottom: 52 },
+    xAxis: { name: '资产负债率 (%)', nameLocation: 'middle', nameGap: 30, min: 35, max: 95, axisLine: { lineStyle: { color: '#c9cdd4' } }, splitLine: { lineStyle: { color: '#f0f1f3' } }, axisLabel: { fontSize: 11 } },
+    yAxis: { name: '经营现金流 (亿元)', nameTextStyle: { fontSize: 11 }, axisLine: { show: false }, splitLine: { lineStyle: { color: '#f0f1f3' } }, axisLabel: { fontSize: 11 } },
+    series: [
+      {
+        name: '现金流为负', type: 'scatter', data: negData,
+        symbolSize: function (d) { return Math.max(9, Math.min(46, Math.sqrt(d[2]) * 1.5)); },
+        itemStyle: { color: 'rgba(192,57,43,0.55)', borderColor: negColor, borderWidth: 1 },
+        label: { show: true, position: 'top', fontSize: 10, color: '#8a2e26', formatter: function (p) { return p.data[3]; } }
+      },
+      {
+        name: '现金流为正', type: 'scatter', data: posData,
+        symbolSize: function (d) { return Math.max(9, Math.min(46, Math.sqrt(d[2]) * 1.5)); },
+        itemStyle: { color: 'rgba(29,122,77,0.5)', borderColor: posColor, borderWidth: 1 },
+        label: { show: true, position: 'top', fontSize: 10, color: '#14603c', formatter: function (p) { return p.data[3]; } }
+      },
+      {
+        name: '零轴', type: 'line', data: [[35, 0], [95, 0]], symbol: 'none',
+        lineStyle: { type: 'dashed', color: '#9ca3af', width: 1 }, tooltip: { show: false }, silent: true
+      },
+      {
+        name: '80% 负债率', type: 'line', data: [[80, -30], [80, 45]], symbol: 'none',
+        lineStyle: { type: 'dotted', color: '#c9a227', width: 1.2 }, tooltip: { show: false }, silent: true
+      }
+    ]
+  });
+
+  window.addEventListener('resize', function () { c1.resize(); c2.resize(); });
+})();
+</script>
+</body>
+</html>

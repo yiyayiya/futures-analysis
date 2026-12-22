@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天邦食品（002124）Q3亏损测算与净资产转负时点</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f4f5f7; --card:#ffffff; --line:#e3e6ea; --txt:#1b1f24; --sub:#5b6672;
+    --red:#c62828; --green:#0f8a4d; --blue:#2f6fed; --orange:#e65100; --dgreen:#2e7d32;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.72;font-size:15px;}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px;}
+  header{background:linear-gradient(135deg,#1f2a37,#2f3d52);color:#fff;border-radius:14px;padding:26px 28px;}
+  header h1{margin:0 0 6px;font-size:24px;letter-spacing:.3px;}
+  header .meta{font-size:13px;color:#c9d3e0;}
+  header .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;}
+  header .tags span{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);
+    border-radius:999px;padding:3px 11px;font-size:12px;color:#e6ecf5;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-top:18px;}
+  .card h2{margin:0 0 14px;font-size:19px;padding-left:11px;border-left:4px solid var(--blue);line-height:1.25;}
+  .card h3{margin:20px 0 10px;font-size:15.5px;color:#26313d;}
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px;}
+  .kpi .box{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px 16px 14px;position:relative;overflow:hidden;}
+  .kpi .box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue);}
+  .kpi .box.neg::before{background:var(--green);}
+  .kpi .box.warn::before{background:var(--orange);}
+  .kpi .box.crit::before{background:var(--red);}
+  .kpi .lb{font-size:12.5px;color:var(--sub);}
+  .kpi .vl{font-size:23px;font-weight:700;margin:6px 0 4px;letter-spacing:.3px;}
+  .kpi .vl.neg{color:var(--green);}
+  .kpi .vl.warn{color:var(--orange);}
+  .kpi .vl.crit{color:var(--red);}
+  .kpi .nt{font-size:12px;color:var(--sub);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 4px;}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;}
+  th{background:#f7f8fa;font-weight:600;color:#2b3644;text-align:center;}
+  td:first-child,th:first-child{text-align:left;}
+  tbody tr:nth-child(even){background:#fbfcfd;}
+  .neg{color:var(--green);font-weight:600;}
+  .pos{color:var(--red);font-weight:600;}
+  .hl{background:#fff7e6 !important;}
+  .src{font-size:12px;color:var(--sub);margin:6px 0 0;}
+  .note{background:#f0f5ff;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:12px 15px;font-size:13.5px;margin:14px 0;color:#26313d;}
+  .warnbox{background:#fff6f6;border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:12px 15px;font-size:13.5px;margin:14px 0;color:#43231f;}
+  .okbox{background:#f2fbf5;border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:12px 15px;font-size:13.5px;margin:14px 0;color:#1e3a2a;}
+  .chartbox{width:100%;height:370px;}
+  .btn{display:inline-block;background:#eef2f8;border:1px solid #d5dfec;color:#2f6fed;border-radius:8px;
+    padding:5px 13px;font-size:12.5px;cursor:pointer;user-select:none;}
+  .btn:hover{background:#e3ebf8;}
+  .flexhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  ul,ol{margin:8px 0 8px 20px;padding:0;}
+  li{margin:5px 0;}
+  .tl{position:relative;margin:14px 0 4px;padding-left:6px;}
+  .tl .it{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);}
+  .tl .it:last-child{border-bottom:none;}
+  .tl .dt{font-weight:700;color:#2f6fed;font-size:13.5px;}
+  .tl .dd{font-size:13.5px;}
+  .pill{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;margin-right:6px;vertical-align:1px;}
+  .p-crit{background:#fdeaea;color:#c62828;border:1px solid #f3c9c9;}
+  .p-warn{background:#fff4e5;color:#e65100;border:1px solid #fbdcb5;}
+  .p-ok{background:#eaf7ee;color:#0f8a4d;border:1px solid #c7e8d3;}
+  .p-info{background:#ecf1fb;color:#2f6fed;border:1px solid #cddcf6;}
+  .disc{background:#eef1f5;border:1px solid #d9dee5;border-radius:12px;padding:18px 20px;margin-top:18px;font-size:13px;color:#3b4653;line-height:1.85;}
+  .disc b{color:#1b1f24;}
+  a{color:var(--blue);text-decoration:none;word-break:break-all;}
+  a:hover{text-decoration:underline;}
+  @media (max-width:760px){
+    .kpi{grid-template-columns:repeat(2,1fr);}
+    .tl .it{grid-template-columns:1fr;}
+    header h1{font-size:20px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>天邦食品（002124.SZ）三季度亏损测算与净资产转负时点</h1>
+  <div class="meta">数据截至 2026-10-13 ｜ 基准：2026 年 7/8/9 月商品猪销售简报 + 2026 年半年报 ｜ 三季报尚未披露</div>
+  <div class="tags">
+    <span>生猪养殖</span><span>司法预重整中</span><span>净资产转负风险</span><span>退市风险警示（*ST）</span>
+  </div>
+</header>
+
+<!-- ===== 首屏结论 ===== -->
+<div class="kpi">
+  <div class="box neg">
+    <div class="lb">2026Q3 归母净亏损（测算）</div>
+    <div class="vl neg">-4.5 ~ -6.5 亿</div>
+    <div class="nt">中枢 ≈ -5.5 亿，Q2 实际 -8.35 亿</div>
+  </div>
+  <div class="box neg">
+    <div class="lb">2026 年前三季度累计亏损（测算）</div>
+    <div class="vl neg">≈ -20 ~ -22 亿</div>
+    <div class="nt">半年报已亏 -15.43 亿</div>
+  </div>
+  <div class="box warn">
+    <div class="lb">2026-09-30 归母净资产（测算）</div>
+    <div class="vl warn">≈ 1.7 ~ 3.7 亿</div>
+    <div class="nt">6 月末 8.23 亿，每股净资产约 0.08~0.17 元</div>
+  </div>
+  <div class="box crit">
+    <div class="lb">预计净资产转负时点</div>
+    <div class="vl crit">2026 年 报</div>
+    <div class="nt">基准情景年末 ≈ -3.3 亿 → 触发 *ST</div>
+  </div>
+</div>
+
+<!-- ===== 结论卡 ===== -->
+<div class="card">
+  <h2>30 秒结论</h2>
+  <ol>
+    <li><b>Q3 单季亏损大概率收窄，但收窄幅度有限。</b>天邦 7–9 月商品肥猪均价 10.10 / 10.14 / 10.03 元/公斤，环比二季度（加权 9.25 元/公斤）回升约 9%；但同期出栏量从 207.96 万头降至 183.21 万头（<span class="neg">-11.9%</span>），量价抵消后头均收入仅小幅改善，叠加仔猪价格自 7 月高点暴跌（258 → 128 元/头），Q3 经营性亏损与 Q2 大体相当。</li>
+    <li><b>真正的减亏来自减值节奏而非经营。</b>上半年已集中计提存货跌价准备 10.89 亿元（转销 6.42 亿元）、坏账 0.98 亿元，Q2 单季承担了其中的大头；Q3 猪价环比回升，期末 10.03 元/公斤的可变现净值高于 6 月末，新增计提压力明显减轻。这是 Q3 亏损从 8.35 亿回到 5 亿量级的主因。</li>
+    <li><b>但净资产仍然撑不到年底。</b>6 月末归母净资产仅剩 8.23 亿元，按中枢测算 9 月末约 2.7 亿元、2026 年末约 <span class="neg">-3.3 亿元</span>。<b>基准情景下，2026 年年报（预计 2027 年 4 月披露）即首次出现"最近一个会计年度经审计期末净资产为负"，触发退市风险警示（*ST）。</b></li>
+    <li><b>唯一能改写这条曲线的是重整，而重整大概率赶不上 2026 年报。</b>预重整期限已延至 2026-11-09，产业投资人建发物产 9 月 18 日退出、重新公开招募（10-15 报名截止、10-23 交方案）。即便顺利敲定，正式重整受理 + 计划表决 + 法院批准 + 执行通常还需 3–6 个月，债转股与注资带来的净资产修复更可能落在 <b>2027 年</b>。</li>
+  </ol>
+  <div class="warnbox"><b>一句话：</b>Q3 亏多少不是关键，<b>关键在于 4 个月后那份年报里"归母净资产"这一栏会不会变成负数</b>。按当前猪价与成本，概率偏大。</div>
+</div>
+
+<!-- ===== 一、销售数据 ===== -->
+<div class="card">
+  <div class="flexhead">
+    <h2 style="margin-bottom:0;">一、7–9 月销售数据拆解</h2>
+    <span class="btn" id="tg1" onclick="toggleView()">切换为表格</span>
+  </div>
+
+  <div id="c1wrap">
+    <div id="c1" class="chartbox"></div>
+  </div>
+
+  <div id="t1wrap" style="display:none;">
+    <table>
+      <thead>
+        <tr><th>月份</th><th>商品猪出栏（万头）</th><th>其中仔猪（万头）</th><th>销售收入（万元）</th><th>商品肥猪均价（元/公斤）</th><th>销售均价（综合，元/公斤）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1 月</td><td>68.20</td><td>—</td><td>67,438.26</td><td>12.50</td><td>—</td></tr>
+        <tr><td>2 月</td><td>48.11</td><td>—</td><td>47,970.06</td><td>11.57</td><td>—</td></tr>
+        <tr><td>3 月</td><td>64.47</td><td>—</td><td>57,534.53</td><td>9.82</td><td>—</td></tr>
+        <tr><td>4 月</td><td>66.83</td><td>—</td><td>52,422.21</td><td>9.14</td><td>—</td></tr>
+        <tr><td>5 月</td><td>73.72</td><td>—</td><td>57,789.93</td><td>9.42</td><td>—</td></tr>
+        <tr><td>6 月</td><td>67.41</td><td>—</td><td>49,141.25</td><td>9.17</td><td>—</td></tr>
+        <tr class="hl"><td>7 月</td><td>70.62</td><td>—</td><td>51,677.65</td><td>10.10</td><td>—</td></tr>
+        <tr class="hl"><td>8 月</td><td>62.25</td><td>—</td><td>49,261.92</td><td>10.14</td><td>10.34</td></tr>
+        <tr class="hl"><td>9 月</td><td>50.34</td><td>9.22</td><td>46,197.17</td><td>10.03</td><td>9.97</td></tr>
+        <tr><td><b>1–9 月累计</b></td><td><b>571.95</b></td><td><b>206.02</b></td><td><b>479,432.98</b></td><td><b>10.17</b></td><td><b>10.75</b></td></tr>
+      </tbody>
+    </table>
+    <p class="src">数据来源：天邦食品《2026 年 9 月份商品猪销售情况简报》（公告编号 2026-051，2026-10-12，<a href="https://static.cninfo.com.cn/finalpage/2026-10-12/1225600459.PDF" target="_blank">巨潮资讯网</a>）。口径：仅含控股子公司，未含参股公司（参股公司 9 月另销 19.67 万头）；数据未经审计，与定期报告口径存在差异。</p>
+  </div>
+
+  <h3>季度汇总（销售简报口径）</h3>
+  <table>
+    <thead><tr><th>季度</th><th>出栏量（万头）</th><th>销售收入（亿元）</th><th>商品肥猪加权均价（元/公斤）</th><th>头均收入（元/头）</th><th>环比</th></tr></thead>
+    <tbody>
+      <tr><td>2026Q1</td><td>180.78</td><td>17.29</td><td>11.30</td><td>956</td><td>—</td></tr>
+      <tr><td>2026Q2</td><td>207.96</td><td>15.94</td><td>9.25</td><td>767</td><td>量 +15.0%，价 <span class="neg">-18.1%</span></td></tr>
+      <tr class="hl"><td><b>2026Q3</b></td><td><b>183.21</b></td><td><b>14.71</b></td><td><b>10.09</b></td><td><b>803</b></td><td>量 <span class="neg">-11.9%</span>，价 <span class="pos">+9.1%</span>，头均收入 <span class="pos">+4.7%</span></td></tr>
+    </tbody>
+  </table>
+  <p class="src">均价与头均收入为按月度数据加权测算。来源同上；全国口径对照见下节。</p>
+
+  <div class="note">
+    <b>三个容易被忽略的细节：</b>
+    <br>① <b>9 月出栏量骤降</b>：50.34 万头，环比 <span class="neg">-19.13%</span>，是全年最低月度之一——公司主动压栏/控量，也在客观上减少了当月的现金流出。
+    <br>② <b>仔猪价格崩塌</b>：7 月中旬 7 公斤仔猪全国周均价一度 258.57 元/头，9 月末跌至 128.10 元/头、10 月 9 日仅 105.24 元/头，较高点 <span class="neg">-59.4%</span>；1–9 月天邦仔猪销量占出栏 36%，仔猪业务由贡献利润转为拖累。
+    <br>③ <b>销售简报≠财报营收</b>：简报口径含向内部屠宰/食品板块的内部转移，半年报"生猪养殖"对外收入仅 23.90 亿元，两者不可直接等同，因此本报告<b>不使用简报收入直接推算毛利</b>，而是以 Q2 财报数据为锚做环比调节。
+  </div>
+</div>
+
+<!-- ===== 二、Q3 亏损测算 ===== -->
+<div class="card">
+  <h2>二、Q3 亏损测算：两种方法收敛于 -4.5 ~ -6.5 亿</h2>
+
+  <h3>方法 A：以 Q2 财报为锚，做环比调节（主方法）</h3>
+  <p>2026Q2 财报：营业收入 17.86 亿元、归母净亏损 <span class="neg">-8.35 亿元</span>、扣非 <span class="neg">-8.43 亿元</span>、单季毛利率 <span class="neg">-1.35%</span>。把 Q2 亏损拆成四块，再逐块调节至 Q3：</p>
+
+  <div id="c2" class="chartbox"></div>
+  <p class="src">2026Q1、Q2 为半年报与一季报实际值；2026Q3 为测算中枢（营收按销售简报环比折算、净利取 -4.5~-6.5 亿的中枢 -5.5 亿）。来源：天邦食品 2026 年半年报（2026-08-25）、一季报（2026-04-29）。</p>
+
+  <div id="c4" class="chartbox"></div>
+  <p class="src">Q2 各分项由半年报与一季报数据轧差测算（毛利、管理费用、财务费用直接取自利润表；"减值/信用/参股亏损等"为倒算残差）；Q3 为测算中枢。来源：天邦食品 2026 年半年报（2026-08-25）、2026 年一季报（2026-04-29）。</p>
+
+  <table>
+    <thead><tr><th>分项（亿元）</th><th>2026Q2 实际</th><th>2026Q3 测算</th><th>调节依据</th></tr></thead>
+    <tbody>
+      <tr><td>毛利</td><td class="neg">-0.24</td><td class="pos">+0.4 ~ +1.2</td><td>肥猪均价 +0.84 元/公斤、完全成本小幅下行（H1 12.65 元/公斤）→ 毛利转正；但仔猪价格暴跌与出栏量 -11.9% 明显拖累</td></tr>
+      <tr><td>管理费用</td><td class="neg">-1.89</td><td class="neg">-1.7 ~ -2.0</td><td>刚性，收入规模小幅收缩，费用率略升</td></tr>
+      <tr><td>财务费用</td><td class="neg">-0.77</td><td class="neg">-0.75 ~ -0.85</td><td>H1 利息费用 1.52 亿元，季度约 0.77 亿；债务规模未实质下降</td></tr>
+      <tr><td>销售 + 研发 + 税金等</td><td class="neg">-0.44</td><td class="neg">-0.45</td><td>随收入小幅波动</td></tr>
+      <tr class="hl"><td><b>减值 / 信用 / 参股亏损等</b></td><td class="neg"><b>-5.01</b></td><td class="neg"><b>-2.5 ~ -4.0</b></td><td>H1 已集中计提存货跌价 10.89 亿（转销 6.42 亿）；Q3 猪价环比回升，期末可变现净值改善 → 新增计提压力显著减轻</td></tr>
+      <tr class="hl"><td><b>归母净利润合计</b></td><td class="neg"><b>-8.35</b></td><td class="neg"><b>-4.8 ~ -6.3</b></td><td>中枢 <b>-5.5 亿</b></td></tr>
+    </tbody>
+  </table>
+  <p class="src">测算口径：Q2 分项由公开财报轧差，Q3 为依据猪价、出栏量、成本与减值节奏的主观调节，非公司指引。财报数据来源：半年报（2026-08-25）、一季报（2026-04-29）。</p>
+
+  <h3>方法 B：头均亏损法（交叉验证）</h3>
+  <ul>
+    <li>行业口径：2026Q3 全国生猪均价 10.73 元/公斤（环比 <span class="pos">+13.31%</span>、同比 <span class="neg">-22.08%</span>），养殖端自繁自养月均亏损 159.85 元/头，仍深陷亏损。</li>
+    <li>天邦成本处于行业中上水平：H1 商品猪育肥完全成本 12.65 元/公斤（行业头部 11.4–13.0 元/公斤），Q3 肥猪均价 10.09 元/公斤 → 肥猪头均亏损约 290 元（按 120 公斤出栏均重）。</li>
+    <li>以 Q3 出栏 183.21 万头、综合头均亏损 250–350 元估算 → <b>养殖端亏损约 4.6–6.4 亿元</b>，再加期间费用与减值、扣除食品加工板块微利，与归母口径 -4.5 ~ -6.5 亿基本吻合。</li>
+  </ul>
+  <div class="okbox"><b>两法收敛：</b>2026Q3 归母净亏损 <b>-4.5 ~ -6.5 亿元，中枢 -5.5 亿元</b>；对应前三季度累计亏损 <b>约 -20 ~ -22 亿元</b>（半年报已亏 -15.43 亿）。</div>
+</div>
+
+<!-- ===== 三、净资产推演 ===== -->
+<div class="card">
+  <h2>三、净资产推演：从 23.66 亿到可能为负，只用了 12 个月</h2>
+
+  <div id="c3" class="chartbox"></div>
+  <p class="src">归母净资产（归属母公司股东权益）历史值取自半年报、一季报与 2025 年报；2026Q3 与年末为测算值。三情景假设见下表。</p>
+
+  <table>
+    <thead><tr><th>时点</th><th>归母净资产（亿元）</th><th>每股净资产（元）</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>2025-12-31</td><td>23.66</td><td>1.0648</td><td>经审计，同比降幅明显；审计机构出具带"持续经营能力存在不确定性"表述的非标意见</td></tr>
+      <tr><td>2026-03-31</td><td>16.59</td><td>0.7465</td><td>Q1 亏损 -7.07 亿全额侵蚀净资产</td></tr>
+      <tr><td>2026-06-30</td><td>8.23</td><td>0.3705</td><td>Q2 亏损 -8.35 亿，较年初缩水 <span class="neg">-65.20%</span>；资产负债率 91.22%</td></tr>
+      <tr class="hl"><td><b>2026-09-30（测算）</b></td><td><b>1.7 ~ 3.7</b><br>中枢 2.7</td><td><b>0.08 ~ 0.17</b></td><td>Q3 亏损 -4.5 ~ -6.5 亿；<b>三季报仍为正，但已贴近零</b></td></tr>
+      <tr class="hl"><td><b>2026-12-31（基准测算）</b></td><td class="neg"><b>-3.3</b></td><td class="neg"><b>-0.15</b></td><td>Q4 亏损约 -6.0 亿 → <b>净资产转负，触发退市风险警示条件</b></td></tr>
+    </tbody>
+  </table>
+  <p class="src">每股净资产按总股本约 22.22 亿股（2026-10-12 总市值 43.33 亿元 ÷ 收盘价 1.95 元）测算。来源：天邦食品 2026 年半年报、2025 年年报、一季报；东方财富行情页（2026-10-12 收盘）。</p>
+
+  <h3>三情景路径（2026 年末）</h3>
+  <table>
+    <thead><tr><th>情景</th><th>Q3 亏损</th><th>Q4 假设</th><th>2026 年末归母净资产</th><th>后果</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill p-ok">乐观</span></td><td>-4.5 亿</td><td>Q4 猪价旺季回升至 11 元/公斤以上、重整在年末前取得实质进展、无大额新增计提；Q4 亏 -3.0 亿</td><td class="pos">+0.7 亿</td><td>年报净资产勉强为正，2026 年躲过 *ST；但 2027Q1（期货 LH2701 ≈ 10.9、LH2703 ≈ 10.75 元/公斤）仍亏 → 风险后移</td></tr>
+      <tr class="hl"><td><span class="pill p-warn">基准</span></td><td>-5.5 亿</td><td>Q4 猪价"先抑后扬"、均价 10.2~11.0 元/公斤，出栏小幅回补；Q4 亏 -6.0 亿</td><td class="neg">-3.3 亿</td><td><b>2026 年年报净资产为负 → 实施退市风险警示（*ST）</b>；2027 年报若仍为负将被终止上市</td></tr>
+      <tr><td><span class="pill p-crit">悲观</span></td><td>-6.5 亿</td><td>Q4 猪价在 10 月破位后持续走弱（10-13 期货已全线创新低）、年末审计追加计提、诉讼/资产保全集中体现；Q4 亏 -8.0 亿</td><td class="neg">-6.3 亿</td><td>净资产大幅为负，重整谈判进一步恶化，存在转向破产清算与终止上市的风险</td></tr>
+    </tbody>
+  </table>
+  <p class="src">Q4 猪价假设参考：中国养殖网 2026Q4 展望（供需边际好转、行情"先抑后扬"、反弹空间有限）；天邦食品 7–9 月销售简报；DCE 生猪期货 2026-10-13 早盘合约全线创历史新低（本工作区前期日报记录）。</p>
+
+  <div class="warnbox">
+    <b>为什么说"不是三季报，而是年报"？</b> 三季报未经审计，且退市风险警示的触发条件是"<b>最近一个会计年度经审计的</b>期末净资产为负值"。按测算 9 月 30 日归母净资产仍有 1.7–3.7 亿元，<b>Q3 转负的概率很低（需单季亏 8.2 亿以上，超过 Q2 的 8.35 亿量级才有机会）</b>。真正的关口是 2026 年年报（预计 2027 年 4 月披露）。
+  </div>
+</div>
+
+<!-- ===== 四、不确定性 ===== -->
+<div class="card">
+  <h2>四、四个可能改写结论的变量</h2>
+  <h3>① 重整（最大变量，方向可能双向）</h3>
+  <ul>
+    <li>2024 年 8 月宁波中院决定预重整，期限已四次延长至 <b>2026-11-09</b>。原产业投资人联合体（厦门建发物产 + 南宁漓源）于 2026-09-18 解除协议，原方案（拟投约 7.4 亿元、转增 4 亿股）作废；公司重启公开招募，<b>报名截止 2026-10-15 18:00、方案提交 10-23 18:00</b>，尚有 11 家财务投资人未申请退出。</li>
+    <li><b>若重整在年报审计完成前落地</b>：注资 + 债转股直接增厚净资产，或确认债务重组收益 → 净资产可能转正或亏损失控局面缓解。</li>
+    <li><b>若拖到 2027 年</b>（更可能）：净资产修复赶不上 2026 年报，*ST 大概率发生。</li>
+    <li><b>若预重整失败转向破产清算</b>：股票面临终止上市风险。</li>
+  </ul>
+
+  <h3>② 子公司破产出表（方向不确定，可能一次性影响 Q3）</h3>
+  <p>杭州富阳农发生态养殖因破产重整被法院指定管理人接管，公司丧失控制权、不再纳入合并报表；南浔农发、建德农发等亦相继进入预重整或重整。丧失控制权时按公允价值重新计量剩余股权，<b>若被处置子公司净资产为负，通常会产生一次性投资收益（减亏）；但若涉及担保或债务承接，则可能确认损失</b>。这是 Q3 单季损益最大的口径不确定项，可能使实际结果偏离本报告区间。</p>
+
+  <h3>③ 减值计提的季度节奏</h3>
+  <p>天邦有在半年报、年报集中计提存货跌价准备的历史惯性。上半年计提 10.89 亿元、转销 6.42 亿元，净影响约 5.44 亿元（含坏账 0.98 亿元）。<b>Q3 猪价环比回升使新增计提压力下降，但年末若猪价走弱，Q4 可能再次集中计提</b>，这是基准情景 Q4 亏损高于 Q3 的主要理由。</p>
+
+  <h3>④ 流动性与债权人行动</h3>
+  <p>6 月末流动负债 77.67 亿元 vs 流动资产 14.03 亿元，缺口超 63 亿元；短期借款 30.59 亿元 + 一年内到期非流动负债 4.42 亿元 ≈ 35 亿元，而账面货币资金仅 1.55 亿元。9 月披露涉及 9 起诉讼仲裁、涉案金额合计 2.962 亿元。<b>债权人若采取诉讼、冻结、资产保全，可能使生产经营陷入停顿，加速亏损与净资产转负</b>（公司公告已明确提示该风险）。</p>
+
+  <div class="note">
+    <b>市场还没充分定价的是什么？</b> 股价 1.95–2.01 元、PB 5.26 倍看起来"很低"，但这是用 6 月末 8.23 亿元净资产算的。<b>用 9 月末测算净资产（中枢 2.7 亿元）计算，PB 已达约 16 倍</b>；若用 2026 年末基准测算（-3.3 亿元），PB 已失去意义。当前股价隐含的其实是"重整成功 + 猪价 2027 年反转"的双重期权价值，而非资产价值。
+  </div>
+</div>
+
+<!-- ===== 五、关键时间表 ===== -->
+<div class="card">
+  <h2>五、关键时间表</h2>
+  <div class="tl">
+    <div class="it"><div class="dt">2026-10-15</div><div class="dd"><span class="pill p-info">三季报预约</span>东方财富不同页面显示三季报预约披露日为 <b>10 月 15 日</b>（数据页、行情页）与 <b>10 月 30 日</b>（大事提醒）两个口径，以公司最终公告为准。该报告将首次披露 Q3 单季亏损与 9 月末净资产。</div></div>
+    <div class="it"><div class="dt">2026-10-15 18:00</div><div class="dd"><span class="pill p-warn">重整</span>新重整投资人报名截止，需缴纳保证金 3000 万元。</div></div>
+    <div class="it"><div class="dt">2026-10-23 18:00</div><div class="dd"><span class="pill p-warn">重整</span>有约束力的重整投资方案提交截止。</div></div>
+    <div class="it"><div class="dt">2026-11-09</div><div class="dd"><span class="pill p-crit">重整</span>预重整期限届满。此前未能敲定合格投资人，则预重整可能失败、转向破产清算。</div></div>
+    <div class="it"><div class="dt">2027-01-31 前</div><div class="dd"><span class="pill p-crit">预警</span>若公司预计 2026 年度期末净资产为负值，按规定需披露业绩预告——这是"净资产转负"最早的官方信号窗口。</div></div>
+    <div class="it"><div class="dt">2027 年 4 月</div><div class="dd"><span class="pill p-crit">决胜点</span>2026 年年报披露。若经审计期末净资产为负 → 实施退市风险警示（*ST）。<b>基准情景的转负时点。</b></div></div>
+    <div class="it"><div class="dt">2028 年 4 月</div><div class="dd"><span class="pill p-crit">终局</span>若 2027 年报经审计净资产仍为负 → 终止上市。</div></div>
+  </div>
+  <p class="src">时间节点来源：天邦食品《关于与产业投资人解除重整投资协议暨预重整进展的公告》（2026-09-22）、《关于公开招募重整投资人的公告》（2026-09-22）；东方财富 F10 大事提醒；《深圳证券交易所股票上市规则》关于退市风险警示的规定。</p>
+</div>
+
+<!-- ===== 来源 ===== -->
+<div class="card">
+  <h2>数据来源</h2>
+  <ol style="font-size:13.5px;line-height:1.9;">
+    <li>天邦食品《2026 年 9 月份商品猪销售情况简报》（公告编号 2026-051，2026-10-12）— <a href="https://static.cninfo.com.cn/finalpage/2026-10-12/1225600459.PDF" target="_blank">巨潮资讯网 PDF</a> ／ <a href="https://epaper.cs.com.cn/zgzqb/html/2026-10/12/nw.D110000zgzqb_20261012_7-A10.htm" target="_blank">中国证券报</a>（一手来源）</li>
+    <li>天邦食品 2026 年半年度报告（2026-08-25）：营收 36.56 亿元、归母净利 -15.43 亿元、归母净资产 8.23 亿元、资产负债率 91.22%（一手来源）</li>
+    <li>天邦食品 2026 年一季报（2026-04-29）：营收 18.70 亿元、归母净利 -7.07 亿元（一手来源）</li>
+    <li>天邦食品《关于与产业投资人解除重整投资协议暨预重整进展的公告》（2026-09-22）— <a href="https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-09-22/93de89b6-fb64-49a2-aea9-105d93bcb048.PDF" target="_blank">深交所披露 PDF</a>（一手来源）</li>
+    <li>南方＋《突发！两家投资人"离场"！94 亿债务压顶，这家上市猪企再寻投资人》— 半年报减值、负债结构细节（非一手来源，需核实原文）</li>
+    <li>中国养殖网《2026 年三季度生猪市场回顾与四季度展望》— 三季度全国生猪均价 10.73 元/公斤、自繁自养月均亏损 159.85 元/头、Q4"先抑后扬"（非一手来源，需核实原文）</li>
+    <li>国家统计局流通领域重要生产资料价格监测（2026-07/08/09 旬度，生猪外三元 10.9–11.0 元/千克）（一手来源）</li>
+    <li>东方财富 F10／行情页（2026-10-12/13）：收盘价 1.95–2.01 元、总市值 43.33 亿元、市净率 5.26 倍、曾用名"ST 天邦（2024-05-06 至 2025-05-06）"、三季报预约披露日（非一手来源，需核实原文）</li>
+    <li>本工作区《生猪期货日报-20261013.html》：DCE 生猪期货六合约 2026-10-13 早盘全部创历史新低（自采数据）</li>
+  </ol>
+</div>
+
+<div class="disc">
+  <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</div>
+
+</div>
+
+<script>
+var months = ['1月','2月','3月','4月','5月','6月','7月','8月','9月'];
+var qty = [68.20, 48.11, 64.47, 66.83, 73.72, 67.41, 70.62, 62.25, 50.34];
+var price = [12.50, 11.57, 9.82, 9.14, 9.42, 9.17, 10.10, 10.14, 10.03];
+
+var chart1 = echarts.init(document.getElementById('c1'));
+chart1.setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['商品猪出栏量(万头)', '商品肥猪均价(元/公斤)'] },
+  grid: { left: 62, right: 66, top: 54, bottom: 42 },
+  xAxis: { type: 'category', data: months },
+  yAxis: [
+    { type: 'value', name: '万头' },
+    { type: 'value', name: '元/公斤', min: 8, max: 13 }
+  ],
+  series: [
+    { name: '商品猪出栏量(万头)', type: 'bar', data: qty, itemStyle: { color: '#5b8ff9' } },
+    { name: '商品肥猪均价(元/公斤)', type: 'line', yAxisIndex: 1, data: price, smooth: true,
+      itemStyle: { color: '#c62828' }, lineStyle: { width: 3 } }
+  ]
+});
+
+var chart2 = echarts.init(document.getElementById('c2'));
+chart2.setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['单季营业收入(亿元)', '单季归母净利润(亿元)'] },
+  grid: { left: 66, right: 36, top: 54, bottom: 42 },
+  xAxis: { type: 'category', data: ['2026Q1', '2026Q2', '2026Q3(测算)'] },
+  yAxis: { type: 'value', name: '亿元' },
+  series: [
+    { name: '单季营业收入(亿元)', type: 'bar', data: [18.70, 17.86, 16.50], itemStyle: { color: '#5b8ff9' } },
+    { name: '单季归母净利润(亿元)', type: 'bar', data: [-7.07, -8.35, -5.50], itemStyle: { color: '#0f8a4d' } }
+  ]
+});
+
+var chart3 = echarts.init(document.getElementById('c3'));
+chart3.setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['乐观情景', '基准情景', '悲观情景'] },
+  grid: { left: 72, right: 42, top: 54, bottom: 42 },
+  xAxis: { type: 'category', boundaryGap: false,
+    data: ['2025年末', '2026Q1', '2026Q2', '2026Q3(测算)', '2026年末(测算)'] },
+  yAxis: { type: 'value', name: '归母净资产(亿元)' },
+  series: [
+    { name: '乐观情景', type: 'line', smooth: true, data: [23.66, 16.59, 8.23, 3.73, 0.73],
+      itemStyle: { color: '#2e7d32' }, lineStyle: { width: 2.5 },
+      markLine: { silent: true, symbol: 'none', data: [{ yAxis: 0, name: '净资产为零' }],
+        label: { formatter: '净资产为零（退市风险警示红线）', position: 'insideEndTop' },
+        lineStyle: { color: '#c62828', type: 'dashed', width: 1.5 } } },
+    { name: '基准情景', type: 'line', smooth: true, data: [23.66, 16.59, 8.23, 2.73, -3.27],
+      itemStyle: { color: '#e65100' }, lineStyle: { width: 3.5 } },
+    { name: '悲观情景', type: 'line', smooth: true, data: [23.66, 16.59, 8.23, 1.73, -6.27],
+      itemStyle: { color: '#c62828' }, lineStyle: { width: 2.5 } }
+  ]
+});
+
+var chart4 = echarts.init(document.getElementById('c4'));
+chart4.setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['2026Q2 实际(亿元)', '2026Q3 测算中枢(亿元)'] },
+  grid: { left: 168, right: 46, top: 54, bottom: 42 },
+  xAxis: { type: 'value', name: '亿元' },
+  yAxis: { type: 'category',
+    data: ['减值/信用/参股亏损等', '销售+研发+税金', '财务费用', '管理费用', '毛利'] },
+  series: [
+    { name: '2026Q2 实际(亿元)', type: 'bar', data: [-5.01, -0.44, -0.77, -1.89, -0.24],
+      itemStyle: { color: '#5b8ff9' } },
+    { name: '2026Q3 测算中枢(亿元)', type: 'bar', data: [-3.25, -0.45, -0.80, -1.90, 0.80],
+      itemStyle: { color: '#e65100' } }
+  ]
+});
+
+window.addEventListener('resize', function () {
+  chart1.resize();
+  chart2.resize();
+  chart3.resize();
+  chart4.resize();
+});
+
+function toggleView() {
+  var c = document.getElementById('c1wrap');
+  var t = document.getElementById('t1wrap');
+  var b = document.getElementById('tg1');
+  if (c.style.display === 'none') {
+    c.style.display = 'block';
+    t.style.display = 'none';
+    b.textContent = '切换为表格';
+  } else {
+    c.style.display = 'none';
+    t.style.display = 'block';
+    b.textContent = '切换为图表';
+  }
+}
+</script>
+</body>
+</html>

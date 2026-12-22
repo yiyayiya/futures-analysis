@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天然橡胶期货日报 · 2026-12-14 · 见顶预警</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --bg:#f6f7f9; --paper:#ffffff; --ink:#1c2430; --sub:#5a6675; --line:#e2e6ec;
+    --up:#c62828; --down:#12805c; --warn:#b26a00; --blue:#2457a6;
+    --chip:#eef2f7; --redbg:#fdecec; --yellowbg:#fff6df; --greenbg:#e9f5ef;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65;font-size:14px}
+  .wrap{max-width:1080px;margin:0 auto;padding:26px 18px 60px}
+  header{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:20px}
+  h1{font-size:25px;margin:0 0 6px;letter-spacing:.5px}
+  .meta{color:var(--sub);font-size:12.5px}
+  h2{font-size:18px;margin:32px 0 12px;padding-left:10px;border-left:4px solid var(--blue)}
+  h3{font-size:15px;margin:20px 0 8px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(20,30,50,.04)}
+  .verdict{background:linear-gradient(135deg,#fff9e8,#fffdf7);border:2px solid #e3b341}
+  .verdict-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .lamp{background:var(--warn);color:#fff;font-size:30px;font-weight:800;border-radius:8px;padding:6px 22px;letter-spacing:3px}
+  .verdict h2{border:0;padding:0;margin:0;font-size:20px}
+  .count{font-size:13px;color:var(--sub)}
+  .lead{font-size:15.5px;font-weight:600;margin:14px 0 6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px}
+  .kpi{background:var(--chip);border-radius:7px;padding:12px 14px}
+  .kpi .lbl{font-size:12px;color:var(--sub)}
+  .kpi .val{font-size:21px;font-weight:700;margin-top:3px}
+  .kpi .note{font-size:11.5px;color:var(--sub);margin-top:2px}
+  .up{color:var(--up)} .down{color:var(--down)} .neutral{color:var(--ink)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:#f0f3f7;font-weight:600}
+  tbody tr:nth-child(even){background:#fafbfc}
+  .tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:11px;font-weight:600;white-space:nowrap}
+  .t-on{background:var(--redbg);color:var(--up)}
+  .t-off{background:var(--greenbg);color:var(--down)}
+  .t-na{background:#eceff3;color:var(--sub)}
+  .src{color:#6c7787;font-size:11.5px}
+  .toolbar{display:flex;gap:6px;margin:8px 0}
+  .toolbar button{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:5px;padding:4px 12px;cursor:pointer;font-size:12px}
+  .toolbar button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .chart{width:100%;height:320px}
+  .hide{display:none}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  ul{padding-left:20px;margin:8px 0}
+  li{margin-bottom:6px}
+  .foot{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;color:var(--sub);font-size:12px}
+  .disc{background:#f1f3f6;border-left:4px solid #8b95a5;padding:14px 16px;border-radius:4px;font-size:12.5px;color:#3d4654;margin-top:14px}
+  .pill{display:inline-block;background:#e8eef9;color:var(--blue);border-radius:4px;padding:1px 6px;font-size:11px;margin-right:4px}
+  .pill-s{background:#f2eee7;color:#8a6a3b}
+  a{color:var(--blue)}
+  @media(max-width:760px){.two{grid-template-columns:1fr}.wrap{padding:16px 12px 40px}h1{font-size:21px}.chart{height:280px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>天然橡胶期货日报 · 见顶预警</h1>
+  <div class="meta">标的：上期所 RU 天然橡胶主力（RU2705） / 上期能源 NR 20 号胶主力（NR2702）　|　行情口径：<b>2026-12-14 日盘 15:00 收盘定稿</b>　|　报告生成：2026-12-14 21:00 CST<br>
+  夜盘 21:02 快照仅作参考、不与日盘混用：RU2705 报 20,040（较日盘结算 +0.07%）、NR2701 报 17,205（较日盘结算 −0.03%）。来源：东方财富行情页，2026-12-14 21:02。</div>
+</header>
+
+<!-- 首屏结论卡 -->
+<div class="card verdict">
+  <div class="verdict-top">
+    <div class="lamp">黄灯</div>
+    <div>
+      <h2>见顶结论：尚未确认见顶，顶部区域震荡</h2>
+      <div class="count">五项预警触发 <b>1/5</b>（政策转向触发；库存拐点、下游恶化、天气证伪、价格持仓异动未触发）→ 按规则为黄灯，需警惕但未见确认信号。</div>
+    </div>
+  </div>
+  <div class="lead">今日日盘是"宏观补跌、产业抗跌"：RU2705 收盘对昨结跌 0.72%，但对昨收仍微涨 0.03%，且<strong>放量增仓</strong> 5,181 手、基差由大幅升水收敛至近乎平水——这与典型顶部的"滞涨减仓 + 升贴水异常走阔"相反。政策端（海外加息、年末补贴到期）是唯一明确触发项。</div>
+  <div style="font-size:13px;color:#5c4a20">倾向性判断：<b>顶部区域震荡，需等待"青岛库存转升"或"RU2705 跌破 19,880 且持仓由增转减"二者之一确认</b>。反向声音：本判断最可能错在把"增仓"当成多头承接——若 12/13 青岛去库数据（自媒体口径 51.05 万吨）失实、实际已转累库，则今日增仓可能是套保空头建仓，黄灯应立刻升红。</div>
+</div>
+
+<h2>一、当日关键数字（日盘定稿）</h2>
+<div class="grid">
+  <div class="kpi"><div class="lbl">RU2705 收盘</div><div class="val down">19,995</div><div class="note">vs 昨结 20,140：<b>−0.72%</b>；vs 昨收 19,990：<b class="up">+0.03%</b></div></div>
+  <div class="kpi"><div class="lbl">RU2705 结算</div><div class="val down">20,025</div><div class="note">较昨结 −115（−0.57%）</div></div>
+  <div class="kpi"><div class="lbl">RU 成交 / 持仓</div><div class="val">39.47万 / 17.05万</div><div class="note">成交 +68,549 手；持仓 <b class="up">+5,181 手</b></div></div>
+  <div class="kpi"><div class="lbl">NR2702 收盘</div><div class="val down">17,170</div><div class="note">vs 昨结 17,355：<b>−1.07%</b>；vs 昨收 17,225：<b>−0.32%</b></div></div>
+  <div class="kpi"><div class="lbl">NR2702 结算</div><div class="val down">17,200</div><div class="note">较昨结 −155（−0.89%）</div></div>
+  <div class="kpi"><div class="lbl">NR 成交 / 持仓</div><div class="val">13.50万 / 9.461万</div><div class="note">成交 134,980 手；持仓 <b class="down">−1,502 手</b></div></div>
+</div>
+<p class="src">来源：东方财富行情页 ru2705 / nr2702（2026-12-14 15:11 定稿快照）；金投网 15:00（RU 成交 39.47 万、持仓 17.05 万、日增 5,181）；南方财经/东方财富 15:45（RU 主力收 19,995、日内资金流入 1.88 亿元）。RU2705 日内：开 19,990 / 高 20,205 / 低 19,880；NR2702：开 17,170 / 高 17,380 / 低 17,050。<b>两套涨跌幅口径并列，不可混用。</b></p>
+
+<div class="card">
+  <h3>当日板块对照（%） <span class="pill">图/表可切换</span></h3>
+  <div class="toolbar"><button id="b1c" class="active" onclick="sw('c1','t1','b1c','b1t')">图</button><button id="b1t" onclick="sw('t1','c1','b1t','b1c')">表</button></div>
+  <div id="c1"><div id="chart1" class="chart"></div></div>
+  <div id="t1" class="hide">
+    <table><thead><tr><th>品种</th><th>收盘</th><th>涨跌幅（对昨结）</th><th>来源+时点</th></tr></thead><tbody>
+      <tr><td>RU2705 天然橡胶</td><td>19,995</td><td class="down">−0.72%</td><td>东方财富 12-14 15:11</td></tr>
+      <tr><td>NR2702 20号胶</td><td>17,170</td><td class="down">−1.07%</td><td>东方财富 12-14 15:11</td></tr>
+      <tr><td>BR2702 顺丁胶</td><td>16,060</td><td class="down">−3.25%</td><td>微信公众号收盘复盘 12-14（二手，需核实原文）</td></tr>
+      <tr><td>中证商品期货价格指数</td><td>1,420.33</td><td class="down">−1.87%</td><td>新华财经 12-14 收盘</td></tr>
+    </tbody></table>
+  </div>
+  <p class="src">口径提示：原油上周大跌约 5%，化工板块集体补跌（瓶片、甲醇跌停）；天胶跌幅显著小于板块，属相对抗跌。来源：新华财经《商品日报》2026-12-14。</p>
+</div>
+
+<h2>二、跨月结构：近月 Contango、远月 Back</h2>
+<div class="two">
+  <div class="card">
+    <h3>RU 主要月份日盘收盘（元/吨）</h3>
+    <div class="toolbar"><button id="b2c" class="active" onclick="sw('c2','t2','b2c','b2t')">图</button><button id="b2t" onclick="sw('t2','c2','b2t','b2c')">表</button></div>
+    <div id="c2"><div id="chart2" class="chart"></div></div>
+    <div id="t2" class="hide"><table><thead><tr><th>合约</th><th>收盘</th><th>结算</th></tr></thead><tbody>
+      <tr><td>RU2701</td><td>19,885</td><td>19,910</td></tr>
+      <tr><td>RU2703</td><td>19,965</td><td>19,990</td></tr>
+      <tr><td>RU2705（主力）</td><td>19,995</td><td>20,025</td></tr>
+      <tr><td>RU2708</td><td>19,975</td><td>—</td></tr>
+      <tr><td>RU2709</td><td>19,865</td><td>19,950</td></tr>
+    </tbody></table></div>
+    <p class="src">来源：东方财富各合约行情页 12-14 15:11 / 21:02 页面“昨收/前结”字段（均为 12-14 日盘定稿）。<b>口径冲突：</b>微信公众号复盘称 RU2701 收 19,915（与东财 19,885 差 30 元），本报告采信行情页。</p>
+  </div>
+  <div class="card">
+    <h3>NR 主要月份日盘收盘（元/吨，不含税）</h3>
+    <div class="toolbar"><button id="b3c" class="active" onclick="sw('c3','t3','b3c','b3t')">图</button><button id="b3t" onclick="sw('t3','c3','b3t','b3c')">表</button></div>
+    <div id="c3"><div id="chart3" class="chart"></div></div>
+    <div id="t3" class="hide"><table><thead><tr><th>合约</th><th>收盘</th><th>结算</th></tr></thead><tbody>
+      <tr><td>NR2701</td><td>17,170</td><td>17,210</td></tr>
+      <tr><td>NR2702（主力）</td><td>17,170</td><td>17,200</td></tr>
+      <tr><td>NR2705</td><td>17,135</td><td>—</td></tr>
+      <tr><td>NR2706</td><td>17,125</td><td>—</td></tr>
+      <tr><td>NR2710</td><td>17,130</td><td>—</td></tr>
+    </tbody></table></div>
+    <p class="src">来源：东方财富 nr2701 / nr2702 行情页 12-14 15:11 及 21:02 页面字段。</p>
+  </div>
+</div>
+<div class="card">
+  <b>跨月价差（收盘口径）</b>：RU2701−RU2705 = <b class="up">−110</b>（近低远高，Contango）；RU2703−RU2705 = −30；RU2705−RU2708 = +20；RU2705−RU2709 = <b class="up">+130</b>（远月回落，Back）。NR2701−NR2702 = 0（平水）；NR2702−NR2705 = <b class="up">+35</b>（Back）。<br>
+  <span class="src">解读：近月受交割与仓单低位支撑不足而贴水远月，5—9 月价差为正说明市场对 2027 年割胶季仍给出稀缺溢价，并未定价"见顶后熊市结构"（全面 Contango）。</span>
+</div>
+
+<h2>三、见顶信号逐项核验（红黄绿灯核心）</h2>
+<div class="card" style="padding:0;overflow-x:auto">
+<table>
+<thead><tr><th style="width:110px">核验项</th><th style="width:88px">状态</th><th>证据数据（来源 + 时点）</th><th style="width:240px">判定逻辑</th></tr></thead>
+<tbody>
+<tr>
+  <td><b>1. 政策转向</b></td>
+  <td><span class="tag t-on">已触发</span></td>
+  <td>
+    <span class="pill">一手</span>交通运输部/发改委《2026年实施老旧营运货车报废更新的通知》：国三国四营运货车报废更新补贴实施期限 <b>2026-01-01 至 2026-12-31</b>，超长期特别国债 220 亿元、先到先得用完即止（发布 2026-04-27）。<br>
+    <span class="pill pill-s">二手/需核实原文</span>美联储 12-09 加息 25bp 至 4.00%—4.25%，2027 年预计再加两次 50bp（方正中期周报，12-12）；国投期货称美联储、加拿大央行年内第二次加息落地（东方财富 12-14 08:41）。<br>
+    <span class="pill pill-s">二手</span>新能源车购置税减半进入收尾、2027 年小汽车消费税征收环节后移至零售（媒体 12-14）；陕西 2027 年报废更新省补由 15%/最高 8 万退坡至 13%/最高 7 万（铜川市政府 12 月公告，一手地方）。<br>
+    <span class="pill">对冲信号</span>中央经济工作会议 12-09/10 明确"优化消费品以旧换新政策"，业内判断政策 2027 年延续概率较大（媒体 12-14）。
+  </td>
+  <td>海外货币收紧 + 国内重卡/货车补贴 12-31 到期 + 地方退坡，终端刺激退出方向明确；虽国内有"优化延续"对冲，按规则仍计入触发。</td>
+</tr>
+<tr>
+  <td><b>2. 库存拐点</b></td>
+  <td><span class="tag t-off">未触发</span></td>
+  <td>
+    <span class="pill pill-s">二手/需核实</span>青岛保税+一般贸易 <b>51.05 万吨</b>（12-13，周 −0.79 万吨 / <b class="down">−1.53%</b>）；保税 4.37 万吨（+2.79%）、一般贸易 46.67 万吨（−1.92%）；入减出增（微信公众号复盘 12-14，AI 生成口径，需核实原文）。<br>
+    <span class="pill pill-s">二手</span>另一口径：青岛 <b>51.84 万吨</b>（12-06，周 −0.21 万吨 / −0.41%，隆众数据经长城证券周报 12-13 引用）。<b>两套口径并列</b>，均显示<b>去库</b>。<br>
+    <span class="pill pill-s">二手</span>中国社会库存 <b>105.43 万吨</b>（12-04，周 +1.57 万吨，同比 −6.1%），旺季由去库转累库。<br>
+    <span class="pill">一手数据/研报转引</span>RU 仓单 38,720 吨（12-11，周 +1,900 吨，同比约 −28%）；NR 仓单 9,676 吨（12-11，周 +6,048 吨，同比约 −84%）。
+  </td>
+  <td>规则要求"青岛库存由降转升"或进口利润打开后集中到港。青岛两口径均在降且最新周降幅扩大，社会库存累库与仓单回升仅为局部预警，<b>不计触发</b>。进口利润/到港量数据缺失。</td>
+</tr>
+<tr>
+  <td><b>3. 下游恶化</b></td>
+  <td><span class="tag t-off">未触发</span></td>
+  <td>
+    <span class="pill pill-s">二手</span>半钢胎开工 <b>65.03%</b>（周 +0.54pct，同比 −5.11pct）、全钢胎 <b>58.33%</b>（周 +0.43pct，同比 −6.22pct），12-04—12-10 隆众口径（东方财富 12-14、方正中期 12-12）；另一口径 65.15%/58.49%（截至 12-10）。<br>
+    <span class="pill pill-s">二手</span>厂内库存周转：半钢 37.65 天（+0.72 天，同比 −7.86 天）、全钢 26.95 天（+0.59 天，同比 −13.63 天）。<br>
+    <span class="pill pill-s">二手</span>11 月底经济型 12R22.5 全钢胎理论利润 −1.56 元/公斤（网易 12 月报道，需核实原文）；中汽协 11 月汽车国内销量同比 −23.8%、重卡批发 10.3—10.5 万辆同比 −7%~−9%（第一商用车网 12 月）。
+  </td>
+  <td>开工率连续两周<b>回升</b>而非连续下滑，成品库存天数虽小升但同比仍显著低于去年；利润转负是持续状态而非当日新增恶化。三项中仅两项边际偏弱，<b>不计触发</b>。</td>
+</tr>
+<tr>
+  <td><b>4. 天气证伪</b></td>
+  <td><span class="tag t-off">未触发</span></td>
+  <td>
+    <span class="pill pill-s">二手</span>NINO3.4 距平 <b>3.5</b>（12-04，周 +0.1），超强厄尔尼诺峰值期（长城证券周报 12-13）。<br>
+    <span class="pill">一手</span>中国天然橡胶协会《防范应对超强厄尔尼诺 加强天然橡胶生产管理技术方案》：2026 年 9 月形成、秋末冬初峰值、影响至 2027 年夏季；2027 年 3—5 月春旱、开割较常年延后 7—15 天（cnraw.org.cn）。<br>
+    <span class="pill pill-s">二手</span>泰南 12-05—12-11 降雨大幅减少、割胶扰动减弱；泰国胶水 85.8 泰铢/公斤、杯胶 80.0（12-11，环比 +4.3%/+3.9%，同比 +56%/+65.4%）。12-14 胶水 85.8 持平、杯胶 77.7（+0.2）——<b>杯胶两口径冲突，需核实</b>。
+  </td>
+  <td>降雨恢复确有其事，但原料价格未回落、同比涨幅仍超 50%，天气溢价<b>没有快速回吐</b>；减产逻辑只是"延后兑现"而非证伪，不计触发。</td>
+</tr>
+<tr>
+  <td><b>5. 价格与持仓异动</b></td>
+  <td><span class="tag t-off">未触发</span></td>
+  <td>
+    <span class="pill">行情页</span>RU2705 开 19,990 / 高 20,205 / 低 19,880 / 收 19,995：上影 210 元（约 1.05%），成交 39.47 万手（+68,549，约 +21%），持仓 <b class="up">+5,181</b>。<br>
+    <span class="pill">行情页</span>NR2702 持仓 <b class="down">−1,502</b>；RU 前 20 会员（页面可得前 7）多头合计 103,021 手 <b class="up">+14,232</b>、空头 110,517 手 +2,029；NR 多头 71,327 手 −515、空头 69,422 手 −2,627（东方财富持仓龙虎榜 12-14）。<br>
+    <span class="pill pill-s">二手</span>上海全乳胶 19,900—19,950，对 RU2705 贴水 45—95 元；生意社基准 19,791.67（12-14 17:00，−0.29%），对 RU2705 现期差 −203（生意社 12-14 16:30）。<b>现货基准口径冲突，并列标注</b>。
+  </td>
+  <td>确有"放量长上影"，但<b>持仓增加而非大幅减仓</b>、期现升水由前期 +300~+600 收敛至近乎平水（非异常走阔）、主力已换至 2705 且未见加速移仓。单项内部证据不一致，<b>不计触发</b>。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="card">
+  <b>盲区提示（数据缺失，不计入触发数）</b>：① 龙虎榜仅取得页面公开的前 7 名会员，非完整前 20 名；② 12-14 仓单变动、进口利润与 12 月实际到港量缺失；③ 青岛 12-13 库存来自 AI 生成自媒体，一手隆众原文未取得；④ 泰杯胶 12-14 报价两套口径（77.7 / 80.0 泰铢）冲突；⑤ 日胶/SGX 当日完整收盘缺失。
+</div>
+
+<h2>四、库存与产业链（图/表可切换）</h2>
+<div class="card">
+  <h3>青岛库存两周变化（万吨）</h3>
+  <div class="toolbar"><button id="b4c" class="active" onclick="sw('c4','t4','b4c','b4t')">图</button><button id="b4t" onclick="sw('t4','c4','b4t','b4c')">表</button></div>
+  <div id="c4"><div id="chart4" class="chart"></div></div>
+  <div id="t4" class="hide"><table><thead><tr><th>口径</th><th>12-06</th><th>12-13</th><th>变化</th></tr></thead><tbody>
+    <tr><td>青岛合计</td><td>51.84</td><td>51.05</td><td class="down">−0.79（−1.53%）</td></tr>
+    <tr><td>保税区</td><td>4.25</td><td>4.37</td><td class="up">+0.12（+2.79%）</td></tr>
+    <tr><td>一般贸易</td><td>47.59</td><td>46.67</td><td class="down">−0.92（−1.92%）</td></tr>
+  </tbody></table></div>
+  <p class="src">12-06 数据：隆众资讯经长城证券周报（12-13）引用；12-13 数据：微信公众号复盘（12-14，二手、需核实原文）。两期来源不同，仅作方向对照，不视为同口径严格序列。</p>
+</div>
+<div class="two">
+  <div class="card">
+    <h3>现货与原料</h3>
+    <table><tbody>
+      <tr><th>上海 SCRWF</th><td>19,900（−200，Mysteel 12-14）/ 19,950（二手 12-14）</td></tr>
+      <tr><th>青岛泰混</th><td>18,880—18,900 元；泰标 STR20 2,550—2,562 美元（12-14 二手）</td></tr>
+      <tr><th>云南胶水</th><td>17,600 元/吨（12-07，环比 +1.7%、同比 +23.9%）</td></tr>
+      <tr><th>泰国胶水/杯胶</th><td>85.8 / 80.0 泰铢（12-11）；12-14 胶水持平、杯胶 77.7（二手，冲突）</td></tr>
+      <tr><th>顺丁 / 丁二烯</th><td>16,900 / 14,950 元（12-11，环比 +3.7% / +6.0%）；12-14 BR2702 收 16,060（−3.25%）</td></tr>
+    </tbody></table>
+    <p class="src">来源：Mysteel 12-14、长城证券周报 12-13、华泰期货周报 12-13、生意社 12-14、微信公众号复盘 12-14。</p>
+  </div>
+  <div class="card">
+    <h3>供需与贸易</h3>
+    <ul>
+      <li>ANRPC 10 月报告：2026 前 10 月全球产量 <b>1,148.7 万吨（−5.1%）</b>、消费 <b>1,237.1 万吨（−2.7%）</b>，消费高于产量约 88.4 万吨；印尼 2026 产量预计 −11.3%、越南 −4.2%（研报引用，需核实原文）。</li>
+      <li>11 月中国进口天然及合成橡胶（含胶乳）59.3 万吨，同比 −24.9%；1—11 月 682.9 万吨，同比 −9.8%（海关总署数据经研报引用）。</li>
+      <li>欧盟自 12-05 起对原产中国涉案轮胎征反补贴税 23.89%—24.01%，叠加反倾销合计 23.94%—52.00%；1—10 月中国橡胶轮胎出口 831 万吨（+3.4%）。</li>
+      <li>全钢/半钢开工 58.33%/65.03%，同比 −6.22/−5.11pct；11 月重卡批发 10.3—10.5 万辆，环比 +15%~17%、同比 −7%~−9%。</li>
+    </ul>
+    <p class="src">来源：光大期货周报 12-06、方正中期周报 12-12、第一商用车网 12 月、东方财富 12-14。</p>
+  </div>
+</div>
+
+<h2>五、三层嵌套周期定位</h2>
+<div class="card">
+<table>
+<thead><tr><th style="width:120px">层级</th><th style="width:150px">当前位置</th><th>依据（来源 + 时点）</th></tr></thead>
+<tbody>
+<tr><td>产能大周期<br>10—15 年</td><td><b>见顶收缩初期</b></td><td>橡胶树 7—10 年开割、25—30 年树龄；ANRPC 前 10 月全球产量 −5.1%，印尼 −11.3%、越南 −4.2%；主产区老龄化、改种其他作物、新植面积长期低迷（中金财富期货 12-14 早盘视点，二手需核实）。供应缺乏价格弹性，构成价格长期底部抬升。</td></tr>
+<tr><td>价格中周期<br>3—5 年</td><td><b>上行中段偏后</b></td><td>聚源数据 12-11：江苏现货 19,900 元，近 1 月 +42.65%、同比 +86.42%；中国主港 2,610 美元，同比 +86.43%。12-08 RU 主力上探 20,100 创约九年新高（Mysteel 12-08）。低库存 + 仓单极低仍未走出"牛短熊长"的上行兑现段，但涨幅与估值已进入历史偏高区。</td></tr>
+<tr><td>季节小周期<br>1 年</td><td><b>停割期（1—3 月停割的前夜）</b></td><td>云南已全面停割、海南 12 月中下旬陆续停割；泰国处于旺产季尾部、泰南降雨扰动。按 4—6 月开割、7—10 月旺产、11 月后回落的框架，当前为国产供应季节性收缩窗口，对价格有支撑而非压力。</td></tr>
+<tr><td>厄尔尼诺扰动<br>1—2 年</td><td><b>峰值已至、兑现在 2027Q1</b></td><td>NINO3.4 = 3.5（12-04）；中国天然橡胶协会预测 2027 年 3—5 月春旱、开割延后 7—15 天。当前盘面交易的是预期，实际减产数据尚未落地——这既是多头最大底牌，也是"天气证伪"警报的观察窗口。</td></tr>
+</tbody></table>
+<p style="margin-top:10px"><b>综合定位：上行中段偏后的高位震荡段，尚未进入"高位见顶"或"下行初期"。</b>判断依据是库存（青岛仍去化）、期限结构（远月正价差）、持仓（主力增仓）三项均不支持趋势反转；但政策与需求端已转弱，上行动能减速。</p>
+</div>
+
+<h2>六、关键价位与条件化提示</h2>
+<div class="two">
+  <div class="card">
+    <h3>RU2705（元/吨）</h3>
+    <table><tbody>
+      <tr><th>压力 1</th><td><b>20,025</b> 今日结算 / 20,110 前期高点</td></tr>
+      <tr><th>压力 2</th><td><b>20,205</b> 今日最高（上影线高点）</td></tr>
+      <tr><th>压力 3</th><td>21,500—22,000（方正中期周报 12-12，需核实原文）</td></tr>
+      <tr><th>支撑 1</th><td><b>19,880</b> 今日最低</td></tr>
+      <tr><th>支撑 2</th><td>19,000—19,200（同上研报）</td></tr>
+    </tbody></table>
+  </div>
+  <div class="card">
+    <h3>NR2702（元/吨，不含税）</h3>
+    <table><tbody>
+      <tr><th>压力 1</th><td><b>17,380</b> 今日最高</td></tr>
+      <tr><th>压力 2</th><td>17,800—18,000（方正中期 12-12，需核实原文）</td></tr>
+      <tr><th>支撑 1</th><td><b>17,050</b> 今日最低</td></tr>
+      <tr><th>支撑 2</th><td>16,000—16,200（同上研报）</td></tr>
+    </tbody></table>
+  </div>
+</div>
+<div class="card">
+  <b>条件化提示（不构成方向性指令）</b>
+  <ul>
+    <li>若 RU2705 连续两日收于 <b>20,205</b> 上方且持仓继续增加 → 上影线被证伪，见顶概率<b>下降</b>，减产预期仍在定价。</li>
+    <li>若 RU2705 跌破 <b>19,880</b> 且持仓由增转减、同时青岛库存周度转升 → 触发数升至 ≥2，见顶概率<b>上升（黄转红）</b>。</li>
+    <li>若上海全乳胶现货对 RU2705 升水重新扩大至 +300 元以上、且 NR 同步减仓 → 期现结构异常，见顶概率<b>上升</b>。</li>
+    <li>若泰南降雨再度增强、泰国杯胶跌破 77 泰铢/公斤 → 天气证伪项转红，见顶概率<b>上升</b>；若原料价格再创新高则<b>下降</b>。</li>
+    <li>若 12-31 后重卡补贴续期细则明确、11 月宏观数据超预期 → 政策/下游项压力<b>下降</b>，顶部确认被推迟。</li>
+  </ul>
+</div>
+
+<h2>七、数据来源与时点</h2>
+<div class="card">
+  <p><b>一手来源（可直接采信）</b></p>
+  <ul>
+    <li>交通运输部、国家发改委《关于 2026 年实施老旧营运货车报废更新的通知》，2026-04-27：<a href="https://xxgk.mot.gov.cn/jigou/zhghs/202604/t20260427_4204392.html">xxgk.mot.gov.cn</a>（补贴截止 2026-12-31）。</li>
+    <li>中国天然橡胶协会《防范应对超强厄尔尼诺 加强天然橡胶生产管理技术方案》：<a href="https://cnraw.org.cn/article/zhengcefagui242/21684.html">cnraw.org.cn</a>（2027 年 3—5 月开割延后 7—15 天）。</li>
+    <li>交易所行情页（东方财富转载，日盘定稿）：<a href="https://quote.eastmoney.com/qihuo/ru2705.html">RU2705</a>、<a href="https://quote.eastmoney.com/qihuo/nr2702.html">NR2702</a>、<a href="https://quote.eastmoney.com/qihuo/ru2701.html">RU2701</a>、<a href="https://quote.eastmoney.com/qihuo/nr2701.html">NR2701</a>，2026-12-14 15:11 / 21:02。</li>
+    <li>生意社价格表 2026-12-14 16:30 / 17:00：<a href="https://www.100ppi.com/price/table2.html">100ppi.com</a>（天然橡胶基准 19,791.67，−0.29%；现期差 −93 / −203）。</li>
+  </ul>
+  <p><b>二手来源（需核实原文，不与一手同等处理）</b></p>
+  <ul>
+    <li>南方财经/东方财富 2026-12-14 15:45：<a href="https://finance.eastmoney.com/a/202612143954673512.html">橡胶主力合约收跌0.72%</a>。</li>
+    <li>新华财经《商品日报》2026-12-14：<a href="https://www.cnfin.com/yw-lb/detail/20261214/4508731_1.html">cnfin.com</a>（中证商品指数 −1.87%、原油与化工板块下挫）。</li>
+    <li>长城证券《天然橡胶周报：旺季累库初现》2026-12-13、华泰期货《化工周报》2026-12-13、方正中期周报 2026-12-12、光大期货周报 2026-12-06（经新浪财经/慧博/迈博汇金转载）。</li>
+    <li>东方财富 2026-12-14 08:41《胶价超预期上涨 市场多空分歧明显》（中银期货彭程、国投期货胡华钎观点）：<a href="https://finance.eastmoney.com/a/202612143954455848.html">链接</a>。</li>
+    <li>Mysteel《天然橡胶市场一周前瞻》2026-12-14；第一商用车网 2026-12 月重卡销量；《跟着AI炒天胶》微信公众号 2026-12-14（AI 生成，关键数字需核实原文）。</li>
+  </ul>
+  <p class="src">检索路由说明：本次会话未连接金融行情 MCP；已按"金融类 MCP → domain_search → WebSearch"逐级降级，所有行情数字均来自动态检索，不使用记忆值。同一指标多来源冲突时并列标注（RU2701 收盘 19,885 vs 19,915；青岛库存 51.05 vs 51.84 万吨；泰国杯胶 77.7 vs 80.0 泰铢；上海全乳胶 19,900 vs 19,950）。</p>
+</div>
+
+<div class="disc">免责声明：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。</div>
+
+<div class="foot">报告文件：橡胶期货日报-20261214.html　|　生成时间：2026-12-14 21:00 CST　|　行情截止：2026-12-14 15:00 日盘收盘</div>
+</div>
+
+<script>
+function sw(showId, hideId, showBtn, hideBtn) {
+  document.getElementById(showId).classList.remove('hide');
+  document.getElementById(hideId).classList.add('hide');
+  document.getElementById(showBtn).classList.add('active');
+  document.getElementById(hideBtn).classList.remove('active');
+  var ins = document.querySelectorAll('.chart');
+  for (var i = 0; i < ins.length; i++) {
+    if (ins[i].offsetParent !== null && ins[i].getAttribute('_done') !== '1') {
+      var c = echarts.getInstanceByDom(ins[i]);
+      if (c) { c.resize(); ins[i].setAttribute('_done', '1'); }
+    }
+  }
+}
+var RED = '#c62828';
+var GREEN = '#12805c';
+var BLUE = '#2457a6';
+var baseGrid = { left: '12%', right: '6%', top: '12%', bottom: '16%' };
+
+echarts.init(document.getElementById('chart1')).setOption({
+  tooltip: { trigger: 'axis' },
+  grid: baseGrid,
+  xAxis: { type: 'category', data: ['RU2705', 'NR2702', 'BR2702', '商品指数'] },
+  yAxis: { type: 'value', name: '%', max: 0, min: -4 },
+  series: [{
+    name: '涨跌幅', type: 'bar', barWidth: '46%',
+    label: { show: true, position: 'bottom', formatter: '{c}%' },
+    data: [
+      { value: -0.72, itemStyle: { color: GREEN } },
+      { value: -1.07, itemStyle: { color: GREEN } },
+      { value: -3.25, itemStyle: { color: GREEN } },
+      { value: -1.87, itemStyle: { color: GREEN } }
+    ]
+  }]
+});
+
+echarts.init(document.getElementById('chart2')).setOption({
+  tooltip: { trigger: 'axis' },
+  grid: baseGrid,
+  xAxis: { type: 'category', data: ['2701', '2703', '2705', '2708', '2709'] },
+  yAxis: { type: 'value', name: '元/吨', min: 19800, max: 20100 },
+  series: [{
+    name: 'RU收盘', type: 'bar', barWidth: '48%',
+    label: { show: true, position: 'top' },
+    data: [19885, 19965, 19995, 19975, 19865],
+    itemStyle: { color: BLUE }
+  }]
+});
+
+echarts.init(document.getElementById('chart3')).setOption({
+  tooltip: { trigger: 'axis' },
+  grid: baseGrid,
+  xAxis: { type: 'category', data: ['2701', '2702', '2705', '2706', '2710'] },
+  yAxis: { type: 'value', name: '元/吨', min: 17050, max: 17250 },
+  series: [{
+    name: 'NR收盘', type: 'bar', barWidth: '48%',
+    label: { show: true, position: 'top' },
+    data: [17170, 17170, 17135, 17125, 17130],
+    itemStyle: { color: BLUE }
+  }]
+});
+
+echarts.init(document.getElementById('chart4')).setOption({
+  tooltip: { trigger: 'axis' },
+  legend: { data: ['12-06', '12-13'], top: 0 },
+  grid: { left: '14%', right: '6%', top: '18%', bottom: '14%' },
+  xAxis: { type: 'category', data: ['青岛合计', '保税区', '一般贸易'] },
+  yAxis: { type: 'value', name: '万吨' },
+  series: [
+    { name: '12-06', type: 'bar', data: [51.84, 4.25, 47.59], itemStyle: { color: RED }, label: { show: true, position: 'top' } },
+    { name: '12-13', type: 'bar', data: [51.05, 4.37, 46.67], itemStyle: { color: BLUE }, label: { show: true, position: 'top' } }
+  ]
+});
+</script>
+</body>
+</html>

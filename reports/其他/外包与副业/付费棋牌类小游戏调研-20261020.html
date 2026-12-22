@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>付费棋牌类小游戏调研 · 2026-10-20</title>
+<style>
+  :root{
+    --ink:#141414; --ink2:#3d3d3d; --muted:#767676;
+    --line:#e4e2dd; --bg:#faf9f6; --card:#ffffff;
+    --red:#b3261e; --gold:#a8802a; --green:#2f6b47;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    line-height:1.75; font-size:15px;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:48px 28px 80px;}
+  header{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:34px;}
+  .kicker{font-size:12px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-bottom:10px;}
+  h1{font-size:34px;line-height:1.25;margin:0 0 12px;font-weight:800;letter-spacing:-.5px;}
+  h1 em{font-style:normal;color:var(--red);}
+  .meta{font-size:13px;color:var(--muted);}
+  h2{font-size:21px;margin:46px 0 16px;padding-left:12px;border-left:4px solid var(--red);font-weight:700;}
+  h3{font-size:16px;margin:26px 0 10px;font-weight:700;color:var(--ink2);}
+  p{margin:0 0 14px;color:var(--ink2);}
+  .lead{font-size:16.5px;color:var(--ink);background:#fff;border:1px solid var(--line);
+        border-left:4px solid var(--gold);padding:18px 20px;border-radius:4px;margin-bottom:8px;}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 8px;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 15px;}
+  .stat b{display:block;font-size:23px;font-weight:800;letter-spacing:-.5px;}
+  .stat span{font-size:12px;color:var(--muted);display:block;margin-top:3px;line-height:1.5;}
+  table{width:100%;border-collapse:collapse;margin:14px 0 10px;background:var(--card);font-size:13.5px;}
+  th{background:#f2f0ea;text-align:left;padding:10px 12px;font-weight:700;border-bottom:1px solid var(--line);white-space:nowrap;}
+  td{padding:10px 12px;border-bottom:1px solid #efede8;vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:3px;border:1px solid;line-height:1.7;}
+  .t-iap{color:var(--red);border-color:#e6b8b4;background:#fdf3f2;}
+  .t-sub{color:var(--gold);border-color:#e3d3ac;background:#fbf7ec;}
+  .t-iaa{color:var(--green);border-color:#bcd4c4;background:#f2f8f4;}
+  .bars{margin:16px 0 6px;}
+  .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:7px;font-size:13px;}
+  .bar-label{width:58px;color:var(--muted);flex:none;font-variant-numeric:tabular-nums;}
+  .bar-track{flex:1;background:#efede8;height:20px;border-radius:2px;overflow:hidden;}
+  .bar-fill{height:100%;background:linear-gradient(90deg,#c8443c,#b3261e);}
+  .bar-val{width:44px;text-align:right;flex:none;font-variant-numeric:tabular-nums;color:var(--ink2);}
+  .note{font-size:12.5px;color:var(--muted);margin:-2px 0 18px;}
+  .callout{background:#fdf6f5;border:1px solid #eccfcc;border-radius:6px;padding:16px 18px;margin:18px 0;}
+  .callout b{color:var(--red);}
+  .warn{background:#fbf7ec;border:1px solid #e6d8b4;}
+  .warn b{color:var(--gold);}
+  ul{margin:8px 0 16px;padding-left:20px;color:var(--ink2);}
+  li{margin-bottom:7px;}
+  .src{font-size:12.5px;color:var(--muted);line-height:1.9;}
+  .src a{color:#5b5b5b;text-decoration:none;border-bottom:1px dotted #c9c6bf;}
+  footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);}
+  @media (max-width:820px){
+    .grid{grid-template-columns:repeat(2,1fr);}
+    h1{font-size:26px;} .wrap{padding:32px 18px 60px;}
+    table{font-size:12.5px;} th,td{padding:8px 9px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">小游戏行业调研 · 棋牌品类 · 付费结构</div>
+  <h1>付费的棋牌类小游戏，到底有哪些？<br><em>一份能拿去用的清单与门槛分析</em></h1>
+  <div class="meta">调研日期：2026 年 10 月 20 日　|　数据口径：微信小游戏畅销榜 / 人气榜、App Store 内购页、媒体公开报道　|　币种：人民币（另有标注除外）</div>
+</header>
+
+<div class="lead">
+  <b>一句话结论：</b>国内棋牌小游戏几乎<b>没有“买断付费”</b>这一说，全部是「免费进入 + 内购（IAP）」或「免费 + 广告（IAA）」。真正收得上钱的产品集中在大约 10 款，背后是腾讯、家乡互动（微乐系）、边锋、竞技世界（JJ）四家。更关键的是：<b>棋牌版号自 2019 年起基本停发，抖音新申请不开放</b> —— 这不是一个“新玩家能进场做付费产品”的赛道，而是一个存量牌照持有者的收租市场。
+</div>
+
+<div class="grid">
+  <div class="stat"><b>535.4 亿元</b><span>2025 年小程序游戏市场规模，同比 +34.4%</span></div>
+  <div class="stat"><b>68%</b><span>2025 年小游戏收入中内购（IAP）占比，已超广告变现</span></div>
+  <div class="stat"><b>5～10 款</b><span>棋牌在微信小游戏畅销榜 TOP100 的常态席位</span></div>
+  <div class="stat"><b>0 款</b><span>近一年棋牌新品进入畅销 TOP50 的数量（9 月仅 1 款非棋牌新品）</span></div>
+</div>
+
+<h2>一、棋牌在小游戏盘子里的真实位置</h2>
+<p>小游戏整体是高增长赛道，但棋牌是其中<b>最不“换血”的一个子类</b>：RPG 每月有 38～42 款在榜、新游不断冲榜；棋牌始终只有 5～10 款，且位置几乎被固定玩家占据。下面是近半年微信小游戏畅销榜 TOP100 中棋牌的入榜数量：</p>
+
+<div class="bars">
+  <div class="bar-row"><div class="bar-label">4 月</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-val">10 款</div></div>
+  <div class="bar-row"><div class="bar-label">5 月</div><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><div class="bar-val">8 款</div></div>
+  <div class="bar-row"><div class="bar-label">6 月</div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><div class="bar-val">5 款</div></div>
+  <div class="bar-row"><div class="bar-label">8 月</div><div class="bar-track"><div class="bar-fill" style="width:70%"></div></div><div class="bar-val">7 款</div></div>
+  <div class="bar-row"><div class="bar-label">9 月</div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div><div class="bar-val">5 款</div></div>
+</div>
+<p class="note">口径：GameLook / 腾讯新闻每月《微信小游戏畅销榜 Top 100》品类统计。9 月结构为麻将 3 款、扑克 1 款、斗地主 1 款。</p>
+
+<div class="callout">
+  <b>一个容易被忽略的对比：</b>棋牌在<b>畅销榜</b>只有 5 款，但在<b>人气榜</b>常年 10 款以上——9 月 29 日人气榜里《腾讯欢乐斗地主》排第 2，《天天斗地主真人版》第 23、《天天象棋》第 25、《JJ象棋》第 37、《掼蛋》第 46、《中国象棋大师》第 47、《微乐四川麻将》第 59、《微乐捉鸡麻将》第 64、《雀神广东麻将》第 73、《微乐斗地主》第 86、《JJ斗地主》第 91。意思是：<b>棋牌的用户量极大、但单用户付费深度远低于 RPG/SLG</b>，靠的是“人多 × 小额高频”，不是“少数人氪大钱”。
+</div>
+
+<h2>二、在运营的付费棋牌小游戏清单</h2>
+
+<h3>2.1 微信小游戏（有内购 / 混合变现，在畅销榜或人气榜可见）</h3>
+<table>
+  <thead><tr><th>产品</th><th>厂商</th><th>玩法</th><th>近期榜位</th><th>付费形态</th></tr></thead>
+  <tbody>
+    <tr><td><b>腾讯欢乐斗地主</b></td><td>腾讯</td><td>斗地主 + 掼蛋 + 跑得快 + 好友房</td><td class="num">畅销 #13（9月）</td><td><span class="tag t-iap">IAP</span> 欢乐豆、皮肤、英雄卡、赛事门票</td></tr>
+    <tr><td><b>欢乐麻将</b></td><td>腾讯</td><td>各地麻将、组队约局</td><td class="num">畅销 #76～84</td><td><span class="tag t-iap">IAP</span> 房卡/豆、装扮</td></tr>
+    <tr><td><b>大掼蛋</b></td><td>腾讯</td><td>掼蛋</td><td class="num">人气 #52</td><td><span class="tag t-iap">IAP</span> 金币、月卡</td></tr>
+    <tr><td><b>雀神广东麻将</b></td><td>边锋网络</td><td>广东麻将（推倒胡/鸡平胡）</td><td class="num">畅销 #45（9月）</td><td><span class="tag t-iap">IAP</span> + <span class="tag t-iaa">IAA</span></td></tr>
+    <tr><td><b>掼蛋</b></td><td>边锋网络</td><td>掼蛋、大师赛</td><td class="num">畅销 #72（9月）</td><td><span class="tag t-sub">订阅月卡</span> 8 / 25 / 30 元档</td></tr>
+    <tr><td><b>微乐四川麻将</b></td><td>家乡互动</td><td>血战血流、成都/内江麻将</td><td class="num">畅销 #51～78</td><td><span class="tag t-iap">IAP</span>（主打“免房卡”）</td></tr>
+    <tr><td><b>微乐捉鸡麻将</b></td><td>家乡互动</td><td>贵阳捉鸡、幺筒、都匀麻将</td><td class="num">人气 #64</td><td><span class="tag t-iap">IAP</span></td></tr>
+    <tr><td><b>微乐斗地主</b></td><td>家乡互动</td><td>斗地主</td><td class="num">畅销 #86（5月）</td><td><span class="tag t-iap">IAP</span></td></tr>
+    <tr><td><b>微乐家乡麻将</b></td><td>家乡互动</td><td>地方麻将合集</td><td class="num">畅销 #98（5月）</td><td><span class="tag t-iap">IAP</span></td></tr>
+    <tr><td><b>JJ斗地主</b></td><td>竞技世界</td><td>斗地主、全民赛事</td><td class="num">人气 #91</td><td><span class="tag t-iap">IAP</span> + 实物赛事奖励</td></tr>
+    <tr><td><b>JJ象棋 / 天天象棋 / 中国象棋大师</b></td><td>竞技世界 / 腾讯 / 各家</td><td>象棋</td><td class="num">人气 #25～47</td><td><span class="tag t-iaa">IAA</span> 为主 + 小额内购</td></tr>
+    <tr><td><b>天天斗地主真人版</b></td><td>在线途游系</td><td>斗地主</td><td class="num">人气 #23</td><td><span class="tag t-iaa">IAA</span> + <span class="tag t-iap">IAP</span></td></tr>
+  </tbody>
+</table>
+
+<h3>2.2 抖音小游戏（存量在运营，新申请已关闭）</h3>
+<table>
+  <thead><tr><th>产品</th><th>月活规模</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td><b>开运麻将</b></td><td class="num">5,623 万</td><td>2025 年 8 月抖音小游戏月活榜第 1，全平台最大的单一棋牌小游戏</td></tr>
+    <tr><td><b>芒果斗地主</b></td><td class="num">&gt;1,000 万</td><td>湖南广电系 IP，广告 + 内购混合</td></tr>
+    <tr><td><b>富贵麻将</b></td><td class="num">千万级</td><td>抖音月活榜前列</td></tr>
+    <tr><td><b>JJ象棋</b></td><td class="num">—</td><td>抖音买量榜常客，强娱乐化投放</td></tr>
+  </tbody>
+</table>
+<p class="note">抖音开放平台《小游戏禁入类型》明确写明：“平台暂不接入棋牌类、捕鱼类、网赚类及涉赌风险小游戏”。以上产品为政策收紧前上架的存量，新申请基本不批。</p>
+
+<h3>2.3 App 端（订阅制最清晰的一类，可直接看到价目）</h3>
+<table>
+  <thead><tr><th>产品</th><th>平台</th><th>订阅 / 内购价目</th><th>权益</th></tr></thead>
+  <tbody>
+    <tr><td><b>来掼蛋（边锋）</b></td><td>iOS</td><td class="num">月卡会员 25 元/月</td><td>立得 30 万金币，每日 6 万金币 + 1 张中级卡 + 互动表情；共 10 项内购</td></tr>
+    <tr><td><b>掼蛋（杭州棋昇）</b></td><td>iOS</td><td class="num">水晶卡 8 元/月；白银卡 30 元/月</td><td>8 元档立得 3 万金币、日领 3,000；30 元档立得 8 万、日领 1.5 万</td></tr>
+    <tr><td><b>欢乐斗地主</b></td><td>iOS / 安卓</td><td class="num">钻石 2～88 港元（10/30/60/80/120/180/300/680 钻）</td><td>钻石兑换欢乐豆、皮肤、英雄卡</td></tr>
+    <tr><td><b>神来麻将</b></td><td>iOS（海外）</td><td class="num">超值月卡 9.99 美元；至尊月卡 19.99 美元</td><td>去广告 + 金币 + 复活卡 + 每日宝箱</td></tr>
+  </tbody>
+</table>
+
+<h2>三、付费模式拆解：钱从哪四个口子进来</h2>
+<table>
+  <thead><tr><th>模式</th><th>典型定价</th><th>适合谁</th><th>棋牌里的实际情况</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><b>① 虚拟币 / 金币充值</b><br><span class="tag t-iap">IAP 主力</span></td>
+      <td class="num">6 / 30 / 68 / 128 / 328 元档<br>（1 元 ≈ 1 万欢乐豆量级）</td>
+      <td>高频对局玩家，“输光了续豆”</td>
+      <td>绝对主力。本质是<b>卖“再来一局”的资格</b>，不是卖资产——停服即清零。</td>
+    </tr>
+    <tr>
+      <td><b>② 月卡 / 订阅</b><br><span class="tag t-sub">增长最快</span></td>
+      <td class="num">8 / 18 / 25 / 30 元/月<br>海外 9.99 / 19.99 美元</td>
+      <td>日活稳定的中老年与下沉用户</td>
+      <td>掼蛋、麻将类是订阅制最成熟的子品类，因为用户留存极长、DAU 稳定，月卡回收模型好算。</td>
+    </tr>
+    <tr>
+      <td><b>③ 房卡 / 开房</b><br><span class="tag t-iap">正在退潮</span></td>
+      <td class="num">按局/按房间计费</td>
+      <td>熟人局、微信群约牌</td>
+      <td>微乐系现在主打「<b>免房卡</b>」作为卖点，说明房卡模式因涉赌风险与平台审查已被主动弱化。</td>
+    </tr>
+    <tr>
+      <td><b>④ 广告变现</b><br><span class="tag t-iaa">IAA</span></td>
+      <td class="num">激励视频 / 插屏</td>
+      <td>免费玩家、象棋/五子棋等轻棋类</td>
+      <td>不需要版号就能上线，是中小团队唯一还能走的路；但棋牌类目在抖音不接入，微信需提交合规报告。</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="callout warn">
+  <b>注意一个结构性事实：</b>棋牌小游戏的付费深度是“小额高频”，畅销榜排名远低于人气榜排名。想在这一品类赚到大钱，靠的是<b>千万级 DAU × 极低 ARPPU</b>，而不是少数大 R。这也解释了为什么榜上只剩四家大厂——只有它们有千万级流量池。
+</div>
+
+<h2>四、谁真的在赚钱：可查的收入体量</h2>
+<table>
+  <thead><tr><th>产品 / 厂商</th><th>收入量级</th><th>数据口径</th></tr></thead>
+  <tbody>
+    <tr><td><b>JJ斗地主</b>（竞技世界）</td><td class="num">约 15 亿元/年</td><td>2025 年 iOS 流水榜第 29 位，安卓按 2 倍估算；占竞技世界收入 90% 以上</td></tr>
+    <tr><td><b>腾讯欢乐斗地主</b></td><td class="num">约 15～16 亿元/年</td><td>2025 年 iOS 流水榜第 27 位，同比<b>增长约 50%</b>，是榜单里少数逆势上涨的老产品</td></tr>
+    <tr><td><b>微乐系四款</b>（家乡互动）</td><td class="num">未单独披露</td><td>四款同时在畅销榜 TOP100，是唯一做“矩阵占位”的棋牌厂商</td></tr>
+    <tr><td>全品类参照</td><td class="num">棋牌 70 亿美元（全球）</td><td>2025 年 AppMagic 全球手游内购品类第 4，但该口径含《Monopoly Go》《金币大师》等社交博彩类，与国内麻将扑克不同</td></tr>
+  </tbody>
+</table>
+<p class="note">收入数据为第三方按 iOS 榜单反推并乘以安卓系数的估算值，非厂商财报口径，只能看量级、不能当精确数字。</p>
+
+<h2>五、真正的门槛：为什么“想做一款付费棋牌”几乎走不通</h2>
+
+<h3>5.1 版号：棋牌题材自 2019 年起不予受理</h3>
+<p>2019 年 4 月 10 日国家新闻出版署全国游戏管理工作专题会议明确：从严控制版号数量，<b>宫斗类、官斗类、棋牌类一律不予受理</b>。这条规定至今仍在执行，2026 年 4 月市场曾误传为“新规”引发游戏板块下跌，多家公司回应“是旧规、无监管变动”。</p>
+<p>而微信小游戏的规则是：<b>只要开通虚拟支付（内购），就必须有版号</b>；纯广告变现（IAA）可免版号。两件事叠起来，结论很硬——<b>新团队无法合法做“付费棋牌小游戏”</b>，因为拿不到版号。</p>
+
+<h3>5.2 合规报告：季度更新的持续成本</h3>
+<ul>
+  <li><b>微信</b>：2022 年起要求棋牌/捕鱼类提交律所出具的《产品合规报告》+《产品运营报告》，现为年度/季度更新。逾期 48 小时限制新增用户与分享，7 天未更新则封禁虚拟支付、禁止被搜索。</li>
+  <li><b>抖音 / 头条</b>：棋牌类新申请暂不开放；已上架产品须提供律所盖章评估报告，每季度更新，否则下架。</li>
+  <li><b>华为 / 小米 / OPPO / vivo / 荣耀</b>：强制律所合规报告 + 季度更新；OPPO 额外要求概率性玩法（抽卡、转盘、宝箱）公示概率。涉赌一经查实<b>永久下架</b>。</li>
+</ul>
+
+<h3>5.3 刑事红线</h3>
+<p>棋牌游戏一旦与“代理返点”“充值投注”“抽取佣金”挂钩，可能触及开设赌场罪、赌博罪、帮信罪、洗钱罪。2025 年多地法院已有相关判决。实操上必须做到三条：<b>虚拟币不可反向兑换</b>、无代理层级返点、无“高分局/私局”撮合。</p>
+
+<h2>六、结论与三份不同的行动建议</h2>
+
+<h3>如果你是想找游戏玩的玩家</h3>
+<ul>
+  <li>想<b>不花钱</b>：腾讯欢乐斗地主（每天送豆、看广告领低保）、JJ象棋/天天象棋（基本纯广告），体验完整不氪。</li>
+  <li>想<b>花钱花得值</b>：买月卡（8～30 元/月）比买金币划算得多——金币是消耗品，月卡是“每日补给 + 去广告”。掼蛋系月卡是目前性价比最高的付费点。</li>
+  <li><b>避坑</b>：群里出现“代理”“房卡代购”“高分局”“上下分”字样，直接退。这已经不是娱乐，是赌博链条的入口。</li>
+</ul>
+
+<h3>如果你是想接开发/外包单的开发者</h3>
+<ul>
+  <li>不要接“棋牌 + 可兑换 + 有代理”的项目，刑事风险直接落到开发者头上（已有“销售赌博代码”被判帮信罪的判例）。</li>
+  <li>可以接的方向：<b>纯 IAA 的轻棋类</b>（象棋、五子棋、地方小玩法）、<b>棋牌类产品的合规报告配套开发</b>（概率公示、日志留存、涉赌账号巡查）、<b>存量棋牌产品的 SDK 迁移与多端适配</b>。这些不需要版号，也不碰兑换链路。</li>
+  <li>海外是另一条路：日本市场 2025 年棋牌类投放暴涨近 200%（麻将驱动），韩国棋牌投放同比 +358%，港澳台是小游戏出海主阵地——做“去现金化”的纯娱乐麻将/掼蛋出海，合规压力小很多。</li>
+</ul>
+
+<h3>如果你是在看这个赛道的投资者</h3>
+<ul>
+  <li>棋牌小游戏是典型的<b>牌照收租型生意</b>：版号停发 = 供给锁死 = 存量玩家享受长期稳定现金流，但也意味着<b>没有成长性故事</b>。欢乐斗地主 2025 年 +50% 属于老产品复苏，不是赛道扩张。</li>
+  <li>看两个指标就够：<b>DAU 是否还在千万级</b>（决定 IAA 收入底盘）与<b>月卡渗透率</b>（决定付费质量）。榜位波动不重要，棋牌的位置几乎不会真掉出去。</li>
+  <li>真正的风险不是竞争，是<b>监管口径变化</b>——一份合规报告逾期就可能封掉虚拟支付，这是不可对冲的运营风险。</li>
+</ul>
+
+<h2>数据来源</h2>
+<div class="src">
+  1. GameLook / 腾讯新闻《微信小游戏畅销榜 Top 100》2026 年 4、5、6、8、9 月月度品类统计（腾讯新闻 2026-06-02、2026-09-02、2026-10-02）<br>
+  2. 微信小游戏人气榜 2026-09-29 全量排名（切游榜单观察）<br>
+  3. DataEye《2025 年度小游戏买量数据报告》：在投 5.1 万款、日耗 1.44 亿元、抖音《开运麻将》5,623 万 MAU<br>
+  4. 中国音数协《2025 年中国游戏产业报告》：小程序游戏 535.35 亿元、IAP 占比 68%<br>
+  5. 抖音开放平台《小游戏禁入类型》：暂不接入棋牌类、捕鱼类<br>
+  6. 微信/华为/OPPO/荣耀棋牌类《产品合规报告》制度（兰迪律师事务所 2026 年度合规实践披露）<br>
+  7. 界面新闻 2026-04-13《“宫斗类不受理”系旧规，多家游戏公司表示近期无监管变动》<br>
+  8. App Store 内购页：来掼蛋（边锋）、掼蛋（杭州棋昇）、欢乐斗地主、神来麻将<br>
+  9. 17173 / 腾讯新闻《2025 手游流水榜》：JJ斗地主第 29、欢乐斗地主第 27<br>
+  10. AppMagic 2025 全球手游品类内购报告：棋牌 70 亿美元、品类第 4
+</div>
+
+<footer>
+  说明：本文为公开信息整理与结构化分析，收入类数字为第三方估算，不构成投资建议或产品决策依据。棋牌类产品受版号与平台政策强约束，实际运营前须以国家新闻出版署及平台最新规则为准。<br>
+  生成时间：2026-10-20　|　文件：付费棋牌类小游戏调研-20261020.html
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生猪调控 vs 肉牛纾困：机制对照与中国猪/牛肉市场体量倍数</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 20px 60px;
+    background: #f5f6f8; color: #1f2329;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 15px; line-height: 1.75;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 12px; padding: 26px 30px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(16,24,40,.06); }
+  h1 { font-size: 24px; line-height: 1.42; margin: 0 0 10px; letter-spacing: -.3px; }
+  h2 { font-size: 18px; margin: 0 0 16px; padding-left: 11px; border-left: 4px solid #3b74b8; line-height: 1.3; }
+  h3 { font-size: 15px; margin: 22px 0 8px; color: #333a45; }
+  .meta { color: #8a919e; font-size: 13px; margin-bottom: 18px; }
+  .kicker { display: inline-block; background: #3b74b8; color: #fff; font-size: 12px; padding: 3px 10px; border-radius: 20px; letter-spacing: .5px; }
+  .verdict { background: linear-gradient(180deg,#f2f7fd 0%,#fff 100%); border: 1px solid #d6e3f3; border-radius: 10px; padding: 20px 22px; }
+  .verdict .big { font-size: 20px; font-weight: 700; color: #1c3350; margin-bottom: 10px; }
+  .verdict p { margin: 8px 0; }
+  .push { background: #eef4fb; border-left: 4px solid #3b74b8; border-radius: 6px; padding: 14px 18px; font-size: 14px; color: #2a4a72; }
+  .push b { color: #1c3350; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 6px 0 10px; }
+  th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid #ecedf0; vertical-align: top; }
+  th { background: #f7f8fa; color: #4b5563; font-weight: 600; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .red { color: #c9463c; font-weight: 600; }
+  .grn { color: #3f8f7f; font-weight: 600; }
+  .blu { color: #2f6bb0; font-weight: 600; }
+  .src { color: #9aa1ad; font-size: 12px; }
+  .chart { width: 100%; height: 340px; }
+  ul { margin: 8px 0; padding-left: 22px; }
+  li { margin: 6px 0; }
+  .note { background: #fffbf0; border: 1px solid #f2e3c0; border-radius: 8px; padding: 15px 18px; font-size: 13.5px; color: #6b5a2c; }
+  .note b { color: #8a6d24; }
+  .warn { background: #fdf3f1; border: 1px solid #f0d3ce; border-radius: 8px; padding: 15px 18px; font-size: 13.5px; color: #7d4a43; }
+  .warn b { color: #8c2f26; }
+  ol.refs { font-size: 13px; color: #566070; padding-left: 22px; }
+  ol.refs li { margin: 5px 0; }
+  ol.refs a { color: #3b74b8; text-decoration: none; word-break: break-all; }
+  .disclaimer { background: #f3f4f6; border-radius: 8px; padding: 16px 20px; font-size: 13px; color: #5b6472; }
+  .tag { display: inline-block; font-size: 11.5px; padding: 1px 7px; border-radius: 4px; margin-right: 4px; }
+  .tag-p { background: #e3eefb; color: #23568f; }
+  .tag-c { background: #fbeee3; color: #8a5320; }
+  @media (max-width: 720px) {
+    .card { padding: 20px 16px; }
+    table { font-size: 12.5px; }
+    th, td { padding: 7px 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="card">
+    <span class="kicker">政策机制对照</span>
+    <h1>生猪有产能调控，肉牛有吗？<br>顺带算清：中国猪肉的销售额是牛肉的多少倍</h1>
+    <div class="meta">数据截至 2026-10-12｜口径均为官方一手统计与国务院／部委文件，见文末来源清单</div>
+
+    <div class="verdict">
+      <div class="big">结论一：肉牛有调控，但不是"产能调控"，是"产业纾困"。</div>
+      <p>官方自己就把两者分开表述——一边叫<b class="blu">"生猪产能调控"</b>，一边叫<b>「肉牛奶牛纾困」</b>。生猪有量化的能繁母猪保有量目标、有绿/黄/红分级预警、有常态化中央储备收储、有省负总责的责任分解；肉牛一边<b class="red">这四样全都没有</b>，靠的是财政补贴 + 信贷白名单 + 母牛扩群补贴，以及真正的重武器——<b>进口保障措施</b>。</p>
+      <p>更关键的是时间线：生猪调控从 2021 年 9 月起已迭代三个版本（4100 → 3900 → 3750 万头），是<b>常态化"防火"</b>；肉牛纾困政策全部发生在 <b>2024 年 6 月之后</b>，是亏损爆发后的<b>应急"救火"</b>。</p>
+    </div>
+    <div class="verdict" style="margin-top:18px">
+      <div class="big">结论二：猪肉销售额约为牛肉的 2.4 倍（批发口径）～3.5 倍（终端口径）。</div>
+      <p>但如果按<b>实物重量</b>算，猪肉是牛肉的 <b>7.4 倍</b>（2025 年产量 5938 万吨 vs 801 万吨）。重量差 7.4 倍、金额只差 2.4 倍，原因只有一个：<b>牛肉单价约为猪肉的 3.1 倍</b>（2025 年全国批发市场年度均价：牛肉 62.83 元/公斤 vs 猪肉 20.14 元/公斤）。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="push">
+      <b>推送摘要（≤250 字符）</b>：肉牛有调控但非产能调控，官方口径为"肉牛奶牛纾困"。生猪有能繁母猪保有量目标（2026版3750万头）、绿黄红分级预警、中央储备冻猪肉收储、省负总责；肉牛四项全无，靠财政补贴+信贷白名单+进口保障措施（2026起3年配额、配额外+55%关税），且政策全部始于2024年6月之后。猪肉销售额约为牛肉2.4倍（批发口径，2025产量×全国批发均价），实物重量则为7.4倍，因牛肉单价约为猪肉3.1倍。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>一、机制对照：一个叫"调控"，一个叫"纾困"</h2>
+    <table>
+      <thead>
+        <tr><th>维度</th><th>生猪</th><th>肉牛</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>政策定位</b></td>
+          <td class="blu">产能调控（逆周期、常态化、事前介入）</td>
+          <td>产业纾困（应急、救济型、事后介入）</td>
+        </tr>
+        <tr>
+          <td><b>核心指标</b></td>
+          <td class="blu">能繁母猪存栏量（被称为"总开关"）</td>
+          <td class="red">无量化产能目标</td>
+        </tr>
+        <tr>
+          <td><b>目标值 / 区间</b></td>
+          <td class="blu">正常保有量 <b>3750 万头</b>（2026 年修订），划分绿色／黄色／红色三区，收紧上下限</td>
+          <td class="red">无。仅有定性表述"把保护母牛基础产能放在突出位置"</td>
+        </tr>
+        <tr>
+          <td><b>预警机制</b></td>
+          <td class="blu">有。能繁母猪存栏分级联动预警；猪粮比价低于 5∶1 触发临时收储（盈亏平衡点约 6∶1）</td>
+          <td class="red">无分级预警机制，无可操作的官方比价锚</td>
+        </tr>
+        <tr>
+          <td><b>储备收储</b></td>
+          <td class="blu">有。中央储备冻猪肉常态化收储，2026 年 1–5 月多批次：1/13 轮换收储 1.7 万吨、1/15 800 吨、3/4 1 万吨、4/3 1 万吨、5/14 轮换 2 万吨、5/27 轮换 3 万吨；地方（河南、山东）同步跟进</td>
+          <td class="red">无规模化牛肉收储机制</td>
+        </tr>
+        <tr>
+          <td><b>财政工具</b></td>
+          <td>生猪调出大县奖励、能繁母猪／育肥猪保险、产能调控基地挂牌</td>
+          <td>基础母牛扩群提质（"先增后补、见犊补母"）、粮改饲、优质饲草补助、喷粉补贴、贷款贴息；推动地方安排财政资金约 <b>70 亿元</b></td>
+        </tr>
+        <tr>
+          <td><b>金融工具</b></td>
+          <td>信贷 + 保险，但无"白名单"式对接机制</td>
+          <td class="grn">更成体系：建立奶牛养殖企业<b>"白名单"</b>制度，向 21 家金融机构推送 847 家有资金需求的场户，累计落实信贷资金超 30 亿元（另有口径称累计解决贷款超 37 亿元）；创新"青贮贷"、支持活体与圈舍抵质押、明确不盲目抽贷断贷限贷</td>
+        </tr>
+        <tr>
+          <td><b>进口贸易工具</b></td>
+          <td>有传统关税配额等工具，但本轮未对猪肉启动保障措施</td>
+          <td class="grn"><b>决定性工具</b>：2024-12-27 立案调查 → 2025-12-31 裁定 → 2026-01-01 起 3 年国别配额（2026/2027/2028 年 268.8／274.2／279.7 万吨），配额外加征 55% 关税</td>
+        </tr>
+        <tr>
+          <td><b>责任机制</b></td>
+          <td class="blu">生猪稳产保供<b>省负总责</b> + "菜篮子"<b>市长负责制</b>，调控任务分解落实到各省份</td>
+          <td class="red">无类似的产能责任分解机制</td>
+        </tr>
+        <tr>
+          <td><b>实际效果</b></td>
+          <td class="grn">2024 年 5 月–2025 年 9 月连续 <b>17 个月超长盈利</b>，猪价波幅扁平化；2026 年二季度末能繁母猪降至 3780 万头，回到绿色合理区域</td>
+          <td>2025 年 4 月肉牛扭亏为盈；奶牛端直至 2026 年中才触底，中小牧场仍在亏损</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="src">来源：农业农村部《生猪产能调控实施方案（2024 年修订）》《生猪产能综合调控实施方案（2026 年修订）》、中国政府网、《关于促进肉牛奶牛生产稳定发展的通知》（农牧发〔2024〕16 号）、农业农村部办公厅奶业纾困通知、商务部保障措施公告、中国经济网、湖北日报等。</div>
+  </div>
+
+  <div class="card">
+    <h2>二、政策时间线：肉牛在 2024 年之前几乎是空白</h2>
+    <table>
+      <thead>
+        <tr><th>时间</th><th><span class="tag tag-p">生猪 · 产能调控线</span></th><th><span class="tag tag-c">肉牛 · 纾困救济线</span></th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2021.09</td><td>《生猪产能调控实施方案（暂行）》印发，能繁母猪正常保有量 <b>4100 万头</b>——<b>农产品领域第一个实施产能调控的品类</b></td><td class="red">—</td></tr>
+        <tr><td>2024.02</td><td>《生猪产能调控实施方案（2024 年修订）》，下调 200 万头至 <b>3900 万头</b>，波动区间 92%–105%</td><td class="red">—</td></tr>
+        <tr><td>2024.06</td><td>—</td><td>农业农村部《关于稳定肉牛生产发展的通知》</td></tr>
+        <tr><td>2024.09</td><td>畜牧兽医局自 9 月起着手逆周期调节，<b>从盈利期即开始去产能</b>，指导头部企业安排生产</td><td>七部门联合印发《关于促进肉牛奶牛生产稳定发展的通知》，"把保护母牛基础产能放在突出位置"</td></tr>
+        <tr><td>2024.12</td><td>—</td><td>商务部对<b>进口牛肉发起保障措施立案调查</b>（12-27）</td></tr>
+        <tr><td>2025.02</td><td>—</td><td>中央一号文件<b>首次</b>写入"推进肉牛、奶牛产业纾困，稳定基础产能"</td></tr>
+        <tr><td>2025.07</td><td>—</td><td>农业农村部办公厅《关于加快奶业纾困提升奶业高质量发展水平的通知》八项措施</td></tr>
+        <tr><td>2025.12</td><td>—</td><td>商务部裁定，2026-01-01 起实施 3 年进口牛肉保障措施（配额 + 配额外 55% 关税）</td></tr>
+        <tr><td>2026.02</td><td>2026 年中央一号文件："<b>强化生猪产能综合调控</b>"</td><td>2026 年中央一号文件："<b>巩固肉牛、奶牛产业纾困成果</b>，促进供求平衡"</td></tr>
+        <tr><td>2026.05</td><td>《生猪产能综合调控实施方案（2026 年修订）》，再次下调至 <b>3750 万头</b>，建立产能分级联动调控机制</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <div class="src">"调控"与"纾困"两种用词均来自官方文件与部委公开表述，非本文命名。注意 2024 年 6 月之前肉牛一栏几乎全为空白——这正是"事前调控"与"事后救火"的结构性差别。</div>
+  </div>
+
+  <div class="card">
+    <h2>三、调控工具覆盖度对照（本文自评，非官方指标）</h2>
+    <div id="toolChart" class="chart" style="height:400px"></div>
+    <div class="src">评分为本文依据"是否存在制度化文件 + 是否常态化执行"自评：2＝已制度化且常态化；1＝有工具但非常态化或力度有限；0＝无。生猪合计 12/14，肉牛合计 6/14。<b>该评分为定性判断，仅为直观比较，不构成官方口径。</b></div>
+    <p style="margin-top:10px"><b>结构性差异一目了然：</b>生猪的强项全在<b>产能与市场端</b>（定量目标、分级预警、储备投放、属地责任），肉牛的强项全在<b>资金与贸易端</b>（财政补贴、信贷白名单、进口保障措施）。换句话说，<b>生猪调的是"供给量"，肉牛救的是"现金流"。</b></p>
+  </div>
+
+  <div class="card">
+    <h2>四、猪肉的销售额是牛肉的多少倍？——答案取决于口径，从 2.4 倍到 9.8 倍</h2>
+    <p style="margin-top:0">这是一个典型的"看起来简单、其实必须交代口径"的问题。同一组官方数据，换个口径能差 4 倍。</p>
+    <div id="ratioChart" class="chart" style="height:340px"></div>
+    <div class="src">实物产量、人均消费量来源见下表；金额口径由"产量 × 官方年度均价"计算得出，计算过程与单价来源完整列示于下表。</div>
+
+    <h3>口径拆解与完整计算过程</h3>
+    <table>
+      <thead>
+        <tr><th>口径</th><th>猪肉</th><th>牛肉</th><th>倍数</th><th>数据来源</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>① 实物产量<br><span class="src">2025 年，国家统计局</span></td>
+          <td class="num">5938 万吨</td>
+          <td class="num">801 万吨</td>
+          <td class="num red"><b>7.4×</b></td>
+          <td>国家统计局 2025 年农业经济形势解读</td>
+        </tr>
+        <tr>
+          <td>② 人均消费量<br><span class="src">《中国统计年鉴 2024》表 6-4</span></td>
+          <td class="num">30.5 公斤/人</td>
+          <td class="num">3.1 公斤/人</td>
+          <td class="num red"><b>9.8×</b></td>
+          <td>国家统计局住户调查司公开答复</td>
+        </tr>
+        <tr>
+          <td>③ <b>批发口径金额</b><br><span class="src">产量 × 全国批发市场年度均价</span></td>
+          <td class="num">20.14 元/公斤<br>→ <b>11,959 亿元</b></td>
+          <td class="num">62.83 元/公斤<br>→ <b>5,033 亿元</b></td>
+          <td class="num red"><b>2.4×</b></td>
+          <td>农业农村部监测，2025 年度全国批发市场均价（猪肉同比 −13.19%，牛肉同比 −1.43%）</td>
+        </tr>
+        <tr>
+          <td>④ 终端零售口径金额<br><span class="src">产量 × 农贸市场零售均价</span></td>
+          <td class="num">约 30.95 元/公斤<br>→ 约 18,378 亿元</td>
+          <td class="num">约 64.70 元/公斤<br>→ 约 5,183 亿元</td>
+          <td class="num red"><b>3.5×</b><br><span class="src">（区间 3.3–3.6×）</span></td>
+          <td>郑州市 2025 年价格监测年报（猪肉精瘦肉 16.51／后腿肉 14.43／五花肉 15.48 元/500 克，取均值 30.95 元/公斤）；开封市 2025 年牛肉均价 64.7 元/公斤</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="verdict" style="margin-top:14px">
+      <p><b>推荐使用哪个数字？</b>对外表述用 <b class="red">2.4 倍</b> 最稳妥——它用的是同一个来源（农业农村部监测）、同一种价格口径（全国批发市场年度均价）、用官方产量直接相乘，可完全复现。若讨论消费者买单的体量，用 <b class="red">3.5 倍</b> 更贴近终端，但价格来自城市级监测，全国代表性有限。</p>
+      <p><b>最值得记住的一句话：</b>猪肉卖出的<b>重量</b>是牛肉的 7.4 倍，卖出的<b>钱</b>只有 2.4 倍——因为牛肉单价是猪肉的 <b>3.1 倍</b>（62.83 ÷ 20.14）。这就是"牛肉是消费升级品类"的量化含义。</p>
+    </div>
+
+    <div class="warn" style="margin-top:14px">
+      <p><b>需要剔除的一类流传数据（诚实提示）：</b>网络上常见的"2025 年猪肉销售额约 9800 亿元、牛肉约 2800 亿元（3.5 倍）"，以及某些研报的"2025 年中国牛肉行业市场规模突破 3200 亿元"，<b>与官方年度均价在数学上不自洽</b>——它们隐含的牛肉单价分别只有约 35 元/公斤和约 34 元/公斤，远低于农业农村部监测的全国批发市场牛肉年度均价 62.83 元/公斤，也低于集贸市场口径的 68.73 元/公斤。</p>
+      <p>这类数字大概率来自二手估算或口径混用（例如把进口到岸价、屠宰出厂价与零售价混在一起，或消费量与产量口径混用），<b>不建议直接引用</b>。本报告只采用国家统计局产量与农业农村部价格，计算过程全部公开可复算。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>五、为什么生猪有产能调控，肉牛没有？三重原因</h2>
+    <ul>
+      <li><b>① 产业集中度：生猪有"调控对象"，肉牛没有。</b>生猪规模化率已超 70%，TOP20 企业出栏占比超 30%，牧原一家市占率就超 10%——政策喊话能直接落地，牧原公开表示"农业农村部畜牧兽医局给我们的预警和指导精准且及时，牧原积极响应号召调减能繁母猪存栏"。肉牛则完全相反：全国 TOP30 肉牛养殖企业存栏合计不超过 100 万头，占全国总存栏<b>不足 1%</b>，存栏超 10 万头的企业只有 2 家；内蒙古肉牛散户占比 80%–85%，规模化仅 10%–20%。<b>没有可对话的主体，就没有产能调控。</b></li>
+      <li><b>② 价格的政治优先级：猪肉进 CPI，牛肉不进。</b>猪肉是 CPI 食品项里权重最高的单一商品之一，猪价直接关系物价稳定与民生预期，所以有足够动力建设一整套预警—调节制度。牛肉在 CPI 中权重低，缺乏同等级的调控驱动力。</li>
+      <li><b>③ 技术条件：生猪有"猪粮比价"这个可操作的锚，肉牛没有。</b>5∶1 收储、6∶1 盈亏平衡——这是可以直接写成红头文件、由发改委监测执行的数字。肉牛缺少一个被官方认可、可用于触发调控的比价锚（业内虽用"犊牛—饲料比价"分析，但未制度化），<b>没有锚，就无法定义"何时该介入"。</b></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>六、三个反向提醒</h2>
+    <div class="note">
+      <p><b>① "有调控" ≠ "不会亏"。</b>生猪有全套产能调控，2025–2026 年照样跌到生猪价格约 10 元/公斤、2026 年 4 月行业头均亏损约 500 元。调控能<b>压扁波动幅度</b>，不能消除周期。</p>
+      <p><b>② 生猪调控本身也有明显局限。</b>收储规模仅占月度猪肉产量约 0.2%，<b>信号意义大于实质作用</b>；从预警触发到实际收储有 1–2 周时滞；产能调控的效果要 10–12 个月后才体现到供应端；且规模化企业抗亏能力强、去化意愿低，散户决策滞后，共同拖慢出清。这也是 2024 年 11 月至 2025 年底能繁母猪 13 个月只调减不足 3% 的原因。</p>
+      <p><b>③ 肉牛真正有效的"调控"其实是贸易工具，而不是产业政策。</b>2026 年起 3 年进口配额 + 配额外 55% 关税是本轮肉牛反转最关键的变量之一——2026 年最大配额国巴西的牛肉配额较 2025 年实际进口量下滑约 24.2%。这也意味着一件值得警惕的事：<b>肉牛产业的盈利高度依赖贸易政策，而非内生产能秩序。</b>如果未来配额放松、或国内资本再度涌入扩产，肉牛完全可能重演 2023–2025 的深坑——毕竟它至今没有一套"防止自己再次亏到全行业"的机制。</p>
+      <p><b>④ 一个前瞻判断（低置信度）：</b>若肉牛规模化率持续提升（2024 年 50 头以上规模场占比已达 37.2%），未来出现"基础母牛保有量"式的产能调控并非不可能；但更可能的路径是<b>进口配额长期化 + 母牛补贴常态化</b>，即用贸易工具加补贴工具，替代产能工具。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>七、来源清单</h2>
+    <ol class="refs">
+      <li>中国政府网《农业农村部关于印发〈生猪产能调控实施方案（2024 年修订）〉的通知》（农牧发〔2024〕11 号，2024-02-29）— 4100 → 3900 万头、波动区间、修订背景：<a href="https://www.gov.cn/zhengce/zhengceku/202403/content_6936035.htm">链接</a></li>
+      <li>重庆市农业农村委员会转载《农业农村部修订印发生猪产能综合调控实施方案》（2026-05-18）— 《生猪产能综合调控实施方案（2026 年修订）》全文：能繁母猪正常保有量 3750 万头、绿色/黄色/红色三区、分级联动调控机制、"长期调母猪、中期调仔猪、短期调肥猪"：<a href="https://nyncw.cq.gov.cn/wsdw/cqsadc/tzgg_434151/202605/t20260518_15684728.html">链接</a></li>
+      <li>中国经济网《生猪价格降至每公斤约 10 元 猪价为何持续走低》（2026-05-28）— 2026 年 1–5 月中央储备冻猪肉收储批次与规模、省级收储跟进、四版保有量目标演进、2026 年中央一号文件"强化生猪产能综合调控"：<a href="https://www.ce.cn/xwzx/gnsz/gdxw/202605/t20260528_2993574.shtml">链接</a></li>
+      <li>中国金融信息网《供需矛盾持续 生猪产能去化缓慢》（2025-12-02）— 猪粮比价连续低于 5∶1 启动收储、收储仅占月度猪肉产量约 0.2%、1–2 周时滞、10–12 个月传导、产能去化缓慢的三重挑战：<a href="https://www.cnfin.com/dz-lb/detail/20251202/4343496_1.html">链接</a></li>
+      <li>中国经济网《端牢托稳中国人的"肉盘子"和"奶瓶子"》（2026-08-21）— 生猪从 2024 年 5 月至 2025 年 9 月连续 17 个月超长盈利；推动地方安排约 70 亿元财政资金纾困肉牛奶牛；粮改饲 1919 万亩：<a href="https://wap.ce.cn/cysc/sp/info/202608/t20260821_3162023.shtml">链接</a></li>
+      <li>山东省畜牧兽医局转载《从"猪周期"调控到肉牛奶牛纾困》（2026-09-14）— 2026 年二季度末能繁母猪 3780 万头、白名单推送 847 家场户、累计解决贷款超 37 亿元、青贮贷与活体抵押：<a href="http://xm.shandong.gov.cn/art/2026/9/14/art_24614_10362016.html">链接</a></li>
+      <li>中国政府网《农业农村部 国家发展改革委 工业和信息化部 财政部 中国人民银行 市场监管总局 金融监管总局关于促进肉牛奶牛生产稳定发展的通知》（农牧发〔2024〕16 号）— 七部门联合、保护母牛基础产能、基础母牛扩群提质"先增后补、见犊补母"：<a href="https://big5.www.gov.cn/gate/big5/www.gov.cn/zhengce/zhengceku/202409/content_6976782.htm">链接</a></li>
+      <li>农业农村部办公厅《关于加快奶业纾困提升奶业高质量发展水平的通知》（2025-07-30）— 八项措施、白名单制度、不盲目抽贷断贷限贷、青贮贷、活体与圈舍抵质押、政策性保险应保尽保：<a href="https://www.xmsyj.moa.gov.cn/zcjd/202507/t20250730_6476158.htm">链接</a></li>
+      <li>南阳市农业农村局《畜牧业夯实根基提质增效》（2026-03-16）— 向 21 家金融机构推送 847 家奶牛养殖场名单、累计落实信贷资金超 30 亿元；甘肃每头母牛至少补助 500 元、每吨饲草至少补助 30 元、贷款 2% 差额贴息共 7 条措施：<a href="https://nyj.nanyang.gov.cn/2026/03-16/1391492.html">链接</a></li>
+      <li>国家统计局《魏锋华：2025 年农业经济形势稳中向好》（2026-01-19）— 2025 年猪肉产量 5938 万吨（+4.1%）、牛肉产量 801 万吨（+2.8%）、生猪出栏 71973 万头、年末能繁母猪 3961 万头；生猪价格 −11.2%、活牛价格 +2.8%：<a href="https://www.stats.gov.cn/xxgk/jd/sjjd2020/202601/t20260119_1962332.html">链接</a></li>
+      <li>国家统计局住户调查司公开答复（2025-02-11）— 《中国统计年鉴 2024》表 6-4：猪肉 30.5 公斤/人、牛肉 3.1 公斤/人、羊肉 1.7 公斤/人，含内脏不含制熟肉制品：<a href="https://www.stats.gov.cn/hd/lyzx/zxgk/202502/t20250211_1958685.html">链接</a></li>
+      <li>大畜牧网《2025 年 12 月及年度全国批发市场的鸡猪牛羊肉价格情况》— 引农业农村部监测：2025 年度全国批发市场猪肉均价 20.14 元/公斤（同比 −13.19%）、牛肉均价 62.83 元/公斤（同比 −1.43%），均为近 7 年最低价：<a href="https://www.dxumu.com/100668.html">链接</a></li>
+      <li>郑州市人民政府《2026 年价格监测快报（第 2 期 2025 年年报）》— 2025 年农贸市场猪肉精瘦肉 16.51 元/500 克、后腿肉 14.43 元/500 克、五花肉 15.48 元/500 克：<a href="https://public.zhengzhou.gov.cn/D300202X/9853914.jhtml">链接</a></li>
+      <li>开封市人民政府《2025 年开封市主要食品价格监测情况分析》— 2025 年猪肉均价 29.4 元/千克（同比 −17.6%）、牛肉均价 64.7 元/千克（同比 +7.1%）：<a href="https://www.kaifeng.gov.cn/kfsrmzfwz/sjjd/pc/content/content_2015614396573741056.html">链接</a></li>
+      <li>艾格农业《中国肉牛产业发展与投资研究报告 2025-2026》（2025-11-24）— 全国 TOP30 肉牛养殖企业存栏合计不超过 100 万头、占全国总存栏不足 1%，存栏超 10 万头企业仅 2 家；50 头以上规模场占比 37.2%：<a href="https://cnagri.com/news/industry/2025-11-24/11073.html">链接</a></li>
+      <li>新浪财经／中国经营报《牛肉价格大跳水！有养殖企业老板称 2 年亏损超千万元》（2025-01-11）— 内蒙古肉牛散户占比 80%–85%、规模化 10%–20%：<a href="https://finance.sina.com.cn/roll/2025-01-11/doc-ineeqfth5118354.shtml">链接</a></li>
+      <li>中信建投／腾讯新闻《2026 年乳制品行业供需平衡加速确立》— 2026 年最大配额国巴西牛肉配额基数 110.6 万吨，较 2025 年巴西牛肉进口量下滑 24.2%；26M6 牛肉价格较 25M3 提升 12.1% 至 73.5 元/公斤：<a href="https://gu.qq.com/resources/shy/news/detail-v2/index.html?t=1#/index?_tentrees_trans=0&id=SN20260729071132b676ae73">链接</a></li>
+    </ol>
+    <div class="src">说明：表中"3.1 倍牛肉单价（批发口径）"为 62.83 ÷ 20.14 的算术结果；终端口径为城市级监测数据推算，全国代表性有限，已在正文标注。报告生成时间 2026-10-12。</div>
+  </div>
+
+  <div class="card">
+    <h2>免责声明</h2>
+    <div class="disclaimer">
+      以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var el = document.getElementById('toolChart');
+  if (!el || typeof echarts === 'undefined') { return; }
+  var chart = echarts.init(el);
+  chart.setOption({
+    grid: { left: 150, right: 46, top: 56, bottom: 40 },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' }
+    },
+    legend: { top: 12, textStyle: { color: '#4b5563', fontSize: 12 }, data: ['生猪', '肉牛'] },
+    xAxis: {
+      type: 'value',
+      max: 2,
+      interval: 1,
+      name: '覆盖度评分',
+      nameLocation: 'middle',
+      nameGap: 28,
+      nameTextStyle: { color: '#78808e', fontSize: 12 },
+      axisLabel: {
+        color: '#78808e',
+        fontSize: 12,
+        formatter: function (v) {
+          if (v === 0) { return '0 无'; }
+          if (v === 1) { return '1 弱'; }
+          return '2 制度化';
+        }
+      },
+      splitLine: { lineStyle: { color: '#eef1f5' } }
+    },
+    yAxis: {
+      type: 'category',
+      data: ['属地责任分解', '进口贸易工具', '金融信贷支持', '财政专项补贴', '储备收储投放', '分级预警机制', '量化产能目标'],
+      axisLine: { lineStyle: { color: '#c9ced6' } },
+      axisTick: { show: false },
+      axisLabel: { color: '#4b5563', fontSize: 12 }
+    },
+    series: [
+      {
+        name: '生猪',
+        type: 'bar',
+        barWidth: '34%',
+        itemStyle: { color: '#3b74b8', borderRadius: [0, 3, 3, 0] },
+        data: [2, 1, 1, 2, 2, 2, 2]
+      },
+      {
+        name: '肉牛',
+        type: 'bar',
+        barWidth: '34%',
+        itemStyle: { color: '#d9793f', borderRadius: [0, 3, 3, 0] },
+        data: [0, 2, 2, 2, 0, 0, 0]
+      }
+    ]
+  });
+  window.addEventListener('resize', function () { chart.resize(); });
+})();
+
+(function () {
+  var el = document.getElementById('ratioChart');
+  if (!el || typeof echarts === 'undefined') { return; }
+  var chart = echarts.init(el);
+  var names = [
+    '批发口径金额（2025）',
+    '终端零售口径金额（2025）',
+    '实物产量（2025）',
+    '人均消费量（2023）'
+  ];
+  var vals = [2.4, 3.5, 7.4, 9.8];
+  var cols = ['#c9463c', '#c9762f', '#d9834f', '#a88fb0'];
+  chart.setOption({
+    grid: { left: 190, right: 90, top: 30, bottom: 52 },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      valueFormatter: function (v) { return v + ' 倍'; }
+    },
+    xAxis: {
+      type: 'value',
+      max: 12,
+      name: '猪肉 ÷ 牛肉（倍数）',
+      nameLocation: 'middle',
+      nameGap: 32,
+      nameTextStyle: { color: '#78808e', fontSize: 12 },
+      axisLabel: { color: '#78808e', fontSize: 12, formatter: '{value}×' },
+      splitLine: { lineStyle: { color: '#eef1f5' } }
+    },
+    yAxis: {
+      type: 'category',
+      data: names,
+      axisLine: { lineStyle: { color: '#c9ced6' } },
+      axisTick: { show: false },
+      axisLabel: { color: '#4b5563', fontSize: 12 }
+    },
+    series: [{
+      type: 'bar',
+      barWidth: '52%',
+      data: vals.map(function (v, i) {
+        return { value: v, itemStyle: { color: cols[i], borderRadius: [0, 4, 4, 0] } };
+      }),
+      label: {
+        show: true,
+        position: 'right',
+        formatter: '{c} 倍',
+        color: '#4b5563',
+        fontSize: 12,
+        fontWeight: 'bold'
+      },
+      markLine: {
+        silent: true,
+        symbol: 'none',
+        lineStyle: { color: '#b9bfc9', type: 'dashed' },
+        data: [{ xAxis: 1, label: { formatter: '等量基准 1×', color: '#8a919e', fontSize: 11, position: 'insideEndTop' } }]
+      }
+    }]
+  });
+  window.addEventListener('resize', function () { chart.resize(); });
+})();
+</script>
+</body>
+</html>

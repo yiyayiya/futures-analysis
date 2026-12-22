@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>多晶硅期货（PS）未来 1—6 个月投资分析 · 2026-11-23</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+  :root{
+    --ink:#15181d; --ink2:#3d444d; --ink3:#6b7480; --line:#e3e6ea;
+    --bg:#ffffff; --bg2:#f7f8fa; --up:#c9372c; --down:#0f7a44;
+    --accent:#1c4d8f; --warn:#a8681a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px; line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:40px 28px 80px;}
+  header{border-bottom:2px solid var(--ink); padding-bottom:18px; margin-bottom:28px;}
+  .kicker{font-size:12.5px; letter-spacing:.14em; color:var(--ink3); text-transform:uppercase;}
+  h1{font-size:30px; line-height:1.3; margin:8px 0 10px; font-weight:700; letter-spacing:-.01em;}
+  .sub{color:var(--ink3); font-size:13.5px;}
+  h2{font-size:20px; margin:48px 0 14px; padding-left:11px; border-left:4px solid var(--accent); line-height:1.4;}
+  h3{font-size:16px; margin:26px 0 8px; color:var(--ink);}
+  p{margin:10px 0; color:var(--ink2);}
+  strong{color:var(--ink);}
+  .up{color:var(--up); font-weight:600;}
+  .down{color:var(--down); font-weight:600;}
+  .tldr{background:var(--bg2); border:1px solid var(--line); border-radius:10px; padding:22px 24px; margin:24px 0 8px;}
+  .tldr .lead{font-size:16.5px; line-height:1.7; color:var(--ink); margin:0 0 14px;}
+  .tldr .lead b{background:linear-gradient(transparent 62%, #ffe9a8 62%); padding:0 2px;}
+  .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0 4px;}
+  .kpi{background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px 13px;}
+  .kpi .k{font-size:11.5px; color:var(--ink3); letter-spacing:.03em;}
+  .kpi .v{font-size:19px; font-weight:700; margin-top:3px; font-variant-numeric:tabular-nums;}
+  .kpi .n{font-size:11.5px; color:var(--ink3); margin-top:2px;}
+  table{width:100%; border-collapse:collapse; margin:14px 0 6px; font-size:13.5px;}
+  th,td{border-bottom:1px solid var(--line); padding:9px 10px; text-align:right; vertical-align:top;}
+  th:first-child, td:first-child{text-align:left;}
+  thead th{background:var(--bg2); color:var(--ink2); font-weight:600; font-size:12.5px; border-bottom:1px solid #cfd4da;}
+  tbody tr:hover{background:#fbfcfd;}
+  .src{font-size:11.5px; color:var(--ink3); margin:6px 0 0; line-height:1.6;}
+  .chartbox{border:1px solid var(--line); border-radius:10px; padding:14px 10px 6px; margin:16px 0; background:#fff;}
+  .chart{width:100%; height:360px;}
+  .note{background:#fdf8ee; border-left:3px solid var(--warn); padding:12px 16px; border-radius:0 6px 6px 0; margin:16px 0; font-size:13.5px; color:var(--ink2);}
+  .note b{color:var(--warn);}
+  .callout{background:#f2f6fc; border-left:3px solid var(--accent); padding:12px 16px; border-radius:0 6px 6px 0; margin:16px 0; font-size:14px;}
+  ul,ol{margin:10px 0; padding-left:22px; color:var(--ink2);}
+  li{margin:6px 0;}
+  .tag{display:inline-block; font-size:11.5px; padding:1px 7px; border-radius:4px; border:1px solid var(--line); color:var(--ink3); background:var(--bg2); margin-left:6px; vertical-align:1px;}
+  .tag.bull{color:var(--up); border-color:#f0cfcb; background:#fdf2f1;}
+  .tag.bear{color:var(--down); border-color:#cfe4d9; background:#f2f8f5;}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .card{border:1px solid var(--line); border-radius:8px; padding:14px 16px; background:#fff;}
+  .card h4{margin:0 0 8px; font-size:14px; color:var(--ink);}
+  .card p, .card li{font-size:13.5px;}
+  .disclaimer{margin-top:44px; padding:18px 20px; border:1px solid var(--line); border-radius:8px; background:var(--bg2); font-size:13px; color:var(--ink2); line-height:1.75;}
+  .foot{margin-top:18px; font-size:11.5px; color:var(--ink3);}
+  @media(max-width:760px){
+    .wrap{padding:26px 16px 60px;}
+    h1{font-size:23px;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .two{grid-template-columns:1fr;}
+    .chart{height:300px;}
+    table{font-size:12.5px;}
+    th,td{padding:7px 6px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">广州期货交易所 · 多晶硅 PS · 品种研究</div>
+  <h1>多晶硅期货未来 1—6 个月投资分析</h1>
+  <div class="sub">数据截至 2026-11-23 收盘（周一）｜分析窗口：2026 年 12 月 — 2027 年 5 月｜所有价格单位：元/吨</div>
+</header>
+
+<div class="tldr">
+  <p class="lead"><b>核心判断：未来 1—3 个月偏空震荡、4—6 个月转为逢低布局，全年不改「磨底」定性。</b>盘面并非"深度低估"——期货对现货 24% 的贴水，更像是<span class="down">现货报价向期货收敛</span>的前兆，而不是期货向现货修复的理由。真正值得等的只有一个信号：库存连续两个月净减。</p>
+  <div class="grid">
+    <div class="kpi"><div class="k">PS2701 收盘</div><div class="v">32,395</div><div class="n">结算 31,965｜持仓 8.26 万手</div></div>
+    <div class="kpi"><div class="k">现货 N型复投料</div><div class="v">43,000</div><div class="n">硅业分会 11-19｜成交仅 1—2 家</div></div>
+    <div class="kpi"><div class="k">主力基差</div><div class="v up">+10,605</div><div class="n">+24.7%｜最低交割品口径 +6,150</div></div>
+    <div class="kpi"><div class="k">行业库存</div><div class="v">58.7<span style="font-size:13px">万吨</span></div><div class="n">Mysteel 全口径约 70 万吨</div></div>
+  </div>
+  <div class="grid">
+    <div class="kpi"><div class="k">11 月产量</div><div class="v">8.4—8.9</div><div class="n">万吨｜环比 −23%，年内最大降幅</div></div>
+    <div class="kpi"><div class="k">开工率</div><div class="v">约 29%</div><div class="n">名义产能 350 万吨</div></div>
+    <div class="kpi"><div class="k">现金成本</div><div class="v">34,300</div><div class="n">完全成本 46,100（Mysteel）</div></div>
+    <div class="kpi"><div class="k">PS2705 收盘</div><div class="v">30,530</div><div class="n">已低于枯水期现金成本</div></div>
+  </div>
+</div>
+
+<div class="callout">
+  <b>一句话结论：</b>供给端已经真减产（开工率 29%），但库存 58.7 万吨对月度需求 9 万吨——按当前月度缺口 0.1—0.6 万吨硬算，<b>一年只能去库 4—7 万吨，仅占存量的 6%—12%</b>。减产改变的是斜率，不是水位。价格想系统性上行，只能靠需求回升或 2027 年 1 月能耗国标的真实出清，而不能靠"继续减产"。
+</div>
+
+<h2>一、当前定价：同一个品种，三个不同的价格</h2>
+
+<p>多晶硅现在有三个价格，各自代表一套逻辑，混淆它们是当前最容易犯的错误。</p>
+
+<table>
+  <thead><tr><th>价格口径</th><th>数值</th><th>性质</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>现货报价（N型复投料）</td><td>43,000</td><td>卖方意愿价</td><td>由 10 月杭州闭门会 4.3 万元/吨含税底线与行业自律支撑；本周实际成交仅 1—2 家</td></tr>
+    <tr><td>PS2701 期货结算</td><td>31,965</td><td>市场预期价</td><td>真金白银投票；已跌破行业枯水期现金成本 34,300</td></tr>
+    <tr><td>PS2705 期货结算</td><td>30,210</td><td>丰水期预期价</td><td>市场已提前为 4 月西南复产定价，较主力再贴 1,755</td></tr>
+  </tbody>
+</table>
+<p class="src">来源：安泰科 / 中国有色金属工业协会硅业分会（2026-11-19，现货）；广期所行情（2026-11-23，期货结算价）。</p>
+
+<div class="note">
+  <b>三重背离的本质：定价权已经转到买方。</b>供给偏紧时，上游减产就能推涨；现在供给宽松、需求增速转负，价格取决于买方愿意接多少。报价自 8 月起近三个月维持在 4.0—4.3 万元/吨、成交却只剩 1—2 家，这本身就是需求疲弱的最强证据——<b>报价是名义价格，成交才是真实价格</b>。
+</div>
+
+<h2>二、期限结构：1,800 元断层，是这份合约最值钱的信息</h2>
+
+<div class="chartbox"><div id="chart_term" class="chart"></div></div>
+<p class="src">数据来源：生意社·广期所行情页（2026-11-23 收盘）；成本线为 Mysteel 口径（2026-11-13，N型致密料）与本文测算的丰水期成本。PS2706 及以后合约几无成交（持仓 5—50 手），价格仅为挂牌参考价，未纳入曲线。</p>
+
+<p>曲线不是平滑的远期贴水，而是<b>两个平坦区段 + 中间一次 1,815 元的断崖</b>：</p>
+<ul>
+  <li><b>PS2612—PS2703：32,240—32,725，几乎水平。</b>这一段是枯水期定价，叠加近月可交割货源偏紧与基差修复需求。</li>
+  <li><b>PS2703 → PS2704：32,335 → 30,520，一次性下移 1,815 元（−5.6%）。</b>这不是时间价值的正常衰减，而是把"丰水期复产 + 西南电价回落 + 成本重构"打包在一天里定完价。</li>
+  <li><b>PS2704—PS2705：30,520 / 30,530，完全平水。</b>市场对 5 月的判断是"底部横住"，不再继续看跌。</li>
+</ul>
+
+<div class="callout">
+  <b>这个结构给出的交易含义很直接：</b>过去两周 PS2701 对 PS2704 的价差稳定在 1,735—1,950 元之间，是整条曲线波动最大的位置。<b>做多 PS2705 的最大理由，不是"便宜"，而是它已经把丰水期的坏消息定完了</b>——30,530 已低于按丰水期电价与工业硅价格测算的现金成本（约 32,900，见第六节）。反过来，做空 PS2701/2703 的赔率很差，因为近月还扛着 6,000—10,000 元的基差。
+</div>
+
+<h3>主力走势与资金：增仓下行，但已出现第一次抵抗</h3>
+<div class="chartbox"><div id="chart_main" class="chart"></div></div>
+<p class="src">数据来源：聚源数据 / 广期所日行情（2026-11-10 至 2026-11-23）。11-16 起主力由 PS2612 切换至 PS2701，持仓量口径不连续，换月处不可直接比较。</p>
+
+<p>11 月 16—20 日 PS2701 结算价从 33,705 跌至 32,565，<b>四个交易日累计 −3.4%，当周盘面跌 5.68%</b>（华泰期货口径），同期持仓从 6.57 万手增至 8.26 万手（+26%）——典型的增仓下行，资金偏空布局。11 月 23 日盘中最低 31,540、收 32,395，是跌到现金成本区后的第一根反抽，但周线仍收跌，<b>性质是超跌修复，不是趋势反转</b>。</p>
+
+<div class="note">
+  <b>数据口径冲突，如实标注：</b>聚源数据返回的 11-23 主力行（收 31,890 / 结算 32,125 / 持仓 81,133）与 11-20 行完全一致，疑为数据源未更新；北方有色网盘后快照（收 32,395、最低 31,540、最高 32,545）与生意社行情页（收 32,395 / 结算 31,965 / 持仓 82,649）互相印证。<b>本文采用生意社 + 北方有色网口径</b>，方向与幅度结论不受影响。另注：不同来源的现货报价差异较大（硅业分会复投料 4.30 万、Mysteel 致密料 4.30 万、北方有色网复投料 3.996 万），差异来自品级与统计日，本文以硅业分会成交价为基准并在涉及基差时标明口径。
+</div>
+
+<h2>三、供给：减产是真的，但斜率在衰减</h2>
+
+<div class="chartbox"><div id="chart_supply" class="chart"></div></div>
+<p class="src">数据来源：产量 4—10 月为聚源数据月度值（万吨）；11—12 月为排产预估中值（华泰、建信、Mysteel 区间 8.4—8.9 / 7.8—8.4 取中）；需求线为月度硅料需求约 9.0 万吨（建信期货口径）。</p>
+
+<p>减产在数据上是真实的：<b>11 月排产 8.4—8.9 万吨，环比 −23%，是 2026 年减产幅度最大的一个月</b>；周产降至 1.88 万吨；开工率 28.6%—29%；在产企业仅约 10 家。减量的主力来自通威乐山与云南基地、协鑫乐山、大全新疆/内蒙、新特准东；海外 United Solar 阿曼 10 万吨产能 10 月停产至 2027 年 7 月。</p>
+
+<p>但有三个"漏洞"，决定了减产托不住价格：</p>
+<ol>
+  <li><b>12 月检修计划存在取消可能。</b>多家资讯机构提到，某二线企业原定 12 月停产，因近期市场变化可能取消；一旦价格反弹，停产产能复产的动机立刻回来。</li>
+  <li><b>减产的动因是"自律"，不是"亏损"。</b>34,300 是<b>行业平均</b>现金成本，头部企业现金成本显著更低（据成本曲线估算在 2.8—3.0 万元/吨量级，属测算值）。这意味着 3.0—3.2 万元对头部仍是打平或微利，减产靠的是八家企业 8 月《反内卷倡议书》与 10 月杭州闭门会的约束，属于"可撤销承诺"。</li>
+  <li><b>内蒙古等北方装置提负荷、新疆工业硅大厂复产</b>，对减量形成对冲。</li>
+</ol>
+
+<div class="callout">
+  <b>算一笔硬账：</b>11 月产量 8.65 万吨（中值）vs 月度需求 9.0 万吨，缺口仅 0.1—0.6 万吨。按 0.3 万吨/月的中性缺口，<b>一年去库 3.6 万吨，占 58.7 万吨存量的 6%</b>。就算维持当前最严的减产力度，库存也要 5 年以上才能回到正常水位。<b>所以"减产→涨价"这条链条在当前库存量级下是断的</b>，这也是为什么 10 月、11 月两次"减产落地、期价不涨反跌"。
+</div>
+
+<h2>四、需求：Q3 已边际回暖，但全年仍是负增长</h2>
+
+<table>
+  <thead><tr><th>指标</th><th>2026 年数值</th><th>同比</th><th>来源 / 时点</th></tr></thead>
+  <tbody>
+    <tr><td>前三季度国内新增并网</td><td>110.33 GW</td><td class="down">−53.9%</td><td>国家能源局 2026-11-16</td></tr>
+    <tr><td>其中 Q3 单季</td><td>约 38.56 GW</td><td class="up">+38.1%</td><td>两期累计差推算</td></tr>
+    <tr><td>上半年新增</td><td>72.07 GW</td><td class="down">−66.0%</td><td>国家能源局</td></tr>
+    <tr><td>全年指引（CPIA）</td><td>180—240 GW</td><td class="down">2025 年 315 GW</td><td>中国光伏行业协会</td></tr>
+    <tr><td>全球新增装机 2026</td><td>612 GW</td><td class="down">−8%（20 年罕见负增长）</td><td>SolarPower Europe</td></tr>
+    <tr><td>光伏产品出口额（H1）</td><td>173.21 亿美元</td><td class="up">+24.7%</td><td>海关 / 行业协会</td></tr>
+  </tbody>
+</table>
+
+<p>下滑的四个原因里，只有一个是"周期性"的：<b>①抢装透支</b>（2025 年 5 月单月 92.92 GW 创纪录，把 2026 年的量借走了）；<b>②收益模型被 136 号文重构</b>（机制电价竞价均价较基准下浮超 14%，山西午间光伏结算价仅为煤电基准的 32%，央企分布式基准收益率从 7%+ 降到约 6.5%）——这是结构性的；<b>③消纳瓶颈</b>（一季度利用率 90.6%—91.2%，逼近 90% 红线，部分县域暂停接入）；<b>④价格观望</b>。</p>
+
+<div class="note">
+  <b>两个容易被忽略的需求侧细节：</b><br>
+  ① <b>单位耗硅量在下降</b>：N 型硅片厚度降到 125—130μm，单 GW 耗硅从 2021 年 0.255 万吨降至 2026 年约 0.192 万吨（−25%）。<b>同样 1GW 装机，对应的硅料需求比三年前少四分之一</b>——所以"2027 年装机回升"对硅料的拉动要打七五折;<br>
+  ② <b>Q3 的 +38.1% 里有一部分是统计修正</b>，且 2027 年国内没有新的抢装节点，很难复制 2025 年上半年的节奏。
+</div>
+
+<h2>五、库存：唯一真正重要的变量</h2>
+
+<table>
+  <thead><tr><th>口径</th><th>库存</th><th>时点</th><th>可覆盖月数</th></tr></thead>
+  <tbody>
+    <tr><td>硅业分会（行业口径）</td><td>58.7 万吨</td><td>2026-10 底</td><td>约 6.5 个月</td></tr>
+    <tr><td>Mysteel（全口径）</td><td>约 70 万吨<br><span class="src">厂家 38 + 中游 5—6 + 下游 25.4</span></td><td>2026-10 底</td><td>约 7.4 个月</td></tr>
+    <tr><td>厂家库存（周度）</td><td>38.50 / 39.96 / 41.11 万吨</td><td>11-19 / 11-20 / 11-21</td><td>—</td></tr>
+    <tr><td>广期所仓单</td><td>14,820 手（≈4.45 万吨）</td><td>2026-11-23，−530 手</td><td>持续注销</td></tr>
+  </tbody>
+</table>
+<p class="src">来源：中国有色金属工业协会硅业分会、Mysteel、SMM、光大期货、广期所仓单日报（均 2026-11）。不同机构口径未做调和，并列陈述。</p>
+
+<p>库存的三个特征决定了价格行为：<b>①绝对水位在历史高位</b>；<b>②去化速度以"年"为单位</b>；<b>③仓单注销 ≠ 去库</b>——注销的货源流入现货市场，社会库存压力不减反增。南华期货把它称为"伪去库"风险：如果厂库下降的同时期现商集中出货，那只是库存形态转移，不是真实消耗。</p>
+
+<div class="callout">
+  <b>可以把库存当成唯一的一票否决指标：</b>价格要走出趋势，前提是行业库存出现<b>连续两个月净减、且不是期现商出货造成的</b>。在这个信号出现之前，任何反弹都按"区间上沿"处理，不给趋势溢价。
+</div>
+
+<h2>六、成本底会不会下移？这是最该被质疑的假设</h2>
+
+<p>市场共识是"3 万是铁底"，理由是现金成本 34,300。但这条线由两个变量撑着，而两个变量都在往反方向走。</p>
+
+<table>
+  <thead><tr><th>成本项</th><th>当前（枯水期）</th><th>丰水期（2027 年 4 月起）</th><th>对现金成本影响</th></tr></thead>
+  <tbody>
+    <tr><td>西南电价</td><td>0.40—0.45 元/度</td><td>约 0.25—0.30 元/度</td><td>−800 元/吨（按 57 kWh/kg 测算）</td></tr>
+    <tr><td>工业硅（Si2701）</td><td>8,235（11-23，<span class="down">−4.24%</span>）</td><td>新疆 12 月复产 15 台，月度 +3 万吨</td><td>−550 元/吨（单耗 1.1，按已跌 500 测算）</td></tr>
+    <tr><td><b>测算丰水期现金成本</b></td><td colspan="2"><b>约 32,900</b>（若工业硅再跌至 7,800，约 32,400）</td><td>较当前下移约 1,400 元</td></tr>
+  </tbody>
+</table>
+<p class="src">测算口径：以 Mysteel N型致密料现金成本 34,300 元/吨（2026-11-13）为基数；电价降幅按川滇枯水期与丰水期价差 0.15 元/度、综合电耗 57 kWh/kg 折算；工业硅单耗按 1.1 吨/吨硅料。为本文测算值，非机构预测，误差量级约 ±300 元/吨。</p>
+
+<div class="note">
+  <b>这是本文与主流观点分歧最大的一点。</b>市场用"期货跌破 3.43 万现金成本"论证下方空间有限；但 3.43 万是<b>枯水期成本</b>，4 月起电价与工业硅双双下移，现金成本会跟着降到 3.24—3.29 万。<b>也就是说，PS2705 在 30,530 并不是"跌破成本 8%"，而是"贴着丰水期成本打平"</b>——支撑存在，但不是无风险的深水区。工业硅 11-23 单日跌 4.24%、新疆大厂复产，是本轮多晶硅成本底松动的第一个信号。
+</div>
+
+<h2>七、政策：2027 年 1 月 1 日国标，有三层含义，市场只看到第一层</h2>
+
+<table>
+  <thead><tr><th>层级</th><th>内容</th><th>对价格的作用</th></tr></thead>
+  <tbody>
+    <tr><td>第一层（已定价）</td><td>GB 29447-2026 实施，棒状硅 3 级门槛 6.3 kgce/kg，约 45%—50% 产能不达标，有效产能或降至 200—240 万吨</td><td>抬升价格<b>下限</b>，构成 2027 年的看涨叙事</td></tr>
+    <tr><td>第二层（部分定价）</td><td><b>在产的约 29% 产能恰是能耗最优、成本最低的产线</b>，标准实施当月不会导致在产产能被动退出</td><td>短期供给几乎无冲击，<b>存在"买预期卖事实"风险</b></td></tr>
+    <tr><td>第三层（几乎未定价）</td><td>真正被锁死的是<b>停产产能的重启通道</b>：重启条件从"能否覆盖变动成本"变成"能否承担合规技改资本开支"</td><td>打断 2023 年以来"涨价→复产→回落"的循环，<b>抑制上行天花板而非打开上行空间</b></td></tr>
+  </tbody>
+</table>
+
+<p>配套的三条制度化路径也已落地：成本核算团标（7-27）堵住低价倾销、八家龙头《反内卷倡议书》（8-6，占有效产能 &gt;90%）、杭州闭门会锁定 4.3 万元/吨含税底线（10-11）；并购通道打开（通威 48 亿收购丽豪，9-24 获监管无条件批准，产能份额 30%→37%）。</p>
+
+<div class="note">
+  <b>政策的最大风险不是"不够强"，而是"法律基础"。</b>2025 年 12 月成立的收储平台"光和谦成"，2026 年 1 月就被市场监管总局以反垄断为由约谈叫停，期货 1 月 8 日跌停——<b>价格联盟在中国没有合法空间</b>。当前 4.3 万元/吨的自律底线本质是行业自律文件，无强制约束力；通威刘汉元已公开提出"行业协调与反垄断监管需要治理共识"，这句话就是制度风险的注脚。<b>一旦反垄断执法再度介入，自律底线崩塌，现货补跌会非常快</b>——这恰好是基差收敛的另一条路径。
+</div>
+
+<h2>八、1—6 个月路径：三情景与概率</h2>
+
+<div class="chartbox"><div id="chart_scenario" class="chart"></div></div>
+<p class="src">情景路径为本文基于供需平衡、成本曲线与政策节奏的推演，非机构一致预期；概率为主观赋值，用于仓位与赔率决策，不作为预测精度承诺。</p>
+
+<table>
+  <thead><tr><th>情景</th><th>概率</th><th>PS 主力区间</th><th>PS2705 区间</th><th>触发条件</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><b>A. 区间磨底（基准）</b></td><td>50%</td><td>31,000—34,000</td><td>29,500—32,000</td>
+      <td>12 月产量 7.8—8.4 万吨落地；库存月度净减 0—2 万吨；国标执行细则温和，不淘汰在产产能</td>
+    </tr>
+    <tr>
+      <td><b>B. 政策抢跑上行</b> <span class="tag bull">多</span></td><td>25%</td><td>35,000—37,200</td><td>33,000—35,000</td>
+      <td>库存连续两月净减 &gt;2 万吨；国标配套细则严格（飞行检查+差别电价）；Q4 集中式交付超预期；反内卷组合拳再加码</td>
+    </tr>
+    <tr>
+      <td><b>C. 二次探底</b> <span class="tag bear">空</span></td><td>25%</td><td>28,800—30,000</td><td>27,500—29,000</td>
+      <td>12 月检修取消、产量超预期；工业硅跌破 7,800 带动成本下移；反垄断执法冲击自律；现货补跌完成基差收敛</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>分阶段节奏</h3>
+<table>
+  <thead><tr><th>时间窗</th><th>主导变量</th><th>判断</th><th>倾向</th></tr></thead>
+  <tbody>
+    <tr><td>2026-12</td><td>PS2612 交割（12-14）、12 月排产 7.8—8.4 万吨、年底集中式交付尾声</td><td>近月基差修复 vs 现货补跌的拉锯；主力 31,000—33,800</td><td>中性偏空</td></tr>
+    <tr><td>2027-01</td><td><b>1-01 国标实施</b>、PS2701 交割（合约月第 10 个交易日）、春节前备货</td><td>全年波动最大的月份；"买预期卖事实"概率高于"落地即暴涨"</td><td>高波动，双向</td></tr>
+    <tr><td>2027-02</td><td>春节（2-06）淡季、装机真空期、库存去化最慢</td><td>成交萎缩、盘面易被资金推动，方向性弱</td><td>中性</td></tr>
+    <tr><td>2027-03</td><td>两会政策窗口、Q1 装机数据、排产恢复</td><td>若 Q1 装机同比转正 + 库存拐点 → 全年最好的做多窗口</td><td>转多</td></tr>
+    <tr><td>2027-04</td><td><b>丰水期开始</b>、西南电价回落、2027 装机指引</td><td>供给端压力最大的月份，PS2704/2705 承压</td><td>偏空</td></tr>
+    <tr><td>2027-05</td><td>PS2705 交割、需求旺季验证</td><td>交割逻辑与丰水期供给对撞，价差机会大于单边</td><td>价差为主</td></tr>
+  </tbody>
+</table>
+
+<h2>九、交易方案</h2>
+
+<p>先摆前提：<b>期货带杠杆，多晶硅日波动率约 2%（由近两周日涨跌幅粗估），年化 30%+，属高波动品种</b>；交易所保证金与涨跌停板随合约阶段动态调整，临近交割月会大幅上调（每手 3 吨，合约价值约 9.6 万元，按约 13% 保证金约 1.25 万元/手）。以下方案按<b>中等风险偏好、单品种敞口不超过总资金 30%、单笔亏损上限 2%</b>设计，风险偏好不同请等比缩放。</p>
+
+<div class="two">
+  <div class="card">
+    <h4>方案一 · 单边（首选，4—6 个月维度）</h4>
+    <ul>
+      <li><b>标的选择：PS2705</b>，不用 PS2701/2703（近月扛基差，做空赔率差）</li>
+      <li><b>入场：</b>30,000—30,600 分三档建仓（各 10%）</li>
+      <li><b>加仓：</b>仅当"库存连续两月净减"确认后，32,000 上方追加 20%</li>
+      <li><b>止损：</b>29,200（跌破即成本支撑逻辑失效，对应丰水期成本下移已被定价）</li>
+      <li><b>目标：</b>第一目标 32,500（+6.5%），第二目标 33,500（+9.7%）</li>
+      <li><b>赔率：</b>约 1 : 1.6，胜率约 50%—55%，期望为正但不厚</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>方案二 · 跨期（12—4 月，确定性更高）</h4>
+    <ul>
+      <li><b>头寸：</b>空 PS2703 / 多 PS2704（做价差收敛）</li>
+      <li><b>当前价差：</b>+1,815（11-23）；历史区间 1,735—1,950</li>
+      <li><b>逻辑：</b>1,815 的断层把丰水期所有坏消息一次性定完，PS2704 已贴丰水期成本；若国标执行不及预期（利空近月）或丰水期复产推迟（利多远月），价差向 1,200—1,400 收敛</li>
+      <li><b>目标：</b>价差 1,300（约 +500 元/吨，按 1 手 3 吨约 1,500 元）</li>
+      <li><b>止损：</b>价差扩至 2,250（逻辑反转：供给更紧、政策更强）</li>
+      <li><b>风险：</b>两个合约流动性不对称（2703 仅 316 手/日），滑点大，<b>仓位必须小于方案一</b></li>
+    </ul>
+  </div>
+</div>
+
+<div class="two" style="margin-top:16px;">
+  <div class="card">
+    <h4>方案三 · 产业套保</h4>
+    <ul>
+      <li><b>硅料厂：</b>PS2705 反弹至 32,500 以上分批卖保，锁定高于丰水期现金成本的利润；不建议在 30,500 以下追空套保（此时套保等于锁定亏损）</li>
+      <li><b>硅片/组件厂：</b>PS2705 跌至 29,500—30,000 区间买入套保，锁定低于当前现货 25% 的原料成本；这是当前产业链最确定的"便宜"</li>
+      <li><b>贸易/期现：</b>买 PS2701 接 1 月仓单、卖现货的期现正套，理论空间 6,000—10,000 元/吨，但需评估仓单品质（交割品为 N 型致密/复投料）与 4.45 万吨仓单的实际可得性</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h4>明确不建议的动作</h4>
+    <ul>
+      <li><b>不做单边追空 PS2701/2703</b>：基差 6,000—10,000，交割月前后一旦基差修复，空头被反杀的空间远大于收益</li>
+      <li><b>不因"跌破现金成本"就抄底主力</b>：现金成本会随丰水期与工业硅下移，这不是固定地板</li>
+      <li><b>不重仓押注 1 月国标</b>：政策是"抬下限"工具而非"开上限"工具，且存在法律基础风险</li>
+      <li><b>不交易 PS2706 及以后合约</b>：每日成交 0—16 手，价格无意义</li>
+    </ul>
+  </div>
+</div>
+
+<h3>失效条件（任一触发即降仓或离场）</h3>
+<ul>
+  <li><b>供给：</b>12 月检修取消、周产回升至 2.2 万吨以上</li>
+  <li><b>库存：</b>厂家库存连续两周净增，或全口径库存突破 60 万吨（硅业分会）</li>
+  <li><b>成本：</b>工业硅 Si2701 跌破 7,800 元/吨，成本底系统性下移</li>
+  <li><b>政策：</b>反垄断执法重新介入行业自律机制，或国标执行细则明确"仅约束新增、不追溯存量"</li>
+  <li><b>流动性：</b>广期所进一步上调手续费/收紧限仓，导致盘面滑点与保证金成本超出预算</li>
+</ul>
+
+<h2>十、未来 6 个月要盯的 5 个高频指标</h2>
+<table>
+  <thead><tr><th>#</th><th>指标</th><th>频率</th><th>阈值 / 关注点</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>多晶硅周度产量与月度排产</td><td>周 / 月</td><td>周产 &lt;1.8 万吨为强收缩；12 月排产若高于 8.4 万吨即证伪减产</td></tr>
+    <tr><td>2</td><td>行业库存（硅业分会 / Mysteel 双口径）</td><td>周</td><td><b>连续两月净减</b>才是拐点；单周波动不可信</td></tr>
+    <tr><td>3</td><td>N型复投料实际成交量与成交价</td><td>周</td><td>成交企业家数从 1—2 家回到 5 家以上，才代表需求真实启动</td></tr>
+    <tr><td>4</td><td>广期所仓单量 + 注销流向</td><td>日</td><td>仓单下降但社库上升 = 伪去库，是利空不是利多</td></tr>
+    <tr><td>5</td><td>工业硅 Si2701 与西南电价</td><td>日 / 月</td><td>Si 跌破 7,800 或丰水期电价低于 0.25 元/度 → 多晶硅成本底同步下移</td></tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <b>反向声音（本文对自己结论的自我质疑）：</b>如果把"2027 年 1 月国标真实出清 45% 产能"当真，那么 2026 年 12 月至 2027 年 5 月正是<b>最好的左侧建仓窗口</b>——PS2705 在 30,500 相当于用低于丰水期现金成本的价格，买一个 6 个月后供给收缩 30% 的品种。这个逻辑的问题在于时间错配：国标淘汰的是"停产产能的重启权"，在产产能当月不受影响，<b>而库存 58.7 万吨需要至少 2 年才能消化到正常水位</b>。左侧建仓在期货上会付出高昂的展期与保证金成本，<b>同样的观点用股票表达（协鑫 PB 0.37、大全 PB 1.00）比用期货表达更有效率</b>——这是"看多逻辑 ≠ 期货做多"的典型场景。
+</div>
+
+<h2>数据来源与口径</h2>
+<ul class="src" style="font-size:12.5px;">
+  <li><b>行情</b>：生意社·广期所行情页（2026-11-23 收盘，各月合约横截面）、聚源数据/广期所日行情（主力连续 11-10 至 11-23）、北方有色网《2026年11月23日硅和光伏市场日报》、广期所仓单日报（11-20 / 11-23）</li>
+  <li><b>现货与成本</b>：中国有色金属工业协会硅业分会（11-19）、Mysteel（11-13 / 11-20）、SMM、安泰科（11-16）</li>
+  <li><b>供需与库存</b>：聚源数据（月度产量）、华泰期货 / 建信期货 / 光大期货 / 南华期货 / 国投期货 / 广发期货周报与日报（11-18 至 11-23）</li>
+  <li><b>政策与国标</b>：GB 29447-2026（2026-06-27 发布，2027-01-01 实施）、《光伏行业成本核算模型通则》团标（2026-07-27）、发改价格〔2026〕1303 号、八家龙头《反内卷倡议书》（2026-08-06）</li>
+  <li><b>需求</b>：国家能源局（2026-11-16 前三季度装机）、中国光伏行业协会、SolarPower Europe、海关总署</li>
+  <li><b>公司与估值</b>：各公司 2026 年三季报、交易所行情（2026-11-23 收盘）</li>
+  <li><b>说明</b>：研报与媒体数据为二手引用，未逐一核对原始报告，标注为"需核实原文"；本文测算值（丰水期现金成本、情景路径概率）已单独标注，非机构预测。</li>
+</ul>
+
+<div class="disclaimer">
+  <b>免责声明</b>：以上内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。任何投资决策应结合个人风险承受能力、资金状况和投资目标独立判断，必要时咨询持牌专业机构。过往表现不预示未来收益。
+</div>
+
+<div class="foot">报告生成时间：2026-11-23 23:10 (GMT+8)｜分析标的：广州期货交易所 多晶硅期货（PS）｜分析窗口：2026-12 至 2027-05</div>
+
+</div>
+
+<script>
+var AXIS_STYLE = {axisLine:{lineStyle:{color:'#c8ced6'}}, axisLabel:{color:'#6b7480', fontSize:11}, splitLine:{lineStyle:{color:'#eef0f3'}}};
+
+/* ---- 图1：期限结构 ---- */
+echarts.init(document.getElementById('chart_term')).setOption({
+  title: {text:'PS 期限结构（2026-11-23 收盘）', left:'center', top:6, textStyle:{fontSize:13, color:'#3d444d', fontWeight:600}},
+  tooltip: {trigger:'axis', valueFormatter:function(v){return Number(v).toLocaleString() + ' 元/吨';}},
+  grid: {left:66, right:28, top:58, bottom:48},
+  xAxis: {type:'category', data:['PS2612','PS2701','PS2702','PS2703','PS2704','PS2705'], axisLabel:{color:'#6b7480', fontSize:11}, axisLine:{lineStyle:{color:'#c8ced6'}}},
+  yAxis: {type:'value', min:29000, max:36000, name:'元/吨', nameTextStyle:{color:'#6b7480', fontSize:11}, axisLabel:{color:'#6b7480', fontSize:11, formatter:function(v){return (v/1000).toFixed(0)+'k';}}, splitLine:{lineStyle:{color:'#eef0f3'}}, axisLine:{show:false}},
+  series: [{
+    type:'line',
+    data:[32725, 32395, 32240, 32335, 30520, 30530],
+    symbol:'circle', symbolSize:8, lineStyle:{width:2.5, color:'#1c4d8f'}, itemStyle:{color:'#1c4d8f'},
+    label:{show:true, position:'top', fontSize:11, color:'#15181d', formatter:function(p){return p.value.toLocaleString();}},
+    markLine:{
+      symbol:'none', silent:true,
+      data:[
+        {yAxis:34300, lineStyle:{color:'#c9372c', type:'dashed', width:1.2}, label:{formatter:'枯水期现金成本 34,300', position:'insideStartTop', fontSize:10.5, color:'#c9372c'}},
+        {yAxis:32900, lineStyle:{color:'#a8681a', type:'dashed', width:1.2}, label:{formatter:'测算丰水期现金成本 约32,900', position:'insideEndTop', fontSize:10.5, color:'#a8681a'}}
+      ]
+    },
+    markPoint:{data:[{coord:['PS2703', 32335], value:'断层 −1,815', symbol:'pin', symbolSize:0, label:{show:false}}]}
+  }]
+});
+
+/* ---- 图2：主力走势 + 持仓 ---- */
+echarts.init(document.getElementById('chart_main')).setOption({
+  title: {text:'PS 主力收盘价与持仓量（11-10 至 11-23）', left:'center', top:6, textStyle:{fontSize:13, color:'#3d444d', fontWeight:600}},
+  tooltip: {trigger:'axis'},
+  legend: {data:['主力收盘','持仓量'], top:30, textStyle:{color:'#3d444d', fontSize:11.5}},
+  grid: {left:62, right:66, top:74, bottom:44},
+  xAxis: {type:'category', data:['11-10','11-11','11-12','11-13','11-16','11-17','11-18','11-19','11-20','11-23'], axisLabel:{color:'#6b7480', fontSize:11}, axisLine:{lineStyle:{color:'#c8ced6'}}},
+  yAxis: [
+    {type:'value', min:31000, max:35000, name:'收盘 元/吨', nameTextStyle:{color:'#6b7480', fontSize:10.5}, axisLabel:{color:'#6b7480', fontSize:11, formatter:function(v){return (v/1000).toFixed(1)+'k';}}, splitLine:{lineStyle:{color:'#eef0f3'}}, axisLine:{show:false}},
+    {type:'value', min:20000, max:90000, name:'持仓 手', nameTextStyle:{color:'#6b7480', fontSize:10.5}, axisLabel:{color:'#6b7480', fontSize:11, formatter:function(v){return (v/10000).toFixed(0)+'万';}}, splitLine:{show:false}, axisLine:{show:false}}
+  ],
+  series: [
+    {name:'主力收盘', type:'line', data:[34205,34535,34550,34305,33620,33350,32890,32260,31890,32395], symbol:'circle', symbolSize:6, lineStyle:{width:2.4, color:'#c9372c'}, itemStyle:{color:'#c9372c'},
+     markArea:{silent:true, itemStyle:{color:'rgba(28,77,143,0.05)'}, data:[[{xAxis:'11-16', label:{show:true, position:'insideTop', fontSize:10.5, color:'#6b7480', formatter:'换月后（PS2701）'}}, {xAxis:'11-23'}]]}},
+    {name:'持仓量', type:'bar', yAxisIndex:1, data:[41033,33926,29809,28304,65651,69249,74629,78469,81133,82649], itemStyle:{color:'rgba(28,77,143,0.28)'}, barWidth:'42%'}
+  ]
+});
+
+/* ---- 图3：月度产量 vs 需求 ---- */
+echarts.init(document.getElementById('chart_supply')).setOption({
+  title: {text:'多晶硅月度产量 vs 月度需求（万吨）', left:'center', top:6, textStyle:{fontSize:13, color:'#3d444d', fontWeight:600}},
+  tooltip: {trigger:'axis'},
+  legend: {data:['月产量','月度需求'], top:30, textStyle:{color:'#3d444d', fontSize:11.5}},
+  grid: {left:56, right:28, top:74, bottom:44},
+  xAxis: {type:'category', data:['4月','5月','6月','7月','8月','9月','10月','11月E','12月E'], axisLabel:{color:'#6b7480', fontSize:11}, axisLine:{lineStyle:{color:'#c8ced6'}}},
+  yAxis: {type:'value', min:0, max:14, name:'万吨', nameTextStyle:{color:'#6b7480', fontSize:10.5}, axisLabel:{color:'#6b7480', fontSize:11}, splitLine:{lineStyle:{color:'#eef0f3'}}, axisLine:{show:false}},
+  series: [
+    {name:'月产量', type:'bar', data:[8.50,8.45,9.29,10.51,11.30,12.40,10.00,8.65,8.10], barWidth:'52%',
+     itemStyle:{color:function(p){return p.dataIndex >= 7 ? 'rgba(28,77,143,0.35)' : '#1c4d8f';}},
+     label:{show:true, position:'top', fontSize:10.5, color:'#3d444d', formatter:'{c}'}},
+    {name:'月度需求', type:'line', data:[9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0,9.0], symbol:'none', lineStyle:{width:1.8, color:'#a8681a', type:'dashed'}}
+  ]
+});
+
+/* ---- 图4：三情景路径 ---- */
+echarts.init(document.getElementById('chart_scenario')).setOption({
+  title: {text:'PS 主力三情景价格路径（2026-12 至 2027-05）', left:'center', top:6, textStyle:{fontSize:13, color:'#3d444d', fontWeight:600}},
+  tooltip: {trigger:'axis', valueFormatter:function(v){return Number(v).toLocaleString() + ' 元/吨';}},
+  legend: {data:['B 政策抢跑（25%）','A 区间磨底（50%）','C 二次探底（25%）'], top:30, textStyle:{color:'#3d444d', fontSize:11.5}},
+  grid: {left:66, right:28, top:78, bottom:44},
+  xAxis: {type:'category', boundaryGap:false, data:['11-23','12月','1月','2月','3月','4月','5月'], axisLabel:{color:'#6b7480', fontSize:11}, axisLine:{lineStyle:{color:'#c8ced6'}}},
+  yAxis: {type:'value', min:26000, max:39000, name:'元/吨', nameTextStyle:{color:'#6b7480', fontSize:10.5}, axisLabel:{color:'#6b7480', fontSize:11, formatter:function(v){return (v/1000).toFixed(0)+'k';}}, splitLine:{lineStyle:{color:'#eef0f3'}}, axisLine:{show:false}},
+  series: [
+    {name:'B 政策抢跑（25%）', type:'line', data:[32395,33400,35400,35000,35800,36500,37200], symbol:'circle', symbolSize:5, lineStyle:{width:2, color:'#c9372c'}, itemStyle:{color:'#c9372c'}},
+    {name:'A 区间磨底（50%）', type:'line', data:[32395,31800,32600,31500,31900,31000,31600], symbol:'circle', symbolSize:5, lineStyle:{width:3, color:'#1c4d8f'}, itemStyle:{color:'#1c4d8f'},
+     areaStyle:{color:'rgba(28,77,143,0.06)'}},
+    {name:'C 二次探底（25%）', type:'line', data:[32395,30700,30000,29600,29200,28200,27800], symbol:'circle', symbolSize:5, lineStyle:{width:2, color:'#0f7a44'}, itemStyle:{color:'#0f7a44'}}
+  ]
+});
+</script>
+</body>
+</html>
