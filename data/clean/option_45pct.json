@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "as_of": "2026-12-26",
+    "holdings": [
+      "LH2705-C-9000(到期04-19)",
+      "LH2705-C-9300(到期04-19)",
+      "LH2707期货多头"
+    ],
+    "S0": {
+      "LH2705": 9465.0,
+      "LH2707": 10775.0
+    },
+    "opt_target": "权利金 >= 1.45 × 当前(12-26)理论权利金",
+    "fut_target": "LH2707 >= 11314 (+5%)",
+    "P0_model": {
+      "9000": 767.2,
+      "9300": 597.1
+    },
+    "static_underlying_for_45pct_now": {
+      "9000": [
+        9941,
+        5.0
+      ],
+      "9300": [
+        9888,
+        4.5
+      ]
+    },
+    "static_underlying_for_45pct_at_expiry": {
+      "9000": [
+        10112,
+        6.8
+      ],
+      "9300": [
+        10166,
+        7.4
+      ]
+    },
+    "opt_window_days": 114,
+    "fut_window_days": 151,
+    "sigma": {
+      "LH2705": 0.27,
+      "LH2707": 0.25
+    },
+    "iv": 0.246,
+    "r": 0.02,
+    "n_paths": 200000,
+    "rho_sensitivity": [
+      0.8,
+      0.9,
+      0.95
+    ],
+    "method": "相关双GBM路径模拟+时变标的门槛F*(τ)(Black-76等价,含Theta)/04-19期权硬截止"
+  },
+  "results": {
+    "偏空_磨底|rho=0.8": {
+      "fut_pct": 64.8,
+      "opt_9000_pct": 60.1,
+      "both_9000_pct": 51.5,
+      "opt_9300_pct": 61.5,
+      "both_9300_pct": 52.1,
+      "both_any_opt_pct": 52.4
+    },
+    "偏空_磨底|rho=0.9": {
+      "fut_pct": 64.8,
+      "opt_9000_pct": 60.1,
+      "both_9000_pct": 54.2,
+      "opt_9300_pct": 61.5,
+      "both_9300_pct": 54.8,
+      "both_any_opt_pct": 55.1
+    },
+    "偏空_磨底|rho=0.95": {
+      "fut_pct": 64.8,
+      "opt_9000_pct": 60.1,
+      "both_9000_pct": 56.1,
+      "opt_9300_pct": 61.5,
+      "both_9300_pct": 56.6,
+      "both_any_opt_pct": 57.0
+    },
+    "中性_无方向|rho=0.8": {
+      "fut_pct": 71.6,
+      "opt_9000_pct": 65.9,
+      "both_9000_pct": 58.3,
+      "opt_9300_pct": 67.0,
+      "both_9300_pct": 58.9,
+      "both_any_opt_pct": 59.2
+    },
+    "中性_无方向|rho=0.9": {
+      "fut_pct": 71.6,
+      "opt_9000_pct": 65.9,
+      "both_9000_pct": 60.8,
+      "opt_9300_pct": 67.0,
+      "both_9300_pct": 61.3,
+      "both_any_opt_pct": 61.6
+    },
+    "中性_无方向|rho=0.95": {
+      "fut_pct": 71.6,
+      "opt_9000_pct": 65.9,
+      "both_9000_pct": 62.5,
+      "opt_9300_pct": 67.0,
+      "both_9300_pct": 62.9,
+      "both_any_opt_pct": 63.3
+    },
+    "基准_温和修复|rho=0.8": {
+      "fut_pct": 78.8,
+      "opt_9000_pct": 75.6,
+      "both_9000_pct": 68.5,
+      "opt_9300_pct": 76.4,
+      "both_9300_pct": 68.9,
+      "both_any_opt_pct": 69.1
+    },
+    "基准_温和修复|rho=0.9": {
+      "fut_pct": 78.7,
+      "opt_9000_pct": 75.6,
+      "both_9000_pct": 70.6,
+      "opt_9300_pct": 76.4,
+      "both_9300_pct": 70.9,
+      "both_any_opt_pct": 71.2
+    },
+    "基准_温和修复|rho=0.95": {
+      "fut_pct": 78.7,
+      "opt_9000_pct": 75.6,
+      "both_9000_pct": 72.0,
+      "opt_9300_pct": 76.4,
+      "both_9300_pct": 72.3,
+      "both_any_opt_pct": 72.6
+    }
+  }
+}
