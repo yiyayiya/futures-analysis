@@ -1,0 +1,193 @@
+{
+  "meta": {
+    "as_of": "2026-12-26",
+    "underlying": "LH2705 期货",
+    "F0": 9465.0,
+    "F0_source": "大商所 2026-12-25 结算价（生意社/新浪/东财/neodata 一致）",
+    "expiry": "2027-04-19",
+    "T_years": 0.3123,
+    "days_to_expiry": 114,
+    "contract_unit_ton": 16,
+    "exercise": "美式",
+    "r": 0.02,
+    "iv_base": 0.246,
+    "iv_source": "LH2705-C-9600 2026-12-25 结算价反推 IV（neodata）；9000/9300 档数据源缺档，权利金为 Black-76 模型推算，非交易所结算价",
+    "iv_sensitivity": {
+      "低波": 0.22,
+      "基准波": 0.246,
+      "高波": 0.3
+    }
+  },
+  "quotes": {
+    "LH2705-C-9000": {
+      "K": 9000.0,
+      "intrinsic": 465.0,
+      "model_premium_yuan_per_ton": 767.2,
+      "model_premium_yuan_per_lot": 12275.0,
+      "time_value": 302.2,
+      "greeks": {
+        "delta": 0.664,
+        "gamma": 0.000277,
+        "vega_per_1pct_iv": 19.08,
+        "theta_per_day": -2.36
+      }
+    },
+    "LH2705-C-9300": {
+      "K": 9300.0,
+      "intrinsic": 165.0,
+      "model_premium_yuan_per_ton": 597.1,
+      "model_premium_yuan_per_lot": 9554.0,
+      "time_value": 432.1,
+      "greeks": {
+        "delta": 0.574,
+        "gamma": 0.000299,
+        "vega_per_1pct_iv": 20.57,
+        "theta_per_day": -2.48
+      }
+    }
+  },
+  "scenarios": {
+    "underlying_shock": [
+      {
+        "pct": -0.1,
+        "F": 8518,
+        "LH2705-C-9000": {
+          "value_now": 275.4,
+          "pnl_pct": -64.1,
+          "value_at_expiry": 0.0
+        },
+        "LH2705-C-9300": {
+          "value_now": 192.3,
+          "pnl_pct": -67.8,
+          "value_at_expiry": 0.0
+        }
+      },
+      {
+        "pct": -0.05,
+        "F": 8992,
+        "LH2705-C-9000": {
+          "value_now": 485.8,
+          "pnl_pct": -36.7,
+          "value_at_expiry": 0.0
+        },
+        "LH2705-C-9300": {
+          "value_now": 359.8,
+          "pnl_pct": -39.7,
+          "value_at_expiry": 0.0
+        }
+      },
+      {
+        "pct": -0.03,
+        "F": 9181,
+        "LH2705-C-9000": {
+          "value_now": 590.2,
+          "pnl_pct": -23.1,
+          "value_at_expiry": 181.0
+        },
+        "LH2705-C-9300": {
+          "value_now": 446.4,
+          "pnl_pct": -25.2,
+          "value_at_expiry": 0.0
+        }
+      },
+      {
+        "pct": 0.0,
+        "F": 9465,
+        "LH2705-C-9000": {
+          "value_now": 767.2,
+          "pnl_pct": -0.0,
+          "value_at_expiry": 465.0
+        },
+        "LH2705-C-9300": {
+          "value_now": 597.1,
+          "pnl_pct": 0.0,
+          "value_at_expiry": 165.0
+        }
+      },
+      {
+        "pct": 0.02,
+        "F": 9654,
+        "LH2705-C-9000": {
+          "value_now": 897.7,
+          "pnl_pct": 17.0,
+          "value_at_expiry": 654.3
+        },
+        "LH2705-C-9300": {
+          "value_now": 711.1,
+          "pnl_pct": 19.1,
+          "value_at_expiry": 354.3
+        }
+      },
+      {
+        "pct": 0.03,
+        "F": 9749,
+        "LH2705-C-9000": {
+          "value_now": 966.5,
+          "pnl_pct": 26.0,
+          "value_at_expiry": 749.0
+        },
+        "LH2705-C-9300": {
+          "value_now": 772.0,
+          "pnl_pct": 29.3,
+          "value_at_expiry": 449.0
+        }
+      },
+      {
+        "pct": 0.05,
+        "F": 9938,
+        "LH2705-C-9000": {
+          "value_now": 1110.2,
+          "pnl_pct": 44.7,
+          "value_at_expiry": 938.2
+        },
+        "LH2705-C-9300": {
+          "value_now": 900.8,
+          "pnl_pct": 50.9,
+          "value_at_expiry": 638.2
+        }
+      },
+      {
+        "pct": 0.08,
+        "F": 10222,
+        "LH2705-C-9000": {
+          "value_now": 1339.8,
+          "pnl_pct": 74.6,
+          "value_at_expiry": 1222.2
+        },
+        "LH2705-C-9300": {
+          "value_now": 1110.5,
+          "pnl_pct": 86.0,
+          "value_at_expiry": 922.2
+        }
+      },
+      {
+        "pct": 0.1,
+        "F": 10412,
+        "LH2705-C-9000": {
+          "value_now": 1500.8,
+          "pnl_pct": 95.6,
+          "value_at_expiry": 1411.5
+        },
+        "LH2705-C-9300": {
+          "value_now": 1260.0,
+          "pnl_pct": 111.0,
+          "value_at_expiry": 1111.5
+        }
+      }
+    ]
+  },
+  "risk_map": {
+    "LH2705-C-9000": {
+      "premium_drop_3pct_at_underlying": 9430,
+      "underlying_pct_for_premium_drop_3pct": -0.37,
+      "premium_drop_50pct_at_underlying": 8782,
+      "underlying_pct_for_premium_drop_50pct": -7.22
+    },
+    "LH2705-C-9300": {
+      "premium_drop_3pct_at_underlying": 9434,
+      "underlying_pct_for_premium_drop_3pct": -0.33,
+      "premium_drop_50pct_at_underlying": 8840,
+      "underlying_pct_for_premium_drop_50pct": -6.6
+    }
+  }
+}
