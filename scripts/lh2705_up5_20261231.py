@@ -143,6 +143,11 @@ def first_passage_up(S0, B, T, mu, sigma):
     return min(1.0, max(0.0, t1 + t2))
 
 
+def first_passage_down(S0, B, T, mu, sigma):
+    """将价格取倒数，向下触及等价于倒数价格向上触及。"""
+    return first_passage_up(1 / S0, 1 / B, T, sigma**2 - mu, sigma)
+
+
 def terminal_above(S0, B, T, mu, sigma):
     """GBM 期末高于目标价概率 P(S_T >= B)"""
     b = math.log(B / S0)
@@ -302,7 +307,9 @@ def historical_may_contract(year):
         raise ValueError(f"{symbol} 交割月前行情不完整")
     price = int(float(base["c"]))
     target = math.ceil(price * 105 / 500) * 5
+    down_target = price * 95 // 500 * 5
     peak = max(window, key=lambda b: float(b["h"]))
+    trough = min(window, key=lambda b: float(b["l"]))
     end = window[-1]
     return {
         "symbol": symbol, "base_date": base["d"], "base_close": price,
@@ -310,6 +317,11 @@ def historical_may_contract(year):
         "first_touch": next((b["d"] for b in window if float(b["h"]) >= target), None),
         "peak_date": peak["d"], "peak": int(float(peak["h"])),
         "peak_return_pct": round((float(peak["h"]) / price - 1) * 100, 2),
+        "down_target": down_target,
+        "first_down_touch": next((b["d"] for b in window if float(b["l"]) <= down_target), None),
+        "low_date": trough["d"], "low": int(float(trough["l"])),
+        "low_return_pct": round((float(trough["l"]) / price - 1) * 100, 2),
+        "end_down_hit": float(end["c"]) <= down_target,
         "end_date": end["d"], "end_close": int(float(end["c"])),
         "end_return_pct": round((float(end["c"]) / price - 1) * 100, 2),
         "end_hit": float(end["c"]) >= target,
@@ -516,10 +528,30 @@ close_price = int(float(close_fields[5]))
 if close_fields[17] != str(START) or close_price <= 0:
     raise ValueError("LH2705 收盘行情日期或价格异常")
 close_target = math.ceil(close_price * 105 / 500) * 5
+close_down_target = close_price * 95 // 500 * 5
+put_9000 = next(o for o in opt_quotes if o["symbol"] == "lh2705P9000")
+down_vols = {
+    "C10000_IV": iv_c10000,
+    "P9000_IV": put_9000["iv_b76_pct"] / 100,
+    "RV60_settle": rv60_s,
+    "RV60_close": rv(r_c, 60),
+}
+down_comparison = {}
+for label, sigma in down_vols.items():
+    touch = first_passage_down(close_price, close_down_target, T_CAL, 0, sigma)
+    terminal = 1 - terminal_above(close_price, close_down_target, T_CAL, 0, sigma)
+    down_comparison[label] = {
+        "annual_vol_pct": round(100 * sigma, 2),
+        "touch_pct": round(100 * touch, 2),
+        "terminal_pct": round(100 * terminal, 2),
+    }
 result = {
     "close_comparison": {
         "date": close_fields[17], "time": close_fields[1], "close": close_price,
         "target": close_target,
+        "down_target": close_down_target,
+        "neutral_down": down_comparison,
+        "put_9000": put_9000,
         "neutral_iv_touch_pct": round(100 * first_passage_up(close_price, close_target, T_CAL, 0, iv_c10000), 2),
         "neutral_iv_terminal_pct": round(100 * terminal_above(close_price, close_target, T_CAL, 0, iv_c10000), 2),
     },
