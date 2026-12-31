@@ -253,9 +253,10 @@ rv_stats = {
     "parkinson_rv": {f"PK{n}": round(parkinson_rv(hl, n) * 100, 2) for n in (20, 60)} | {"PK_all": round(parkinson_rv(hl, len(hl)) * 100, 2)},
 }
 
-# 历史滚动窗口经验检验 (77个交易日，注意149天样本中滚动窗口高度重叠，严格标注局限!)
+# 历史滚动窗口经验检验，窗口长度与预测期一致
 win_h = TRADING_DAYS
 emp_hits_close = 0
+emp_hits_terminal = 0
 emp_hits_high = 0
 emp_total = 0
 if len(bars) > win_h:
@@ -266,6 +267,8 @@ if len(bars) > win_h:
             emp_hits_high += 1
         if closes[i + 1 : i + 1 + win_h].max() >= target:
             emp_hits_close += 1
+        if closes[i + win_h] >= target:
+            emp_hits_terminal += 1
 # 也看一下 20日/40日 滚动触及 +5% 频率(作为短期动量参照)
 emp_short = {}
 for wh in (20, 40):
@@ -274,16 +277,46 @@ for wh in (20, 40):
     emp_short[f"{wh}td"] = {"windows": tot, "hits_high": hh, "rate_pct": round(hh / tot * 100, 1)}
 
 rv_stats["empirical_up5"] = {
-    "horizon_77td": {
+    f"horizon_{win_h}td": {
         "overlapping_windows": emp_total,
         "hits_intraday_high": emp_hits_high,
         "rate_high_pct": round(emp_hits_high / emp_total * 100, 1) if emp_total else None,
         "hits_close": emp_hits_close,
         "rate_close_pct": round(emp_hits_close / emp_total * 100, 1) if emp_total else None,
-        "caveat": "样本仅149根日K线(2026-05-27至今)，77交易日滚动窗口不足2个非重叠样本，且2026H2总体偏熊，仅作描述性参考不可当真实概率",
+        "hits_terminal_close": emp_hits_terminal,
+        "rate_terminal_close_pct": round(emp_hits_terminal / emp_total * 100, 1) if emp_total else None,
+        "caveat": f"样本仅149根日K线，{win_h}交易日滚动窗口不足2个非重叠样本，仅作描述性参考",
     },
     "shorter_horizons": emp_short,
 }
+
+def historical_may_contract(year):
+    """上一年最后一个收盘价为基准，统计至交割月前最后一个交易日。"""
+    symbol = f"LH{year % 100}05"
+    path = os.path.join(RAW_DIR, f"{symbol.lower()}-daily-kline.json")
+    with open(path, encoding="utf-8") as f:
+        history = json.load(f)["data"]
+    base = max((b for b in history if b["d"] < f"{year}-01-01"), key=lambda b: b["d"])
+    window = [b for b in history if f"{year}-01-01" <= b["d"] < f"{year}-05-01"]
+    if not window or window[-1]["d"] < f"{year}-04-28" or any(int(b["v"]) <= 0 for b in window):
+        raise ValueError(f"{symbol} 交割月前行情不完整")
+    price = int(float(base["c"]))
+    target = math.ceil(price * 105 / 500) * 5
+    peak = max(window, key=lambda b: float(b["h"]))
+    end = window[-1]
+    return {
+        "symbol": symbol, "base_date": base["d"], "base_close": price,
+        "trading_days": len(window), "target": target,
+        "first_touch": next((b["d"] for b in window if float(b["h"]) >= target), None),
+        "peak_date": peak["d"], "peak": int(float(peak["h"])),
+        "peak_return_pct": round((float(peak["h"]) / price - 1) * 100, 2),
+        "end_date": end["d"], "end_close": int(float(end["c"])),
+        "end_return_pct": round((float(end["c"]) / price - 1) * 100, 2),
+        "end_hit": float(end["c"]) >= target,
+    }
+
+
+may_history = [historical_may_contract(year) for year in range(2022, 2027)]
 
 # ---------- 2. 解析实时 LH2705 期权链，反推 IV 与风险中性概率 ----------
 opt_quotes = []
@@ -477,7 +510,20 @@ opt_ref = {
     "C10000_breakeven": round(10000 + c10000["ask"], 1) if c10000 else None,
 }
 
+with open(os.path.join(RAW_DIR, "lh2705-close.txt"), encoding="utf-8") as f:
+    close_fields = next(line for line in f if line.startswith("var hq_str_nf_LH2705=")).split('"')[1].split(",")
+close_price = int(float(close_fields[5]))
+if close_fields[17] != str(START) or close_price <= 0:
+    raise ValueError("LH2705 收盘行情日期或价格异常")
+close_target = math.ceil(close_price * 105 / 500) * 5
 result = {
+    "close_comparison": {
+        "date": close_fields[17], "time": close_fields[1], "close": close_price,
+        "target": close_target,
+        "neutral_iv_touch_pct": round(100 * first_passage_up(close_price, close_target, T_CAL, 0, iv_c10000), 2),
+        "neutral_iv_terminal_pct": round(100 * terminal_above(close_price, close_target, T_CAL, 0, iv_c10000), 2),
+    },
+    "may_history": may_history,
     "meta": {
         "as_of": "2026-12-31T14:58:58+08:00",
         "start_date": str(START),

@@ -1,4 +1,89 @@
 {
+  "close_comparison": {
+    "date": "2026-12-31",
+    "time": "150257",
+    "close": 9555,
+    "target": 10035,
+    "neutral_iv_touch_pct": 73.53,
+    "neutral_iv_terminal_pct": 34.77
+  },
+  "may_history": [
+    {
+      "symbol": "LH2205",
+      "base_date": "2021-12-31",
+      "base_close": 15455,
+      "trading_days": 77,
+      "target": 16230,
+      "first_touch": null,
+      "peak_date": "2022-01-05",
+      "peak": 15680,
+      "peak_return_pct": 1.46,
+      "end_date": "2022-04-29",
+      "end_close": 14150,
+      "end_return_pct": -8.44,
+      "end_hit": false
+    },
+    {
+      "symbol": "LH2305",
+      "base_date": "2022-12-30",
+      "base_close": 17335,
+      "trading_days": 78,
+      "target": 18205,
+      "first_touch": null,
+      "peak_date": "2023-02-22",
+      "peak": 17840,
+      "peak_return_pct": 2.91,
+      "end_date": "2023-04-28",
+      "end_close": 14490,
+      "end_return_pct": -16.41,
+      "end_hit": false
+    },
+    {
+      "symbol": "LH2405",
+      "base_date": "2023-12-29",
+      "base_close": 14860,
+      "trading_days": 78,
+      "target": 15605,
+      "first_touch": "2024-03-19",
+      "peak_date": "2024-03-21",
+      "peak": 15920,
+      "peak_return_pct": 7.13,
+      "end_date": "2024-04-30",
+      "end_close": 14520,
+      "end_return_pct": -2.29,
+      "end_hit": false
+    },
+    {
+      "symbol": "LH2505",
+      "base_date": "2024-12-31",
+      "base_close": 13190,
+      "trading_days": 78,
+      "target": 13850,
+      "first_touch": "2025-04-18",
+      "peak_date": "2025-04-25",
+      "peak": 14180,
+      "peak_return_pct": 7.51,
+      "end_date": "2025-04-30",
+      "end_close": 14090,
+      "end_return_pct": 6.82,
+      "end_hit": true
+    },
+    {
+      "symbol": "LH2605",
+      "base_date": "2025-12-31",
+      "base_close": 12165,
+      "trading_days": 77,
+      "target": 12775,
+      "first_touch": null,
+      "peak_date": "2026-01-07",
+      "peak": 12340,
+      "peak_return_pct": 1.44,
+      "end_date": "2026-04-30",
+      "end_close": 9400,
+      "end_return_pct": -22.73,
+      "end_hit": false
+    }
+  ],
   "meta": {
     "as_of": "2026-12-31T14:58:58+08:00",
     "start_date": "2026-12-31",
@@ -132,13 +217,15 @@
       "PK_all": 18.39
     },
     "empirical_up5": {
-      "horizon_77td": {
+      "horizon_78td": {
         "overlapping_windows": 71,
         "hits_intraday_high": 6,
         "rate_high_pct": 8.5,
         "hits_close": 3,
         "rate_close_pct": 4.2,
-        "caveat": "样本仅149根日K线(2026-05-27至今)，77交易日滚动窗口不足2个非重叠样本，且2026H2总体偏熊，仅作描述性参考不可当真实概率"
+        "hits_terminal_close": 0,
+        "rate_terminal_close_pct": 0.0,
+        "caveat": "样本仅149根日K线，78交易日滚动窗口不足2个非重叠样本，仅作描述性参考"
       },
       "shorter_horizons": {
         "20td": {
