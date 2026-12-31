@@ -1,0 +1,581 @@
+{
+  "meta": {
+    "as_of": "2026-12-31T14:58:58+08:00",
+    "start_date": "2026-12-31",
+    "end_pre_delivery": "2027-04-30",
+    "end_option_expiry": "2027-04-19",
+    "calendar_days": 120,
+    "trading_days": 78,
+    "T_cal_years": 0.3288,
+    "T_trading_years": 0.321,
+    "calendar_days_opt": 109,
+    "trading_days_opt": 69,
+    "T_opt_years": 0.2986,
+    "S0": 9545.0,
+    "target_exact": 10022.25,
+    "target_tick_up": 10025.0,
+    "target_tick_dn": 10020.0,
+    "down_5": 9065.0,
+    "down_10": 8590.0,
+    "r_free": 0.018,
+    "mc_paths": 200000
+  },
+  "curve_20261231": {
+    "LH2705": {
+      "time": "145858",
+      "open": 9460.0,
+      "high": 9585.0,
+      "low": 9355.0,
+      "bid": 9550.0,
+      "ask": 9555.0,
+      "last": 9550.0,
+      "prev_settle": 9550.0,
+      "oi": 118236,
+      "vol": 75011,
+      "date": "2026-12-31"
+    },
+    "LH2701": {
+      "time": "145858",
+      "open": 7795.0,
+      "high": 7870.0,
+      "low": 7495.0,
+      "bid": 7525.0,
+      "ask": 7555.0,
+      "last": 7555.0,
+      "prev_settle": 7935.0,
+      "oi": 1033,
+      "vol": 18592,
+      "date": "2026-12-31"
+    },
+    "LH2703": {
+      "time": "145858",
+      "open": 8350.0,
+      "high": 8385.0,
+      "low": 8285.0,
+      "bid": 8295.0,
+      "ask": 8300.0,
+      "last": 8300.0,
+      "prev_settle": 8455.0,
+      "oi": 361838,
+      "vol": 211958,
+      "date": "2026-12-31"
+    },
+    "LH2707": {
+      "time": "145858",
+      "open": 10980.0,
+      "high": 11215.0,
+      "low": 10870.0,
+      "bid": 11170.0,
+      "ask": 11175.0,
+      "last": 11170.0,
+      "prev_settle": 11015.0,
+      "oi": 69134,
+      "vol": 34962,
+      "date": "2026-12-31"
+    },
+    "LH2709": {
+      "time": "145857",
+      "open": 12200.0,
+      "high": 12490.0,
+      "low": 12145.0,
+      "bid": 12485.0,
+      "ask": 12490.0,
+      "last": 12490.0,
+      "prev_settle": 12255.0,
+      "oi": 65955,
+      "vol": 30851,
+      "date": "2026-12-31"
+    },
+    "LH2711": {
+      "time": "145858",
+      "open": 12480.0,
+      "high": 12720.0,
+      "low": 12450.0,
+      "bid": 12695.0,
+      "ask": 12700.0,
+      "last": 12700.0,
+      "prev_settle": 12595.0,
+      "oi": 35529,
+      "vol": 10992,
+      "date": "2026-12-31"
+    }
+  },
+  "rv_stats": {
+    "date_range": "2026-05-27 ~ 2026-12-30",
+    "bars": 149,
+    "returns": 148,
+    "last_close_20261230": 9510.0,
+    "last_settle_20261230": 9550.0,
+    "max_high": 14445.0,
+    "max_high_date": "2026-06-29",
+    "min_low": 9230.0,
+    "min_low_date": "2026-12-28",
+    "close_rv": {
+      "RV10": 25.97,
+      "RV20": 22.26,
+      "RV40": 23.98,
+      "RV60": 26.23,
+      "RV120": 21.02,
+      "RV_all": 19.45
+    },
+    "settle_rv": {
+      "RV10": 23.09,
+      "RV20": 17.68,
+      "RV40": 20.14,
+      "RV60": 20.37,
+      "RV120": 16.63,
+      "RV_all": 15.59
+    },
+    "parkinson_rv": {
+      "PK20": 22.3,
+      "PK60": 24.75,
+      "PK_all": 18.39
+    },
+    "empirical_up5": {
+      "horizon_77td": {
+        "overlapping_windows": 71,
+        "hits_intraday_high": 6,
+        "rate_high_pct": 8.5,
+        "hits_close": 3,
+        "rate_close_pct": 4.2,
+        "caveat": "样本仅149根日K线(2026-05-27至今)，77交易日滚动窗口不足2个非重叠样本，且2026H2总体偏熊，仅作描述性参考不可当真实概率"
+      },
+      "shorter_horizons": {
+        "20td": {
+          "windows": 129,
+          "hits_high": 16,
+          "rate_pct": 12.4
+        },
+        "40td": {
+          "windows": 109,
+          "hits_high": 9,
+          "rate_pct": 8.3
+        }
+      }
+    }
+  },
+  "option_summary": {
+    "F_live": 9550.0,
+    "liquid_atm_iv_pct": 26.56,
+    "C10000_iv_b76_pct": 27.28,
+    "C10000_iv_american_pct": 27.23,
+    "liquid_options": [
+      {
+        "symbol": "lh2705C9600",
+        "type": "C",
+        "strike": 9600,
+        "bid": 497.5,
+        "ask": 545.0,
+        "last": 530.0,
+        "mid_used": 521.25,
+        "spread_pct": 9.1,
+        "oi": 385,
+        "vol": 74,
+        "time": "2026-12-31 14:58:56",
+        "iv_b76_pct": 26.31,
+        "iv_american_pct": 26.27
+      },
+      {
+        "symbol": "lh2705C9700",
+        "type": "C",
+        "strike": 9700,
+        "bid": 465.0,
+        "ask": 502.5,
+        "last": 495.0,
+        "mid_used": 483.75,
+        "spread_pct": 7.8,
+        "oi": 230,
+        "vol": 80,
+        "time": "2026-12-31 14:58:55",
+        "iv_b76_pct": 26.62,
+        "iv_american_pct": 26.55
+      },
+      {
+        "symbol": "lh2705C10000",
+        "type": "C",
+        "strike": 10000,
+        "bid": 377.5,
+        "ask": 385.0,
+        "last": 375.0,
+        "mid_used": 381.25,
+        "spread_pct": 2.0,
+        "oi": 1215,
+        "vol": 670,
+        "time": "2026-12-31 14:58:54",
+        "iv_b76_pct": 27.28,
+        "iv_american_pct": 27.23
+      },
+      {
+        "symbol": "lh2705P10000",
+        "type": "P",
+        "strike": 10000,
+        "bid": 790.0,
+        "ask": 817.5,
+        "last": 800.0,
+        "mid_used": 803.75,
+        "spread_pct": 3.4,
+        "oi": 549,
+        "vol": 94,
+        "time": "2026-12-31 14:58:57",
+        "iv_b76_pct": 26.04,
+        "iv_american_pct": 25.97
+      }
+    ],
+    "digital_spread_probs_opt_expiry": {
+      "spread_C9600_C10400_mid_10000_pct": 33.1,
+      "spread_C9700_C10400_mid_10050_pct": 32.5,
+      "spread_C9600_C10000_mid_9800_pct": 35.2,
+      "spread_C10000_C10400_mid_10200_pct": 31.1
+    },
+    "b76_nd2_10025_opt_expiry_pct": 34.3,
+    "b76_nd2_10025_pre_deliv_pct": 34.8,
+    "rn_touch_10025_opt_expiry_pct": 72.4,
+    "rn_touch_10025_pre_deliv_pct": 73.5,
+    "opt_ref": {
+      "C10000_ask_yuan_per_ton": 385.0,
+      "C10000_lot_cost_yuan": 6160.0,
+      "C10000_breakeven": 10385.0
+    }
+  },
+  "tick_check": {
+    "10020(+4.98%)": {
+      "neutral_iv_touch_pct": 73.76,
+      "neutral_rv60_touch_pct": 66.1
+    },
+    "10022.25(+5.00%)": {
+      "neutral_iv_touch_pct": 73.64,
+      "neutral_rv60_touch_pct": 65.96
+    },
+    "10025(+5.03%)": {
+      "neutral_iv_touch_pct": 73.5,
+      "neutral_rv60_touch_pct": 65.78
+    }
+  },
+  "drifts_annualized": {
+    "偏空_Q2磨底(9.2)": -0.112,
+    "中性_无方向(市场隐含)": 0.0,
+    "弱修复_10.0元/公斤": 0.1416,
+    "基准修复_10.2元/公斤": 0.2019,
+    "乐观去化_11.0元/公斤": 0.4315
+  },
+  "vols_annualized": {
+    "低波_22%": 0.22,
+    "期权IV_27.3%": 0.2728,
+    "RV20_17.7%": 0.1768,
+    "RV60_20.4%": 0.2037,
+    "高波_35%": 0.35
+  },
+  "matrix_touch_pct": {
+    "偏空_Q2磨底(9.2)": {
+      "低波_22%": 59.8,
+      "期权IV_27.3%": 67.6,
+      "RV20_17.7%": 50.1,
+      "RV60_20.4%": 56.6,
+      "高波_35%": 74.8
+    },
+    "中性_无方向(市场隐含)": {
+      "低波_22%": 68.0,
+      "期权IV_27.3%": 73.5,
+      "RV20_17.7%": 61.3,
+      "RV60_20.4%": 65.8,
+      "高波_35%": 78.7
+    },
+    "弱修复_10.0元/公斤": {
+      "低波_22%": 77.6,
+      "期权IV_27.3%": 80.3,
+      "RV20_17.7%": 74.6,
+      "RV60_20.4%": 76.6,
+      "高波_35%": 83.2
+    },
+    "基准修复_10.2元/公斤": {
+      "低波_22%": 81.2,
+      "期权IV_27.3%": 82.9,
+      "RV20_17.7%": 79.6,
+      "RV60_20.4%": 80.6,
+      "高波_35%": 85.0
+    },
+    "乐观去化_11.0元/公斤": {
+      "低波_22%": 91.7,
+      "期权IV_27.3%": 91.0,
+      "RV20_17.7%": 93.0,
+      "RV60_20.4%": 92.1,
+      "高波_35%": 90.7
+    }
+  },
+  "matrix_term_pct": {
+    "偏空_Q2磨底(9.2)": {
+      "低波_22%": 22.8,
+      "期权IV_27.3%": 26.5,
+      "RV20_17.7%": 18.5,
+      "RV60_20.4%": 21.4,
+      "高波_35%": 29.9
+    },
+    "中性_无方向(市场隐含)": {
+      "低波_22%": 32.6,
+      "期权IV_27.3%": 34.8,
+      "RV20_17.7%": 29.6,
+      "RV60_20.4%": 31.6,
+      "高波_35%": 36.5
+    },
+    "弱修复_10.0元/公斤": {
+      "低波_22%": 46.7,
+      "期权IV_27.3%": 46.2,
+      "RV20_17.7%": 47.0,
+      "RV60_20.4%": 46.8,
+      "高波_35%": 45.5
+    },
+    "基准修复_10.2元/公斤": {
+      "低波_22%": 53.0,
+      "期权IV_27.3%": 51.3,
+      "RV20_17.7%": 54.8,
+      "RV60_20.4%": 53.6,
+      "高波_35%": 49.4
+    },
+    "乐观去化_11.0元/公斤": {
+      "低波_22%": 74.9,
+      "期权IV_27.3%": 69.7,
+      "RV20_17.7%": 80.6,
+      "RV60_20.4%": 76.9,
+      "高波_35%": 64.1
+    }
+  },
+  "validations_and_race": [
+    {
+      "drift": "偏空_Q2磨底(9.2)",
+      "mu": -0.112,
+      "vol": "期权IV_27.3%",
+      "sigma": 0.2728,
+      "analytic_touch_pct": 67.59,
+      "mc_touch_pct": 67.61,
+      "diff_touch_pp": 0.02,
+      "analytic_term_pct": 26.53,
+      "mc_term_pct": 26.5,
+      "barrier_race": {
+        "9065": {
+          "up_first_pct": 46.23,
+          "dn_first_pct": 53.77,
+          "neither_pct": 0.0,
+          "dn_touch_pct": 81.32
+        },
+        "8590": {
+          "up_first_pct": 61.02,
+          "dn_first_pct": 38.3,
+          "neither_pct": 0.68,
+          "dn_touch_pct": 60.62
+        }
+      }
+    },
+    {
+      "drift": "偏空_Q2磨底(9.2)",
+      "mu": -0.112,
+      "vol": "RV20_17.7%",
+      "sigma": 0.1768,
+      "analytic_touch_pct": 50.09,
+      "mc_touch_pct": 50.27,
+      "diff_touch_pp": 0.18,
+      "analytic_term_pct": 18.46,
+      "mc_term_pct": 18.58,
+      "barrier_race": {
+        "9065": {
+          "up_first_pct": 40.89,
+          "dn_first_pct": 58.33,
+          "neither_pct": 0.77,
+          "dn_touch_pct": 73.3
+        },
+        "8590": {
+          "up_first_pct": 49.53,
+          "dn_first_pct": 37.2,
+          "neither_pct": 13.27,
+          "dn_touch_pct": 43.65
+        }
+      }
+    },
+    {
+      "drift": "偏空_Q2磨底(9.2)",
+      "mu": -0.112,
+      "vol": "RV60_20.4%",
+      "sigma": 0.2037,
+      "analytic_touch_pct": 56.55,
+      "mc_touch_pct": 56.63,
+      "diff_touch_pp": 0.08,
+      "analytic_term_pct": 21.37,
+      "mc_term_pct": 21.33,
+      "barrier_race": {
+        "9065": {
+          "up_first_pct": 43.28,
+          "dn_first_pct": 56.57,
+          "neither_pct": 0.15,
+          "dn_touch_pct": 76.01
+        },
+        "8590": {
+          "up_first_pct": 54.67,
+          "dn_first_pct": 38.81,
+          "neither_pct": 6.53,
+          "dn_touch_pct": 49.67
+        }
+      }
+    },
+    {
+      "drift": "中性_无方向(市场隐含)",
+      "mu": 0.0,
+      "vol": "期权IV_27.3%",
+      "sigma": 0.2728,
+      "analytic_touch_pct": 73.5,
+      "mc_touch_pct": 73.48,
+      "diff_touch_pp": -0.02,
+      "analytic_term_pct": 34.76,
+      "mc_term_pct": 34.73,
+      "barrier_race": {
+        "9065": {
+          "up_first_pct": 50.1,
+          "dn_first_pct": 49.9,
+          "neither_pct": 0.0,
+          "dn_touch_pct": 76.05
+        },
+        "8590": {
+          "up_first_pct": 66.21,
+          "dn_first_pct": 33.08,
+          "neither_pct": 0.7,
+          "dn_touch_pct": 52.6
+        }
+      }
+    },
+    {
+      "drift": "中性_无方向(市场隐含)",
+      "mu": 0.0,
+      "vol": "RV20_17.7%",
+      "sigma": 0.1768,
+      "analytic_touch_pct": 61.29,
+      "mc_touch_pct": 61.23,
+      "diff_touch_pp": -0.06,
+      "analytic_term_pct": 29.64,
+      "mc_term_pct": 29.77,
+      "barrier_race": {
+        "9065": {
+          "up_first_pct": 49.49,
+          "dn_first_pct": 49.64,
+          "neither_pct": 0.87,
+          "dn_touch_pct": 62.64
+        },
+        "8590": {
+          "up_first_pct": 60.26,
+          "dn_first_pct": 26.67,
+          "neither_pct": 13.07,
+          "dn_touch_pct": 31.31
+        }
+      }
+    },
+    {
+      "drift": "中性_无方向(市场隐含)",
+      "mu": 0.0,
+      "vol": "RV60_20.4%",
+      "sigma": 0.2037,
+      "analytic_touch_pct": 65.78,
+      "mc_touch_pct": 65.74,
+      "diff_touch_pp": -0.04,
+      "analytic_term_pct": 31.62,
+      "mc_term_pct": 31.69,
+      "barrier_race": {
+        "9065": {
+          "up_first_pct": 49.86,
+          "dn_first_pct": 49.97,
+          "neither_pct": 0.17,
+          "dn_touch_pct": 67.58
+        },
+        "8590": {
+          "up_first_pct": 63.44,
+          "dn_first_pct": 30.08,
+          "neither_pct": 6.48,
+          "dn_touch_pct": 38.54
+        }
+      }
+    },
+    {
+      "drift": "基准修复_10.2元/公斤",
+      "mu": 0.2019,
+      "vol": "期权IV_27.3%",
+      "sigma": 0.2728,
+      "analytic_touch_pct": 82.94,
+      "mc_touch_pct": 83.06,
+      "diff_touch_pp": 0.12,
+      "analytic_term_pct": 51.29,
+      "mc_term_pct": 51.47,
+      "barrier_race": {
+        "9065": {
+          "up_first_pct": 56.87,
+          "dn_first_pct": 43.13,
+          "neither_pct": 0.0,
+          "dn_touch_pct": 65.19
+        },
+        "8590": {
+          "up_first_pct": 75.05,
+          "dn_first_pct": 24.37,
+          "neither_pct": 0.58,
+          "dn_touch_pct": 38.57
+        }
+      }
+    },
+    {
+      "drift": "基准修复_10.2元/公斤",
+      "mu": 0.2019,
+      "vol": "RV20_17.7%",
+      "sigma": 0.1768,
+      "analytic_touch_pct": 79.59,
+      "mc_touch_pct": 79.61,
+      "diff_touch_pp": 0.02,
+      "analytic_term_pct": 54.78,
+      "mc_term_pct": 55.03,
+      "barrier_race": {
+        "9065": {
+          "up_first_pct": 65.33,
+          "dn_first_pct": 33.97,
+          "neither_pct": 0.7,
+          "dn_touch_pct": 42.25
+        },
+        "8590": {
+          "up_first_pct": 78.46,
+          "dn_first_pct": 12.36,
+          "neither_pct": 9.17,
+          "dn_touch_pct": 14.37
+        }
+      }
+    },
+    {
+      "drift": "基准修复_10.2元/公斤",
+      "mu": 0.2019,
+      "vol": "RV60_20.4%",
+      "sigma": 0.2037,
+      "analytic_touch_pct": 80.62,
+      "mc_touch_pct": 80.63,
+      "diff_touch_pp": 0.01,
+      "analytic_term_pct": 53.57,
+      "mc_term_pct": 53.77,
+      "barrier_race": {
+        "9065": {
+          "up_first_pct": 61.99,
+          "dn_first_pct": 37.87,
+          "neither_pct": 0.14,
+          "dn_touch_pct": 50.67
+        },
+        "8590": {
+          "up_first_pct": 78.0,
+          "dn_first_pct": 16.99,
+          "neither_pct": 5.01,
+          "dn_touch_pct": 21.64
+        }
+      }
+    }
+  ],
+  "position_2lots": {
+    "lots": 2,
+    "multiplier_ton_per_lot": 16,
+    "tick_value_per_lot_yuan": 80,
+    "current_price": 9545.0,
+    "floating_pnl_screenshot_yuan": -240.0,
+    "implied_avg_cost": 9552.5,
+    "at_10025_pnl_yuan": 15120.0,
+    "at_9065_pnl_yuan": -15600.0,
+    "at_8590_pnl_yuan": -30800.0,
+    "at_8300_lh2703_pnl_yuan": -40080.0
+  }
+}
